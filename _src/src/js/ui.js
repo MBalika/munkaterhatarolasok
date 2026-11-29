@@ -333,7 +333,7 @@ function initReveal() {
 }
 
 export function initUI() {
-  initTheme(); initLang(); initNav(); initVideos(); initGallery(); initYT(); initTabs(); initQuiz(); initTF(); initReveal(); initHashSettle();
+  initTheme(); initLang(); initNav(); initVideos(); initGallery(); initYT(); initTabs(); initQuiz(); initTF(); initReveal(); initHashSettle(); initAnchorJump();
 }
 
 // #horgonnyal (pl. a társ-tananyagokból) érkezve a lusta widgetek és képek a cél fölött még megnövelik az oldal
@@ -354,6 +354,34 @@ function initHashSettle() {
     if (performance.now() - t0 < 4000) requestAnimationFrame(tick); else stop();
   };
   requestAnimationFrame(tick);
+}
+
+// belső #horgony-linkek (technológia-csempék, kereszthivatkozások, menü): a cél fölötti lusta ábrák a sima görgetés
+// közben még megnőnek, ezért a böngésző a cél fölött áll meg. Azonnal a célhoz ugrunk, és amíg a hely nem állandó
+// (legalább 1,2 s, legfeljebb 3,5 s), utánaigazítunk; a látogató saját görgetése leállítja.
+function initAnchorJump() {
+  const hh = () => { const tb = $('.topbar'); return tb ? tb.offsetHeight : 0; };
+  const EV = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+  let run = 0;
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = decodeURIComponent(a.getAttribute('href').slice(1)); const el = id && document.getElementById(id); if (!el) return;
+    e.preventDefault();
+    try { if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); } catch (er) { }
+    const my = ++run, t0 = performance.now(), gap = el.classList.contains('ch') ? 10 : 14;
+    let still = 0;
+    const stop = () => { if (my === run) run++; EV.forEach((ev) => removeEventListener(ev, stop, true)); };
+    setTimeout(() => EV.forEach((ev) => addEventListener(ev, stop, { passive: true, capture: true })), 0);
+    const tick = () => {
+      if (my !== run) return;
+      const y = Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - hh() - gap));
+      if (Math.abs(scrollY - y) > 1) { scrollTo({ top: y, behavior: 'instant' }); still = 0; } else still++;
+      const dt = performance.now() - t0;
+      if (dt < 3500 && (dt < 1200 || still < 40)) requestAnimationFrame(tick); else stop();
+    };
+    tick();
+  });
 }
 
 // nyelvváltó: a választás megmarad (alap-lang), a másik nyelvű oldal ugyanott nyílik meg (alap-pos)

@@ -316,7 +316,7 @@ register('egyensuly', (root) => {
 /* ---------------------------------------------------------------- technológia-térkép */
 const TECH = [
   ['rezsu', 0, 'Rézsűs kiemelés', 'Legegyszerűbb, de sok hely kell', '#rezsu', ''],
-  ['arok', 1, 'Munkaárok dúcolása', 'Palló, heveder, dúc – szembetámasz', '#pallozas', '01'],
+  ['arok', 1, 'Munkaárok dúcolása', 'Palló, heveder, dúc – szembetámasz', '#ducolas', '01'],
   ['tabla', 1, 'Táblás dúcolat', 'Előregyártott dúcolótáblák', '#tablas', '02'],
   ['szeles', 1, 'Széles gödör dúcolása', 'Kihajlás, ferde dúcok', '#szeles', '03'],
   ['berlini', 2, 'Berlini dúcolat', 'I/H-tartók + pallók, talajvíz felett', '#berlini', 'BME'],
