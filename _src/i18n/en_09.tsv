@@ -74,16 +74,13 @@ dad7079	wedge
 fc509ad	±0,00 ground level
 0ef339c	the opposite side cut away
 98d71fe	⇱ Assemble
-dcbda6a	Intermediate (silty) soil
 1ec5322	d) Pre-driven planking
-da546a1	m₀ = 0: the soil face does not stand for a moment without support (coarse-grained soil). The steel sheets are driven or vibrated in before excavation.
 fb68937	a) Vertical planking
 34f18e2	H ≤ m₀: the excavation can be dug to full depth, then it is lined with planks, walings and struts.
 545b422	c) Horizontal planking, excavation in steps
 8eb0de5	H ≫ m₀, and m₀ is only a few decimetres: work proceeds in steps of m₀, with horizontal planks and vertical walings replaced generation by generation.
 bf35b2e	b) Stepwise driven planking
 b044f56	H > m₀: work proceeds downwards in steps of depth m₀, and after each step the planks are driven down to the new bottom.
-4102b47	 (silty) soil
 340f341	Unit weight
 bdf7f49	Factor of safety
 97bf02f	Usually 1,5–2, in some cases 2–3.
@@ -91,12 +88,10 @@ bdf7f49	Factor of safety
 0d5aaa5	E.g. soil stored at the edge, traffic; in design typically at least 10 kPa.
 8e5872f	Planned trench depth
 1963574	Soil for the shoring obligation
-d11925f	intermediate soil – H > 1,0 m
 97a6cf8	hard clay – H > 2,0 m
 7bc1145	m₀ – depth that stands unsupported
 e27e5aa	Planking method
 e4c1e45	Must it be shored?
-f48813b	Weight of the sliding wedge
 85c7d1a	t/m
 ccb77b6	a) vertical
 07de90d	b) stepwise driven

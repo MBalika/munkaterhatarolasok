@@ -3,7 +3,7 @@ import { register, shell, slider, seg, toggle, select, stat, verdict, svg, figur
 import { defineQuiz } from './ui.js';
 import { EN } from './core.js';
 import { K, MS, stage, autoRedraw, timber, logH, prop, depthBar, heap } from './scene.js';
-const SOILK = { soilE: 'hard', soilB: 'clay', soilC: 'silt', soilA: 'sand', soilD: 'gravel' };
+const SOILK = { soilE: 'hard', soilB: 'clay', soilC: 'silt', soilA: 'sand', soilD: 'gravel', soilF: 'sand2' };
 
 /* ================================================================ segédek */
 const V = (n) => `var(--${n})`;
@@ -258,36 +258,39 @@ register('duc-elemek', (root) => {
 });
 
 /* ================================================================ 2. m₀ kalkulátor */
+// jellemző talajok rövid idejű (kiemelés alatti) nyírószilárdsági paraméterekkel; az alapállapotban (H = 2,5 m, n = 2, p = 10 kPa)
+// mind a négy más pallózási módot ad: kemény agyag → állított, iszap → utánhajtott, iszapos homok → vízszintes, finom homok → előrevert
 const M0_PRESETS = {
-  kemeny: { t: 'Kemény agyag', c: 40, phi: 10, g: 20, lim: 2.0, soil: 'soilE' },
-  kozepes: { t: 'Közepes agyag', c: 20, phi: 15, g: 19, lim: 1.0, soil: 'soilB' },
-  atmeneti: { t: 'Átmeneti (iszapos) talaj', c: 10, phi: 20, g: 19, lim: 1.0, soil: 'soilC' },
-  homok: { t: 'Homok', c: 0, phi: 32, g: 18, lim: 0.5, soil: 'soilA' },
+  kemeny: { t: 'Kemény agyag', c: 30, phi: 20, g: 20.5, lim: 2.0, soil: 'soilE' },
+  iszap: { t: 'Iszap', c: 10, phi: 24, g: 19.5, lim: 1.0, soil: 'soilC' },
+  iszhom: { t: 'Iszapos homok', c: 4, phi: 28, g: 19, lim: 1.0, soil: 'soilF' },
+  homok: { t: 'Finom homok', c: 0, phi: 30, g: 18, lim: 0.5, soil: 'soilA' },
 };
 export function m0(c, phi, g, n, p) { return (4 * c) / (n * g) * Math.tan(rad(45 + phi / 2)) - p / g; }
 function modeFor(m, H) {
-  if (m <= 0) return { k: 'd', t: 'd) Előrevert pallózás', why: 'm₀ = 0: a talajfal megtámasztás nélkül egy pillanatig sem áll meg (durvaszemcsés talaj). Az acél pallókat a kiemelés előtt leverik, levibrálják.' };
+  if (m <= 0) return { k: 'd', t: 'd) Előrevert pallózás', why: 'm₀ = 0: a talajfal megtámasztás nélkül egy pillanatig sem áll meg (kohézió nélküli szemcsés talaj, pl. finom homok, kavics). Az acél pallókat a kiemelés előtt leverik, levibrálják.' };
   if (H <= m) return { k: 'a', t: 'a) Állított pallózás', why: 'H ≤ m₀: a gödör a teljes mélységig kiemelhető, utána terítik be pallókkal, hevederekkel, dúcokkal.' };
   if (m < 0.6) return { k: 'c', t: 'c) Vízszintes pallózás, lépcsős mélyítés', why: 'H ≫ m₀, és m₀ csak néhány deciméter: m₀-nyi lépcsőkben haladnak, vízszintes pallókkal és generációnként cserélt függőleges hevederekkel.' };
   return { k: 'b', t: 'b) Utánhajtott pallózás', why: 'H > m₀: m₀ mélységű lépcsőkben haladnak lefelé, a pallókat minden lépcső után az új fenékig utánhajtják.' };
 }
 register('duc-m0', (root) => {
   const { ctrls, viz, out } = shell(root);
-  const pre = seg(ctrls, { label: 'Előbeállítás', options: Object.entries(M0_PRESETS).map(([v, o]) => ({ v, t: o.t.replace(' (iszapos) talaj', '') })), value: 'atmeneti' });
+  const pre = seg(ctrls, { label: 'Talaj', options: Object.entries(M0_PRESETS).map(([v, o]) => ({ v, t: o.t })), value: 'iszap' });
+  ctrls.append(h('div', { class: 'ctl-hint' }, 'Az iszap és az iszapos homok átmeneti talaj; a finom homok szemcsés, kohéziója nincs.'));
   const sc = slider(ctrls, { label: 'Kohézió', sym: 'c', min: 0, max: 60, step: 1, value: 10, unit: 'kPa' });
-  const sphi = slider(ctrls, { label: 'Belső súrlódási szög', sym: 'φ', min: 0, max: 40, step: 1, value: 20, unit: '°' });
-  const sg = slider(ctrls, { label: 'Térfogatsúly', sym: 'γ', min: 16, max: 22, step: 0.5, value: 19, unit: 'kN/m³' });
+  const sphi = slider(ctrls, { label: 'Belső súrlódási szög', sym: 'φ', min: 0, max: 40, step: 1, value: 24, unit: '°' });
+  const sg = slider(ctrls, { label: 'Térfogatsúly', sym: 'γ', min: 16, max: 22, step: 0.5, value: 19.5, unit: 'kN/m³' });
   const sn = slider(ctrls, { label: 'Biztonsági tényező', sym: 'n', min: 1.5, max: 3, step: 0.1, value: 2, hint: 'Általában 1,5–2, esetenként 2–3.' });
   const sp = slider(ctrls, { label: 'Felszíni terhelés', sym: 'p', min: 0, max: 30, step: 1, value: 10, unit: 'kPa', hint: 'Pl. a peremen tárolt talaj, forgalom; a méretezésben jellemzően min. 10 kPa.' });
   const sH = slider(ctrls, { label: 'Tervezett árokmélység', sym: 'H', min: 0.5, max: 6, step: 0.1, value: 2.5, unit: 'm' });
-  const lim = select(ctrls, { label: 'Talaj a dúcolási kötelezettséghez', options: [{ v: '0.5', t: 'finomhomok – H > 0,5 m' }, { v: '1', t: 'átmeneti talaj – H > 1,0 m' }, { v: '2', t: 'kemény agyag – H > 2,0 m' }], value: '1' });
+  const lim = select(ctrls, { label: 'Talaj a dúcolási kötelezettséghez', options: [{ v: '0.5', t: 'finom homok – H > 0,5 m' }, { v: '1', t: 'iszap, iszapos homok – H > 1,0 m' }, { v: '2', t: 'kemény agyag – H > 2,0 m' }], value: '1' });
   const fig = figure(viz, 600, 384, 'fig pr-svg');
   const chart = figure(viz, 560, 150);
   const oM = stat(out, { label: 'm₀ – szabadon megálló mélység', unit: 'm', d: 2 });
   const oMode = stat(out, { label: 'Pallózási mód' });
   oMode.el.classList.add('dc-modestat');
   const oDuc = stat(out, { label: 'Dúcolni kell?' });
-  const oEk = stat(out, { label: 'Megcsúszó ék súlya', unit: 't/fm', d: 1 });
+  const oEk = stat(out, { label: 'Megcsúszó földék súlya', unit: 't/fm', d: 1 });
   const ver = verdict(viz);
   let soil = 'soilC';
   pre.on((k) => { const P0 = M0_PRESETS[k]; soil = P0.soil; sc.set(P0.c, false); sphi.set(P0.phi, false); sg.set(P0.g, false); lim.set(String(P0.lim), false); upd(); });
@@ -404,7 +407,7 @@ const PALL = {
     ],
   },
   d: {
-    cond: '<b>Feltétel: m₀ = 0</b> – durvaszemcsés talaj, még látszólagos kohézió sincs: a fal egy pillanatig sem áll meg.', soil: 'soilA', m0: 0, n: 6,
+    cond: '<b>Feltétel: m₀ = 0</b> – kohézió nélküli szemcsés talaj (finom homok, kavics), még látszólagos kohézió sincs: a fal egy pillanatig sem áll meg.', soil: 'soilA', m0: 0, n: 6,
     texts: [
       'A függőleges pallókat – kizárólag acélból – a kiemelés <b>előtt</b> leverik, levibrálják.',
       'Az első lépcső kiemelése a pallók védelmében.',
