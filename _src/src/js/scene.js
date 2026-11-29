@@ -219,3 +219,100 @@ export function decor(g, o = {}) {
   }
   for (const m of o.men || []) K.man(g, { x: m[0], GY: m[1], S: m[2], face: m[3] ?? 1, hands: m[4] });
 }
+
+/* ------------------------------------------------------------------ térbeli (ferde axonometrikus) tömbábra
+   Kabinet-vetület: a homlokfelület (y = 0) torzítatlan, a mélység (y) jobbra-fel fut (a, b arányban).
+   1 egység = 1 m; z felfelé, a terep z = 0. A talajtömb homlok- és jobb oldala metszet (rétegekkel), a teteje gyep.
+   Gödör / árok: cav = { x0, x1, y0, y1, z } (z < 0 a fenék). A tömb élén átvágott gödör a metszetben is látszik. */
+let OBL_ID = 0;
+export function oblique(S, o) {
+  const s = o.s, a = o.a ?? 0.55, b = o.b ?? 0.36, ox = o.ox, oy = o.oy;
+  const p = (x, y, z) => [ox + s * (x + a * y), oy - s * (z + b * y)];
+  const d = (pts) => 'M' + pts.map((q) => { const [X, Y] = p(q[0], q[1], q[2]); return X.toFixed(1) + ' ' + Y.toFixed(1); }).join(' L') + 'Z';
+  const O = { s, a, b, p, d };
+  O.poly = (g, pts, st) => P(g, d(pts), st);
+  O.face = (g, pts, fill, shade) => { const dd = d(pts); P(g, dd, fill); if (shade) P(g, dd, F('dark', shade)); return dd; };
+  O.soil = (k) => `fill:url(#pr-s-${k})`;
+  /** rétegzett függőleges lap: ptsAt(zt, zb) → a sáv négy sarka */
+  O.bands = (g, layers, zTop, zBot, ptsAt, shade) => {
+    for (let i = 0; i < layers.length; i++) {
+      const zt = Math.min(zTop, layers[i].z), zb = Math.max(zBot, i + 1 < layers.length ? layers[i + 1].z : -1e9);
+      if (zt <= zb) continue;
+      O.face(g, ptsAt(zt, zb), O.soil(layers[i].k), shade);
+      if (i > 0 && layers[i].z <= zTop && layers[i].z > zBot) { const q = ptsAt(zt, zt); P(g, `M${p(...q[0]).map((c) => c.toFixed(1)).join(' ')} L${p(...q[1]).map((c) => c.toFixed(1)).join(' ')}`, SK('layer', 0.9)); }
+    }
+  };
+  /** téglatest: a homlok-, jobb- és fedőlap; st: { top, front, right, edge } stílusok, st.shR: a jobb oldal árnyéka */
+  O.box = (g, x0, x1, y0, y1, z0, z1, st = {}) => {
+    const T = [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], Fr = [[x0, y0, z1], [x1, y0, z1], [x1, y0, z0], [x0, y0, z0]], Rt = [[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]];
+    const e = st.edge ?? `stroke:${v('concedge')};stroke-width:.9;stroke-linejoin:round`;
+    if (st.right !== null) { O.face(g, Rt, st.right ?? st.front, st.shR ?? 0.2); if (e) P(g, d(Rt), e + ';fill:none'); }
+    if (st.top !== null) { O.face(g, T, st.top ?? st.front, st.shT ?? 0); if (e) P(g, d(T), e + ';fill:none'); }
+    if (st.front !== null) { O.face(g, Fr, st.front, st.shF ?? 0); if (e) P(g, d(Fr), e + ';fill:none'); }
+  };
+  const clipX = (B, c) => [Math.max(B.x0, c.x0), Math.min(B.x1, c.x1), Math.max(0, c.y0), Math.min(B.Y, c.y1)];
+  /** a talajtömb (B: { x0, x1, Y, zb, layers, cavs }) külső lapjai: gyepes tető a gödrök nyílásával, homlok- és jobb oldali metszet */
+  O.block = (g, B) => {
+    const cavs = B.cavs ?? [];
+    // tető (gyep), a gödrök nyílásaival
+    let top = d([[B.x0, 0, 0], [B.x1, 0, 0], [B.x1, B.Y, 0], [B.x0, B.Y, 0]]);
+    for (const c of cavs) { const [x0, x1, y0, y1] = clipX(B, c); top += ' ' + d([[x0, y0, 0], [x0, y1, 0], [x1, y1, 0], [x1, y0, 0]]); }
+    P(g, top, F('grass') + ';fill-rule:evenodd'); P(g, top, 'fill:url(#pr-p-grass);fill-rule:evenodd'); P(g, top, F('halo', 0.08) + ';fill-rule:evenodd');
+    // homlok- és jobb oldal: a rétegek a gödrök metszete nélkül (kivágás: evenodd vágómaszk)
+    const side = (pts, gaps, ptsAt, shade) => {
+      const id = 'obl' + ++OBL_ID, cp = el('clipPath', { id }, g);
+      el('path', { d: d(pts) + gaps.map((q) => ' ' + d(q)).join(''), 'clip-rule': 'evenodd' }, cp);
+      const sg = g_(g, { 'clip-path': `url(#${id})` });
+      O.bands(sg, B.layers, 0, B.zb, ptsAt, shade);
+      P(sg, d(pts.slice(0, 2).concat([[pts[1][0], pts[1][1], -0.12], [pts[0][0], pts[0][1], -0.12]])), F('top', 0.55));   // humusz
+    };
+    side([[B.x0, 0, 0], [B.x1, 0, 0], [B.x1, 0, B.zb], [B.x0, 0, B.zb]],
+      cavs.filter((c) => c.y0 <= 0).map((c) => [[c.x0, 0, 0], [c.x0, 0, c.z], [c.x1, 0, c.z], [c.x1, 0, 0]]),
+      (zt, zb) => [[B.x0, 0, zt], [B.x1, 0, zt], [B.x1, 0, zb], [B.x0, 0, zb]], 0);
+    side([[B.x1, 0, 0], [B.x1, B.Y, 0], [B.x1, B.Y, B.zb], [B.x1, 0, B.zb]],
+      cavs.filter((c) => c.x1 >= B.x1).map((c) => { const y0 = Math.max(0, c.y0), y1 = Math.min(B.Y, c.y1); return [[B.x1, y0, 0], [B.x1, y0, c.z], [B.x1, y1, c.z], [B.x1, y1, 0]]; }),
+      (zt, zb) => [[B.x1, 0, zt], [B.x1, B.Y, zt], [B.x1, B.Y, zb], [B.x1, 0, zb]], 0.2);
+    // élek
+    const E = SK('dark', 1.1, 'opacity:.55;stroke-linejoin:round') + ';fill:none';
+    P(g, d([[B.x0, B.Y, 0], [B.x1, B.Y, 0], [B.x1, 0, 0], [B.x0, 0, 0]]).slice(0, -1), E);
+    P(g, d([[B.x1, 0, 0], [B.x1, 0, B.zb]]).slice(0, -1), E);
+    P(g, d([[B.x1, B.Y, 0], [B.x1, B.Y, B.zb]]).slice(0, -1), E);
+  };
+  /** gödör belseje: hátsó és bal fal, fenék – a nyílásra és a metszetre vágva. Visszaadja a vágott csoportot (a tartalomnak).
+   *  w: a falak kitöltése (alapból a rétegek), floor: a fenék kitöltése */
+  O.cavity = (g, B, c, w = {}) => {
+    const [x0, x1, y0, y1] = clipX(B, c);
+    const id = 'obl' + ++OBL_ID, cp = el('clipPath', { id }, g);
+    let dd = d([[x0, y0, 0], [x0, y1, 0], [x1, y1, 0], [x1, y0, 0]]);
+    if (c.y0 <= 0) dd += ' ' + d([[x0, 0, 0], [x0, 0, c.z], [x1, 0, c.z], [x1, 0, 0]]);
+    if (c.x1 >= B.x1) dd += ' ' + d([[B.x1, y0, 0], [B.x1, y0, c.z], [B.x1, y1, c.z], [B.x1, y1, 0]]);
+    el('path', { d: dd }, cp);
+    const cg = g_(g, { 'clip-path': `url(#${id})` });
+    O.face(cg, [[x0, y0, c.z], [x1, y0, c.z], [x1, y1, c.z], [x0, y1, c.z]], w.floor ?? O.soil(B.layers[B.layers.length - 1].k), 0.18);
+    if (y1 < B.Y) { if (w.back) O.face(cg, [[x0, y1, 0], [x1, y1, 0], [x1, y1, c.z], [x0, y1, c.z]], w.back, 0.14); else O.bands(cg, B.layers, 0, c.z, (zt, zb) => [[x0, y1, zt], [x1, y1, zt], [x1, y1, zb], [x0, y1, zb]], 0.16); }
+    if (x0 > B.x0) { if (w.left) O.face(cg, [[x0, y0, 0], [x0, y1, 0], [x0, y1, c.z], [x0, y0, c.z]], w.left, 0.3); else O.bands(cg, B.layers, 0, c.z, (zt, zb) => [[x0, y0, zt], [x0, y1, zt], [x0, y1, zb], [x0, y0, zb]], 0.32); }
+    return cg;
+  };
+  /** y irányú henger (cső): r sugár, tengely (x, z), y0 → y1; st: palást, a homloklap a hívóé */
+  O.cylY = (g, x, z, r, y0, y1, st) => {
+    const [ax, ay] = p(x, y0, z), [bx, by] = p(x, y1, z), L = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / L, ny = (bx - ax) / L, R2 = r * s;
+    P(g, `M${(ax + nx * R2).toFixed(1)} ${(ay + ny * R2).toFixed(1)} L${(bx + nx * R2).toFixed(1)} ${(by + ny * R2).toFixed(1)} A${R2} ${R2} 0 0 0 ${(bx - nx * R2).toFixed(1)} ${(by - ny * R2).toFixed(1)} L${(ax - nx * R2).toFixed(1)} ${(ay - ny * R2).toFixed(1)}Z`, st);
+  };
+  /** x irányú rúd (dúc, cső) két pont között a képsíkban */
+  O.rodX = (g, x0, x1, y, z, r, st) => { const [ax, ay] = p(x0, y, z), [bx, by] = p(x1, y, z); Ln(g, ax, ay, bx, by, st + `;stroke-width:${(2 * r * s).toFixed(1)};stroke-linecap:butt`); };
+  /** földkupac (depónia): elliptikus halom a terepen, (cx, cy) közép, rx × ry alap, hh magasság; hátulról előre rajzolt, fénnyel árnyalt rácsból */
+  O.mound = (g, cx, cy, rx, ry, hh, k = 'clay') => {
+    const n = 16, m = 12, zf = (u, w) => { const q = 1 - u * u - w * w; return q > 0 ? hh * Math.pow(q, 0.75) : 0; };
+    const L = [-0.45, -0.55, 0.7], ln = Math.hypot(...L);
+    for (let j = m - 1; j >= 0; j--) for (let i = 0; i < n; i++) {
+      const u0 = -1 + (2 * i) / n, u1 = u0 + 2 / n, w0 = -1 + (2 * j) / m, w1 = w0 + 2 / m;
+      const z00 = zf(u0, w0), z10 = zf(u1, w0), z11 = zf(u1, w1), z01 = zf(u0, w1);
+      if (z00 + z10 + z11 + z01 <= 0) continue;
+      const dx = 2 * rx / n, dy = 2 * ry / m, gx = ((z10 + z11) - (z00 + z01)) / (2 * dx), gy = ((z01 + z11) - (z00 + z10)) / (2 * dy);
+      const nn = Math.hypot(gx, gy, 1), dot = (-gx * L[0] - gy * L[1] + L[2]) / (nn * ln);
+      const q = [[cx + u0 * rx, cy + w0 * ry, z00], [cx + u1 * rx, cy + w0 * ry, z10], [cx + u1 * rx, cy + w1 * ry, z11], [cx + u0 * rx, cy + w1 * ry, z01]];
+      const dd = d(q); P(g, dd, O.soil(k) + ';stroke:none'); P(g, dd, F('dark', Math.max(0, Math.min(0.38, 0.32 - 0.3 * dot))) + `;stroke:${v('clay')};stroke-width:.35;stroke-opacity:.35`);
+    }
+  };
+  return O;
+}

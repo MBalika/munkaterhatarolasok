@@ -101,10 +101,10 @@ a5d1056	<b>Equipment</b><span>which machines and technologies are available?</sp
 3dfe032	You have reached the bottom of the excavation! Check how much has stuck: 40 statements from the material of the page – from the sloped excavation to the frozen wall. After each answer you get a short explanation.
 993d620	The most important terms in brief – from each, one click takes you to the right chapter.
 9e5128e	Foundation pit
-b86ebd2	A pit dug out for a <b>pad footing</b>. Typically max. 1–2 m deep; in cohesive soil it can be dug with vertical sides for a short time (until it is quickly concreted).
+bc70c99	A pit dug out for a <b>pad footing</b>. Typically max. 1–2 m deep; in cohesive soil it can be dug with vertical sides for a short time (until it is quickly concreted). The concrete is then poured straight into the pit: the footing fills the pit completely and the pit sides act as the formwork (<b>earth formwork</b>).
 837650a	about 1,5–3 m
 81b19ee	Foundation trench
-9aea6d8	A trench dug out for a <b>strip footing</b>. For shallow foundations, mostly only such shallow trenches and pits are made.
+5c4838c	A trench dug out for a <b>strip footing</b>. For shallow foundations, mostly only such shallow trenches and pits are made. In cohesive soil the concrete of the strip footing fills the trench completely: the trench sides act as the formwork (<b>earth formwork</b>).
 d54b6e1	Excavation
 72f1adf	A pit dug out for <b>a whole structure</b> – e.g. basement, underground car park. Even for one basement level, at least a sloped excavation or a support structure is needed.
 7ab8184	the structure + working space
@@ -132,3 +132,7 @@ bb9fe0a	#csotamasz|steel tubular strut
 88b8f1d	Embedment
 8eca0e2	The wall reaches below the excavation level, where it is supported by the passive earth resistance. On its own (as a cantilever) only to a depth of about 4–6 m.
 83c7dc1	#szadfal|sheet pile wall
+ff3659c	foundation trench (dug out)
+f950674	earth formwork (trench sides)
+bf41443	foundation pit (dug out)
+d71c2c0	earth formwork (pit sides)

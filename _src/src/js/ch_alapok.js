@@ -2,93 +2,171 @@
 import { $, $$, h, svg, figure, clear, fmt, rad, register, shell, slider, seg, toggle, stat, verdict, arrow, dim, pathD } from './core.js';
 import { defineQuiz } from './ui.js';
 import { EN } from './core.js';
-import { K, MS, stage, autoRedraw, brick, starters, heap, footing, building } from './scene.js';
+import { K, MS, stage, autoRedraw, brick, starters, heap, footing, building, oblique } from './scene.js';
 
 /* ---------------------------------------------------------------- gödörtípusok */
 const TIPUS = [
-  { v: 'agodor', t: 'Alapgödör', d: 'Egy <b>pontalap</b> helyéről kiemelt gödör. Jellemzően max. 1–2 m mély; kötött talajban rövid ideig (a gyors bebetonozásig) függőleges falban is kiemelhető.', w: 'kb. 1,5–3 m', m: '1–2 m' },
-  { v: 'aarok', t: 'Alapárok', d: 'Egy <b>sávalap</b> helyéről kiemelt árok. Síkalapozásnál döntően csak ilyen sekély árkok, gödrök készülnek.', w: '0,6–1,5 m', m: '1–2 m' },
+  { v: 'agodor', t: 'Alapgödör', d: 'Egy <b>pontalap</b> helyéről kiemelt gödör. Jellemzően max. 1–2 m mély; kötött talajban rövid ideig (a gyors bebetonozásig) függőleges falban is kiemelhető. A betont ilyenkor közvetlenül a gödörbe öntik: az alaptest a gödröt teljesen kitölti, a gödör fala a zsaluzat (<b>földzsalu</b>).', w: 'kb. 1,5–3 m', m: '1–2 m' },
+  { v: 'aarok', t: 'Alapárok', d: 'Egy <b>sávalap</b> helyéről kiemelt árok. Síkalapozásnál döntően csak ilyen sekély árkok, gödrök készülnek. Kötött talajban a sávalap betonja az árkot teljesen kitölti: az árok fala a zsaluzat (<b>földzsalu</b>).', w: '0,6–1,5 m', m: '1–2 m' },
   { v: 'mgodor', t: 'Munkagödör', d: 'Egy <b>egész építmény</b> – pl. pince, mélygarázs – számára kiemelt gödör. Már egy pinceszintnél legalább rézsűs kiemelés vagy megtámasztó szerkezet kell.', w: 'az építmény + munkatér', m: '3–25 m' },
   { v: 'marok', t: 'Munkaárok', d: 'Keskeny munkagödör, jellemzően <b>1–3 m</b> széles, <b>vonalas létesítményekhez</b> (közművek). Ideiglenes: a közmű elkészülte után visszatemetik.', w: '1–3 m', m: '1–6 m' },
 ];
 register('godortipus', (root) => {
   const { viz } = shell(root, { layout: 'wide', out: false });
   const sg = seg(viz, { options: TIPUS.map((t) => ({ v: t.v, t: t.t })) });
-  const s = figure(viz, 640, 310, 'fig pr-svg');
+  const W = 640, HH = 330;
+  const s = figure(viz, W, HH, 'fig pr-svg');
   const txt = h('div', { class: 'verdict' });
   viz.append(txt);
-  const { g_, R, P, Ln, F, SK, v } = K;
-  const draw = (k = sg.v) => {
-    const T = TIPUS.find((t) => t.v === k), GY = 122, big = k === 'mgodor';
-    const S = stage(s, { W: 640, H: 310, GY, layers: big ? [{ k: 'fill', y: GY }, { k: 'sand', y: GY + 24 }, { k: 'clay', y: GY + 118 }] : [{ k: 'fill', y: GY }, { k: 'clay', y: GY + 20 }, { k: 'sand', y: GY + 150 }] });
-    const { g, M } = S;
-    if (k === 'agodor' || k === 'aarok') {
-      // 1 m = 36 px: sekély gödör, benne a kész alaptest; a munkás a léptéket adja
-      const px = 36, w = k === 'agodor' ? 118 : 50, x0 = 320 - w / 2, x1 = 320 + w / 2, bot = GY + (k === 'agodor' ? 56 : 48);
-      K.pit(g, M, x0, x1, bot);
-      R(g, x0 + 4, bot - 3, w - 8, 3, F('conc2'));                                       // szerelőbeton
-      if (k === 'agodor') {
-        footing(g, 320, bot - 3, 84, 17, 24, 22);
-        starters(g, 311, 329, bot - 42, 4, 30);
-        S.tag(x0 - 26, bot - 12, EN ? 'pad footing' : 'pontalap', { anchor: 'end', to: [320 - 36, bot - 11] });
-        S.tag(366, GY - 54, 'tüskék a pillérhez', { to: [326, bot - 62] });
-      } else {
-        footing(g, 320, bot - 3, 38, 13, 14, 0);
-        brick(g, 313, GY - 44, 14, bot - 16 - (GY - 44));
-        S.tag(x0 - 26, bot - 10, 'sávalap', { anchor: 'end', to: [320 - 14, bot - 9] });
-        S.tag(366, GY - 54, 'felmenő fal', { to: [327, GY - 30] });
-      }
-      heap(g, M, 96, 96, 26, 'clay');
-      K.man(g, { x: 232, GY, S: px, face: 1, lean: 8, hands: [[250, GY - 30], [262, GY - 22]] });
-      Ln(g, 244, GY - 44, 272, GY - 4, SK('timber2', 2.2, 'stroke-linecap:round'));     // ásó nyele
-      P(g, `M268 ${GY - 9} l8 9 l-7 2z`, F('steel2'));
-      K.man(g, { x: 452, GY, S: px, face: -1 });
-      S.dimV(x1 + 14, GY, bot, T.m);
-      S.dimH(x0, x1, bot + 22, T.w);
-    } else if (k === 'mgodor') {
-      // 1 m = 12 px: egész építmény gödre, határoló fallal, a pinceszintek épülnek
-      const xl = 168, xr = 500, bot = GY + 112;
-      building(g, 14, GY, 9.6, 2, 12, { base: 2.6, door: 1 });
-      K.pitP(g, M, [[xl, GY], [xl, bot], [xr, bot], [xr, GY]]);
-      K.wallS(g, xl - 6, GY - 2, bot + 52, { t: 12, cap: true });
-      K.wallS(g, xr + 6, GY - 2, bot + 52, { t: 12, cap: true });
-      K.slab(g, xl, xr, bot - 11, 11);
-      for (const x of [xl + 84, xl + 166, xl + 248]) K.concrete(g, x - 4, GY + 44, 8, bot - 11 - (GY + 44), false);
-      K.slab(g, xl, xr, GY + 60, 7);
-      K.slab(g, xl, xl + 170, GY + 22, 7, { fresh: true });
-      for (const x of [xl + 84, xl + 166, xl + 248]) { K.concrete(g, x - 4, GY + 29, 8, 31, false); starters(g, x - 3, x + 3, GY + 22, 2, 10); }
-      R(g, xl + 170, GY + 16, 3, 13, F('timber'));                                       // zsaluvég
-      K.carSide(g, xl + 30, bot - 11, 'acc2');
-      const cg = S.m(12, 590, GY), ci = S.inv(12, 590, GY), [hx, hy] = ci(456, GY - 30);
-      K.crane(cg, M, hx, hy, { reach: 550 - hx, tipY: ci(0, 14)[1] });
-      K.cage(g, 456, GY - 26, GY + 16, 9);
-      K.man(g, { x: xl + 120, GY: GY + 22, S: 12 * 1.15, face: 1 });
-      K.man(g, { x: xl + 230, GY: GY + 60, S: 12 * 1.15, face: -1 });
-      S.tag(xl - 22, GY + 150, 'határoló fal', { anchor: 'end', to: [xl - 8, bot + 30] });
-      S.tag(xl + 196, bot - 34, EN ? 'basement levels' : 'pinceszintek', { anchor: 'middle' });
-      S.tag(10, GY + 46, 'szomszéd épület', { fs: 10 });
-      S.dimV(xr + 26, GY, bot, T.m);
-      S.dimH(xl, xr, bot + 26, T.w);
-    } else {
-      // 1 m = 30 px: keskeny, dúcolt közműárok
-      const px = 30, x0 = 296, x1 = 344, bot = GY + 104;
-      K.pit(g, M, x0, x1, bot);
-      K.plankS(g, x0, GY - 8, bot, 1); K.plankS(g, x1, GY - 8, bot, -1);
-      for (const y of [GY + 20, GY + 62]) { const a = K.waleS(g, x0 + 3.6, y, 1, { w: 7, h: 12 }), b = K.waleS(g, x1 - 3.6, y, -1, { w: 7, h: 12 }); K.propH(g, a, b, y); }
-      R(g, x0 + 4, bot - 8, x1 - x0 - 8, 8, F('sand2')); R(g, x0 + 4, bot - 8, x1 - x0 - 8, 8, 'fill:url(#pr-p-sand)');
-      K.conduit(g, 320, bot - 20, 13);
-      heap(g, M, 84, 110, 30, 'clay');
-      K.conduit(g, 430, GY - 13, 13); K.conduit(g, 458, GY - 13, 13);
-      R(g, 414, GY - 2, 60, 2.4, F('timber2'));
-      K.man(g, { x: 396, GY, S: px, face: -1, lean: 6, hands: [null, [378, GY - 34]] });
-      K.man(g, { x: 524, GY, S: px, face: -1 });
-      S.tag(x0 - 26, GY + 20, 'dúc', { anchor: 'end', to: [320, GY + 20] });
-      S.tag(x0 - 26, GY + 62, EN ? 'wale' : 'heveder', { anchor: 'end', to: [x0 + 7, GY + 62] });
-      S.tag(x0 - 26, GY + 92, 'palló', { anchor: 'end', to: [x0 + 2, GY + 92] });
-      S.tag(x1 + 30, bot - 4, 'közmű', { to: [330, bot - 16] });
-      S.dimV(x1 + 16, GY, bot, T.m);
-      S.dimH(x0, x1, bot + 22, T.w);
+  const { g_, R, P, Ln, C, F, SK, v } = K;
+  const CONC = 'fill:url(#pr-s-conc)', EDGE = `stroke:${v('concedge')};stroke-width:1;stroke-linejoin:round`;
+  const LAY = [{ k: 'fill', z: 0 }, { k: 'clay', z: -0.35 }, { k: 'sand', z: -2.2 }];
+  // térbeli nézet: ég a távoli várossal, a talajtömb mögött és mellett világos „papír”
+  const open3d = (hz) => { const S = stage(s, { W, H: HH, GY: hz, layers: [] }); R(S.g, -2, hz, W + 4, HH - hz + 2, F('labbg')); return S; };
+  const pt = (O, x, y, z) => O.p(x, y, z);
+  const tagTo = (S, O, x, y, text, q, a = {}) => S.tag(x, y, text, { ...a, to: pt(O, ...q) });
+  // betonfelület: fedőlap (világos) mintával
+  const concTop = (g, O, pts) => { const d = O.d(pts); P(g, d, F('conc1')); P(g, d, 'fill:url(#pr-p-conc)'); P(g, d, EDGE + ';fill:none'); };
+  const concCut = (g, O, pts) => { const d = O.d(pts); P(g, d, CONC); P(g, d, EDGE + ';fill:none'); };
+  const bar = (g, O, pts, w = 1.6) => P(g, 'M' + pts.map((q) => O.p(...q).map((c) => c.toFixed(1)).join(' ')).join(' L'), SK('rebar', w, 'stroke-linecap:round;stroke-linejoin:round') + ';fill:none');
+  const manAt = (S, O, x, y, z, o = {}) => { const [X, Y] = O.p(x, y, z); K.man(S.g, { x: X, GY: Y, S: O.s, face: 1, ...o }); return [X, Y]; };
+  const heapAt = (S, O, x, y, w, hh, k = 'clay') => { const [X, Y] = O.p(x, y, 0); K.spoil(S.g, { GY: Y }, X, w * O.s, hh * O.s, k); };
+
+  /* ---- alapgödör: pontalap földzsaluzattal + a következő alapgödör kiemelve */
+  function padPit(T) {
+    const O = oblique(null, { ox: 196, oy: 150, s: 48, a: 0.5, b: 0.46 });
+    const S = open3d(O.p(0, 4.0, 0)[1]), g = S.g;
+    const pit = { x0: -1, x1: 1, y0: -1, y1: 1, z: -1.1 }, nxt = { x0: 2.6, x1: 4.4, y0: -1, y1: 0.9, z: -1.1 };
+    const B = { x0: -6.5, x1: 7.6, Y: 4.0, zb: -4.4, layers: LAY, cavs: [pit, nxt] };
+    O.cavity(g, B, nxt);
+    const cg = O.cavity(g, B, pit), zt = -0.05;
+    concTop(cg, O, [[-1, 0, zt], [1, 0, zt], [1, 1, zt], [-1, 1, zt]]);
+    O.block(g, B);
+    concCut(g, O, [[-1, 0, zt], [1, 0, zt], [1, 0, -1.1], [-1, 0, -1.1]]);
+    // alsó vasalás (háló) és a pillértüskék a metszetben, kengyelek
+    bar(g, O, [[-0.92, 0, -1.0], [0.92, 0, -1.0]], 1.8);
+    for (let x = -0.84; x <= 0.85; x += 0.21) { const [X, Y] = O.p(x, 0, -0.95); C(g, X, Y, 1.7, F('rebar')); }
+    for (const sx of [-1, 1]) { bar(g, O, [[sx * 0.45, 0, -1.0], [sx * 0.15, 0, -1.0], [sx * 0.15, 0, 0.9]]); bar(g, O, [[sx * 0.15, 0.3, zt], [sx * 0.15, 0.3, 0.9]]); }
+    for (const z of [0.25, 0.55, 0.85]) bar(g, O, [[-0.17, 0, z], [0.17, 0, z], [0.17, 0.32, z], [-0.17, 0.32, z], [-0.17, 0, z]], 1.1);
+    O.mound(g, 3.4, 2.7, 1.3, 0.9, 0.8);
+    manAt(S, O, -2.4, 2.4, 0, { face: 1 });
+    manAt(S, O, 1.6, 1.5, 0, { face: 1, lean: 10 });
+    S.dimV(O.p(1.3, 0, 0)[0], O.p(1.3, 0, 0)[1], O.p(1.3, 0, -1.1)[1], T.m);
+    S.dimH(O.p(-1, 0, 0)[0], O.p(1, 0, 0)[0], O.p(0, 0, -1.4)[1], T.w);
+    tagTo(S, O, 22, 200, EN ? 'pad footing' : 'pontalap', [-0.55, 0, -0.5]);
+    tagTo(S, O, 22, 262, 'földzsalu: a gödör fala a zsaluzat', [-1, 0, -0.85]);
+    tagTo(S, O, 632, 262, 'alapgödör (kiemelve)', [3.5, 0, -0.7], { anchor: 'end' });
+    tagTo(S, O, 262, 92, 'tüskék a pillérhez', [0.15, 0.3, 0.7]);
+  }
+
+  /* ---- alapárok: sávalap földzsaluzattal, rajta a felmenő fal; hátul a csatlakozó árok még nyitva */
+  function stripTrench(T) {
+    const O = oblique(null, { ox: 214, oy: 150, s: 50, a: 0.5, b: 0.46 });
+    const S = open3d(O.p(0, 4.2, 0)[1]), g = S.g;
+    const tA = { x0: -0.3, x1: 0.3, y0: -1, y1: 3.6, z: -1.0 }, tB = { x0: 2.5, x1: 3.1, y0: -1, y1: 3.6, z: -1.0 };
+    const B = { x0: -6.5, x1: 6.9, Y: 4.2, zb: -4.4, layers: LAY, cavs: [tA, tB] };
+    O.cavity(g, B, tB);
+    const cg = O.cavity(g, B, tA), zt = -0.04;
+    concTop(cg, O, [[-0.3, 0, zt], [0.3, 0, zt], [0.3, 3.6, zt], [-0.3, 3.6, zt]]);
+    O.block(g, B);
+    concCut(g, O, [[-0.3, 0, zt], [0.3, 0, zt], [0.3, 0, -1.0], [-0.3, 0, -1.0]]);
+    // felmenő fal (falazat) a sávalap elején
+    const wx0 = -0.19, wx1 = 0.19, wy1 = 1.6, wz = 0.78, BR = F('oldwall');
+    O.box(g, wx0, wx1, 0, wy1, zt, wz, { front: BR, right: BR, top: BR, shR: 0.22, shT: -0.0, edge: `stroke:${v('dark2')};stroke-width:.8;stroke-linejoin:round` });
+    let dd = '';
+    for (let z = zt + 0.13, r = 0; z < wz - 0.02; z += 0.13, r++) {
+      const [a1, b1] = O.p(wx0, 0, z), [a2, b2] = O.p(wx1, 0, z), [a3, b3] = O.p(wx1, wy1, z);
+      dd += `M${a1.toFixed(1)} ${b1.toFixed(1)} L${a2.toFixed(1)} ${b2.toFixed(1)} L${a3.toFixed(1)} ${b3.toFixed(1)} `;
+      for (let y = r % 2 ? 0.12 : 0.25; y < wy1; y += 0.25) { const [c1, d1] = O.p(wx1, y, z), [c2, d2] = O.p(wx1, y, z + 0.13); dd += `M${c1.toFixed(1)} ${d1.toFixed(1)} L${c2.toFixed(1)} ${d2.toFixed(1)} `; }
     }
+    P(g, dd, SK('dark2', 0.6, 'opacity:.55') + ';fill:none');
+    O.mound(g, -3.0, 2.6, 1.4, 0.9, 0.75);
+    manAt(S, O, 1.45, 1.6, 0, { face: 1, lean: 8 });
+    S.dimV(O.p(0.6, 0, 0)[0], O.p(0.6, 0, 0)[1], O.p(0.6, 0, -1.0)[1], T.m);
+    S.dimH(O.p(-0.3, 0, 0)[0], O.p(0.3, 0, 0)[0], O.p(0, 0, -1.3)[1], T.w);
+    tagTo(S, O, 22, 214, 'sávalap', [-0.12, 0, -0.5]);
+    tagTo(S, O, 22, 256, 'földzsalu: az árok fala a zsaluzat', [-0.3, 0, -0.8]);
+    tagTo(S, O, 632, 262, 'alapárok (kiemelve)', [2.8, 0, -0.65], { anchor: 'end' });
+    tagTo(S, O, 22, 40, 'felmenő fal', [0, 0.4, wz]);
+  }
+
+  /* ---- munkagödör: határoló résfal, épülő pinceszintek, mellette a szomszéd épület pincéje */
+  function bigPit(T) {
+    const O = oblique(null, { ox: 318, oy: 192, s: 19 });
+    const S = open3d(O.p(0, 11, 0)[1] + 2), g = S.g;
+    const zp = -6.0, ws = 0.6, Bc = { x0: -5 - ws, x1: 5 + ws, y0: -1, y1: 7.5 + ws, z: zp };
+    const B = { x0: -18, x1: 11.5, Y: 11, zb: -9, layers: [{ k: 'fill', z: 0 }, { k: 'sand', z: -0.8 }, { k: 'clay', z: -7.3 }], cavs: [Bc] };
+    const cg = O.cavity(g, B, Bc);
+    const WC = 'fill:url(#pr-concg)', wst = { front: WC, right: WC, top: F('conc1'), shR: 0.12, edge: EDGE };
+    O.box(cg, -5 - ws, 5 + ws, 7.5, 7.5 + ws, zp - 3, 0, wst);
+    O.box(cg, -5 - ws, -5, -1, 7.5 + ws, zp - 3, 0, wst);
+    O.box(cg, 5, 5 + ws, -1, 7.5 + ws, zp - 3, 0, { ...wst, right: null });
+    // résfal-táblák illesztései
+    for (const y of [2.5]) P(cg, O.d([[-5, y, 0], [-5, y, zp]]).slice(0, -1), SK('concedge', 0.9) + ';fill:none');
+    for (const x of [-1.7, 1.7]) P(cg, O.d([[x, 7.5, 0], [x, 7.5, zp]]).slice(0, -1), SK('concedge', 0.9) + ';fill:none');
+    // alaplemez, pillérek, épülő födém
+    const zs = zp + 0.6, CS = { front: WC, right: WC, top: F('conc1'), shR: 0.18, edge: EDGE };
+    O.box(cg, -5, 5, -1, 7.5, zp, zs, CS);
+    for (const x of [-2.5, 2.5]) O.box(cg, x - 0.25, x + 0.25, 5.25, 5.75, zs, -2.6, CS);
+    O.box(cg, -5, 5, 3.8, 7.5, -2.6, -2.35, { ...CS, right: null });
+    for (const x of [-2.5, 2.5]) { O.box(cg, x - 0.25, x + 0.25, 1.75, 2.25, zs, -2.6, CS); for (const dx of [-0.15, 0.15]) bar(cg, O, [[x + dx, 2.0, -2.6], [x + dx, 2.0, -1.9]], 1.2); }
+    for (const x of [-2.5, 2.5]) for (const dx of [-0.15, 0.15]) bar(cg, O, [[x + dx, 5.5, -2.35], [x + dx, 5.5, -1.6]], 1.2);
+    { const [X, Y] = O.p(0.6, 0.9, zs), k = (4.4 * O.s) / 48, cg2 = K.scl(cg, k, X, Y); K.carSide(cg2, X, Y, 'acc2'); }
+    { const [X, Y] = O.p(-1.2, 1.3, zs); K.man(cg, { x: X, GY: Y, S: O.s * 1.1, face: 1 }); }
+    { const [X, Y] = O.p(1.2, 5.2, -2.35); K.man(cg, { x: X, GY: Y, S: O.s * 1.1, face: -1 }); }
+    O.block(g, B);
+    // a metszetben: a falak a gödörfenék alá is lenyúlnak, az alaplemez
+    for (const [x0, x1] of [[-5 - ws, -5], [5, 5 + ws]]) concCut(g, O, [[x0, 0, 0], [x1, 0, 0], [x1, 0, zp - 3], [x0, 0, zp - 3]]);
+    concCut(g, O, [[-5, 0, zs], [5, 0, zs], [5, 0, zp], [-5, 0, zp]]);
+    // szomszéd épület pincével
+    const bx0 = -14.5, bx1 = -6.8, by1 = 7.2, bh = 6.6, [fx, fy] = O.p(bx0, 0, 0);
+    building(g, fx, fy, bx1 - bx0, 2, O.s, { base: 3, door: 1 });
+    O.face(g, [[bx1, 0, bh], [bx1, by1, bh], [bx1, by1, 0], [bx1, 0, 0]], F('wallh'), 0.2);
+    for (let f = 0; f < 2; f++) for (const y of [1.3, 3.5, 5.7]) { const z0 = 0.5 + f * 3 + 0.55; O.face(g, [[bx1, y, z0 + 1.5], [bx1, y + 1.1, z0 + 1.5], [bx1, y + 1.1, z0], [bx1, y, z0]], 'fill:url(#pr-glass)', 0.15); }
+    O.face(g, [[bx0, 0, bh], [bx1, 0, bh], [bx1, by1, bh], [bx0, by1, bh]], F('wallh2'), 0);
+    S.dimV(O.p(6.3, 0, 0)[0], O.p(6.3, 0, 0)[1], O.p(6.3, 0, zp)[1], T.m);
+    S.dimH(O.p(-5, 0, 0)[0], O.p(5, 0, 0)[0], O.p(0, 0, zp - 0.9)[1], T.w);
+    tagTo(S, O, 22, 300, 'határoló fal', [-5.3, 0, -4.6]);
+    tagTo(S, O, 448, 74, EN ? 'basement levels' : 'pinceszintek', [2.5, 4.2, -2.4]);
+    tagTo(S, O, 22, 50, 'szomszéd épület', [-12, 0, 5.5]);
+  }
+
+  /* ---- munkaárok: dúcolt közműárok, a fenéken a cső, mellette a kitermelt föld */
+  function utilityTrench(T) {
+    const O = oblique(null, { ox: 312, oy: 160, s: 40, a: 0.52, b: 0.42 });
+    const S = open3d(O.p(0, 5.5, 0)[1]), g = S.g;
+    const tr = { x0: -0.6, x1: 0.6, y0: -1, y1: 7, z: -2.6 };
+    const B = { x0: -9, x1: 5.5, Y: 5.5, zb: -4.6, layers: [{ k: 'fill', z: 0 }, { k: 'clay', z: -0.35 }, { k: 'sand', z: -1.8 }], cavs: [tr] };
+    const WOOD = 'fill:url(#pr-s-wood)', TB = { front: WOOD, right: WOOD, top: WOOD, shR: 0.2, edge: `stroke:${v('dark2')};stroke-width:.7` };
+    const cg = O.cavity(g, B, tr, { left: WOOD, floor: O.soil('sand') });
+    for (let y = 0.3; y < 5.6; y += 0.3) P(cg, O.d([[-0.6, y, 0], [-0.6, y, -2.6]]).slice(0, -1), SK('dark2', 0.6, 'opacity:.5') + ';fill:none');   // pallók
+    O.box(cg, -0.6, 0.6, -1, 7, -2.6, -2.32, { front: O.soil('sand'), right: null, top: O.soil('sand'), edge: null });   // ágyazat
+    O.cylY(cg, 0, -2.07, 0.25, 0, 7, 'fill:url(#pr-concg)' + `;stroke:${v('conc2')};stroke-width:.8`);                    // közmű (cső)
+    for (const z of [-0.75, -1.95]) { O.box(cg, -0.55, -0.4, -1, 7, z - 0.1, z + 0.1, TB); O.box(cg, 0.4, 0.55, -1, 7, z - 0.1, z + 0.1, { ...TB, right: null }); }
+    for (const y of [5.0, 3.4, 1.8, 0.4]) for (const z of [-0.75, -1.95]) { O.rodX(cg, -0.4, 0.4, y, z, 0.05, `stroke:${v('steel2')}`); const [X, Y] = O.p(0, y, z); R(cg, X - 5, Y - 3.2, 10, 6.4, F('steel3'), { rx: 1.5 }); }
+    { const [X, Y] = O.p(0.05, 3.0, -2.32); K.man(cg, { x: X, GY: Y, S: O.s, face: 1, lean: 14 }); }
+    O.block(g, B);
+    // a metszetben: pallók, mellgerendák (hevederek), ágyazat, a cső vége
+    for (const [x0, x1] of [[-0.6, -0.55], [0.55, 0.6]]) concCut(g, O, [[x0, 0, 0.12], [x1, 0, 0.12], [x1, 0, -2.6], [x0, 0, -2.6]]);
+    for (const [x0, x1] of [[-0.6, -0.55], [0.55, 0.6]]) P(g, O.d([[x0, 0, 0.12], [x1, 0, 0.12], [x1, 0, -2.6], [x0, 0, -2.6]]), WOOD);
+    for (const z of [-0.75, -1.95]) for (const [x0, x1] of [[-0.55, -0.4], [0.4, 0.55]]) { const q = [[x0, 0, z + 0.1], [x1, 0, z + 0.1], [x1, 0, z - 0.1], [x0, 0, z - 0.1]]; P(g, O.d(q), WOOD); P(g, O.d(q), `stroke:${v('dark2')};stroke-width:.7;fill:none`); }
+    P(g, O.d([[-0.55, 0, -2.32], [0.55, 0, -2.32], [0.55, 0, -2.6], [-0.55, 0, -2.6]]), O.soil('sand'));
+    { const [X, Y] = O.p(0, 0, -2.07); K.conduit(g, X, Y, 0.25 * O.s); }
+    // a kitermelt föld a bal oldalon, csövek a jobb oldalon
+    O.mound(g, -2.4, 2.9, 1.2, 2.5, 0.9);
+    for (const x of [2.3, 1.65]) { O.cylY(g, x, 0.26, 0.25, 0.6, 4.6, 'fill:url(#pr-concg)' + `;stroke:${v('conc2')};stroke-width:.8`); const [X, Y] = O.p(x, 0.6, 0.26); K.conduit(g, X, Y, 0.25 * O.s); }
+    manAt(S, O, 1.05, 2.0, 0, { face: -1 });
+    S.dimV(O.p(0.85, 0, 0)[0], O.p(0.85, 0, 0)[1], O.p(0.85, 0, -2.6)[1], T.m);
+    S.dimH(O.p(-0.6, 0, 0)[0], O.p(0.6, 0, 0)[0], O.p(0, 0, -2.9)[1], T.w);
+    tagTo(S, O, 22, 204, 'dúc', [-0.1, 0.4, -0.75]);
+    tagTo(S, O, 22, 244, EN ? 'wale' : 'heveder', [-0.47, 0, -1.95]);
+    tagTo(S, O, 22, 284, 'palló', [-0.58, 0, -1.35]);
+    tagTo(S, O, 430, 300, 'közmű', [0.2, 0, -2.07]);
+  }
+
+  const draw = (k = sg.v) => {
+    const T = TIPUS.find((t) => t.v === k);
+    ({ agodor: padPit, aarok: stripTrench, mgodor: bigPit, marok: utilityTrench })[k](T);
     txt.innerHTML = `<b>${T.t}</b>${T.d}`;
   };
   sg.on(draw); draw(sg.v); autoRedraw(s, () => draw());
