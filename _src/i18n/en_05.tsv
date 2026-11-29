@@ -1,13 +1,9 @@
-9c4f9be	Anchoring a tunnel lining
 a3f2247	Making a tunnel lining act together with the surrounding rock mass
 0f1247e	Taking inclined tension forces at bridge abutments (suspension and cable-stayed bridges)
-988faf4	Anchoring a structure against uplift
 e9b3c20	Anchoring structures that tend to float up
 f5ae7dc	Fixing the foundations of structures with a high centre of gravity (tower, wind turbine, chimney)
-28c1d53	Stabilisation against forces caused by water flow
 9585ba5	Stabilisation against the forces caused by water flow
 9b68b95	Stabilising a slope surface (e.g. rock slopes in cuttings)
-f368023	Tying back a quay wall
 992916a	Tying back quay walls
 eaddd77	Strengthening existing structures (old bank, retaining and castle walls)
 fc44764	The parts of an anchor
@@ -53,9 +49,7 @@ ee6117b	Anchor designer
 58cfcf5	Anchor test loading
 76905b2	Start the load cycles – the diagram shows the movement of the head
 d2c5c66	The grouted ground anchor was born in 1958 in a gravelly excavation in Munich: Karlheinz Bauer simply grouted the anchor rods, which could not be fixed reliably, into the gravel. Prestressed <i>rock</i> anchors had already been used in 1934 at a dam in Algeria. A single Ø15,7 mm strand has a breaking force of about 279 kN – nearly 28 tonnes.
-1271434	Parts of a grouted ground anchor
 59a23e2	The parts of a ground anchor: anchor head, free length, fixed (grouted) length – the force is transferred beyond the slip surface.
-03bc335	Head of a bar anchor
 b411d20	Head of a bar anchor: bearing plate and self-locking anchor nut on the threaded bar.
 0246cf7	Assembling a strand anchor
 6b369d7	Strand anchor assembled on site: strands with spacers, in a sheath along the free length.
@@ -108,12 +102,9 @@ fadf5e9	disturbance of the surroundings largely ends, the surface can be reinsta
 3d96654	the slab supports give great stiffness – small wall movement
 dd1c2ca	In Budapest too
 b7ebe0c	Two stations of the M4 metro – <b>Bikás park</b> (Tétényi út) and <b>Újbuda-központ</b> (Bocskai út) – were built by the top-down “Milan” method: here the walls were also supported by the slabs. The method needs a surface closure of only about 6–8 months per station. It got its name from the construction of the Milan M1 metro (1957–1964), where diaphragm walls were first used on a large scale for an underground railway.
-67b9867	Construction stages of the Milan method
-a4b910f	Construction stages of the Milan method – click to enlarge
 ba7ead4	The essence of the passive anchor is that the wall is supported by an element able to take tension, connected to a structure – e.g. another wall or a row of piles – located <strong>far enough</strong> behind the soil mass it retains.
 60267d5	If there is room beside the excavation, the wall can be tied back with reinforcing bars or tie rods – placed 0,8–1,0 m below the surface in a narrow trench – to I or U sections, or possibly piles, driven outside the failure plane. For larger excavations (larger forces), the anchorage is to a pile wall or diaphragm wall, and a reinforced concrete beam is used for the connection.
 be3c0e0	The difference from prestressed anchors: without prestress, the expected movements of the wall are larger, typically <strong>a few centimetres</strong>. As permanent structures they can be made of reinforced concrete or corrosion-protected high-strength steel bars. They are particularly common for supporting quay walls and the deeper sections of open road underpasses; in towns they are rarer because of the lack of space.
-54d178a	Sketch of a passive tieback
 868a42a	Tying back a retaining wall to a driven I-section with a tie rod
 45ef79a	Where should the anchor wall stand?
 92c88ba	The active wedge of the main wall and the passive wedge of the anchor wall must not overlap – move the anchor wall and start the excavation

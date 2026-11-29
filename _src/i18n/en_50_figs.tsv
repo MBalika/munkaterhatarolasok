@@ -63,3 +63,27 @@ a40074c	vertical support (post)
 e799dd0	diagonal bracing in plan
 906b128	horizontal tie between the struts
 2e7998d	strut (steel tube)
+8b22b05	The Milan method in 3D: below the top slab, between the columns, excavation and slab construction proceed from the top down.
+4eba8f3	column on a pile
+ee01110	digging under the slab
+b33e293	intermediate slab cast on the ground
+ff764f3	top slab: the surface is returned early
+f9281f6	hardwood wedge
+1f5bc6e	driven I-beam (anchor wall)
+8219e33	anchor rod (in a shallow trench)
+0bc8e34	self-locking nut, wedge washer
+afd6ed0	bearing plate
+d62e593	grouted borehole
+9cb5786	threaded bar (ribbed)
+29f534c	earth pressure on the wall
+a488dfd	strands in a sheath (free length)
+62783ec	grout body: transfers the force by skin friction
+96a1cc1	fixed (grouted) length
+f07c11f	Supported at several levels: continuous beam, short embedment.
+a6cc99a	Several levels
+2afb94f	Supported at one level and fixed at the toe: longer embedment, smaller span moment.
+e5dcccc	One level, fixed
+52be84c	Supported at one level, freely supported at the toe: short embedment.
+6798d40	One level, free
+a481040	Free-standing wall fixed in the ground: deep embedment, large moment.
+834e910	free support

@@ -119,8 +119,6 @@ bfd967d	<strong>free-standing, fixed-earth</strong> (cantilever) wall,
 78353d1	<strong>wall supported at one level, fixed-earth</strong>,
 2585529	<strong>wall supported at several levels, free-earth</strong>.
 6e653d2	Depending on the embedment depth, either true fixity develops or only a “free-earth” structure: with a small embedment depth the fixing moment is low. The deeper the excavation, the more support at one or more levels is needed – the wall then becomes a <strong>statically indeterminate continuous beam</strong>.
-00859e3	The four structural models of excavation support walls
-12b2994	Structural models of excavation support walls – click to enlarge
 867fd15	Try out in the wall lab how the required embedment, the support force and the moment change with the structural model! Notice: an anchor drastically reduces the embedment depth and the moment compared with the cantilever wall, and a fixed toe gives a longer wall but a smaller span moment.
 79921ce	Wall lab: earth pressure, embedment, moment
 bc50099	Choose the structural model and set the soil and the depth – a simplified, illustrative calculation

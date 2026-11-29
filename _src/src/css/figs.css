@@ -7,3 +7,7 @@ figure.own-fig figcaption { font-size: 13px; color: var(--muted); margin-top: 8p
 @media (min-width: 761px) {
   .gal.gal-fit { grid-auto-flow: row; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; }
 }
+.gal figure.own-cell .own-svg { width: 100%; aspect-ratio: 4 / 3; border-radius: 11px; border: 1px solid var(--line); background: var(--surface3); }
+.gal figure.own-cell { cursor: default; }
+.mt-use figure.own-ic { margin: 0; }
+.mt-use figure.own-ic .own-svg { display: block; width: 100%; height: auto; }
