@@ -20,8 +20,8 @@ def _bxt(h):  # dobozcímek középre (formázás skill) – boxtitle.inc.html a
 VA = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script>\n'
 def _kp(h):  # frissítéskor ugyanott marad az oldal (közös keep-pos.js, a <head> elején)
     import pathlib as _p
-    js = (_p.Path(__file__).resolve().parent / 'src' / 'keep-pos.js').read_text(encoding='utf-8')
-    return h if 'keep-pos: frissítéskor' in h else h.replace('<head>', '<head>\n<script>' + js + '</script>', 1)
+    js = (_p.Path(__file__).resolve().parent / 'src' / 'keep-pos.min.js').read_text(encoding='utf-8')
+    return h if '/*keep-pos*/' in h else h.replace('<head>', '<head>\n<script>' + js + '</script>', 1)
 def _va(h):  # Vercel Web Analytics (látogatottság-mérés) – a buildnek kell beszúrnia, különben újraépítéskor elveszik
     return h if '/_vercel/insights/script.js' in h else h.replace('</head>', VA + '</head>', 1)
 import json, os, subprocess, sys, pathlib, re, shutil, glob
