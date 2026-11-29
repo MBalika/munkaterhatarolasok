@@ -103,17 +103,4 @@ f823c2c	 <span>It must be shored in any case for occupational safety (H = ${fmt(
 a0e9a12	green: stands unsupported · red: support needed
 a357997	m₀ as a function of cohesion (the other data fixed)
 ff02b41	<b>Condition: m₀ ≥ H</b> – the excavation can be dug to full depth without support (cohesive soil, above the groundwater).
-94ed273	Excavation to full depth – possible because H &lt; m₀: the vertical soil face stands for a short time.
-dc228de	The planks are set vertically against the soil faces: they line the face. In cohesive soil open planking is also possible – about every second plank is left out.
-4235898	The walings holding them together are placed horizontally, at right angles to the planks.
-4b8715a	The walings are braced against each other with struts and wedged – in at least two rows.
-2c2e384	A protected working space: the pipe is placed in the free space below the struts.
-895e8b0	Removal from the bottom up, keeping pace with the backfill (layers of 15–20 cm): a strut may only come out once compacted soil already supports the face below it. The planks are pulled out last.
 cbc68bc	<b>Condition: H &gt; m₀</b> – m₀ is significant (e.g. ~1 m), but smaller than the planned depth.
-d197a07	Excavation of the first step, to depth m₀.
-e80527f	The first frame is complete: the long planks still reach far above ground level, and a waling and strut are placed on them.
-ae30497	Excavation of the next step (another ~m₀): the ends of the planks now “hang” at the level of the old bottom.
-8e76535	The walings are temporarily supported, the wedges loosened, the planks <b>driven down</b> to the new bottom – then wedged again, and a new row of walings and struts is placed lower down.
-e512f87	Excavation of a further step.
-5c23e70	Again support, driving down, a new row of struts – down to the final depth.
-28384ac	Complete: the planks cover the full depth, and their top ends stand about 20 cm above ground level (against soil falling in).

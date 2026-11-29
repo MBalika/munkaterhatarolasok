@@ -1,21 +1,9 @@
 410a5f8	<b>Condition: H ≫ m₀</b>, and m₀ is only of the order of decimetres (e.g. 0,6 m).
-2789e7a	They dig down to m₀, place horizontal planks against the face, hold them with a vertical waling (1st generation) and strut it.
-b6a1d18	Another m₀ of deepening, more horizontal planks below. Next to the old ones, longer new walings (2nd) spanning the whole depth so far are placed; they are strutted, then the old ones are removed.
-4b03800	The same in the 3rd step: a new generation of walings, the old one comes out.
 38460fc	The 4th step – the length of the planks is not limited, and they are not damaged, since they are not driven.
-307b315	With the 5th step we reach the final depth.
-9c2664a	The shoring is complete. The method is slow and needs a lot of manual work – in return it is safe even with an m₀ of a few decimetres.
-d9aa3bb	The vertical sheets – steel only – are driven or vibrated in <b>before</b> excavation.
-b182f22	Excavation of the first step under the protection of the sheets.
-b9d756a	First row of walings and struts.
-9c10b0c	Excavation of the next step, another waling and strut.
 c811e92	Excavation to the final depth, third row of struts.
-088983c	Complete: the ends of the sheets always remain at least 30 cm in the soil – so the soil cannot flow in below them.
 14e40dc	driving down
 bbdc26f	temporary support
-f7b5745	waling generations:
 6e05ce8	≥ 30 cm in the soil
-b672dd9	Start the playback, or step through the process.
 706ca80	Trench depth
 689a7a4	Number of strut rows
 7b894e7	Pre-excavation to about 1,0–1,25 m, over at most one box length. Meanwhile the box is assembled on the bank: two panels with adjustable struts between them.

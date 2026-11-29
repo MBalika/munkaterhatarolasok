@@ -5,6 +5,7 @@
 // a helyét a viewBox előre lefoglalja, így a lusta kirajzolás nem tolja el az oldalt.
 import { h, svg, EN } from './core.js';
 import { K, stage, autoRedraw, oblique } from './scene.js';
+import { renderPallo, palloState } from './pallo.js';
 const { g_, R, P, C, E, Ln, F, SK, v } = K;
 
 const FIG = {};
@@ -108,87 +109,33 @@ one('rezsuElv', 640, 380, (s) => {
   S.tag(446, GY + 26, EN ? 'water drained' : 'vízelvezetés', { anchor: 'start', to: [pad[0] + 24, pad[1] - 3] });
 });
 
-/* ================================================================== 2.3 pallózási módok */
-// a) állított pallózás: a teljes mélység kiemelése után függőleges pallók, vízszintes hevederek, dúcok
-one('palloA', 640, 360, (s) => {
-  const W = 640, H = 360, O = oblique(null, { ox: 46, oy: 104, s: 70, a: 0.5, b: 0.42 });
-  const S = open3d(s, W, H, 54);
-  const X1 = 6.2, Yt = 1.25, dig = 2.3, top = 0.08, t = 0.06, tw = 0.14, Yf = Yt - t;
-  const { cg } = trench(S, O, { x0: -1.5, x1: X1, Yt, Y: 3.0, dig, zb: -3.4, layers: LAYT });
-  vPlanks(cg, O, Yt, -1.5, X1, top, -dig);
-  for (const z of [-0.45, -1.75]) waleX(cg, O, Yf, -1.5, X1, z, { t: tw });
-  manAt(S, O, 2.55, 0.55, -dig, { in: cg, face: -1, lean: 3 });
-  for (const x of [5.3, 3.5, 1.7]) for (const z of [-0.45, -1.75]) strutY(cg, O, x, z, 0, Yf - tw);
-  vPlanks(S.g, O, Yt, -1.5, X1, top, 0);
-  O.mound(S.g, 4.6, 2.3, 1.3, 0.55, 0.5, 'clay');
-  tagTo(S, O, 14, 300, EN ? 'vertical planks' : 'függőleges pallók', [0.5, Yt - t, -1.1]);
-  tagTo(S, O, 222, 334, EN ? 'horizontal wale' : 'vízszintes heveder', [2.6, Yf - tw, -1.75], { anchor: 'start' });
-  tagTo(S, O, 446, 334, EN ? 'strut' : 'dúc', [5.3, 0.2, -1.75], { anchor: 'start' });
-  tagTo(S, O, 14, 22, EN ? 'top ~5 cm above ground' : 'a palló kb. 5 cm-rel a terep fölé ér', [1.2, Yt - 0.03, top]);
-  tagTo(S, O, 626, 300, EN ? 'excavation base' : 'gödör fenékszintje', [6.0, 0.5, -dig], { anchor: 'end' });
-});
-
-// b), c) lépéssorok: kisebb nézet
-const PV = { X1: 4.4, Yt: 1.1, Y: 2.6, zb: -3.3, layers: LAYT };
-const pView = () => oblique(null, { ox: 26, oy: 92, s: 42, a: 0.5, b: 0.42 });
-const PW = 290, PH = 250;
-function pbScene(s, st) {
-  const O = pView(), S = open3d(s, PW, PH, 46), { X1, Yt } = PV, t = 0.06, tw = 0.13, Yf = Yt - t;
-  const dig = [0.9, 0.9, 1.9][st];
-  const { cg } = trench(S, O, { ...PV, x0: -1, x1: X1, dig });
-  if (st > 0) {
-    const pb = st === 1 ? -1.35 : -2.35, ptop = st === 1 ? 0.55 : 0.1, zs = st === 1 ? [-0.4] : [-0.4, -1.45];
-    vPlanks(cg, O, Yt, -1, X1, ptop, pb);
-    for (const z of zs) waleX(cg, O, Yf, -1, X1, z, { t: tw });
-    for (const x of [3.6, 1.2]) for (const z of zs) strutY(cg, O, x, z, 0, Yf - tw, 0.07);
-    cutR(S.g, O, X1, Yt - t, Yt, pb, -dig);
-    vPlanks(S.g, O, Yt, -1, X1, ptop, 0);
-    if (st === 1) {
-      tagTo(S, O, 160, 236, EN ? 'driven below the base' : 'a fenék alá hajtva', [X1, Yt - 0.03, (pb - dig) / 2 - 0.1], { anchor: 'start' });
-      tagTo(S, O, 10, 236, EN ? 'wale + struts' : 'heveder + dúcok', [1.2, 0.3, -0.4]);
-    } else {
-      const [ax, ay] = O.p(2.4, Yt - 0.03, ptop); downArrow(S, ax, ay - 3, 26);
-      S.tag(ax + 10, ay - 26, EN ? 'driven down' : 'utánhajtás', { anchor: 'start' });
-      tagTo(S, O, 10, 236, EN ? 'new wale + struts' : 'új heveder + dúcok', [1.2, 0.3, -1.45]);
-    }
-  } else {
-    S.dimV(O.p(X1, 0, 0)[0] + 10, O.p(0, 0, 0)[1], O.p(0, 0, -dig)[1], 'm₀', { side: 1 });
-    tagTo(S, O, 10, 236, EN ? 'unsupported face' : 'szabad talajfal', [1.6, Yt, -0.5]);
-  }
-  return S;
+/* ================================================================== 2.3 pallózási módok – a lépésenkénti widget rajzolójával (pallo.js) */
+/** a pallózási jelenet egy állapota; crop: [x, y, w, h] kivágás (lépéssorhoz), bare: feliratok nélkül */
+function pallo(s, mode, t, o = {}) {
+  const St = renderPallo(s, palloState(mode, t), { bare: o.bare });
+  if (o.crop) s.setAttribute('viewBox', o.crop.join(' '));
+  return St;
 }
+const PCROP = [168, 12, 400, 420];
+const pstep = (mode, t, tt, d) => ({ t: tt, d, W: PCROP[2], H: PCROP[3], draw: (s) => pallo(s, mode, t, { bare: true, crop: PCROP }) });
+one('palloA', 760, 470, (s) => pallo(s, 'a', 4));
 strip('palloB', [
-  { t: EN ? 'Dig to m₀' : 'Kiemelés m₀-ig', d: EN ? 'The trench is dug to the depth m₀ that stands unsupported for a short time.' : 'Az árkot addig a mélységig emelik ki, amely rövid ideig megtámasztás nélkül is megáll (m₀).', W: PW, H: PH, draw: (s) => pbScene(s, 0) },
-  { t: EN ? 'Planks, wales, struts' : 'Pallók, heveder, dúcok', d: EN ? 'The planks are set and driven a little below the base; wales and struts brace them.' : 'A pallókat beállítják és a fenék alá hajtják, hevederrel és dúcokkal kitámasztják.', W: PW, H: PH, draw: (s) => pbScene(s, 1) },
-  { t: EN ? 'Deepen, drive down' : 'Mélyítés, utánhajtás', d: EN ? 'Each further step is dug and the planks are driven down after it; a new wale and strut row follows.' : 'Fogásonként mélyítenek, a pallókat utánhajtják, majd újabb heveder- és dúcsor következik.', W: PW, H: PH, draw: (s) => pbScene(s, 2) },
+  pstep('b', 1, EN ? 'Dig to m₀' : 'Kiemelés m₀-ig', EN ? 'The first step is dug to the depth m₀ that stands unsupported for a short time.' : 'Az első lépcsőt addig a mélységig emelik ki, amely rövid ideig megtámasztás nélkül is megáll (m₀).'),
+  pstep('b', 2, EN ? 'First frame' : 'Első keret', EN ? 'The lower ends of the long planks stand on the step base; a wale and struts hold them.' : 'A hosszú pallók alsó vége a lépcső fenekén áll; heveder és dúcok fogják össze őket.'),
+  pstep('b', 3.45, EN ? 'Driving down' : 'Utánhajtás', EN ? 'After deepening, the wales are propped, the planks are driven down to the new base and a new strut row follows.' : 'Mélyítés után a hevedereket alátámasztják, a pallókat az új fenékig hajtják, újabb dúcsor kerül be.'),
+  pstep('b', 7, EN ? 'Complete' : 'Kész', EN ? 'The planks cover the full depth; the pipe lies below the lowest strut row.' : 'A pallók a teljes mélységet takarják; a cső a legalsó dúcsor alatt fekszik.'),
 ]);
-
-function pcScene(s, st) {
-  const O = pView(), S = open3d(s, PW, PH, 46), { X1, Yt } = PV, t = 0.06, tw = 0.13, Yf = Yt - t, m = 0.9;
-  const dig = [m, m, 2 * m, 2 * m][st];
-  const { cg } = trench(S, O, { ...PV, x0: -1, x1: X1, dig });
-  const posts = [0.35, 2.1, 3.85];
-  if (st > 0) {
-    const zb = st === 3 ? -2 * m : -m, pz = st === 3 ? [0.12, -2 * m + 0.02] : [0.12, -m + 0.04];
-    hBoards(cg, O, Yt, -1, X1, 0.02, zb);
-    for (const x of posts) postX(cg, O, Yf, x - 0.08, pz[0], pz[1], { t: tw });
-    const zs = st === 3 ? [-0.35, -1.45] : [-0.45];
-    for (const x of posts.slice().reverse()) for (const z of zs) strutY(cg, O, x, z, 0, Yf - tw, 0.07);
-    for (const x of posts) postX(S.g, O, Yf, x - 0.08, pz[0], 0, { t: tw });
-  }
-  const dx = O.p(X1, 0, 0)[0] + 10;
-  if (st === 0) S.dimV(dx, O.p(0, 0, 0)[1], O.p(0, 0, -m)[1], 'm', { side: 1 });
-  if (st === 2) S.dimV(dx, O.p(0, 0, -m)[1], O.p(0, 0, -2 * m)[1], 'm', { side: 1 });
-  if (st === 1) { tagTo(S, O, 10, 236, EN ? 'horizontal boards' : 'vízszintes pallók', [1.2, Yt - 0.03, -0.75]); tagTo(S, O, 150, 26, EN ? 'vertical wale' : 'függőleges heveder', [2.06, Yf - tw, -0.1], { anchor: 'start' }); }
-  if (st === 2) tagTo(S, O, 10, 236, EN ? 'unsupported step' : 'szabad lépcső', [1.2, Yt, -1.5]);
-  if (st === 3) tagTo(S, O, 10, 236, EN ? 'boards to the base' : 'pallózás a fenékig', [1.2, Yt - 0.03, -1.6]);
-  return S;
-}
 strip('palloC', [
-  { t: 'A', d: EN ? 'Dig the first step to the depth m that stands unsupported.' : 'Az első fogást a megtámasztás nélkül megálló m mélységig emelik ki.', W: PW, H: PH, draw: (s) => pcScene(s, 0) },
-  { t: 'B', d: EN ? 'Horizontal boards along the face, vertical wales and struts.' : 'A falra vízszintes pallók kerülnek, elé függőleges hevederek és dúcok.', W: PW, H: PH, draw: (s) => pcScene(s, 1) },
-  { t: 'C', d: EN ? 'The next step is dug below the boarded part.' : 'A bepallózott rész alatt kiemelik a következő lépcsőt.', W: PW, H: PH, draw: (s) => pcScene(s, 2) },
-  { t: 'D', d: EN ? 'Boards are added down to the base; longer wales, more struts.' : 'A pallózást a fenékig folytatják; hosszabb hevederek, újabb dúcsor.', W: PW, H: PH, draw: (s) => pcScene(s, 3) },
+  pstep('c', 1, EN ? 'First step' : 'Első lépcső', EN ? 'Dig to m₀ ≈ 0.6 m; horizontal planks, a vertical wale and a strut.' : 'Kiemelés m₀ ≈ 0,6 m-ig; vízszintes pallók, függőleges heveder, dúc.'),
+  pstep('c', 1.8, EN ? 'Changing the wales' : 'Hevedercsere', EN ? 'Next step, more planks below; the new, longer wale goes in, the old one comes out.' : 'Újabb lépcső, alá újabb pallók; az új, hosszabb heveder be, a régi ki.'),
+  pstep('c', 4, EN ? 'Step by step' : 'Lépcsőről lépcsőre', EN ? 'The same in every step – the plank length is not limited.' : 'Ugyanez minden lépcsőben – a pallók hossza nincs korlátozva.'),
+  pstep('c', 6, EN ? 'Complete' : 'Kész', EN ? 'The final wales are braced by three strut rows; the pipe lies below the lowest one.' : 'A végső hevedereket három dúcsor feszíti; a cső a legalsó alatt fekszik.'),
+]);
+strip('palloD', [
+  pstep('d', 0.3, EN ? 'Driving ahead' : 'Előreverés', EN ? 'The steel trench sheets are driven or vibrated in before any excavation.' : 'Az acélpallókat a kiemelés előtt leverik, levibrálják.'),
+  pstep('d', 1.62, EN ? 'Digging inside' : 'Kiemelés a pallók között', EN ? 'Excavation in steps – the sheets already hold the soil.' : 'Lépcsőnként ásnak – a pallók már megtartják a talajt.'),
+  pstep('d', 4, EN ? 'Strut rows' : 'Dúcsorok', EN ? 'In each step a steel wale and a screw prop.' : 'Lépcsőnként acélheveder és csavarorsós acéldúc.'),
+  pstep('d', 6, EN ? 'Complete' : 'Kész', EN ? 'The sheet toes stay at least 30 cm in the soil, so it cannot flow in below them.' : 'A pallók vége legalább 30 cm-rel a talajban marad, így alattuk nem folyhat be a talaj.'),
 ]);
 
 /* ================================================================== 3.2 széles gödör: összetámasztás alátámasztással és merevítéssel */

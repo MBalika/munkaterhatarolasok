@@ -1,26 +1,8 @@
 1d45b8a	Principle section of a sloped excavation: berm, toe drain, drainage, spoil heap outside the slip surface.
 3497bb1	a) Set planking: after excavating the full depth, vertical planks, horizontal wales and struts.
 da06289	Own figure error
-7510b33	Boards are added down to the base; longer wales, more struts.
-2c75397	The next step is dug below the boarded part.
-51e5464	Horizontal boards along the face, vertical wales and struts.
-e68e2b9	Dig the first step to the depth m that stands unsupported.
-9b8bc29	boards to the base
-ddd78f2	unsupported step
-8301cba	vertical wale
 a6d53bd	horizontal boards
-f26336d	Each further step is dug and the planks are driven down after it; a new wale and strut row follows.
-f751ea1	The planks are set and driven a little below the base; wales and struts brace them.
-0ca5123	Planks, wales, struts
-658bb95	The trench is dug to the depth m₀ that stands unsupported for a short time.
 012d2bb	Dig to m₀
-226d503	new wale + struts
-7180e1b	wale + struts
-1c0c452	driven below the base
-242796d	excavation base
-d6d4f90	top ~5 cm above ground
-39791a4	horizontal wale
-e69122b	vertical planks
 f591e2f	water drained
 2ed756d	toe drain
 baf4a20	slip surface
