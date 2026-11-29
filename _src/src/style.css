@@ -265,11 +265,11 @@ main h1, main h2, main h3, main h4, main h5, .w-title, .quiz-head b { text-align
 .ch-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 22px; align-items: end; margin-bottom: 26px; }
 .ch-num { grid-row: span 2; font-family: var(--f-display); font-weight: 800; font-size: clamp(64px, 9vw, 112px); line-height: 0.78; color: var(--grp); letter-spacing: -0.02em; }
 .ch-kicker { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
-.ch-kicker .depth { color: var(--ink); font-weight: 700; }
-.ch-kicker .depth::before { content: "▼ "; color: var(--grp); }
 .ch h2 { font-size: clamp(36px, 5.2vw, 60px); font-weight: 800; text-transform: uppercase; }
+/* felvezető sor nélkül is a sorszám aljához igazodjon a cím */
+.ch-num + h2 { grid-column: 2; grid-row: 2; }
 .ch-lead { font-size: 18.5px; line-height: 1.55; color: var(--ink2); max-width: none; margin: 4px 0 22px; }
-@media (max-width: 600px) { .ch { padding-block: 44px 18px; } .ch-head { grid-template-columns: minmax(0, 1fr); } .ch-num { grid-row: auto; font-size: 64px; } .ch-lead { font-size: 17px; } }
+@media (max-width: 600px) { .ch { padding-block: 44px 18px; } .ch-head { grid-template-columns: minmax(0, 1fr); } .ch-num { grid-row: auto; font-size: 64px; } .ch-num + h2 { grid-column: auto; grid-row: auto; } .ch-lead { font-size: 17px; } }
 .grp1 { --grp: var(--g1); } .grp2 { --grp: var(--g2); } .grp3 { --grp: var(--g3); } .grp4 { --grp: var(--g4); } .grp0 { --grp: var(--accent); }
 
 .sub { margin: 54px 0 16px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }

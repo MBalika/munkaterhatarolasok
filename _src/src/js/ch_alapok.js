@@ -1,4 +1,4 @@
-// 01 – Alapok: gödörtípusok, szempontok, egyensúlyi elvek, technológia-térkép, rézsű kalkulátor
+// 01 – Áttekintés: gödörtípusok, szempontok, egyensúlyi elvek, technológia-térkép, rézsű kalkulátor
 import { $, $$, h, svg, figure, clear, fmt, rad, register, shell, slider, seg, toggle, stat, verdict, arrow, dim, pathD } from './core.js';
 import { defineQuiz } from './ui.js';
 import { EN } from './core.js';
@@ -381,7 +381,7 @@ register('rezsu', (root) => {
   draw(); autoRedraw(s, draw);
 });
 
-defineQuiz('alapok', 'Kvíz – alapok', [
+defineQuiz('alapok', 'Kvíz – áttekintés', [
   { q: 'Mi a különbség az alapárok és a munkaárok között?', a: ['Az alapárok egy sávalap, a munkaárok egy egész létesítmény (pl. közmű) számára készül', 'A munkaárok mindig mélyebb 6 m-nél', 'Nincs különbség, a kettő szinonima', 'Az alapárok mindig rézsűs, a munkaárok mindig dúcolt'], c: 0, e: 'Alaptest helyén alapárok/alapgödör, egész építmény számára munkaárok/munkagödör. A munkaárok keskeny (jellemzően 1–3 m), vonalas létesítményekhez.' },
   { q: 'Melyik NEM tartozik a munkagödör nagyságát meghatározó tényezők közé?', a: ['Az építmény méretei', 'A közlekedési, szállítási igények', 'A víztelenítési igények', 'A talaj belső súrlódási szöge'], c: 3, e: 'A gödör nagyságát az építmény méretei, a közlekedési-szállítási igények és a víztelenítési igények határozzák meg. A talaj tulajdonságai (pl. a súrlódási szög) a határolás <i>módját</i> befolyásolják.' },
   { q: 'Melyik a négy egyensúlyi elv egyike?', a: ['Hátrahorgonyzás a megtámasztandó földtömeg mögé', 'A talaj felfagyasztása mindig', 'A talajvíz megemelése', 'A gödör lefedése fóliával'], c: 0, e: 'Belső megtámasztás, befogás, saját vagy bevont súly, hátrahorgonyzás – és ezek kombinációi.' },

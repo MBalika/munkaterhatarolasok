@@ -5,7 +5,7 @@
 5b93cce	Depth gauge – chapters by depth
 9a9129d	Every basement, underground car park, subway and utility trench starts with digging out the soil – and the side of the excavation then has to be held up. This page takes you from trench shoring through sheet pile walls and ground anchors to frozen walls: with animated videos, real BME footage, calculators, a 3D excavation designer and quizzes.
 368e5a2	Excavation depth
-4db2246	<a class="btn btn-acc" href="#alapok">Let’s start with the basics ↓</a>⏎        <a class="btn btn-ghost" href="#tervezo">Go to the 3D designer</a>⏎        <a class="btn btn-ghost" href="#videotar">Video library</a>
+570161c	<a class="btn btn-acc" href="#alapok">Let’s start at the beginning ↓</a>⏎        <a class="btn btn-ghost" href="#tervezo">Go to the 3D designer</a>⏎        <a class="btn btn-ghost" href="#videotar">Video library</a>
 66502dc	<b>13</b><span>animated videos</span>
 cbd8aeb	<b>40+</b><span>interactive elements</span>
 83f5d93	<b>3D</b><span>excavation designer</span>
@@ -52,7 +52,7 @@ faedcd9	Principle sketch of a sloped trench: β ≤ φ, berm, the stockpiled soi
 95dc54d	A sloped excavation close up
 6becc02	A sloped excavation: a free strip remains between the stockpiled soil and the crest of the slope.
 6cbbc43	The volume of soil in a sloped excavation grows with the <b>square</b> of the depth: for a 6 m deep excavation with a 1:1 slope, 18 m³ of extra soil per metre run on each side has to be dug out, stockpiled, then compacted back – at 12 m it is already 72 m³. On an urban plot a supported wall is therefore almost always built.
-7663f1a	<span class="depth">−3,5 m</span><span>Videos: 01, 02</span>
+c01c598	<span>Videos: 01, 02</span>
 7ecc5ca	Trench shoring
 bdf99e3	Shoring means <b>“bracing one side against the other”</b>: the pressure of the two soil faces bounding the excavation or trench is taken by compression members, <b>struts</b> – so the earth pressures of the two sides push against each other. Since the buckling length of a strut grows with the width of the excavation, the method is used mainly in <b>narrow, 1–3 m wide</b> utility trenches.
 e305fc7	<b>1–3<small>m</small></b><span>typical width of a trench (linear works, utilities)</span>

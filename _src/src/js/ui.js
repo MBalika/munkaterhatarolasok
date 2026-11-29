@@ -44,7 +44,7 @@ function initNav() {
       sheetList?.append(h('div', { class: 'np-g ' + cls }, h('div', { class: 'np-cap' }, h('b', {}, cap), h('i', {}, span)), srow));
     }
     row.append(h('a', { href: '#' + c.id, 'data-ch': c.id, title: `${c.n} · ${c.t}` }, h('i', {}, c.n), h('span', {}, c.nav)));
-    srow.append(h('a', { href: '#' + c.id, 'data-ch': c.id }, h('em', {}, c.n), h('span', {}, h('b', {}, c.t), h('i', {}, '−' + fmt(c.d, 1) + ' m'))));
+    srow.append(h('a', { href: '#' + c.id, 'data-ch': c.id }, h('em', {}, c.n), h('span', {}, h('b', {}, c.t))));
   }
   const sheet = $('#navsheet');
   $('#menuBtn')?.addEventListener('click', () => { sheet.hidden = false; });

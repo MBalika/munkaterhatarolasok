@@ -42,7 +42,7 @@ export const YT_GROUPS = [
 // Fejezetek a szintléchez (mélység m-ben)
 export const CHAPTERS = [
   { id: 'bevezeto', t: 'Bevezető', d: 0, grp: 0 },
-  { id: 'alapok', n: '01', t: 'Alapok', nav: 'Alapok', d: 1.5, grp: 0, ng: 0 },
+  { id: 'alapok', n: '01', t: 'Áttekintés', nav: 'Áttekintés', d: 1.5, grp: 0, ng: 0 },
   { id: 'ducolas', n: '02', t: 'Munkaárok dúcolása', nav: 'Munkaárok', d: 3.5, grp: 1, ng: 1 },
   { id: 'szeles', n: '03', t: 'Széles gödör', nav: 'Széles gödör', d: 5.5, grp: 1, ng: 1 },
   { id: 'falak', n: '04', t: 'Határoló falak', nav: 'Határoló falak', d: 7.5, grp: 2, ng: 2 },
