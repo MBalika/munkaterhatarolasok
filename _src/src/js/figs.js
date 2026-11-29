@@ -191,6 +191,89 @@ strip('palloC', [
   { t: 'D', d: EN ? 'Boards are added down to the base; longer wales, more struts.' : 'A pallózást a fenékig folytatják; hosszabb hevederek, újabb dúcsor.', W: PW, H: PH, draw: (s) => pcScene(s, 3) },
 ]);
 
+/* ================================================================== 3.2 széles gödör: összetámasztás alátámasztással és merevítéssel */
+/** x irányú acélcső (dúc): hengeres árnyalás, karimák a végeken */
+function tubeX(g, O, x0, x1, y, z, r) {
+  const [ax, ay] = O.p(x0, y, z), [bx] = O.p(x1, y, z), R2 = r * O.s;
+  R(g, ax, ay - R2, bx - ax, 2 * R2, 'fill:url(#pr-cylh)' + `;stroke:${v('steel3')};stroke-width:.8`);
+  for (const xx of [ax + 2, bx - 4]) R(g, xx, ay - R2 - 2, 2.4, 2 * R2 + 4, F('steel3'));
+}
+one('szelesMerev', 640, 400, (s) => {
+  const W = 640, H = 400, O = oblique(null, { ox: 92, oy: 118, s: 34, a: 0.5, b: 0.42 });
+  const S = open3d(s, W, H, 54);
+  const B = 9.0, dig = 4.6, L = 8.4, zs = -1.3;
+  const cav = { x0: 0, x1: B, y0: -0.01, y1: L, z: -dig };
+  const blk = { x0: -2.8, x1: B + 3.2, Y: 9.6, zb: -6.2, layers: [{ k: 'fill', z: 0 }, { k: 'clay', z: -0.6 }, { k: 'sand', z: -3.6 }], cavs: [cav] };
+  O.block(S.g, blk);
+  const cg = O.cavity(S.g, blk, cav, { left: 'fill:url(#pr-sheetg)', back: 'fill:url(#pr-sheetg)' });
+  // szádfal hullámai a bal és a hátsó falon
+  for (let y = 0.25; y < L; y += 0.5) P(cg, O.d([[0.02, y, 0.15], [0.02, y, -dig]]).slice(0, -1), SK('dark', 0.8, 'opacity:.45'));
+  for (let x = 0.25; x < B; x += 0.5) P(cg, O.d([[x, L - 0.02, 0.15], [x, L - 0.02, -dig]]).slice(0, -1), SK('dark', 0.8, 'opacity:.4'));
+  // munkások a gödör fenekén, az oszlopok között
+  manAt(S, O, 4.4, 2.2, -dig, { in: cg, face: 1, lean: 14, squat: 0.2 });
+  manAt(S, O, 7.4, 4.9, -dig, { in: cg, face: -1, lean: 6 });
+  const rows = [7.0, 4.6, 2.2], px = [3.0, 6.0];
+  // hevederek (bal és jobb fal), vízszintes összekötések az oszlopok fölött, átlós merevítés a dúcsík alatt
+  O.box(cg, 0, 0.32, 0.4, L - 0.2, zs - 0.22, zs + 0.22, STEEL);
+  O.box(cg, B - 0.32, B, 0.4, L - 0.2, zs - 0.22, zs + 0.22, STEEL);
+  for (const x of px) O.box(cg, x - 0.13, x + 0.13, rows[2] - 0.15, rows[0] + 0.15, zs - 0.46, zs - 0.2, STEEL);
+  const dg = (a, b) => { const [x1, y1] = O.p(...a), [x2, y2] = O.p(...b); Ln(cg, x1, y1, x2, y2, SK('steel3', 2.4, 'stroke-linecap:round')); Ln(cg, x1, y1 - 0.8, x2, y2 - 0.8, SK('steel1', 0.8, 'opacity:.7')); };
+  for (let i = 0; i < 2; i++) { const ya = rows[i + 1], yb = rows[i]; dg([px[0], ya, zs - 0.3], [px[1], yb, zs - 0.3]); dg([px[1], ya, zs - 0.3], [px[0], yb, zs - 0.3]); }
+  // oszlopok (függőleges alátámasztás) és dúcok, hátulról előre
+  for (const y of rows) {
+    for (const x of px) {
+      O.box(cg, x - 0.11, x + 0.11, y - 0.11, y + 0.11, -dig, zs - 0.46, STEEL);
+      O.box(cg, x - 0.4, x + 0.4, y - 0.4, y + 0.4, -dig, -dig + 0.25, { front: 'fill:url(#pr-s-conc)', right: 'fill:url(#pr-s-conc)', top: F('conc1') });
+    }
+    tubeX(cg, O, 0.32, B - 0.32, y, zs, 0.2);
+  }
+  // a gödör fenekéről nézve: a dúcok, oszlopok és merevítések „erdeje”
+  tagTo(S, O, 14, 30, EN ? 'strut (steel tube)' : 'dúc (acélcső)', [1.2, rows[0], zs + 0.1]);
+  tagTo(S, O, 626, 30, EN ? 'horizontal tie between the struts' : 'vízszintes összekötés a dúcok között', [px[1], rows[0] - 0.6, zs - 0.33], { anchor: 'end' });
+  tagTo(S, O, 626, 66, EN ? 'diagonal bracing in plan' : 'átlós merevítés vízszintes síkban', [4.5, 5.8, zs - 0.3], { anchor: 'end' });
+  tagTo(S, O, 14, 352, EN ? 'vertical support (post)' : 'függőleges alátámasztás (oszlop)', [px[0], rows[2], zs - 1.6]);
+  tagTo(S, O, 14, 386, EN ? 'wale on the sheet pile wall' : 'heveder a szádfalon', [0.25, 1.0, zs]);
+  tagTo(S, O, 626, 386, EN ? 'crowded working space' : 'zsúfolt munkatér', [6.6, 3.0, -dig + 0.6], { anchor: 'end' });
+});
+
+/* kihajlási hossz két síkban: oldalnézet és felülnézet, alátámasztás nélkül és alátámasztással */
+function buckle(S, x0, x1, y, n, amp, c, vert) {
+  let d = ''; const N = 60;
+  for (let i = 0; i <= N; i++) { const t = i / N, x = x0 + (x1 - x0) * t, w = amp * Math.abs(Math.sin(Math.PI * n * t)) * (i % 2 ? 1 : 1); const yy = y - w * (vert ? 1 : 1); d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + yy.toFixed(1); }
+  P(S.ov, d, SK(c, 2, 'stroke-dasharray:6 4;stroke-linecap:round') + ';fill:none');
+}
+function bkScene(s, plan) {
+  const W = 300, H = 250, S = stage(s, { W, H, GY: 0, layers: [], plain: true });
+  R(S.g, -2, -2, W + 4, H + 4, F('labbg'));
+  const x0 = 34, x1 = 266, yA = 78, yB = 186, wallC = 'sheet2';
+  const wall = (x) => { R(S.g, x - 7, 30, 14, 200, 'fill:url(#pr-sheetg)'); Ln(S.g, x, 30, x, 230, SK('dark', 0.8, 'opacity:.4')); };
+  wall(x0 - 7); wall(x1 + 7);
+  const strut = (y) => R(S.g, x0, y - 5, x1 - x0, 10, 'fill:url(#pr-cylh)' + `;stroke:${v('steel3')};stroke-width:.8`);
+  // fent: alátámasztás nélkül – egy nagy félhullám; lent: két alátámasztással – három kis félhullám
+  const xs = [x0 + (x1 - x0) / 3, x0 + 2 * (x1 - x0) / 3];
+  strut(yA); buckle(S, x0, x1, yA, 1, 30, 'push');
+  S.dimH(x0, x1, yA + 30, 'L');
+  if (!plan) {
+    strut(yB);
+    for (const x of xs) { R(S.g, x - 4, yB + 5, 8, 228 - yB, F('steel2') + `;stroke:${v('steel3')};stroke-width:.7`); R(S.g, x - 12, 226, 24, 6, F('conc2')); }
+    buckle(S, x0, x1, yB, 3, 12, 'ok');
+    S.dimH(x0, xs[0], yB + 26, 'L/3');
+  } else {
+    const y1 = yB - 14, y2 = yB + 30;
+    for (const [a, b] of [[xs[0], xs[1]]]) { Ln(S.g, a, y1, b, y2, SK('steel3', 2.2)); Ln(S.g, b, y1, a, y2, SK('steel3', 2.2)); }
+    strut(y1); strut(y2);
+    for (const x of xs) R(S.g, x - 4, y1 - 4, 8, y2 - y1 + 8, F('steel2') + `;stroke:${v('steel3')};stroke-width:.7`);
+    buckle(S, x0, x1, y1, 3, 12, 'ok');
+    S.dimH(x0, xs[0], y2 + 22, 'L/3');
+  }
+  S.txt(W / 2, 22, plan ? (EN ? 'plan view' : 'felülnézet') : (EN ? 'side view' : 'oldalnézet'), { anchor: 'middle', b: true, fs: 12 });
+  return S;
+}
+strip('szelesKihajlas', [
+  { t: EN ? 'In the vertical plane' : 'Függőleges síkban', d: EN ? 'Posts standing on the excavation base hold up the struts: the buckling length drops from L to L/3, the critical force rises ninefold.' : 'A gödör fenekére állított oszlopok alátámasztják a dúcokat: a kihajlási hossz L-ről L/3-ra csökken, a kritikus erő kilencszeresére nő.', W: 300, H: 250, draw: (s) => bkScene(s, false) },
+  { t: EN ? 'In the horizontal plane' : 'Vízszintes síkban', d: EN ? 'Horizontal ties and diagonal bracing link the struts to each other: sideways buckling is stopped at the same points.' : 'A vízszintes összekötések és az átlós merevítés a dúcokat egymáshoz kötik: az oldalirányú kihajlást ugyanott megfogják.', W: 300, H: 250, draw: (s) => bkScene(s, true) },
+]);
+
 /* ================================================================== megjelenítés */
 function mk(W, H, label) { return svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'pr-svg own-svg', role: 'img', 'aria-label': label }); }
 function hook(s, draw) { const go = () => { try { draw(s); } catch (e) { console.error('Saját ábra hiba', e); } }; go(); autoRedraw(s, go); }

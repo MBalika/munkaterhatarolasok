@@ -33,3 +33,33 @@ b259205	spoil heap: outside the slip surface
 ed35423	Large sloped excavation with the base slab reinforcement at the bottom
 5ec8784	Shored trench from above: rows of struts brace the planking of the two soil faces against each other
 497a72c	Shored utility trench in a street from above; timber struts brace the planking
+c62b443	Reducing the buckling length in two planes
+567f06e	Cross-bracing a wide excavation: posts support the struts vertically, ties and diagonal bracing link them horizontally.
+b0c21bd	Many connections, careful assembly and checking
+0157bfb	Posts through the base slab
+6cee730	Crowded working space, slow excavation
+a9db23f	Relatively light struts are sufficient
+e9cdc45	Works in a pit of any width
+8661b03	The “forest” of posts, ties and bracing blocks the pit: excavation, crane handling, formwork and reinforcement work can only proceed in tight spaces between the frames. The posts pass through the base slab (a watertight penetration is needed), and the system can only be removed once the basement structures are complete.
+8af8f11	The drawback: working in the pit is very difficult
+74c73f4	In both planes, the buckling length is the distance between restraints: with two intermediate posts and ties it is L/3 instead of L, so the critical force of the strut rises ninefold in both directions. In principle any width can be strutted this way if the buckling length is reduced properly <b>in every direction</b> – if it is done in one plane only, the strut buckles in the other.
+5e02fee	The two walls of a wide pit can also be strutted against each other, as in a narrow trench – but the long struts must be restrained against buckling <b>in every direction</b>. <b>Vertically</b>, posts standing on the excavation base (steel tubes or H-sections on concrete blocks or piles) support them; <b>horizontally</b>, beams tying the struts together and diagonal bracing hold them.
+e23dea9	Cross-bracing with intermediate supports and bracing
+2d73fde	The buckling length is reduced in every direction, so in principle a pit of any width can be strutted – in return, the pit is crowded and machine work, formwork and reinforcement are awkward.
+56f2682	It has to extend under the neighbouring plot
+e1bfcad	Working in the pit is very difficult: posts and bracing block the working space
+8df27ae	The critical force of the struts decreases
+411eaec	The struts can only be made of timber
+e296973	In a wide pit the struts are supported on posts and braced horizontally as well. What is the main drawback?
+046c579	Horizontal ties and diagonal bracing link the struts to each other: sideways buckling is stopped at the same points.
+bfdfc85	In the horizontal plane
+1e59fcc	Posts standing on the excavation base hold up the struts: the buckling length drops from L to L/3, the critical force rises ninefold.
+9cf46ce	In the vertical plane
+85ab2cd	side view
+fbe1c83	plan view
+c505ad3	crowded working space
+7e7cc84	wale on the sheet pile wall
+a40074c	vertical support (post)
+e799dd0	diagonal bracing in plan
+906b128	horizontal tie between the struts
+2e7998d	strut (steel tube)
