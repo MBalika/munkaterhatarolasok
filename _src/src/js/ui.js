@@ -341,6 +341,7 @@ export function initUI() {
 function initHashSettle() {
   const id = decodeURIComponent(location.hash.slice(1)); const el = id && document.getElementById(id); if (!el) return;
   try { if (sessionStorage.getItem('alap-pos')) return; } catch (e) { }
+  if (window.__keepPos && window.__keepPos.restoring) return;   // frissítés: a keep-pos a mentett helyre áll vissza
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const hh = () => { const tb = $('.topbar'); return tb ? tb.offsetHeight : 0; };
   const t0 = performance.now(); let done = false;

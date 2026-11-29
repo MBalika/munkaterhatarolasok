@@ -164,18 +164,42 @@ register('egyensuly', (root) => {
     const mg = S.m(px * 0.86, 470, base);
     K.excavator(mg, K.at(M, base), 432, base - 16, { tool: 'dig', reach: 60 });
     K.man(g, { x: 372, GY: base, S: px, face: 1 });
-    // aktív földnyomás
-    const pm = 62, ya = (y) => ((y - GY) / (base - GY)) * pm;
-    S.press([[wx - 12, GY], [wx - 12 - pm, base], [wx - 12, base]], 'push', 0.16);
-    for (let y = GY + 30; y <= base; y += 31) S.force(wx - 14 - ya(y), y, wx - 13, y, { c: 'push' });
+    // talajvíz: a megtámasztott oldalon a gödör mélységének felénél; a gödörben a fenékig leszívva
+    const H = (base - GY) / px, Dw = (toe - GY) / px, hw = H / 2, yw = GY + hw * px;
+    const Ka = 0.33, gam = 19, gamS = 10, gw = 10, kp = 0.95;                         // kPa → px
+    const sa = (z) => Ka * gam * Math.min(z, hw) + Ka * gamS * Math.max(0, z - hw);   // aktív földnyomás (hatékony)
+    const uw = (z) => gw * Math.max(0, z - hw);                                         // víznyomás a megtámasztott oldalon
+    const up = (z) => gw * Math.max(0, z - H);                                          // víznyomás a gödör felől
+    const Y = (z) => GY + z * px, xa = wx - 12;
+    P(g, `M-2 ${yw} H${xa} V${toe + 40} H-2Z`, F('water', 0.13));                       // vízzel telt talaj
+    P(g, `M${wx + 6} ${base} H${ox} V${toe + 40} H${wx + 6}Z`, F('water', 0.13));
+    Ln(g, -2, yw, xa, yw, SK('water', 1.4, 'stroke-dasharray:6 4'));
+    S.gwMark(150, yw, EN ? 'groundwater' : 'talajvíz');
+    // aktív földnyomás a fal aljáig (a talajvízszintnél megtörik: alatta csak a hatékony súly számít)
+    const ra = [[xa, GY]]; for (let i = 0; i <= 40; i++) { const z = (Dw * i) / 40; ra.push([xa - sa(z) * kp, Y(z)]); } ra.push([xa, toe]);
+    S.press(ra, 'push', 0.16);
+    // víznyomás külön, a földnyomásra rárakva
+    const rw = []; for (let i = 0; i <= 30; i++) { const z = hw + ((Dw - hw) * i) / 30; rw.push([xa - sa(z) * kp, Y(z)]); }
+    for (let i = 30; i >= 0; i--) { const z = hw + ((Dw - hw) * i) / 30; rw.push([xa - (sa(z) + uw(z)) * kp, Y(z)]); }
+    S.press(rw, 'water', 0.22);
+    for (let y = GY + 30; y <= toe - 4; y += 31) { const z = (y - GY) / px; S.force(xa - 2 - sa(z) * kp, y, xa - 1, y, { c: 'push' }); }
+    for (let y = GY + 30 + 15.5, k = 0; y <= toe - 8; y += 31, k++) { const z = (y - GY) / px; if (z > hw + 0.6 && k % 2) S.force(xa - 2 - (sa(z) + uw(z)) * kp, y, xa - 1, y, { c: 'water', w: 1.8, s: 7 }); }
     S.txt(wx - 78, GY + 24, 'földnyomás', { c: 'push', b: true, anchor: 'end' });
+    S.txt(xa - (sa(Dw) + uw(Dw)) * kp - 6, toe - 6, 'víznyomás', { c: 'water', b: true, anchor: 'end' });
     if (on.befog) {
-      const pp = 56;
-      S.press([[wx + 2, base], [wx + 2 + pp, toe - 6], [wx + 2, toe - 6]], 'ok', 0.16);
-      for (let y = base + 22; y <= toe - 6; y += 24) S.force(wx + 6 + ((y - base) / (toe - 6 - base)) * pp, y, wx + 3, y, { c: 'ok' });
-      S.txt(wx + 66, toe - 10, 'passzív ellenállás', { c: 'ok', b: true });
-      S.dimV(wx - 26, base, toe, 'befogás', { side: -1 });
+      // passzív ellenállás (hatékony) + a gödör felől a fenékig leszívott víz nyomása, rárakva
+      const pp = 56, xp = wx + 2, gp = (y) => ((y - base) / (toe - base)) * pp;
+      S.press([[xp, base], [xp + pp, toe], [xp, toe]], 'ok', 0.16);
+      const rq = []; for (let i = 0; i <= 20; i++) { const y = base + ((toe - base) * i) / 20; rq.push([xp + gp(y), y]); }
+      for (let i = 20; i >= 0; i--) { const y = base + ((toe - base) * i) / 20; rq.push([xp + gp(y) + up((y - GY) / px) * kp, y]); }
+      S.press(rq, 'water', 0.22);
+      for (let y = base + 22; y <= toe - 6; y += 24) S.force(xp + 4 + gp(y), y, xp + 1, y, { c: 'ok' });
+      S.force(xp + 4 + gp(toe - 10) + up((toe - 10 - GY) / px) * kp, toe - 10, xp + 1, toe - 10, { c: 'water', w: 2 });
+      S.txt(xp + pp + up(Dw) * kp + 8, toe - 26, 'passzív ellenállás', { c: 'ok', b: true });
+      S.txt(xp + pp + up(Dw) * kp + 8, toe - 8, EN ? 'water pressure' : 'víznyomás', { c: 'water', b: true });
+      S.dimV(xa - (sa(Dw) + uw(Dw)) * kp - 14, base, toe, 'befogás', { side: -1 });
     }
+    S.gwMark(wx + 36, base, '');
     if (on.belso) {
       const y = GY + 44;
       const a = K.waleS(g, wx, y, 1, { w: 8, h: 14 }), b = K.waleS(g, ox, y, -1, { w: 8, h: 14 });

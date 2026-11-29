@@ -597,6 +597,20 @@ svg .grid { stroke: var(--line); stroke-width: 1; fill: none; }
 .techmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 12px; }
 .tech { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); box-shadow: var(--shadow); transition: transform 0.15s, box-shadow 0.15s; min-height: 132px; overflow: hidden; }
 .tech:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+/* a technológia-csempék szövege középre zárva */
+.tech { text-align: center; }
+/* 1.3: a hat megoldáscsoport sorrendben (kártyasor) + jelmagyarázat */
+.tm-path { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 14px 0 10px; counter-reset: none; }
+.tm-path a { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px 12px; border-radius: 14px; border: 1px solid var(--line); border-top: 4px solid var(--grp); background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; text-align: center; }
+.tm-path a:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.tm-path i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--grp); color: #fff; font: 700 13px/1 var(--f-mono); font-style: normal; }
+.tm-path b { font-family: var(--f-display); font-size: 17px; font-weight: 750; line-height: 1.08; }
+.tm-path span { font-size: 12.5px; line-height: 1.32; color: var(--muted); }
+.tm-path em { margin-top: auto; padding-top: 4px; font: 600 11px/1 var(--f-mono); font-style: normal; color: var(--grp); }
+.tm-path a:not(:last-child)::after { content: "›"; position: absolute; right: -9px; top: 50%; transform: translateY(-50%); font: 700 16px/1 var(--f-mono); color: var(--muted); z-index: 1; }
+.tm-key { margin: 0 0 10px; text-align: center; font-size: 13.5px; color: var(--muted); }
+@media (max-width: 1100px) { .tm-path { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tm-path a:nth-child(3n)::after { display: none; } }
+@media (max-width: 560px) { .tm-path { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tm-path a:nth-child(3n)::after { display: block; } .tm-path a:nth-child(2n)::after { display: none; } }
 .tech::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--grp); }
 .tech svg.ti { display: block; width: calc(100% + 28px); max-width: none; height: auto; aspect-ratio: 200 / 84; margin: -14px -14px 4px; border-bottom: 1px solid var(--line); }
 .tech b { font-family: var(--f-display); font-size: 19px; font-weight: 750; line-height: 1.05; }
