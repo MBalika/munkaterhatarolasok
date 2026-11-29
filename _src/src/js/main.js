@@ -14,6 +14,7 @@ import './ch_dontes.js';
 import './sim3d.js';
 import './tf.js';
 import './proc.js';
+import './figs.js';
 
 function start() {
   try { skinDefs(); } catch (e) { console.error('Anyagminták hiba', e); }

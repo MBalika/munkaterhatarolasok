@@ -43,8 +43,6 @@ dde2f22	An <b>inward-dipping clay layer</b> is dangerous (especially with perche
 8f992ff	Nearby <b>sheet pile or pile driving</b> and the dynamic effect of traffic reduce stability.
 46a161a	<b>Draining rainwater</b> away is very important, both in the excavation and at the surface.
 04dfc0d	Above the slope, <b>do not stockpile within the failure plane</b>; in design, according to the standard, a surface surcharge of <b>at least 10 kPa</b> can be taken into account.
-45a6beb	Principle sketch of a sloped trench: β ≤ φ, berm, the stockpiled soil outside the failure plane
-1f4d18c	Principle sketch of a sloped trench. Click to enlarge.
 306ebea	Slope or retaining wall? – space calculator
 9c8b86c	How much space and earthwork does a slope need compared with a vertical, supported wall? Set the depth, the inclination and the distance of the neighbouring building.
 067e448	A large sloped excavation from above
@@ -67,8 +65,6 @@ cab510c	The way the shoring is built depends on the kind of soil, whether it has
 1a40f2b	Patria and Union trench sheets are thin-walled (3–6 mm) profiled sheets with an effective width of 25–30 cm. Their joint is <b>not watertight</b>, so they are only for shoring, not for keeping out water – unlike the interlocked, watertight steel sheet pile wall (see <a href="#szadfal">Chapter 4</a>).
 e2cc510	The shoring – a 3D model you can take apart
 0b162ce	Switch between traditional timber and today’s steel shoring, take the layers apart, and look at the load path: soil → plank → waling → strut → opposite face.
-7ee6103	Vertical steel trench sheets with blue steel walings
-2bf4c6f	Vertical steel trench sheets with horizontal steel walings
 bf93f66	Timber shoring in a utility trench with planks, walings and struts
 6ec84af	Traditional timber shoring in a utility trench: planks, walings, struts
 ad9b2f4	Shored utility trench with pipes laid below the struts
@@ -104,12 +100,6 @@ f153dbd	Pre-driven planking
 cdf4fc2	Coarse-grained soil: the steel sheets are driven or vibrated in before excavation, then the soil is dug out in steps.
 0ff9dee	Planking methods step by step
 9a8150f	Choose a method and play – or step through – the construction sequence. The section is illustrative (H = 3 m).
-13a1cac	Vertical planks, horizontal walings – drawing
-2beec88	a) Vertical planking: vertical planks, horizontal walings
-7fe5999	Stages of stepwise driven planking – drawing
-9d3590b	b) Stepwise driven planking: steps of depth m₀, planks driven further
-ca450bb	Horizontal planking and excavation in steps, stages A–D – drawing
-2d6c350	c) Horizontal planking and excavation in steps, stages A–D
 5c0bbfb	Open and stepped shoring
 e3eadce	In more stable, cohesive soil <b>open planking</b> is allowed: about every second plank can be omitted (the spacing is at most 0,5·m₀). Excavations <b>deeper than 6 m</b> are divided into sections: this gives <b>stepped shoring</b>, where the upper part is about 2×20 cm wider than the lower one.
 9a632f1	Removal is a critical stage too
