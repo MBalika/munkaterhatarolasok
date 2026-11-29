@@ -1,11 +1,4 @@
 dc87d7f	Strut pressure and design
-b26e459	Shoring is designed with simplified methods: an exact calculation would be very complicated, because the earth pressure that develops depends strongly on the installation (the degree of loosening or of preloading) – it lies somewhere between the active and the passive state. On the planks we therefore assume a <b>uniformly acting equivalent horizontal load</b>, which is really the reaction of the preloaded struts: this is the <b>strut pressure</b>.
-0440aa3	Granular and low-plasticity (I<sub>p</sub> &lt; 10%) soil:
-c080ba6	K = 0,8 if γ<sub>d</sub> ≤ 16,5 kN/m³; K = 0,6 if γ<sub>d</sub> ≥ 18,5 kN/m³ (linear in between) · γ<sub>d</sub> = γ<sub>n</sub>/(1+w) · q ≈ 10 kPa
-f042464	Medium- and high-plasticity soil – the greater of the two:
-f6a43be	Design uses simple structural models – usually beams on two or three supports: the <b>planks and walings are checked for bending</b>, the <b>struts for compression (with buckling)</b>.
-e45aeff	Strut pressure calculator and a simple check
-1b8be7b	From the strut pressure given by the formulas above: strut force, plank and waling moments, strut utilisation – for timber shoring.
 0406fbe	Trench boxes
 19dbdd2	Over the last two decades, <b>prefabricated trench boxes</b> that can be reused many times, lifted in quickly and used in any ground conditions have come to the fore. They are typically made in one piece from stiffened steel plates; in many cases only the “lining of the soil face” is in one panel, with hidden walings, or separate stiffening walings are used and braced against each other with screw struts.
 9d0423e	The box (two panels with adjustable struts between them) is lifted in and pushed down by the excavator – the worker does not have to step into an unprotected trench. There are two ways to install it: <b>placing</b> it into a trench already dug (only in temporarily stable soil), or <b>sinking it while digging</b> (in loose soil and beside traffic this is compulsory).
@@ -28,8 +21,6 @@ a96b120	Trench box in an urban utility trench
 6739182	Trench box in an urban utility trench
 775b459	Shoring panels between the soil faces, with the struts between them
 fc69c94	The shoring panels press against the soil faces – with the adjustable struts between them
-9ab2c0e	Large-panel shoring during pipe laying
-9a542ec	Large-panel shoring during pipe laying: the pipe is placed below the struts
 1c97488	<span>Video: 03</span>
 66eecb7	Shoring a wide excavation
 9f5dd94	The wider the excavation, the longer the strut – and the more easily it <b>buckles</b>. For excavations <b>wider than about 3 m</b>, much more “robust” bracing is needed: struts braced in several directions, raking struts bearing on the bottom of the excavation, tieback anchorage or large-diameter steel tubular struts.
@@ -39,7 +30,6 @@ d55a8df	If we want to use traditional struts, they have to be <b>braced in sever
 ccd8c15	cr
 707db2a	<i>E</i> modulus of elasticity · <i>I</i> second moment of area · <i>L</i> buckling length (for a strut pinned at both ends, the length of the strut). With L → 2L, N<sub>cr</sub> → N<sub>cr</sub>/4.
 ddbbdc0	Buckling lab: how wide an excavation can the strut take?
-e33b3fb	Increase the width of the excavation, change the cross-section, or put a column in the middle – and watch the critical force collapse.
 e7937e7	Practical rules of thumb
 132850a	In a wide excavation the horizontal struts have to be supported by a column about <b>every 6 m</b> against buckling. According to the German DIN 4124, the bracing of the strut rows has to take at least <b>1/100</b> of the sum of the strut forces – that is why diagonal and corner bracing is placed between the struts.
 8adec84	Timber creaks before it breaks
@@ -113,3 +103,78 @@ d7d7dda	<b>D − 10–20<small>cm</small></b><span>spacing for watertightness</s
 05181a7	Excavation between buildings supported by jet columns
 9399932	Excavation between buildings supported by a jet column wall – the columns are clearly visible
 12d68d3	Exposed jet grout wall with steel members
+5848917	Earlier, strut pressure was taken as a uniform equivalent load from empirical formulas: in granular and slightly cohesive soil p = K·(H·γ<sub>n</sub> + q)·tan²(45° − φ/2) with K = 0.6–0.8; in medium and highly cohesive soil p = max[(H·γ<sub>n</sub> + q) − 4c; 0.2·(H·γ<sub>n</sub> + q)]. This is a simplified assumption and <b>not the same as determining earth pressure to EC7</b>: it does not separate the at-rest and active states, does not treat water pressure separately and contains no partial factors.
+2556ae5	Traditional empirical strut pressure
+c422b79	Characteristic soil parameters, selectable earth pressure state and groundwater: design pressure diagram (DA2*), strut forces, utilisation of planks, wales and struts – for timber shoring.
+7d7dea3	Strut pressure calculator – verification to EC7
+8ae72e4	<b>Base heave</b> (especially in cohesive soil), <b>hydraulic failure</b>, <b>piping and internal erosion</b>, <b>overall stability</b>, and the <b>deformations</b> around neighbouring buildings and utilities. Structural design alone is not enough: the construction stages must be checked too.
+8e9ade0	Geotechnical limit states
+720189a	With simple static models – simply supported beams – from the design effects: planks and wales in <b>bending and shear</b>, struts in <b>compression and buckling</b> (timber members to EC5, steel members to EC3). The joints and connections, the eccentricity of the struts and the spatial stability of the whole shoring system must also be checked.
+966f355	Structural checks
+e8cb019	The geometry of a narrow trench <b>does not by itself justify reducing the earth pressure</b>. The favourable effect of soil arching may only be taken into account with a properly substantiated calculation model.
+032deb5	Important
+98d490d	The two supported side walls <b>interact</b>: the soil mass between them may behave differently from the semi-infinite soil mass of the classical model. The narrow geometry may cause <b>soil arching</b> and load redistribution; the pressure distribution is also affected by the stiffness and preload of the struts and by the sequence of excavation and strutting stages. Differing water levels and seepage are particularly dangerous.
+48e640a	Special features of a narrow trench
+caad890	The second-generation EC7 (EN 1997-3) also considers analytical, semi-empirical and numerical models – e.g. spring-supported beam or continuum models – for the earth pressure on retaining structures.
+80b989e	If a suitable empirical earth pressure envelope can be applied to the strutted wall.
+dcd42e0	Semi-empirical
+0bb983c	envelope
+ffffec9	If the interaction of wall and soil – partial movement – governs the pressure.
+74639c3	Intermediate
+d0c911c	If wall movement is restricted – preloaded, stiff shoring. Jáky’s formula; here cohesion does not reduce the pressure.
+f2bbf39	At rest
+9da6eb7	K<sub>0</sub> = 1 − sin φ′
+7ce5599	If the wall can move sufficiently. In cohesive soil cohesion reduces it: p = K<sub>a</sub>·σ′<sub>v</sub> − 2c′·√K<sub>a</sub>.
+acbbde9	Active
+61c7bd9	K<sub>a</sub> = tan²(45° − φ′/2)
+b38bdbd	The coefficient K<sub>h</sub> – or the pressure distribution – is chosen according to the movement state of the wall:
+9bafc1b	G – earth and water pressure (permanent) · Q – effect of the surface load (variable) · s – longitudinal strut spacing · h<sub>t</sub> – vertical tributary height of the strut, p<sub>Ed</sub> averaged over it
+65954b8	Ed
+c8d53ac	Design value (DA2*) and strut force:
+8b2d0c0	σ′<sub>v</sub> – vertical effective stress from the self-weight of the soil and the surface load · u – pore water pressure · K<sub>h</sub> – earth pressure coefficient for the movement state of the wall, not automatically the active one
+e2a51b5	Horizontal pressure as a function of depth (drained conditions, effective stresses):
+26987a1	The horizontal load on the shoring – the <b>strut pressure</b> – is determined to Eurocode 7 (EN 1997-1) from the soil and water conditions, the surface loads, the stiffness of the structure and the <b>relative movement of wall and soil</b>. Preloaded struts hardly let the wall move – and if the movement of the structure is restrained by struts, the limiting value and distribution of active earth pressure do not necessarily give the most unfavourable loading. In a tightly strutted trench, therefore, <b>an active state must not be assumed automatically</b>.
+3b272f9	If the wall movement is restrained by struts, the active limit value and its distribution do not necessarily give the most unfavourable loading.
+3345450	Only from the water pressure
+0a682b0	From the passive earth resistance
+9c164f8	Always from the active state, because it is the smallest
+e8d2485	From the at-rest state (K₀ = 1 − sin φ′) or an intermediate one – an active state cannot be assumed automatically
+26545b4	For tightly preloaded shoring, which earth pressure state does the EC7 calculation start from?
+3f240ca	plan view – the wale is a simply supported beam between the struts
+9a4dd28	design pressure diagram (DA2*) · tributary height H/n = ${fmt(r.hh, 2)} m
+b20aca1	<div>Strut (Ø${fmt(+duc.v * 100, 0)}, L = ${fmt(r.L, 2)} m): λ<sub>rel</sub> = ${fmt(r.lrel, 2)}, k<sub>c</sub> = ${fmt(r.kc, 3)} → N<sub>b,Rd</sub> = k<sub>c</sub>·A·f<sub>c,0,d</sub> = ${fmt(r.NbRd, 0)} kN ≥ N<sub>Ed</sub> = ${fmt(r.Nmax, 1)} kN</div>
+497e89c	<div>Plank (48 mm, lowest span): M<sub>Ed</sub> = p<sub>Ed</sub>·h<sub>t</sub>²/8 = ${fmt(r.MP, 2)} kNm/m → σ<sub>m</sub> = ${fmt(r.sigP, 1)} MPa ≤ k<sub>h</sub>·f<sub>m,d</sub> = ${fmt(r.khP * r.fmd, 1)} MPa; τ = ${fmt(r.tauP, 2)} MPa ≤ f<sub>v,d</sub> = ${fmt(r.fvd, 1)} MPa</div>
+caae82d	<div>Strut forces (h<sub>t</sub> = H/n = ${hn} m, s = ${fmt(ss.v, 1)} m): N<sub>Ed</sub> = s·∫p<sub>Ed</sub>dz → ${rowsTxt} kN</div>
+5c81d17	K₀ = ${fmt(r.K0, 3)}, Kₐ = ${fmt(r.Ka, 3)} → mean of the two pressures (K<sub>h</sub> ≈ ${fmt(r.Kh, 3)})
+4368dac	The geotechnical limit states (base heave, hydraulic failure, overall stability) must be checked independently of the structural verification.
+424d7eb	More strut rows (shorter plank span), closer struts (smaller s) or larger sections are needed.
+dc944d5	Satisfied – most utilised member: ${worst} (${fmt(umax * 100, 0)}%)
+a7ca164	Strut utilisation
+c271dfd	Wale utilisation
+23324fd	Plank utilisation
+5116b02	Largest strut force N<sub>Ed</sub>
+191d793	p<sub>Ed</sub> at the trench bottom
+cb6388c	Earth pressure coefficient
+8545b26	Round timber strut
+807b3f1	Longitudinal strut spacing
+aa7134d	Groundwater level below ground
+4b295fc	Groundwater within the trench depth
+dbeaedc	Surface load (variable)
+8ff5beb	between the two soil faces
+e288a06	Trench width
+e57c51a	Active – Kₐ (the wall can move)
+114aa45	Intermediate – (K₀ + Kₐ)/2
+efe9204	At rest – K₀ (preloaded, stiff shoring)
+8e69565	Earth pressure state
+aae2f34	Soil (characteristic parameters)
+a91f6a1	<b>Simplified, illustrative verification to EC7 (EN 1997-1), Design Approach 2* (DA2*):</b> earth pressure from the characteristic soil parameters; partial factors on the effects: γ<sub>G</sub> = 1.35 (earth and water pressure), γ<sub>Q</sub> = 1.5 (surface load). Active and intermediate pressures are not taken smaller than 0.2·σ′<sub>v</sub>, even in cohesive soil. With groundwater the submerged unit weight is γ − γ<sub>w</sub>, the trench is pumped dry. Timber members to EC5: C24, k<sub>mod</sub> = 0.65 (service class 3, medium-term), γ<sub>M</sub> = 1.3, k<sub>cr</sub> = 0.67; 48 mm planks, equal vertical tributary heights, simply supported beams. Utilisation is the larger of bending and shear (buckling for the strut). For information only – not a construction design.
+12e176e	The horizontal earth and water pressure acting on the shoring. To EC7, p = K·σ′ + u, where K depends on the movement state of the wall (at rest or intermediate for preloaded shoring); the strut force is the product of the design pressure, the strut spacing and the tributary height.
+21cb10a	The geometry of a narrow trench does not by itself justify reducing the earth pressure: the favourable effect of arching may only be taken into account with a properly substantiated calculation model.
+3985f1a	Because of soil arching in a narrow trench, the earth pressure may be reduced in the calculation without separate justification.
+d75176d	 kPa · design value: p<sub>Ed</sub> = 1.35·
+ef308ea	<div>At the trench bottom: σ′<sub>v</sub> = 
+fc338fc	 The given groundwater level is below the trench bottom – the trench can be excavated dry.
+01089ba	 <b>Groundwater in the trench:</b> water pressure is a permanent action; hydraulic failure and piping (HYD) must be checked separately.
+974cb8a	water pressure · γ<sub>G</sub> = 1.35
+003246c	earth pressure · γ<sub>G</sub> = 1.35
+a427ed2	surface load · γ<sub>Q</sub> = 1.5

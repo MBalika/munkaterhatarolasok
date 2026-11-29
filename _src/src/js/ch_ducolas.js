@@ -3,6 +3,7 @@ import { register, shell, slider, seg, toggle, select, stat, verdict, svg, figur
 import { defineQuiz } from './ui.js';
 import { EN } from './core.js';
 import { K, MS, stage, autoRedraw, timber, logH, prop, depthBar, heap } from './scene.js';
+import { ducEC7, EC } from './ducec7.js';
 const SOILK = { soilE: 'hard', soilB: 'clay', soilC: 'silt', soilA: 'sand', soilD: 'gravel', soilF: 'sand2' };
 
 /* ================================================================ segédek */
@@ -585,107 +586,125 @@ register('duc-pallozas', (root) => {
   setMode('a');
 });
 
-/* ================================================================ 4. Dúcnyomás és egyszerű statika */
+/* ================================================================ 4. Dúcnyomás és méretezés – EC7 (MSZ EN 1997-1) szerint */
+const EC7SOIL = {
+  kemeny: { t: 'Kemény agyag', g: 20.5, phi: 20, c: 30, k: 'hard' },
+  iszap: { t: 'Iszap', g: 19.5, phi: 24, c: 10, k: 'silt' },
+  iszhom: { t: 'Iszapos homok', g: 19, phi: 28, c: 4, k: 'sand2' },
+  homok: { t: 'Finom homok', g: 18, phi: 30, c: 0, k: 'sand' },
+};
 register('duc-nyomas', (root) => {
-  const { ctrls, viz, out } = shell(root, { foot: '<b>Szemléltető, egyszerűsített ellenőrzés:</b> egyenletes dúcnyomás, egyenlő tehermezők, kéttámaszú tartók; fa elemek: 48 mm-es palló, 16/16-os heveder, Ø12 gömbfa dúc (E ≈ 10 GPa). Színezés: σ ≤ 14 MPa zöld, ≤ 18 MPa sárga (C24-es fenyő hajlítószilárdságának tervezési értéke nagyságrendileg 15–17 MPa); dúcnál N ≤ 0,8·N<sub>Rd</sub> zöld. A határok tájékoztató jellegűek – a tényleges méretezés a vonatkozó szabványok szerint történik.' });
-  const kind = seg(ctrls, { label: 'Talaj', options: [{ v: 'sz', t: 'Szemcsés / gyengén kötött' }, { v: 'k', t: 'Közepesen / erősen kötött' }], value: 'sz' });
+  const { ctrls, viz, out } = shell(root, { foot: '<b>Egyszerűsített, szemléltető ellenőrzés az EC7 (MSZ EN 1997-1) szerint, 2*-os tervezési módszerrel (DA2*):</b> a földnyomás a talajjellemzők karakterisztikus értékéből; parciális tényezők a hatásokon: γ<sub>G</sub> = 1,35 (talaj- és víznyomás), γ<sub>Q</sub> = 1,5 (felszíni teher). Az aktív és a közbenső nyomás kötött talajban sem kisebb 0,2·σ′<sub>v</sub>-nél. Talajvíznél a víz alatti talaj térfogatsúlya γ − γ<sub>w</sub>, az árok vize kiszivattyúzva. Fa elemek az EC5 szerint: C24, k<sub>mod</sub> = 0,65 (3. használati osztály, közepes időtartam), γ<sub>M</sub> = 1,3, k<sub>cr</sub> = 0,67; 48 mm-es palló, egyenlő függőleges tehermezők, kéttámaszú tartók. A kihasználtság a hajlítás és a nyírás (dúcnál a kihajlás) közül a nagyobb. Tájékoztató jellegű – nem kiviteli terv.' });
+  const soil = seg(ctrls, { label: 'Talaj (karakterisztikus jellemzők)', options: Object.entries(EC7SOIL).map(([v, o]) => ({ v, t: o.t })), value: 'iszap' });
+  const state = seg(ctrls, { label: 'Földnyomási állapot', vert: true, options: [{ v: '0', t: 'Nyugalmi – K₀ (befeszített, merev dúcolat)' }, { v: 'k', t: 'Közbenső – (K₀ + Kₐ)/2' }, { v: 'a', t: 'Aktív – Kₐ (a fal elmozdulhat)' }], value: '0' });
+  const sg = slider(ctrls, { label: 'Térfogatsúly', sym: 'γ', min: 16, max: 22, step: 0.5, value: 19.5, unit: 'kN/m³' });
+  const sphi = slider(ctrls, { label: 'Belső súrlódási szög', sym: 'φ′<sub>k</sub>', min: 18, max: 38, step: 1, value: 24, unit: '°' });
+  const sc = slider(ctrls, { label: 'Kohézió', sym: 'c′<sub>k</sub>', min: 0, max: 40, step: 1, value: 10, unit: 'kPa' });
   const sH = slider(ctrls, { label: 'Árokmélység', sym: 'H', min: 1, max: 6, step: 0.1, value: 3, unit: 'm' });
-  const sg = slider(ctrls, { label: 'Nedves térfogatsúly', sym: 'γn', min: 16, max: 22, step: 0.1, value: 19, unit: 'kN/m³' });
-  const sq = slider(ctrls, { label: 'Felszíni teher', sym: 'q', min: 0, max: 30, step: 1, value: 10, unit: 'kPa' });
-  const sphi = slider(ctrls, { label: 'Belső súrlódási szög', sym: 'φ', min: 20, max: 40, step: 1, value: 30, unit: '°' });
-  const sw = slider(ctrls, { label: 'Víztartalom', sym: 'w', min: 0, max: 30, step: 1, value: 12, unit: '%' });
-  const sc = slider(ctrls, { label: 'Kohézió', sym: 'c', min: 0, max: 60, step: 1, value: 15, unit: 'kPa' });
-  const sa = slider(ctrls, { label: 'Dúcok vízszintes távolsága', sym: 'a', min: 1, max: 3, step: 0.1, value: 1.6, unit: 'm' });
-  const nr = seg(ctrls, { label: 'Dúcsorok száma', options: [{ v: 2, t: '2' }, { v: 3, t: '3' }, { v: 4, t: '4' }], value: 2 });
-  const sB = slider(ctrls, { label: 'Árokszélesség (dúchossz)', sym: 'B', min: 0.8, max: 3, step: 0.1, value: 1.2, unit: 'm' });
-  const fig = figure(viz, 600, 372, 'fig pr-svg');
-  const plan = figure(viz, 600, 130);
-  const oP = stat(out, { label: 'Dúcnyomás p', unit: 'kPa', d: 1 });
-  const oN = stat(out, { label: 'Dúcerő (legnagyobb)', unit: 'kN', d: 0 });
-  const oPal = stat(out, { label: 'Palló σ (48 mm)', unit: 'MPa', d: 1 });
-  const oHev = stat(out, { label: 'Heveder σ (16/16)', unit: 'MPa', d: 1 });
-  const oDuc = stat(out, { label: 'Dúc kihasználtság', unit: '%', d: 0 });
+  const sB = slider(ctrls, { label: 'Árokszélesség', sym: 'B', min: 0.8, max: 3, step: 0.1, value: 1.2, unit: 'm', hint: 'a két talajfal között' });
+  const sq = slider(ctrls, { label: 'Felszíni teher (esetleges)', sym: 'q', min: 0, max: 30, step: 1, value: 10, unit: 'kPa' });
+  const gw = toggle(ctrls, { label: 'Talajvíz az árok mélységén belül', value: false });
+  const szw = slider(ctrls, { label: 'Talajvízszint a terep alatt', sym: 'z<sub>w</sub>', min: 0, max: 5.9, step: 0.1, value: 1.5, unit: 'm' });
+  const nr = seg(ctrls, { label: 'Dúcsorok száma', options: [{ v: 2, t: '2' }, { v: 3, t: '3' }, { v: 4, t: '4' }, { v: 5, t: '5' }], value: 4 });
+  const ss = slider(ctrls, { label: 'Dúcok hosszirányú távolsága', sym: 's', min: 1, max: 3, step: 0.1, value: 1.5, unit: 'm' });
+  const hev = seg(ctrls, { label: EN ? 'Wale (C24 timber)' : 'Heveder (C24 fa)', options: [{ v: 0.16, t: '16/16 cm' }, { v: 0.2, t: '20/20 cm' }], value: 0.2 });
+  const duc = seg(ctrls, { label: 'Gömbfa dúc', options: [{ v: 0.12, t: 'Ø12 cm' }, { v: 0.14, t: 'Ø14 cm' }, { v: 0.16, t: 'Ø16 cm' }], value: 0.14 });
+  const fig = figure(viz, 600, 360, 'fig pr-svg');
+  const leg = h('div', { class: 'legend', style: 'justify-content:center' });
+  viz.append(leg);
+  const plan = figure(viz, 600, 132);
+  const ver = verdict(viz);
   const info = h('div', { class: 'dc-calc' });
   viz.append(info);
-  const vis = () => { const g = kind.v === 'sz'; sphi.el.hidden = !g; sw.el.hidden = !g; sc.el.hidden = g; };
-  [kind, sH, sg, sq, sphi, sw, sc, sa, nr, sB].forEach((c) => c.on(() => { vis(); upd(); }));
+  const oK = stat(out, { label: 'Földnyomási tényező', d: 3 });
+  const oP = stat(out, { label: 'p<sub>Ed</sub> az árokfenéken', unit: 'kPa', d: 1 });
+  const oN = stat(out, { label: 'Legnagyobb dúcerő N<sub>Ed</sub>', unit: 'kN', d: 1 });
+  const oPal = stat(out, { label: 'Palló kihasználtsága', unit: '%', d: 0 });
+  const oHev = stat(out, { label: 'Heveder kihasználtsága', unit: '%', d: 0 });
+  const oDuc = stat(out, { label: 'Dúc kihasználtsága', unit: '%', d: 0 });
+  const st = (u) => (u <= 0.9 ? 'ok' : u <= 1 ? 'warn' : 'bad');
+  soil.on((v) => { const o = EC7SOIL[v]; sg.set(o.g, false); sphi.set(o.phi, false); sc.set(o.c, false); upd(); });
+  const vis = () => { szw.el.hidden = !gw.v; };
+  [state, sg, sphi, sc, sH, sB, sq, gw, szw, nr, ss, hev, duc].forEach((c) => c.on(() => { vis(); upd(); }));
+  const SUBI = ['₁', '₂', '₃', '₄', '₅'];
   function upd() {
-    const H = sH.v, g = sg.v, q = sq.v, a = sa.v, n = +nr.v, B = sB.v;
-    let p, line;
-    const s0 = H * g + q;
-    if (kind.v === 'sz') {
-      const gd = g / (1 + sw.v / 100);
-      const K = clamp(0.8 - ((gd - 16.5) / 2) * 0.2, 0.6, 0.8);
-      const Ka = Math.tan(rad(45 - sphi.v / 2)) ** 2;
-      p = K * s0 * Ka;
-      line = `γ<sub>d</sub> = γ<sub>n</sub>/(1+w) = ${fmt(gd, 2)} kN/m³ → K = ${fmt(K, 3)} &nbsp;·&nbsp; tg²(45° − φ/2) = ${fmt(Ka, 3)} &nbsp;·&nbsp; p = ${fmt(K, 3)} · (${fmt(H, 1)}·${fmt(g, 1)} + ${fmt(q, 0)}) · ${fmt(Ka, 3)} = <b>${fmt(p, 1)} kPa</b>`;
-    } else {
-      const p1 = s0 - 4 * sc.v, p2 = 0.2 * s0;
-      p = Math.max(p1, p2);
-      line = `p₁ = (H·γ<sub>n</sub> + q) − 4c = ${fmt(s0, 1)} − ${fmt(4 * sc.v, 0)} = ${fmt(p1, 1)} kPa &nbsp;·&nbsp; p₂ = 0,2·(H·γ<sub>n</sub> + q) = ${fmt(p2, 1)} kPa → <b>p = ${fmt(p, 1)} kPa</b> (${p1 >= p2 ? 'p₁' : 'p₂'} a mértékadó)`;
-    }
-    const hv = H / n; // függőleges tehermező = pallófesztáv
-    const N = p * hv * a;
-    const Mp = (p * hv * hv) / 8; // kNm/m
-    const sigP = Mp / (1.0 * 0.048 ** 2 / 6) / 1000; // MPa
-    const wv = p * hv; // heveder vonalteher kN/m
-    const Mh = (wv * a * a) / 8;
-    const sigH = Mh / (0.16 * 0.16 ** 2 / 6) / 1000;
-    const I = (Math.PI * 0.12 ** 4) / 64, A = (Math.PI * 0.12 ** 2) / 4;
-    const Ncr = (Math.PI ** 2 * 10e6 * I) / (B * B);
-    const NRd = Math.min((A * 10e3), Ncr / 3);
-    const ut = (N / NRd) * 100;
-    oP.set(p);
-    oN.set(N);
-    oPal.set(sigP, sigP <= 14 ? 'ok' : sigP <= 18 ? 'warn' : 'bad');
-    oHev.set(sigH, sigH <= 14 ? 'ok' : sigH <= 18 ? 'warn' : 'bad');
-    oDuc.set(ut, ut <= 80 ? 'ok' : ut <= 100 ? 'warn' : 'bad');
-    info.innerHTML = `<div>${line}</div><div>Dúcerő: N = p · (H/n) · a = ${fmt(p, 1)} · ${fmt(hv, 2)} · ${fmt(a, 1)} = <b>${fmt(N, 0)} kN</b> &nbsp;·&nbsp; Palló: M = p·(H/n)²/8 = ${fmt(Mp, 2)} kNm/m &nbsp;·&nbsp; Heveder: M = p·(H/n)·a²/8 = ${fmt(Mh, 2)} kNm &nbsp;·&nbsp; Dúc: N<sub>Rd</sub> ≈ min(A·f<sub>c</sub>; N<sub>cr</sub>/3) = ${fmt(NRd, 0)} kN</div>`;
-    drawFig(p, H, n, N);
-    drawPlan(wv, a, Mh);
+    const H = sH.v, zw = gw.v ? szw.v : 99;
+    const r = ducEC7({ H, g: sg.v, phi: sphi.v, c: sc.v, q: sq.v, state: state.v, zw, n: +nr.v, s: ss.v, B: sB.v, t: 0.048, b: +hev.v, d: +duc.v });
+    const KL = state.v === '0' ? 'K₀' : state.v === 'a' ? 'Kₐ' : 'K<sub>h</sub>';
+    oK.set(r.Kh, null, `${KL} = ${fmt(r.Kh, 3)}`);
+    oP.set(r.pmax); oN.set(r.Nmax);
+    oPal.set(r.uP * 100, st(r.uP)); oHev.set(r.uH * 100, st(r.uH)); oDuc.set(r.uD * 100, st(r.uD));
+    const umax = Math.max(r.uP, r.uH, r.uD), worst = umax === r.uP ? 'palló' : umax === r.uH ? (EN ? 'wale' : 'heveder') : 'dúc';
+    const wtxt = r.water ? ' <b>Talajvíz az árokban:</b> a víznyomás állandó teher; a hidraulikus talajtörést és a buzgárosodást (HYD) külön kell vizsgálni.' : (gw.v ? ' A megadott talajvízszint az árokfenék alatt van – az árok szárazon kiemelhető.' : '');
+    ver.set(st(umax), umax <= 1 ? `Megfelel – a legjobban kihasznált elem: ${worst} (${fmt(umax * 100, 0)}%)` : (EN ? `Not satisfied – ${worst}: ${fmt(umax * 100, 0)}%` : `Nem felel meg – ${worst}: ${fmt(umax * 100, 0)}%`),
+      `<span>${umax > 1 ? 'Több dúcsor (rövidebb pallómező), sűrűbb dúcok (kisebb s) vagy nagyobb keresztmetszet kell.' : 'A geotechnikai határállapotokat (fenékfelnyomódás, hidraulikus talajtörés, általános állékonyság) a szerkezeti ellenőrzéstől függetlenül vizsgálni kell.'}${wtxt}</span>`);
+    const hn = fmt(r.hh, 2), z = gw.v && zw < H;
+    const svH = r.sv(H, sq.v), uH = r.u(H);
+    const kline = state.v === '0' ? `K₀ = 1 − sin φ′<sub>k</sub> = 1 − sin ${fmt(sphi.v, 0)}° = <b>${fmt(r.K0, 3)}</b>`
+      : state.v === 'a' ? `Kₐ = tg²(45° − φ′<sub>k</sub>/2) = <b>${fmt(r.Ka, 3)}</b>; p = Kₐ·σ′<sub>v</sub> − 2c′<sub>k</sub>·√Kₐ ≥ 0,2·σ′<sub>v</sub>`
+      : `K₀ = ${fmt(r.K0, 3)}, Kₐ = ${fmt(r.Ka, 3)} → a két nyomás átlaga (K<sub>h</sub> ≈ ${fmt(r.Kh, 3)})`;
+    const rowsTxt = r.rows.map((x, i) => `N${SUBI[i]} = ${fmt(x.N, 1)}`).join('; ');
+    info.innerHTML = `<div>${kline}</div>`
+      + `<div>Az árokfenéken: σ′<sub>v</sub> = ${z ? `q + γ·z<sub>w</sub> + (γ − γ<sub>w</sub>)·(H − z<sub>w</sub>)` : 'q + γ·H'} = <b>${fmt(svH, 1)} kPa</b>${z ? `, u = γ<sub>w</sub>·(H − z<sub>w</sub>) = ${fmt(uH, 1)} kPa` : ''} → p<sub>h,k</sub> = ${fmt(r.pk(H), 1)} kPa · tervezési érték: p<sub>Ed</sub> = 1,35·${fmt(r.pG(H), 1)} + 1,5·${fmt(r.pQ(H), 1)} = <b>${fmt(r.pmax, 1)} kPa</b></div>`
+      + `<div>Dúcerők (h<sub>t</sub> = H/n = ${hn} m, s = ${fmt(ss.v, 1)} m): N<sub>Ed</sub> = s·∫p<sub>Ed</sub>dz → ${rowsTxt} kN</div>`
+      + `<div>Palló (48 mm, a legalsó mező): M<sub>Ed</sub> = p<sub>Ed</sub>·h<sub>t</sub>²/8 = ${fmt(r.MP, 2)} kNm/m → σ<sub>m</sub> = ${fmt(r.sigP, 1)} MPa ≤ k<sub>h</sub>·f<sub>m,d</sub> = ${fmt(r.khP * r.fmd, 1)} MPa; τ = ${fmt(r.tauP, 2)} MPa ≤ f<sub>v,d</sub> = ${fmt(r.fvd, 1)} MPa</div>`
+      + `<div>${EN ? 'Wale' : 'Heveder'} (${fmt(+hev.v * 100, 0)}/${fmt(+hev.v * 100, 0)}): w = ${fmt(r.wmax, 1)} kN/m, M<sub>Ed</sub> = w·s²/8 = ${fmt(r.MH, 2)} kNm → σ<sub>m</sub> = ${fmt(r.sigH, 1)} MPa ≤ f<sub>m,d</sub> = ${fmt(r.fmd, 1)} MPa; τ = ${fmt(r.tauH, 2)} MPa ≤ ${fmt(r.fvd, 1)} MPa</div>`
+      + `<div>Dúc (Ø${fmt(+duc.v * 100, 0)}, L = ${fmt(r.L, 2)} m): λ<sub>rel</sub> = ${fmt(r.lrel, 2)}, k<sub>c</sub> = ${fmt(r.kc, 3)} → N<sub>b,Rd</sub> = k<sub>c</sub>·A·f<sub>c,0,d</sub> = ${fmt(r.NbRd, 0)} kN ≥ N<sub>Ed</sub> = ${fmt(r.Nmax, 1)} kN</div>`;
+    drawFig(r, H, zw);
+    drawPlan(r);
   }
-  function drawFig(p, H, n, N) {
-    const GY = 98, S = Math.min(46, 240 / H), B = sB.v, xl = 196, xr = xl + clamp(B * S, 44, 138), y = (d) => GY + d * S;
-    const sk = kind.v === 'sz' ? 'sand' : 'clay';
-    const St = stage(fig, { W: 600, H: 372, GY, layers: [{ k: 'fill', y: GY }, { k: sk, y: GY + 12 }, { k: sk === 'sand' ? 'gravel' : 'clay2', y: Math.max(y(H) + 22, GY + 170) }] });
+  function drawFig(r, H, zw) {
+    const FW = 600, FH = 360, GY = 92, S = Math.min(64, 222 / H), B = sB.v, xl = 214, xr = xl + clamp(B * S, 46, 150), y = (d) => GY + d * S;
+    const sk = EC7SOIL[soil.v].k, water = zw < H;
+    const St = stage(fig, { W: FW, H: FH, GY, gw: water ? y(zw) : undefined, layers: [{ k: 'fill', y: GY }, { k: sk, y: GY + 12 }, { k: sk === 'sand' || sk === 'sand2' ? 'gravel' : 'clay2', y: Math.max(y(H) + 22, GY + 214) }] });
     const { g } = St;
     K.pit(g, St.M, xl, xr, y(H));
-    K.man(g, { x: 70, GY, S, face: 1 });
-    // pallók
-    timber(g, xl, GY - 8, 6, y(H) - GY + 8); timber(g, xr - 6, GY - 8, 6, y(H) - GY + 8);
-    // nyomásábra a jobb oldalon (a talaj felől)
-    const pw = clamp(p * 3.0, 10, 600 - xr - 150);
-    St.press([[xr, GY], [xr + pw, GY], [xr + pw, y(H)], [xr, y(H)]], 'push', 0.16);
-    for (let k = 0; k <= 6; k++) { const yy = GY + ((y(H) - GY) * (k + 0.5)) / 7; St.force(xr + pw, yy, xr + 5, yy, { c: 'push', w: 1.7, s: 6.5 }); }
-    St.txt(xr + pw + 8, GY + 18, `p = ${fmt(p, 1)} kPa`, { b: true, c: 'push' });
-    St.txt(xr + pw + 8, GY + 18 + 15 * St.fk, 'egyenletes helyettesítő teher', { fs: 10.5 });
-    if (sq.v > 0) { for (let x = xr + 14; x < xr + 110; x += 20) St.force(x, GY - 24, x, GY - 3, { c: 'labline', w: 1.5, s: 6 }); St.txt(xr + 118, GY - 12, `q = ${fmt(sq.v, 0)} kPa`, { fs: 10.5, b: true }); }
-    // dúcsorok
-    for (let i = 0; i < n; i++) {
-      const d = (i + 0.5) * (H / n);
-      timber(g, xl + 6, y(d) - 6.5, 13, 13, { end: true }); timber(g, xr - 19, y(d) - 6.5, 13, 13, { end: true });
-      logH(g, xl + 19, xr - 19, y(d), 4.4);
-      if (i < n - 1) K.Ln(St.ov, xl - 20, y((i + 1) * (H / n)), xl - 6, y((i + 1) * (H / n)), K.SK('labline', 1));
-    }
-    St.txt(xl - 26, y(H / n / 2) + 22 * St.fk, `N = ${fmt(N, 0)} kN`, { anchor: 'end', b: true, c: 'ok' });
-    St.txt(xl - 26, y(H / n / 2) + 22 * St.fk + 14 * St.fk, 'dúconként', { anchor: 'end', fs: 10.5 });
-    K.Ln(St.ov, xl - 13, GY, xl - 13, y(H), K.SK('labline', 1)); K.P(St.ov, `M${xl - 20} ${GY} h14 M${xl - 20} ${y(H)} h14`, K.SK('labline', 1));
-    St.txt(xl - 26, y(H / n / 2) + 4, `H/n = ${fmt(H / n, 2)} m`, { anchor: 'end', b: true });
-    St.tag(8, 360 - 8 * St.fk, 'keresztmetszet – a dúcsorok egyenlő tehermezőkkel', { fs: 10 });
+    if (water) { K.R(g, xl + 2, y(H) - 5, xr - xl - 4, 5, K.F('water', 0.35)); }
+    K.man(g, { x: 58, GY, S: Math.min(S, 46), face: 1 });
+    const tp = 0.048 * S + 2, wb = +hev.v * S, n = +nr.v;
+    timber(g, xl, GY - 10, tp, y(H) - GY + 10); timber(g, xr - tp, GY - 10, tp, y(H) - GY + 10);
+    r.rows.forEach((row, i) => {
+      timber(g, xl + tp, y(row.z) - wb / 2, wb, wb, { end: true }); timber(g, xr - tp - wb, y(row.z) - wb / 2, wb, wb, { end: true });
+      logH(g, xl + tp + wb, xr - tp - wb, y(row.z), clamp(+duc.v * S / 2, 3, 5.5));
+      if (i > 0) K.Ln(St.ov, xl - 18, y(row.z0), xl - 6, y(row.z0), K.SK('labline', 1));
+      St.txt(xl - 24, y(row.z) + 4, `N${SUBI[i]} = ${fmt(row.N, 1)} kN`, { anchor: 'end', b: true, c: 'ok', fs: n > 3 ? 10.5 : 11.5 });
+    });
+    K.Ln(St.ov, xl - 12, GY, xl - 12, y(H), K.SK('labline', 1)); K.P(St.ov, `M${xl - 18} ${GY} h12 M${xl - 18} ${y(H)} h12`, K.SK('labline', 1));
+    // tervezési nyomásábra a jobb oldali talajfal mögött: felszíni teher (Q) + talaj (G) + víz
+    const pmax = r.pmax, ps = clamp(130 / Math.max(pmax, 1), 0.6, 4.2), x0 = xr, N = 60;
+    const band = (f0, f1, col, op) => {
+      const pts = [];
+      for (let k = 0; k <= N; k++) { const zz = (H * k) / N; pts.push([x0 + f1(zz) * ps, y(zz)]); }
+      for (let k = N; k >= 0; k--) { const zz = (H * k) / N; pts.push([x0 + f0(zz) * ps, y(zz)]); }
+      St.press(pts, col, op);
+    };
+    const fQ = (zz) => EC.gQ * r.pQ(zz), fS = (zz) => fQ(zz) + EC.gG * (r.pG(zz) - r.u(zz)), fW = (zz) => fS(zz) + EC.gG * r.u(zz);
+    band(() => 0, fQ, 'warn', 0.28);
+    band(fQ, fS, 'push', 0.18);
+    if (water) band(fS, fW, 'water', 0.3);
+    for (let k = 0; k <= 6; k++) { const zz = (H * (k + 0.5)) / 7, xx = x0 + r.pd(zz) * ps; if (xx - x0 > 14) St.force(xx, y(zz), x0 + 4, y(zz), { c: 'push', w: 1.5, s: 6 }); }
+    St.txt(x0 + pmax * ps + 8, y(H) - 4, ['p', { sub: 'Ed' }, `= ${fmt(pmax, 1)} kPa`], { b: true, c: 'push' });
+    St.txt(x0 + r.pd(0) * ps + 8, GY + 16 * St.fk, `${fmt(r.pd(0), 1)} kPa`, { b: true, c: 'warn', fs: 10.5 });
+    // jelmagyarázat (HTML, az ábra alatt)
+    leg.innerHTML = [['warn', 'felszíni teher · γ<sub>Q</sub> = 1,5'], ['push', 'talajnyomás · γ<sub>G</sub> = 1,35'], ...(water ? [['water', 'víznyomás · γ<sub>G</sub> = 1,35']] : [])]
+      .map(([c, t]) => `<span><i style="background:var(--pr-${c});opacity:.6"></i>${t}</span>`).join('');
+    if (sq.v > 0) { for (let x = xr + 14; x < xr + 120; x += 20) St.force(x, GY - 24, x, GY - 3, { c: 'labline', w: 1.5, s: 6 }); St.txt(xr + 128, GY - 12, `q = ${fmt(sq.v, 0)} kPa`, { fs: 10.5, b: true }); }
+    if (water) { St.gwMark(xr + 150, y(zw) - 2); St.txt(xr + 160, y(zw) - 5, ['z', { sub: 'w' }, `= ${fmt(zw, 1)} m`], { c: 'water', b: true }); }
+    St.tag(8, FH - 10 - 8 * St.fk, `tervezési nyomásábra (DA2*) · tehermagasság H/n = ${fmt(r.hh, 2)} m`, { fs: 10 });
   }
-  function drawPlan(wv, a, Mh) {
+  function drawPlan(r) {
     clear(plan); K.defs(); plan.classList.add('pr-svg');
-    const x0 = 40, sc = 520 / (3 * a), yb = 56;
-    txt(plan, x0, 14, 'felülnézet – a heveder a dúcok között kéttámaszú tartóként viselkedik', 't-sm');
+    const a = ss.v, x0 = 40, sc = 520 / (3 * a), yb = 56, rd = clamp(+duc.v * 60, 6, 10);
+    txt(plan, x0, 14, 'felülnézet – a heveder a dúcok között kéttámaszú tartó', 't-sm');
     timber(plan, x0 - 6, yb - 6, 3 * a * sc + 12, 12);
     for (let k = 0; k <= 12; k++) arr(plan, x0 + (k * 3 * a * sc) / 12, yb - 34, x0 + (k * 3 * a * sc) / 12, yb - 8, K.v('push'), 1.4, 5.5);
-    for (let i = 0; i <= 3; i++) { const cx = x0 + i * a * sc; K.C(plan, cx, yb + 14, 7.5, K.F('timber') + `;stroke:${K.v('timber2')};stroke-width:1`); K.C(plan, cx, yb + 14, 4.6, K.SK('timber2', 0.7, 'opacity:.7')); K.C(plan, cx, yb + 14, 1.8, K.SK('timber2', 0.7, 'opacity:.7')); }
+    for (let i = 0; i <= 3; i++) { const cx = x0 + i * a * sc; K.C(plan, cx, yb + 14, rd, K.F('timber') + `;stroke:${K.v('timber2')};stroke-width:1`); K.C(plan, cx, yb + 14, rd * 0.6, K.SK('timber2', 0.7, 'opacity:.7')); K.C(plan, cx, yb + 14, 1.8, K.SK('timber2', 0.7, 'opacity:.7')); }
     for (let i = 0; i < 3; i++) {
       const xa = x0 + i * a * sc, pts = [];
       for (let k = 0; k <= 20; k++) { const u = k / 20; pts.push([xa + u * a * sc, yb + 26 + 4 * u * (1 - u) * 34]); }
       svg('path', { d: pathD(pts), style: `fill:${V('accent')};fill-opacity:.18;stroke:${V('accent')};stroke-width:1.6` }, plan);
     }
-    txt(plan, x0 + 1.5 * a * sc, yb + 72, `M = w·a²/8 = ${fmt(Mh, 2)} kNm  (w = ${fmt(wv, 1)} kN/m, a = ${fmt(a, 1)} m)`, 't-num halo', { 'text-anchor': 'middle' });
+    txt(plan, x0 + 1.5 * a * sc, yb + 72, `M = w·s²/8 = ${fmt(r.MH, 2)} kNm  (w = ${fmt(r.wmax, 1)} kN/m, s = ${fmt(a, 1)} m)`, 't-num halo', { 'text-anchor': 'middle' });
   }
   onTheme(upd);
   autoRedraw(fig, upd);
@@ -872,45 +891,62 @@ register('duc-tablas', (root) => {
 
 /* ================================================================ 6. Euler-kihajlás – széles gödör dúcai */
 const SECT = {
-  fa12: { t: 'Gömbfa dúc Ø12 cm', E: 10e6, d: 0.12, fc: 20e3, mat: 'fa' },
-  fa16: { t: 'Gömbfa dúc Ø16 cm', E: 10e6, d: 0.16, fc: 20e3, mat: 'fa' },
-  heb: { t: 'HEB 200 (gyenge tengely)', E: 210e6, I: 2003e-8, A: 78.1e-4, fy: 355e3, mat: 'acél' },
-  c324: { t: 'Acélcső Ø323,9×8', E: 210e6, D: 0.3239, tw: 0.008, fy: 355e3, mat: 'acél' },
-  c610: { t: 'Acélcső Ø610×12,5', E: 210e6, D: 0.61, tw: 0.0125, fy: 355e3, mat: 'acél' },
-  c914: { t: 'Acélcső Ø914×16', E: 210e6, D: 0.914, tw: 0.016, fy: 355e3, mat: 'acél' },
+  fa12: { t: 'Gömbfa dúc Ø12 cm', d: 0.12, mat: 'T' },
+  fa16: { t: 'Gömbfa dúc Ø16 cm', d: 0.16, mat: 'T' },
+  heb: { t: 'HEB 200 (gyenge tengely)', I: 2003e-8, A: 78.1e-4, mat: 'S', al: 0.49, cv: 'c' },
+  c324: { t: 'Acélcső Ø323,9×8', D: 0.3239, tw: 0.008, mat: 'S', al: 0.21, cv: 'a' },
+  c610: { t: 'Acélcső Ø610×12,5', D: 0.61, tw: 0.0125, mat: 'S', al: 0.49, cv: 'c' },
+  c914: { t: 'Acélcső Ø914×16', D: 0.914, tw: 0.016, mat: 'S', al: 0.49, cv: 'c' },
 };
+/* anyagjellemzők (kN, m): fa C24 – EC5 (k_mod = 0,65, γ_M = 1,3); acél S355 – EC3 (γ_M1 = 1,0) */
+const MAT = { T: { E: 11e6, E05: 7.4e6, fk: 21e3, kmod: 0.65, gM: 1.3 }, S: { E: 210e6, fk: 355e3, gM: 1.0 } };
 function sectProps(k) {
-  const s = SECT[k];
-  if (s.d) { const I = (Math.PI * s.d ** 4) / 64, A = (Math.PI * s.d ** 2) / 4; return { I, A, Npl: A * s.fc, E: s.E }; }
-  if (s.D) { const d = s.D - 2 * s.tw; const I = (Math.PI * (s.D ** 4 - d ** 4)) / 64, A = (Math.PI * (s.D ** 2 - d ** 2)) / 4; return { I, A, Npl: A * s.fy, E: s.E }; }
-  return { I: s.I, A: s.A, Npl: s.A * s.fy, E: s.E };
+  const s = SECT[k], m = MAT[s.mat];
+  let I, A;
+  if (s.d) { I = (Math.PI * s.d ** 4) / 64; A = (Math.PI * s.d ** 2) / 4; }
+  else if (s.D) { const d = s.D - 2 * s.tw; I = (Math.PI * (s.D ** 4 - d ** 4)) / 64; A = (Math.PI * (s.D ** 2 - d ** 2)) / 4; }
+  else { I = s.I; A = s.A; }
+  return { I, A, Npl: A * m.fk, E: m.E };
+}
+/** Kihajlási ellenállás tervezési értéke: fa – EC5 (k_c, β_c = 0,2); acél – EC3 (χ, α a kihajlási görbéből) */
+function nbRd(k, Le) {
+  const s = SECT[k], m = MAT[s.mat], P = sectProps(k);
+  const Ncr = (Math.PI ** 2 * P.E * P.I) / (Le * Le);
+  if (s.mat === 'T') {
+    const i = Math.sqrt(P.I / P.A), lr = (Le / i / Math.PI) * Math.sqrt(m.fk / m.E05);
+    const kk = 0.5 * (1 + 0.2 * (lr - 0.3) + lr * lr), kc = lr <= 0.3 ? 1 : 1 / (kk + Math.sqrt(kk * kk - lr * lr));
+    return { Ncr, lr, red: kc, N: (kc * P.A * m.kmod * m.fk) / m.gM, Nd: (P.A * m.kmod * m.fk) / m.gM };
+  }
+  const lr = Math.sqrt(P.Npl / Ncr), ph = 0.5 * (1 + s.al * (lr - 0.2) + lr * lr), chi = lr <= 0.2 ? 1 : Math.min(1, 1 / (ph + Math.sqrt(ph * ph - lr * lr)));
+  return { Ncr, lr, red: chi, N: (chi * P.Npl) / m.gM, Nd: P.Npl / m.gM };
 }
 register('duc-kihajlas', (root) => {
-  const { ctrls, viz, out } = shell(root, { foot: 'Euler-féle rugalmas kritikus erő, mindkét végén csuklós dúc: N<sub>cr</sub> = π²EI/L². Biztonsági tényező, kezdeti görbeség és saját súly nélkül – <b>szemléltető</b>. Fánál a nyomószilárdság (~20 MPa), acélnál a folyáshatár (S355) adja a felső korlátot.' });
+  const { ctrls, viz, out } = shell(root, { foot: 'Mindkét végén csuklós dúc, központos nyomás. A kihajlási ellenállás tervezési értéke a kezdeti görbeséget is magában foglalja: fa (C24) az EC5 szerint – k<sub>c</sub> a viszonyított karcsúságból, β<sub>c</sub> = 0,2, k<sub>mod</sub> = 0,65, γ<sub>M</sub> = 1,3; acél (S355) az EC3 szerint – χ a kihajlási görbéből (HEB gyenge tengelye és a hegesztett nagy csövek: „c”, melegen hengerelt cső: „a”), γ<sub>M1</sub> = 1,0. A dúcerő tervezési értéke a 2.4 szerinti tervezési dúcnyomásból. A dúc saját súlyából adódó hajlítást és a külpontosságot itt elhanyagoltuk – <b>szemléltető</b> számítás.' });
   const sL = slider(ctrls, { label: 'Gödörszélesség = dúchossz', sym: 'L', min: 2, max: 20, step: 0.5, value: 3, unit: 'm' });
   const sec = select(ctrls, { label: 'Dúc keresztmetszete', options: Object.entries(SECT).map(([v, o]) => ({ v, t: o.t })), value: 'fa16' });
-  const sp = slider(ctrls, { label: 'Dúcnyomás', sym: 'p', min: 10, max: 80, step: 1, value: 25, unit: 'kPa' });
-  const sa = slider(ctrls, { label: 'Dúcok vízszintes távolsága', sym: 'a', min: 1.5, max: 8, step: 0.5, value: 2, unit: 'm' });
-  const sh = slider(ctrls, { label: 'Függőleges tehermező', sym: 'h', min: 1, max: 4, step: 0.1, value: 1.5, unit: 'm' });
+  const sp = slider(ctrls, { label: 'Tervezési dúcnyomás', sym: 'p<sub>Ed</sub>', min: 10, max: 80, step: 1, value: 30, unit: 'kPa', hint: 'a 2.4 szerint, parciális tényezőkkel' });
+  const sa = slider(ctrls, { label: 'Dúcok hosszirányú távolsága', sym: 's', min: 1.5, max: 8, step: 0.5, value: 2, unit: 'm' });
+  const sh = slider(ctrls, { label: 'Függőleges tehermagasság', sym: 'h<sub>t</sub>', min: 1, max: 4, step: 0.1, value: 1.5, unit: 'm' });
   const mid = toggle(ctrls, { label: 'Közbenső alátámasztás (oszlop) a dúc közepén', value: false });
   const fig = figure(viz, 600, 236, 'fig pr-svg');
   const ch = figure(viz, 600, 250);
-  const oN = stat(out, { label: 'Dúcerő N = p·a·h', unit: 'kN', d: 0 });
+  const oN = stat(out, { label: 'Dúcerő N<sub>Ed</sub> = p<sub>Ed</sub>·s·h<sub>t</sub>', unit: 'kN', d: 0 });
   const oC = stat(out, { label: 'Kritikus erő N<sub>cr</sub>', unit: 'kN', d: 0 });
-  const oU = stat(out, { label: 'N / N<sub>határ</sub>', unit: '%', d: 0 });
+  const oR = stat(out, { label: 'Kihajlási ellenállás N<sub>b,Rd</sub>', unit: 'kN', d: 0 });
+  const oU = stat(out, { label: 'Kihasználtság N<sub>Ed</sub>/N<sub>b,Rd</sub>', unit: '%', d: 0 });
   const oQ = stat(out, { label: 'Kétszeres hossznál', unit: '', d: 0 });
   const ver = verdict(viz);
   [sL, sec, sp, sa, sh, mid].forEach((c) => c.on(upd));
   function upd() {
-    const L = sL.v, k = sec.v, P = sectProps(k), N = sp.v * sa.v * sh.v;
+    const L = sL.v, k = sec.v, N = sp.v * sa.v * sh.v;
     const Le = mid.v ? L / 2 : L;
-    const Ncr = (Math.PI ** 2 * P.E * P.I) / (Le * Le);
-    const Nlim = Math.min(Ncr, P.Npl);
-    const u = N / Nlim;
-    oN.set(N); oC.set(Ncr); oU.set(u * 100, u <= 0.33 ? 'ok' : u <= 1 ? 'warn' : 'bad');
-    oQ.set(0, null, `N<sub>cr</sub>/4 = ${fmt(Ncr / 4, 0)} kN`);
-    const tip = u > 1 ? 'Kihajlik! Rövidebb dúc, nagyobb keresztmetszet vagy közbenső alátámasztás kell.' : u > 0.33 ? 'Euler szerint még megáll, de nincs elég tartalék (kb. háromszoros biztonság kellene).' : 'Bőséges tartalék.';
-    ver.set(u <= 0.33 ? 'ok' : u <= 1 ? 'warn' : 'bad', `${SECT[k].t}, L = ${fmt(L, 1)} m${mid.v ? ' (közbenső oszloppal: L<sub>e</sub> = ' + fmt(Le, 2) + ' m)' : ''}`, `<span>${tip} ${L > 3 && SECT[k].mat === 'fa' ? 'Kb. 3 m-nél szélesebb gödörben a fa dúc már nehézkes – ezért kell több irányú merevítés, ferde dúc vagy nagy átmérőjű acélcső.' : ''}</span>`);
+    const R = nbRd(k, Le), u = N / R.N, fa = SECT[k].mat === 'T';
+    const st = u <= 0.9 ? 'ok' : u <= 1 ? 'warn' : 'bad';
+    oN.set(N); oC.set(R.Ncr); oR.set(R.N); oU.set(u * 100, st);
+    oQ.set(0, null, `N<sub>cr</sub>/4 = ${fmt(R.Ncr / 4, 0)} kN`);
+    const red = fa ? `k<sub>c</sub> = ${fmt(R.red, 3)}` : `χ = ${fmt(R.red, 3)} („${SECT[k].cv}” görbe)`;
+    const tip = u > 1 ? 'Nem felel meg: a dúc kihajlik. Rövidebb dúc, nagyobb keresztmetszet vagy közbenső alátámasztás kell.' : u > 0.9 ? 'Megfelel, de kevés a tartalék.' : 'Megfelel, van tartalék.';
+    ver.set(st, `${SECT[k].t}, L = ${fmt(L, 1)} m${mid.v ? ' (közbenső oszloppal: L<sub>cr</sub> = ' + fmt(Le, 2) + ' m)' : ''}`, `<span>${tip} λ̄ = ${fmt(R.lr, 2)}, ${red} → N<sub>b,Rd</sub> = ${fmt(R.N, 0)} kN (${fmt(R.red * 100, 0)}%-a a kihajlás nélküli ${fmt(R.Nd, 0)} kN-nak). ${L > 3 && fa ? 'Kb. 3 m-nél szélesebb gödörben a fa dúc már nehézkes – ezért kell több irányú merevítés, ferde dúc vagy nagy átmérőjű acélcső.' : ''}</span>`);
     drawStrut(L, u, mid.v);
     drawChart(L, N, k, mid.v);
   }
@@ -925,7 +961,7 @@ register('duc-kihajlas', (root) => {
     const amp = clamp(u, 0, 1.6) * 22 * (u > 1 ? 1.4 : 0.6);
     const pts = [];
     for (let k = 0; k <= 40; k++) { const t = k / 40; const w = m ? Math.sin(2 * Math.PI * t) : Math.sin(Math.PI * t); pts.push([wa + t * (wb - wa), yc - amp * w]); }
-    const col = u <= 0.33 ? 'ok' : u <= 1 ? 'warn' : 'mark', fa = SECT[sec.v].mat === 'fa', d = pathD(pts);
+    const col = u <= 0.9 ? 'ok' : u <= 1 ? 'warn' : 'mark', fa = SECT[sec.v].mat === 'T', d = pathD(pts);
     const th = fa ? 10 : clamp((SECT[sec.v].D ?? 0.2) * kpx, 7, 16);
     K.P(g, d, K.SK(fa ? 'timber2' : 'steel3', th + 1.6, 'stroke-linecap:butt'));
     K.P(g, d, K.SK(fa ? 'timber' : 'steel2', th, 'stroke-linecap:butt'));
@@ -945,18 +981,19 @@ register('duc-kihajlas', (root) => {
     txt(ch, x1, yB + 32, 'dúchossz L (m)', 't-sm', { 'text-anchor': 'end' });
     svg('line', { x1: x0, y1: yB, x2: x1, y2: yB, class: 'axis' }, ch);
     for (const kk of Object.keys(SECT)) {
-      const P = sectProps(kk); const pts = [];
-      for (let l = 2; l <= 20.01; l += 0.25) { const le = m ? l / 2 : l; pts.push([X(l), Y(Math.min((Math.PI ** 2 * P.E * P.I) / (le * le), P.Npl))]); }
+      const pts = [];
+      for (let l = 2; l <= 20.01; l += 0.25) pts.push([X(l), Y(nbRd(kk, m ? l / 2 : l).N)]);
       const on = kk === k;
       svg('path', { d: pathD(pts), style: `fill:none;stroke:${on ? V('grp') : V('line2')};stroke-width:${on ? 3 : 1.4}` }, ch);
       { const lp = pts[pts.length - 1]; txt(ch, lp[0] - 4, lp[1] - 4, SECT[kk].t.replace('Gömbfa dúc ', '').replace('Acélcső ', '').replace(' (gyenge tengely)', ''), on ? 't-sm t-grp halo' : 't-sm', { 'text-anchor': 'end' }); }
     }
+    { const pts = []; for (let l = 2; l <= 20.01; l += 0.25) pts.push([X(l), Y(nbRd(k, m ? l / 2 : l).Ncr)]); svg('path', { d: pathD(pts), style: `fill:none;stroke:${V('grp')};stroke-width:1.4;stroke-dasharray:5 4;opacity:.7` }, ch); }
     svg('line', { x1: x0, y1: Y(N), x2: x1, y2: Y(N), style: `stroke:${V('bad')};stroke-width:1.6;stroke-dasharray:6 4` }, ch);
-    txt(ch, x0 + 6, Y(N) - 6, `N = ${fmt(N, 0)} kN`, 't-sm t-bad halo');
-    const P = sectProps(k); const le = m ? L / 2 : L; const nc = Math.min((Math.PI ** 2 * P.E * P.I) / (le * le), P.Npl);
+    { const lx = L < 11 ? X(15) : X(6); txt(ch, lx, Y(N) + 15, `N = ${fmt(N, 0)} kN`, 't-sm t-bad halo', { 'text-anchor': 'middle' }); }
+    const nc = nbRd(k, m ? L / 2 : L).N;
     svg('circle', { cx: X(L), cy: Y(nc), r: 6, style: ST(V('grp'), V('surface'), 2) }, ch);
     txt(ch, X(L) + 10, Y(nc) - 8, `${fmt(nc, 0)} kN`, 't-num halo');
-    txt(ch, x0 + 6, yA + 6, 'Kritikus erő – log. skála (a vízszintes szakasz a szilárdsági korlát)', 't-sm');
+    txt(ch, x0 + 6, yA + 6, 'Kihajlási ellenállás (tervezési érték), log. skála · szaggatott: a választott dúc Euler-féle kritikus ereje', 't-sm');
   }
   onTheme(upd);
   autoRedraw(fig, upd);
@@ -1071,7 +1108,7 @@ defineQuiz('ducolas', 'Kvíz – munkaárok dúcolása', [
   { q: 'Durvaszemcsés talajban, ahol látszólagos kohézió sincs (m₀ = 0), melyik módszer alkalmazható?', a: ['Előrevert pallózás – kizárólag acélpallókkal', 'Állított pallózás fapallókkal', 'Hézagos pallózás', 'Vízszintes pallózás, lépcsős mélyítés'], c: 0, e: 'A pallókat a kiemelés előtt leverik, levibrálják; a talajfal egy pillanatig sem áll szabadon.' },
   { q: 'Finomhomokban milyen mélység felett kell mindenképpen dúcolni?', a: ['H > 0,5 m', 'H > 1,0 m', 'H > 2,0 m', 'H > 1,25 m'], c: 0, e: 'Finomhomok 0,5 m, átmeneti talaj 1,0 m, kemény agyag 2,0 m – a kiszáradás, átázás miatt munkavédelmi okból.' },
   { q: 'Mi a heveder szerepe a dúcolatban?', a: ['Összefogja a pallókat, és a rájuk jutó terhet a dúcoknak adja át', 'Nyomott elemként szembetámasztja a két talajfalat', 'A pallók végét védi a hasadástól', 'A talajvizet vezeti el a pallók mögül'], c: 0, e: 'Palló → heveder → dúc → szemközti oldal: ez a szembetámasz teherútja.' },
-  { q: 'Közepesen és erősen kötött talajnál mekkora dúcnyomással számolunk?', a: ['p₁ = (Hγn + q) − 4c és p₂ = 0,2·(Hγn + q) közül a nagyobbal', 'p = K·(Hγn + q)·tg²(45° − φ/2)-vel', 'Mindig 10 kPa-lal', 'A passzív földnyomással'], c: 0, e: 'A K·tg² képlet a szemcsés és gyengén kötött (Ip < 10%) talajokra vonatkozik.' },
+  { q: 'Szorosan befeszített dúcolatnál milyen földnyomási állapotból indul ki az EC7 szerinti számítás?', a: ['A nyugalmiból (K₀ = 1 − sin φ′) vagy egy közbensőből – aktív állapot nem tételezhető fel automatikusan', 'Mindig az aktívból, mert az a legkisebb', 'A passzív földellenállásból', 'Csak a víznyomásból'], c: 0, e: 'Ha a fal mozgását dúcok korlátozzák, az aktív határérték és eloszlása nem feltétlenül adja a legkedvezőtlenebb terhelést.' },
   { q: 'Hogyan bontják el a dúcolatot?', a: ['Alulról felfelé, a rétegenkénti visszatöltéssel lépést tartva', 'Felülről lefelé, hogy a munkások kiférjenek', 'Egyszerre, daruval kiemelve', 'Előbb a pallókat húzzák ki, aztán a dúcokat'], c: 0, e: 'Egy dúc csak akkor jöhet ki, ha alatta már tömörített visszatöltés támaszt.' },
   { q: 'Táblás dúcolat ásással együtt süllyesztésekor legfeljebb mennyivel áshatnak a tábla éle alá?', a: ['0,5 m-rel', '1,25 m-rel', '2,0 m-rel', 'Bármennyivel, ha a talaj kötött'], c: 0, e: 'Utána a kotró a kanala hátával, sarokról sarokra nyomja le a dobozt (a dúcok dőlése legfeljebb 1:20).' },
 ]);

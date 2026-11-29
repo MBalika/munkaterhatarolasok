@@ -7,12 +7,6 @@
 2a96924	It protects the ends of the planks from splitting
 b498ee5	It drains the groundwater from behind the planks
 af79056	Plank → waling → strut → opposite side: this is the load path of cross-bracing.
-f820a8a	What strut pressure do we use for medium- and high-plasticity soil?
-5b43b0b	The greater of p₁ = (Hγn + q) − 4c and p₂ = 0,2·(Hγn + q)
-9e096bd	p = K·(Hγn + q)·tan²(45° − φ/2)
-b8dcf7e	Always 10 kPa
-e55a7f4	The passive earth pressure
-e820aa3	The K·tan² formula applies to granular and low-plasticity (Ip < 10%) soils.
 b4b431e	How is shoring removed?
 d621f71	From the bottom up, keeping pace with backfilling in layers
 a0eb806	From the top down, so that the workers can get out

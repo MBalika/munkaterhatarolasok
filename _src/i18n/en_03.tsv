@@ -99,3 +99,19 @@ dec1dcf	Spaced pile wall after excavation – the soil arches between the piles
 167dfbb	Permanent pile wall of a road cutting
 3b11a39	Urban excavation in an aerial photo
 b1b38d6	Urban ground engineering site (aerial photo)
+65cfd0e	Increase the width of the excavation, change the cross-section or add a column at mid-length – and watch the buckling resistance collapse. Verification to EC3 / EC5.
+704a9d8	In design, the design value of the strut force is compared with the buckling resistance. For steel (EC3) the reduction factor χ follows from the relative slenderness <i>λ̄</i> = √(A·f<sub>y</sub>/N<sub>cr</sub>) and the buckling curve, which also covers the initial bow imperfection; for timber (EC5) the factor k<sub>c</sub> plays the same role.
+9ab7dea	Rd
+83a3921	Buckling resistance (design value), log scale · dashed: Euler critical force of the selected strut
+ccbb45f	<span>${tip} λ̄ = ${fmt(R.lr, 2)}, ${red} → N<sub>b,Rd</sub> = ${fmt(R.N, 0)} kN (${fmt(R.red * 100, 0)}% of the ${fmt(R.Nd, 0)} kN without buckling). ${L > 3 && fa ? 'Kb. 3 m-nél szélesebb gödörben a fa dúc már nehézkes – ezért kell több irányú merevítés, ferde dúc vagy nagy átmérőjű acélcső.' : ''}</span>
+996c029	Satisfied, with reserve.
+a931526	Satisfied, but with little reserve.
+6abd3dd	Not satisfied: the strut buckles. A shorter strut, a larger section or an intermediate support is needed.
+88128c5	χ = ${fmt(R.red, 3)} (curve “${SECT[k].cv}”)
+0e16978	Utilisation N<sub>Ed</sub>/N<sub>b,Rd</sub>
+94739b4	Strut force N<sub>Ed</sub> = p<sub>Ed</sub>·s·h<sub>t</sub>
+e68f708	Vertical tributary height
+e951f90	as in 2.4, with partial factors
+28c6901	Design strut pressure
+cd18819	Strut pinned at both ends, concentric compression. The design buckling resistance includes the initial bow imperfection: timber (C24) to EC5 – k<sub>c</sub> from the relative slenderness, β<sub>c</sub> = 0.2, k<sub>mod</sub> = 0.65, γ<sub>M</sub> = 1.3; steel (S355) to EC3 – χ from the buckling curve (HEB minor axis and large welded tubes: “c”, hot-finished tube: “a”), γ<sub>M1</sub> = 1.0. The design strut force comes from the design strut pressure as in 2.4. Bending from the self-weight of the strut and eccentricity are neglected here – an <b>illustrative</b> calculation.
+b9f8ec7	 (with a central column: L<sub>cr</sub> = 

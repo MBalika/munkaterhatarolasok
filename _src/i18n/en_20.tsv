@@ -67,8 +67,6 @@ ce65b3b	In pre-driven planking timber planks can also be used, since they are dr
 437777b	Pre-driven planking is made of steel only – the sheets are driven or vibrated in, and only then is the soil dug out.
 eea514a	The advantage of horizontal planking is that the length of the planks is not limited, and they are not damaged during installation, since they do not have to be driven.
 64684b0	It is used when H ≫ m₀, and m₀ is only of the order of decimetres.
-a580abe	In medium- and high-plasticity soil the strut pressure is the smaller of p₁ = (H·γn + q) − 4c and p₂ = 0,2·(H·γn + q).
-a00da6b	The greater of the two has to be taken into account.
 2b9eab8	In an excavation wider than about 3 m, buckling of the struts already has to be considered.
 d9d652f	Then bracing in several directions, raking struts or large-diameter steel tubular struts are needed.
 c271984	In a wide excavation the raking struts can also bear on the inner part of the base slab built in advance.
@@ -133,7 +131,6 @@ a3a4ea9	The depth to which a vertical soil face above the groundwater temporaril
 f71a67c	Thin-walled profiled steel sheet for lining trenches – its joints are not watertight.
 4b76ef3	The four planking methods, by the relationship between m₀ and H.
 b4f3db0	strut pressure
-8a353f2	The equivalent horizontal load acting on the shoring, assumed uniform (the reaction of the preloaded struts).
 ebe2215	A reusable shoring frame of prefabricated, stiffened steel panels and adjustable struts.
 f994b17	raking strut
 c551167	In a wide excavation, an inclined member supporting the wall on the bottom of the excavation or on the base slab; its vertical equilibrium also has to be checked.

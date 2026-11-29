@@ -83,22 +83,39 @@
   <!-- ===================================================== dúcnyomás -->
   <div class="sub" id="ducnyomas"><span class="tag">2.4</span><h3>Dúcnyomás és méretezés</h3></div>
   <div class="prose">
-    <p>A dúcolatok tervezése egyszerűsített eljárásokkal történik: a pontos számítás nagyon bonyolult lenne, mert a kialakuló földnyomás erősen függ a beépítéstől (a fellazulás, illetve a befeszítés mértékétől) – valahol az aktív és a passzív állapot között van. A pallókra ezért egy <b>egyenletesen ható helyettesítő vízszintes terhelést</b> veszünk fel, amely tulajdonképpen a befeszített dúcok reakcióereje: ez a <b>dúcnyomás</b>.</p>
+    <p>A dúcolatra ható vízszintes terhet – a <b>dúcnyomást</b> – az Eurocode 7 (MSZ EN 1997-1) szerint a talaj- és a vízviszonyokból, a felszíni terhekből, a szerkezet merevségéből és a <b>fal és a talaj egymáshoz viszonyított elmozdulásából</b> határozzuk meg. A befeszített dúcok a falat alig engedik elmozdulni – ha pedig a szerkezet mozgását dúcok korlátozzák, az aktív földnyomás határértéke és eloszlása nem feltétlenül adja a legkedvezőtlenebb terhelést. Egy szorosan megtámasztott munkaárokban ezért <b>nem szabad automatikusan aktív állapotot feltételezni</b>.</p>
   </div>
   <div class="grid2">
     <div class="formula"><div>
-      <div class="fl" style="margin-bottom:6px">Szemcsés és gyengén kötött (I<sub>p</sub> &lt; 10%) talaj:</div>
-      <math display="block"><mi>p</mi><mo>=</mo><mi>K</mi><mo>·</mo><mo>(</mo><mi>H</mi><mo>·</mo><msub><mi>γ</mi><mi>n</mi></msub><mo>+</mo><mi>q</mi><mo>)</mo><mo>·</mo><msup><mi>tg</mi><mn>2</mn></msup><mrow><mo>(</mo><mn>45°</mn><mo>−</mo><mfrac><mi>φ</mi><mn>2</mn></mfrac><mo>)</mo></mrow></math>
-      <div class="fl">K = 0,8, ha γ<sub>d</sub> ≤ 16,5 kN/m³; K = 0,6, ha γ<sub>d</sub> ≥ 18,5 kN/m³ (közte lineárisan) · γ<sub>d</sub> = γ<sub>n</sub>/(1+w) · q ≈ 10 kPa</div>
+      <div class="fl" style="margin-bottom:6px">Vízszintes nyomás a mélység függvényében (drénezett állapot, hatékony feszültségek):</div>
+      <math display="block"><msub><mi>p</mi><mi>h</mi></msub><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><msub><mi>K</mi><mi>h</mi></msub><mo>·</mo><msubsup><mi>σ</mi><mi>v</mi><mo>′</mo></msubsup><mo>(</mo><mi>z</mi><mo>)</mo><mo>+</mo><mi>u</mi><mo>(</mo><mi>z</mi><mo>)</mo></math>
+      <div class="fl">σ′<sub>v</sub> – hatékony függőleges feszültség, a talaj saját súlyával és a felszíni teherrel · u – pórusvíznyomás · K<sub>h</sub> – a fal mozgási állapotához tartozó földnyomási tényező, nem automatikusan az aktív</div>
     </div></div>
     <div class="formula"><div>
-      <div class="fl" style="margin-bottom:6px">Közepesen és erősen kötött talaj – a kettő közül a nagyobb:</div>
-      <math display="block"><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mo>(</mo><mi>H</mi><mo>·</mo><msub><mi>γ</mi><mi>n</mi></msub><mo>+</mo><mi>q</mi><mo>)</mo><mo>−</mo><mn>4</mn><mi>c</mi></math>
-      <math display="block"><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>0,2</mn><mo>·</mo><mo>(</mo><mi>H</mi><mo>·</mo><msub><mi>γ</mi><mi>n</mi></msub><mo>+</mo><mi>q</mi><mo>)</mo></math>
+      <div class="fl" style="margin-bottom:6px">Tervezési érték (DA2*) és dúcerő:</div>
+      <math display="block"><msub><mi>p</mi><mi>Ed</mi></msub><mo>=</mo><mn>1,35</mn><mo>·</mo><msub><mi>p</mi><mrow><mi>h</mi><mo>,</mo><mi>G</mi></mrow></msub><mo>+</mo><mn>1,5</mn><mo>·</mo><msub><mi>p</mi><mrow><mi>h</mi><mo>,</mo><mi>Q</mi></mrow></msub></math>
+      <math display="block"><msub><mi>N</mi><mi>Ed</mi></msub><mo>=</mo><msub><mi>p</mi><mi>Ed</mi></msub><mo>·</mo><mi>s</mi><mo>·</mo><msub><mi>h</mi><mi>t</mi></msub></math>
+      <div class="fl">G – talaj- és víznyomás (állandó) · Q – a felszíni teher hatása (esetleges) · s – a dúcok hosszirányú távolsága · h<sub>t</sub> – a dúcra jutó függőleges tehermagasság, p<sub>Ed</sub> ezen átlagolva</div>
     </div></div>
   </div>
-  <div class="prose"><p>A méretezés egyszerű statikai vázakkal – általában két- vagy háromtámaszú tartókkal – történik: a <b>pallókat és a hevedereket hajlításra</b>, a <b>dúcokat nyomásra (kihajlással)</b> kell ellenőrizni.</p></div>
-  <div class="w" data-w="duc-nyomas" data-title="Dúcnyomás-kalkulátor és egyszerű ellenőrzés" data-sub="A fenti képletekkel számolt dúcnyomásból dúcerő, palló- és hevedernyomaték, dúckihasználtság – fa dúcolatra."></div>
+  <div class="prose"><p>A K<sub>h</sub> tényezőt – illetve a nyomás eloszlását – a fal mozgási állapota szerint választjuk:</p></div>
+  <div class="dc-modes">
+    <div class="card"><b class="k">1</b><div class="cond">K<sub>a</sub> = tg²(45° − φ′/2)</div><h4>Aktív</h4><p>Ha a fal megfelelő mértékben el tud mozdulni. Kötött talajban a kohézió csökkenti: p = K<sub>a</sub>·σ′<sub>v</sub> − 2c′·√K<sub>a</sub>.</p></div>
+    <div class="card"><b class="k">2</b><div class="cond">K<sub>0</sub> = 1 − sin φ′</div><h4>Nyugalmi</h4><p>Ha a falmozgás korlátozott – befeszített, merev dúcolat. Jáky József képlete; a kohézió itt nem csökkenti a nyomást.</p></div>
+    <div class="card"><b class="k">3</b><div class="cond">K<sub>a</sub> &lt; K<sub>h</sub> &lt; K<sub>0</sub></div><h4>Közbenső</h4><p>Ha a fal és a talaj kölcsönhatása – a részleges elmozdulás – határozza meg a nyomást.</p></div>
+    <div class="card"><b class="k">4</b><div class="cond">burkológörbe</div><h4>Félempirikus</h4><p>Ha a dúcolt falra megfelelő tapasztalati földnyomási burkológörbe alkalmazható.</p></div>
+  </div>
+  <div class="prose"><p>A második generációs EC7 (EN 1997-3) a megtámasztó szerkezetek földnyomásához analitikus, félempirikus és numerikus – például rugókkal megtámasztott gerenda- vagy kontinuum- – modelleket is számba vesz.</p></div>
+  <div class="grid2">
+    <div class="callout"><div><b class="t">A keskeny árok sajátosságai</b><p>A két megtámasztott oldalfal <b>kölcsönhatásban</b> van: a közöttük lévő talajtömeg másként viselkedhet, mint a klasszikus modell félvégtelen talajtömege. A szűk geometria miatt <b>talajboltozódás</b> és teherátrendeződés alakulhat ki; a nyomás eloszlását a dúcok merevsége és előfeszítése, valamint a kiemelési és dúcolási fázisok sorrendje is befolyásolja. Az eltérő vízszintek és a szivárgás különösen veszélyesek.</p></div></div>
+    <div class="callout veszely"><div><b class="t">Fontos</b><p>A keskeny árok geometriája önmagában <b>nem jogosít fel a földnyomás csökkentésére</b>. A talajboltozódásból származó kedvező hatás csak megfelelően alátámasztott számítási modellel vehető figyelembe.</p></div></div>
+  </div>
+  <div class="grid2">
+    <div class="callout"><div><b class="t">Szerkezeti ellenőrzések</b><p>Egyszerű statikai vázakkal – kéttámaszú tartókkal – a tervezési hatásokból: a pallók és a hevederek <b>hajlításra és nyírásra</b>, a dúcok <b>nyomásra és kihajlásra</b> (a fa elemek az EC5, az acélelemek az EC3 szerint). Emellett a csomópontokat és a kapcsolatokat, a dúcok külpontosságát és a teljes dúcolat térbeli állékonyságát is ellenőrizni kell.</p></div></div>
+    <div class="callout figyelem"><div><b class="t">Geotechnikai határállapotok</b><p><b>Fenékfelnyomódás</b> (különösen kötött talajban), <b>hidraulikus talajtörés</b>, <b>buzgárosodás és belső erózió</b>, <b>általános állékonyság</b>, valamint a szomszédos épületek és közművek környezetében kialakuló <b>alakváltozások</b>. A szerkezeti méretezés önmagában nem elegendő: a kivitelezési állapotokat is vizsgálni kell.</p></div></div>
+  </div>
+  <div class="w" data-w="duc-nyomas" data-title="Dúcnyomás-kalkulátor – ellenőrzés az EC7 szerint" data-sub="Karakterisztikus talajjellemzők, választható földnyomási állapot és talajvíz: tervezési nyomásábra (DA2*), dúcerők, palló-, heveder- és dúckihasználtság – fa dúcolatra."></div>
+  <div class="callout tudtad"><div><b class="t">A hagyományos, tapasztalati dúcnyomás</b><p>Korábban a dúcnyomást egyenletes helyettesítő teherként, tapasztalati képletekkel vették fel: szemcsés és gyengén kötött talajban p = K·(H·γ<sub>n</sub> + q)·tg²(45° − φ/2), ahol K = 0,6–0,8; közepesen és erősen kötött talajban p = max[(H·γ<sub>n</sub> + q) − 4c; 0,2·(H·γ<sub>n</sub> + q)]. Ez egyszerűsített felvétel, <b>nem azonos az EC7 szerinti földnyomás-meghatározással</b>: nem választja szét a nyugalmi és az aktív állapotot, a víznyomást nem kezeli külön, és parciális tényezők sincsenek benne.</p></div></div>
 
   <!-- ===================================================== táblás -->
   <div class="sub" id="tablas"><span class="tag">2.5</span><h3>Táblás dúcolat</h3></div>
@@ -123,7 +140,6 @@
     <figure><img src="img/ppt/s16-18.jpg" loading="lazy" alt="Előregyártott dúcolódoboz kék acéltáblákkal és csődúcokkal"><figcaption>Előregyártott dúcolódoboz: két merevített acéltábla, közöttük állítható dúcok</figcaption></figure>
     <figure><img src="img/ppt/s16-21.jpg" loading="lazy" alt="Táblás dúcolat városi közműárokban"><figcaption>Táblás dúcolat egy városi közműárokban</figcaption></figure>
     <figure><img src="img/ppt/s16-20.jpg" loading="lazy" alt="Dúcolótáblák a talajfalak között, köztük a dúcok"><figcaption>A dúcolótáblák a talajfalakhoz feszülnek – köztük az állítható dúcok</figcaption></figure>
-    <figure><img src="img/ppt/s16-19.jpg" loading="lazy" alt="Nagytáblás dúcolat csőfektetéskor"><figcaption>Nagytáblás dúcolat csőfektetéskor: a cső a dúcok alatt kerül a helyére</figcaption></figure>
   </div>
 
   <div class="quiz" data-quiz="ducolas"></div>
