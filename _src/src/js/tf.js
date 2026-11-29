@@ -78,7 +78,7 @@ const GLOSS = [
   ['befogott szakasz', 'A horgony injektált teste (jellemzően 4–9 m), amely az aktív csúszólapon túl adja át az erőt a talajnak.', '#horgony'],
   ['pászma', 'Nagy szilárdságú acél sodrony; egy horgonyban jellemzően 3–7 db.', '#horgony'],
   ['előfeszítés', 'A horgony megfeszítése szilárdulás után a tervezett igénybevétel 80–90%-ára, majd rögzítése a fejen.', '#horgony'],
-  ['aktív csúszólap (szakadólap)', 'A fal mögötti megcsúszni hajlamos talajék határa; a horgonyok befogott szakasza és a depóniák ezen kívül legyenek.', '#horgony'],
+  ['aktív csúszólap (szakadólap)', 'A fal mögötti megcsúszni hajlamos földék határa; a horgonyok befogott szakasza és a depóniák ezen kívül legyenek.', '#horgony'],
   ['acél csőtámasz', 'Nagy átmérőjű (30–150 cm) acélcső, amely a szemközti falakat támasztja össze – hőtágulásra is méretezni kell.', '#csotamasz'],
   ['top-down (milánói) módszer', 'Előbb a határoló falak és a felső födém készül, a kiemelés a födémek alatt halad lefelé.', '#topdown'],
   ['passzív horgony', 'Feszítés nélküli kikötés egy hátrébb, a szakadólapon kívül lévő falhoz vagy cölöpsorhoz.', '#passziv'],

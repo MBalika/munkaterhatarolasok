@@ -109,7 +109,7 @@ cdd7ca3	The anchor wall is in the right place
 93d9090	The wedges overlap – reduced resistance
 9908e78	The anchor wall is inside the active wedge – no resistance
 1fe3c0f	The two slip surfaces meet at ground level at most: the full passive wedge can develop in front of the anchor wall. Without prestress the wall moves a few cm before the rod becomes taut.
-33d2641	The passive wedge reaches into the moving soil wedge of the main wall. Move the anchor wall back to at least ${fmt(Lmin, 1)} m – or a deeper, shorter anchor wall is needed.
+b51766f	The passive wedge reaches into the moving soil wedge of the main wall. Move the anchor wall back to at least ${fmt(Lmin, 1)} m – or a deeper, shorter anchor wall is needed.
 b72bc1b	The anchor wall moves together with the soil: the rod gets no resistance. In the wrong place an anchor wall is worth nothing!
 72269d2	Quiz – support structures
 6e1d562	As a cantilever (without other support), to about what excavation depth are embedded excavation support walls stable?

@@ -48,7 +48,7 @@ f6476b5	Outside the active sliding wedge of the main wall, so that its passive w
 78bcf26	Right behind the main wall, 0,5 m away
 02e3029	In the middle of the excavation
 d52530e	It does not matter, as long as it is deep enough
-965b063	It has to be outside the failure plane; if it stands inside the moving soil wedge, it moves together with the soil and gives no resistance.
+c4a1767	It has to be outside the failure plane; if it stands inside the moving soil wedge, it moves together with the soil and gives no resistance.
 7e44384	<b>Illustrative model.</b> The slip surface is a Rankine plane for a soil with φ = 30°, drawn from the toe of the wall at 45° + φ/2; real design (external and internal stability, nail pull-out, shotcrete punching) is more complex. The wall has a batter of 1:10.
 d0ad2ea	Excavation depth
 ee3ac60	Nail length / depth

@@ -70,7 +70,7 @@ b0934c4	Above the groundwater, in cohesive soil, a vertical soil face is tempora
 e4b203c	tan
 63d0a49	<i>c</i> cohesion · <i>φ</i> angle of internal friction · <i>γ</i> unit weight · <i>n</i> factor of safety (usually 1,5–2) · <i>p</i> surface surcharge
 5b54e2e	m₀ calculator and planking decision
-4e00797	Set the soil and the planned depth: the calculator shows m₀, the sliding wedge, and which planking method is needed.
+32a4868	Set the soil and the planned depth: the calculator shows m₀, the sliding soil wedge, and which planking method is needed.
 efa1850	It would stand in theory – but in practice it still has to be shored
 6f17cf3	In theory the trench could be dug down to m₀ without support. But the exposed soil face is exposed to the weather (drying – shrinkage, soaking), its condition can deteriorate, so for occupational safety it has to be shored in any case:
 7e7fcfb	<b>H &gt; 0,5 m</b><span>in fine sand</span>
