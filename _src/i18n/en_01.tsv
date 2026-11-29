@@ -47,8 +47,6 @@ dde2f22	An <b>inward-dipping clay layer</b> is dangerous (especially with perche
 9c8b86c	How much space and earthwork does a slope need compared with a vertical, supported wall? Set the depth, the inclination and the distance of the neighbouring building.
 067e448	A large sloped excavation from above
 91a153e	A large sloped excavation – the slope takes up a wide strip around the excavation.
-95dc54d	A sloped excavation close up
-15e0a41	A sloped excavation: a free strip remains between the stockpiled soil and the crest of the slope.
 9bfa98b	The volume of soil in a sloped excavation grows with the <b>square</b> of the depth: for a 6 m deep excavation with a 1:1 slope, 18 m³ of extra soil per metre run on each side has to be dug out, stockpiled, then compacted back – at 12 m it is already 72 m³. On an urban plot a supported wall is therefore almost always built.
 c01c598	<span>Videos: 01, 02</span>
 7ecc5ca	Trench shoring
