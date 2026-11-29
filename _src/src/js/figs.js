@@ -423,10 +423,10 @@ one('milano3d', 640, 400, (s) => {
   const [cx, cy] = O.p(2.2, 4.0, 0); K.car(S.g, cx, cy, 'acc2'); const [cx2, cy2] = O.p(5.6, 6.6, 0); K.car(S.g, cx2, cy2, 'cont');
   tagTo(S, O, 16, 30, EN ? 'top slab: the surface is returned early' : 'felső födém: a felszín hamar visszaadható', [3.6, 1.0, 0.02]);
   tagTo(S, O, 626, 30, EN ? 'opening for removing the soil' : 'talajkiadó nyílás', [11, 3.6, 0.02], { anchor: 'end' });
-  tagTo(S, O, 16, 368, EN ? 'diaphragm wall' : 'résfal', [-0.3, 0, -4.5]);
-  tagTo(S, O, 220, 384, EN ? 'intermediate slab cast on the ground' : 'közbenső födém a talajra betonozva', [2.0, 0, -3.5], { anchor: 'start' });
-  tagTo(S, O, 626, 368, EN ? 'digging under the slab' : 'kiemelés a födém alatt', [9.6, 1.0, -dig + 0.5], { anchor: 'end' });
-  tagTo(S, O, 626, 336, EN ? 'column on a pile' : 'pillér cölöpön', [10.5, 2.5, -5.0], { anchor: 'end' });
+  tagTo(S, O, 16, 384, EN ? 'diaphragm wall' : 'résfal', [-0.3, 0, -4.5]);
+  tagTo(S, O, 16, 346, EN ? 'intermediate slab cast on the ground' : 'közbenső födém a talajra betonozva', [2.0, 0, -3.5]);
+  tagTo(S, O, 626, 384, EN ? 'digging under the slab' : 'kiemelés a födém alatt', [9.6, 1.0, -dig + 0.5], { anchor: 'end' });
+  tagTo(S, O, 626, 346, EN ? 'column on a pile' : 'pillér cölöpön', [10.5, 2.5, -5.0], { anchor: 'end' });
 });
 
 /* a horgonyok felhasználási területei – kis jelenetek */
@@ -493,6 +493,206 @@ function useScene(s, k) {
   }
 }
 for (const k of ['tamfal', 'alagut', 'hidfo', 'felusz', 'torony', 'viz', 'szikla', 'kikoto', 'regi']) one('use_' + k, UW, UH, (s) => useScene(s, k));
+
+/* ================================================================== 4. fejezet: falszerkezetek (galériaképek, 400 × 300) */
+const GW = 400, GH = 300;
+const paper = (s, W = GW, H = GH) => { const S = stage(s, { W, H, GY: 0, layers: [], plain: true }); R(S.g, -2, -2, W + 4, H + 4, F('labbg')); return S; };
+const lab = (S, x, y, t, a = {}) => S.txt(x, y, t, { b: true, fs: a.fs ?? 12, anchor: a.anchor ?? 'start', c: a.c });
+/** alaprajzi sáv: fent a talaj, lent a munkatér */
+function planBand(g, x0, x1, yTop, yBot, yWall) {
+  R(g, x0, yTop, x1 - x0, yWall - yTop, 'fill:url(#pr-s-sand)');
+  R(g, x0, yWall, x1 - x0, yBot - yWall, F('pitb'));
+}
+/** H-tartó alaprajzban (gerinc függőlegesen a falra merőleges) */
+function hPlan(g, x, y, w = 14, d = 16) {
+  R(g, x - w / 2, y - d / 2, w, 3, F('steel3')); R(g, x - w / 2, y + d / 2 - 3, w, 3, F('steel3')); R(g, x - 1.2, y - d / 2, 2.4, d, F('steel3'));
+}
+
+/* berlini dúcolat térben: balra vízszintes pallózás a tartók között, jobbra függőleges pallózás hevederrel */
+one('berliniRajz', GW, GH, (s) => {
+  const O = oblique(null, { ox: 18, oy: 74, s: 38, a: 0.5, b: 0.42 }), S = open3d(s, GW, GH, 40);
+  const X1 = 8.4, Yt = 1.6, dig = 3.4, t = 0.08;
+  const { cg } = trench(S, O, { x0: -1, x1: X1, Yt, Y: 3.4, dig, zb: -5.4, layers: LAYT });
+  const beams = [0.4, 2.5, 4.6, 6.7];
+  // H-tartók (a fenék alá is lenyúlnak), köztük vízszintes pallók; az utolsó mezőben függőleges pallók hevederrel
+  for (const x of beams) O.box(cg, x - 0.09, x + 0.09, Yt - 0.36, Yt, -dig, 0.25, STEEL);
+  for (let i = 0; i < 2; i++) hBoards(cg, O, Yt - 0.06, beams[i] + 0.09, beams[i + 1] - 0.09, 0.02, -dig + 0.05, { t });
+  vPlanks(cg, O, Yt - 0.02, beams[2] + 0.09, beams[3] - 0.09, 0.05, -dig + 0.05, { t, pw: 0.21 });
+  for (const z of [-0.8, -2.4]) waleX(cg, O, Yt - 0.1, beams[2] - 0.15, beams[3] + 0.15, z, { t: 0.14 });
+  for (const x of beams) O.box(S.g, x - 0.09, x + 0.09, Yt - 0.36, Yt, 0, 0.25, STEEL);
+  tagTo(S, O, 10, 282, EN ? 'H-beam (soldier pile)' : 'I/H tartó', [beams[0], Yt - 0.36, -2.8]);
+  tagTo(S, O, 200, 282, EN ? 'horizontal lagging' : 'vízszintes pallózás', [3.3, Yt - 0.1, -2.0], { anchor: 'middle' });
+  tagTo(S, O, 390, 22, EN ? 'vertical planks + wale' : 'függőleges pallók + heveder', [5.6, Yt - 0.24, -0.8], { anchor: 'end' });
+});
+
+/* azonos elvű hézagos falak alaprajzban */
+one('hezagosFalak', GW, GH, (s) => {
+  const S = paper(s), { g } = S;
+  const cell = (cx, cy, name, k) => {
+    const x0 = cx - 92, x1 = cx + 92, top = cy - 34, bot = cy + 40, yw = cy + 6;
+    planBand(g, x0, x1, top, bot, yw);
+    const xs = [x0 + 30, cx, x1 - 30];
+    for (let i = 0; i < 2; i++) {
+      const a = xs[i], b = xs[i + 1];
+      if (k === 0) { R(g, a + 7, yw - 8, b - a - 14, 6, WOOD + `;stroke:${v('timber2')};stroke-width:.6`); }
+      else { const st = 'fill:url(#pr-s-conc)' + `;stroke:${v('conc2')};stroke-width:.8`; if (k === 1) P(g, `M${a + 8} ${yw - 2} Q${(a + b) / 2} ${yw - 18} ${b - 8} ${yw - 2} L${b - 8} ${yw + 4} Q${(a + b) / 2} ${yw - 10} ${a + 8} ${yw + 4}Z`, st); else R(g, a + 6, yw - 6, b - a - 12, 10, st); }
+    }
+    for (const x of xs) {
+      if (k === 0) hPlan(g, x, yw - 5);
+      else if (k === 1) { C(g, x, yw - 6, 10, 'fill:url(#pr-s-conc)' + `;stroke:${v('conc2')};stroke-width:.9`); C(g, x, yw - 6, 6.5, SK('rebar', 0.9, 'stroke-dasharray:2 2') + ';fill:none'); }
+      else if (k === 2) R(g, x - 7, yw - 14, 14, 18, 'fill:url(#pr-s-conc2)' + `;stroke:${v('conc2')};stroke-width:.9`);
+      else R(g, x - 5, yw - 22, 10, 30, 'fill:url(#pr-s-conc2)' + `;stroke:${v('conc2')};stroke-width:.9`);
+    }
+    lab(S, cx, top - 8, name, { anchor: 'middle' });
+  };
+  cell(100, 72, EN ? 'Berlin type' : 'berlini', 0); cell(300, 72, EN ? 'Lutetian type' : 'lutéciai', 1);
+  cell(100, 212, EN ? 'Parisian type' : 'párizsi', 2); cell(300, 212, EN ? 'Moscow type' : 'moszkvai', 3);
+  S.txt(200, 290, EN ? 'top: soil side · bottom: excavation side' : 'fent: talaj felőli oldal · lent: munkatér felőli oldal', { anchor: 'middle', fs: 10.5 });
+});
+
+/* U (Larssen) és Z (Hoesch) hullámprofil a zárakkal */
+function lockAt(g, x, y, up) { C(g, x, y, 4.2, F('steel2') + `;stroke:${v('steel3')};stroke-width:1.2`); C(g, x, y, 1.6, F('labbg')); }
+one('szadProfil', GW, GH, (s) => {
+  const S = paper(s), { g, ov } = S, st = SK('steel3', 4.2, 'stroke-linejoin:round;stroke-linecap:round') + ';fill:none', st2 = SK('steel1', 1.4, 'stroke-linejoin:round') + ';fill:none';
+  // U: a zárak a fal tengelyében
+  const yU = 92, h = 26, bw = 120, x0 = 24;
+  let d = `M${x0} ${yU}`, locks = [];
+  for (let i = 0; i < 3; i++) { const a = x0 + i * bw, sg = i % 2 ? -1 : 1; d += ` L${a + 22} ${yU + sg * h} L${a + bw - 22} ${yU + sg * h} L${a + bw} ${yU}`; locks.push(a + bw); }
+  P(g, d, st); P(g, d, st2); locks.slice(0, 2).forEach((x) => lockAt(g, x, yU));
+  Ln(ov, x0 - 6, yU, 384, yU, SK('labline', 0.9, 'stroke-dasharray:4 3'));
+  lab(S, 200, 34, EN ? 'U-profile (Larssen)' : 'U-hullámprofil (Larssen)', { anchor: 'middle', fs: 13 });
+  S.tag(250, yU + 48, EN ? 'interlock on the wall axis' : 'zár a fal tengelyében', { fs: 10, to: [locks[0], yU + 4] });
+  // Z: a zárak a szélső szálban
+  const yZ = 222;
+  d = `M${x0} ${yZ - h}`; locks = [];
+  for (let i = 0; i < 3; i++) { const a = x0 + i * bw, sg = i % 2 ? 1 : -1; d += ` L${a + 34} ${yZ + sg * h} L${a + bw - 34} ${yZ - sg * h} L${a + bw} ${yZ - sg * h}`; locks.push([a + bw, yZ - sg * h]); }
+  P(g, d, st); P(g, d, st2); locks.slice(0, 2).forEach(([x, y]) => lockAt(g, x, y));
+  Ln(ov, x0 - 6, yZ, 384, yZ, SK('labline', 0.9, 'stroke-dasharray:4 3'));
+  lab(S, 200, 168, EN ? 'Z-profile (Hoesch)' : 'Z-hullámprofil (Hoesch)', { anchor: 'middle', fs: 13 });
+  S.tag(250, yZ + 56, EN ? 'interlock in the outer fibre' : 'zár a szélső szálban', { fs: 10, to: [locks[1][0], locks[1][1] + 4] });
+  // méretek: profilmagasság h, rendszerszélesség b
+  S.dimV(392, yU - h, yU + h, 'h', { side: -1 });
+  S.dimH(x0, x0 + 2 * bw, yZ + 32, '', {});
+  S.txt(x0 + bw, yZ + 46, EN ? 'b (two piles)' : 'b (két palló)', { anchor: 'middle', b: true, fs: 11 });
+});
+
+/* szádpalló-szelvénytípusok */
+one('szadSzelveny', GW, GH, (s) => {
+  const S = paper(s), { g } = S, st = SK('steel3', 3.4, 'stroke-linejoin:round') + ';fill:none';
+  const row = (y, name, fn) => { lab(S, 14, y - 30, name, { fs: 11.5 }); fn(y); };
+  const zwave = (x0, y, n, w = 46, h = 12) => { let d = `M${x0} ${y - h}`; for (let i = 0; i < n; i++) { const a = x0 + i * w, sg = i % 2 ? 1 : -1; d += ` L${a + w * 0.35} ${y + sg * h} L${a + w * 0.65} ${y - sg * h} L${a + w} ${y - sg * h}`; } P(g, d, st); };
+  row(60, EN ? 'Combined wall: tubular piles + intermediate piles' : 'Kombinált fal: csőcölöp + köztes pallók', (y) => { for (const x of [50, 210, 370]) { C(g, x, y, 18, 'fill:url(#pr-cyl)' + `;stroke:${v('steel3')};stroke-width:1.2`); C(g, x, y, 14, F('labbg')); } zwave(70, y, 3, 40, 9); zwave(230, y, 3, 40, 9); });
+  row(132, EN ? 'Built-up: H-beams + Z piles' : 'Összetett szelvény: H-tartó + Z-pallók', (y) => { for (const x of [40, 200, 360]) { R(g, x - 3, y - 18, 6, 36, F('steel2') + `;stroke:${v('steel3')};stroke-width:.8`); R(g, x - 14, y - 18, 28, 4, F('steel3')); R(g, x - 14, y + 14, 28, 4, F('steel3')); } zwave(56, y, 3, 43, 10); zwave(216, y, 3, 43, 10); });
+  row(204, EN ? 'AZ piles (Z-shaped)' : 'AZ pallók (Z-szelvény)', (y) => zwave(20, y, 8, 46, 13));
+  row(276, EN ? 'PU piles (U-shaped)' : 'PU pallók (U-szelvény)', (y) => { let d = `M20 ${y}`; for (let i = 0; i < 4; i++) { const a = 20 + i * 92, sg = i % 2 ? -1 : 1; d += ` L${a + 18} ${y + sg * 14} L${a + 74} ${y + sg * 14} L${a + 92} ${y}`; } P(g, d, st); });
+});
+
+/* résfal (markolásos, zagy alatti technológia) lépései – hosszmetszet */
+one('resfalLepes', GW, GH, (s) => {
+  const GY = 70, bot = 266, S = sec(s, GW, GH, GY, [['fill', GY], ['clay', GY + 12], ['sand', GY + 120]]), { g } = S;
+  const P1 = [20, 96], P2 = [100, 176], P3 = [180, 256], P4 = [260, 336];
+  R(g, 14, GY - 2, 380, 10, 'fill:url(#pr-concg)');  // vezetőfal
+  // 1. kész tábla, 2. betonozás kontraktor-csővel, 3. zárócsövek + vasalás, 4. kiemelés zagy alatt
+  K.concrete(g, P1[0], GY + 8, P1[1] - P1[0], bot - GY - 8, false);
+  K.slurry(g, P2[0], GY + 8, P2[1] - P2[0], 120); K.concrete(g, P2[0], GY + 128, P2[1] - P2[0], bot - GY - 128, true);
+  R(g, (P2[0] + P2[1]) / 2 - 3, GY - 40, 6, 200, F('steel2') + `;stroke:${v('steel3')};stroke-width:.7`);
+  K.slurry(g, P3[0], GY + 8, P3[1] - P3[0], bot - GY - 8);
+  for (const x of [P3[0] + 6, P3[1] - 6]) R(g, x - 5, GY - 16, 10, bot - GY + 12, 'fill:url(#pr-cyl)' + `;stroke:${v('steel3')};stroke-width:.7`);
+  R(g, P3[0] + 16, GY + 14, P3[1] - P3[0] - 32, bot - GY - 30, SK('rebar', 1.3) + ';fill:none');
+  for (let y = GY + 24; y < bot - 20; y += 16) Ln(g, P3[0] + 16, y, P3[1] - 16, y, SK('rebar', 0.8));
+  K.slurry(g, P4[0], GY + 8, P4[1] - P4[0], 150);
+  const gr = K.grab(g, (P4[0] + P4[1]) / 2, GY + 150, 16, 0.35); Ln(g, (P4[0] + P4[1]) / 2, GY - 60, (P4[0] + P4[1]) / 2, gr.top, SK('rope', 1.2));
+  const num = (x, n) => { C(g, x, GY - 24, 10, F('acc')); S.txt(x, GY - 20, String(n), { anchor: 'middle', b: true, fs: 11, c: 'labbg' }); };
+  num((P1[0] + P1[1]) / 2, 4); num((P2[0] + P2[1]) / 2 + 18, 3); num((P3[0] + P3[1]) / 2, 2); num((P4[0] + P4[1]) / 2 + 22, 1);
+  S.tag(390, 290, EN ? 'excavation under bentonite slurry' : 'kiemelés bentonitzagy alatt', { anchor: 'end', fs: 10, to: [(P4[0] + P4[1]) / 2 + 20, GY + 120] });
+  S.tag(10, 290, EN ? 'concreting with a tremie pipe' : 'betonozás kontraktor-csővel', { fs: 10, to: [(P2[0] + P2[1]) / 2, GY + 170] });
+  S.tag(200, 36, EN ? 'guide walls' : 'vezetőfalak', { anchor: 'middle', fs: 10, to: [230, GY + 2] });
+});
+
+/* önszilárduló zagyfal acélszelvényekkel – alaprajz: a zagy a szelvények között boltozódik */
+one('zagyfalBolt', GW, GH, (s) => {
+  const S = paper(s), { g, ov } = S, yw = 150;
+  planBand(g, 0, GW, 40, 270, yw + 22);
+  R(g, 0, yw - 22, GW, 44, F('slurry1')); R(g, 0, yw - 22, GW, 44, 'fill:url(#pr-p-slurry)');
+  const xs = [40, 146, 252, 358];
+  for (let i = 0; i < 3; i++) { const a = xs[i] + 8, b = xs[i + 1] - 8; P(ov, `M${a} ${yw + 12} Q${(a + b) / 2} ${yw - 30} ${b} ${yw + 12}`, SK('acc', 2.2, 'stroke-dasharray:6 4') + ';fill:none'); }
+  for (const x of xs) hPlan(g, x, yw, 22, 34);
+  for (let x = 20; x < GW; x += 34) S.force(x, 56, x, yw - 26, { c: 'push', w: 1.6, s: 6 });
+  R(g, 0, yw + 24, GW, 10, F('steel2') + `;stroke:${v('steel3')};stroke-width:.8`);
+  for (const x of [93, 305]) R(g, x - 6, yw + 34, 12, 100, 'fill:url(#pr-cyl)' + `;stroke:${v('steel3')};stroke-width:.8`);
+  S.tag(390, 30, EN ? 'earth and water pressure' : 'föld- és víznyomás', { anchor: 'end', fs: 10 });
+  S.tag(10, 106, EN ? 'self-hardening slurry' : 'önszilárduló zagy', { fs: 10, to: [60, yw - 14] });
+  S.tag(200, 100, EN ? 'arching between the sections' : 'boltozódás a szelvények között', { anchor: 'middle', fs: 10, to: [199, yw - 8] });
+  S.tag(390, 236, EN ? 'steel section' : 'acélszelvény', { anchor: 'end', fs: 10, to: [358, yw + 10] });
+  S.tag(10, 262, EN ? 'wale + struts (excavation side)' : 'heveder + dúcok (munkatér)', { fs: 10, to: [93, yw + 70] });
+});
+
+/* cölöpfal-típusok alaprajzban */
+one('colopTipus', GW, GH, (s) => {
+  const S = paper(s), { g } = S;
+  const pile = (x, y, r, k) => {
+    if (k === 'p') C(g, x, y, r, 'fill:url(#pr-s-conc2)' + `;stroke:${v('conc2')};stroke-width:1`);
+    else { C(g, x, y, r, 'fill:url(#pr-s-conc)' + `;stroke:${v('conc2')};stroke-width:1.1`); C(g, x, y, r * 0.7, SK('rebar', 1.2, 'stroke-dasharray:3 2') + ';fill:none'); }
+    if (k === 'h') hPlan(g, x, y, 12, 14);
+  };
+  const row = (y, name, fn) => { lab(S, 14, y - 24, name, { fs: 11.5 }); fn(y); };
+  const r = 14;
+  row(54, EN ? 'contiguous with gaps' : 'hézagos', (y) => { for (let x = 140; x < 390; x += 42) pile(x, y, r, 's'); });
+  row(122, EN ? 'contiguous (touching)' : 'érintkező', (y) => { for (let x = 140; x < 390; x += 28) pile(x, y, r, 's'); });
+  row(190, EN ? 'secant' : 'összemetsző', (y) => { for (let x = 140, i = 0; x < 390; x += 22, i++) if (i % 2 === 0) pile(x, y, r, 'p'); for (let x = 162, i = 1; x < 390; x += 44) pile(x, y, r, 's'); });
+  row(258, EN ? 'secant, reinforced' : 'összemetsző, erősített', (y) => { for (let x = 140, i = 0; x < 390; x += 22, i++) if (i % 2 === 0) pile(x, y, r, 'p'); for (let x = 162; x < 390; x += 44) pile(x, y, r, 'h'); });
+  S.txt(14, 292, EN ? 'light: plain · dark: reinforced pile' : 'világos: vasalatlan · sötét: vasalt cölöp', { fs: 10 });
+});
+
+/* ================================================================== 6. fejezet: talajszegezés (galériaképek) */
+/** kis jelenet-ablak a képen belül: beágyazott svg saját koordinátákkal */
+function win(parent, x, y, w, h) {
+  const sv = svg('svg', { x, y, width: w, height: h, viewBox: `0 0 ${w} ${h}`, overflow: 'hidden' }, parent);
+  return g_(sv);
+}
+const sky = (g, w, gy) => { R(g, 0, 0, w, gy, 'fill:url(#pr-sky)'); };
+const soil = (g, d, k = 'clay') => { P(g, d, `fill:url(#pr-s-${k})`); };
+const grassL = (g, x0, x1, y) => { R(g, x0, y - 3, x1 - x0, 3.5, F('grass')); };
+const nail = (g, x, y, ang, L) => K.nailA(g, K.axis(x, y, ang, -1), L);
+const shot = (g, x, y0, y1) => { R(g, x, y0, 6, y1 - y0, 'fill:url(#pr-s-conc)' + `;stroke:${v('conc2')};stroke-width:.7`); Ln(g, x + 2, y0, x + 2, y1, SK('rebar', 0.8, 'stroke-dasharray:3 2')); };
+one('szegFazis', GW, GH, (s) => {
+  const S = paper(s), { g } = S, w = 190, h = 128;
+  const cell = (cx, cy, k, title) => {
+    const c = win(g, cx, cy, w, h), gy = 30, xw = 104, lv = [62, 62, 62, 96][k];
+    sky(c, w, gy);
+    soil(c, `M0 ${gy} H${xw} V${lv} H${w} V${h} H0Z`, 'clay'); grassL(c, 0, xw, gy);
+    R(c, xw, gy, w - xw, lv - gy, F('pitb'));
+    if (k >= 1) { nail(c, xw, 40, 12, 64); nail(c, xw, 54, 12, 60); }
+    if (k === 3) { nail(c, xw, 70, 12, 58); }
+    if (k >= 2) shot(c, xw, gy - 2, lv - 2);
+    if (k === 3) R(c, xw, lv - 2, 1, 1, F('pitb'));
+    if (k === 0 || k === 3) { const mg = K.scl(c, 0.42, xw + 24, lv); K.excavator(mg, K.at({ GY: lv }, lv), xw + 24, lv - 10, { tool: 'dig', reach: 32 }); }
+    if (k === 1) { R(c, xw + 10, 44, 60, 6, F('mach')); R(c, xw + 40, 50, 30, 12, F('mach2')); Ln(c, xw + 2, 47, xw + 12, 47, SK('steel3', 2)); }
+    if (k === 2) { P(c, `M${w - 30} ${lv - 8} L${xw + 10} 44`, SK('hose', 2.2) + ';fill:none'); for (let i = 0; i < 6; i++) C(c, xw + 9 + i * 2, 42 + (i % 3) * 3, 1.2, F('conc2')); }
+    R(g, cx, cy, w, h, SK('line', 1) + ';fill:none', { rx: 6 });
+    S.txt(cx + 8, cy + h + 14, title, { b: true, fs: 11.5 });
+  };
+  cell(6, 6, 0, EN ? 'a) Excavation' : 'a) Talajkiemelés'); cell(204, 6, 1, EN ? 'b) Nailing' : 'b) Szegezés');
+  cell(6, 156, 2, EN ? 'c) Mesh + shotcrete' : 'c) Vasháló + lőtt beton'); cell(204, 156, 3, EN ? 'd) Next lift' : 'd) Következő fogás');
+});
+
+one('szegAlkalmaz', GW, GH, (s) => {
+  const S = paper(s), { g } = S, w = 124, h = 108;
+  const cell = (cx, cy, k, title) => {
+    const c = win(g, cx, cy, w, h), gy = 34;
+    sky(c, w, h);
+    if (k === 0) { soil(c, `M0 ${gy} H64 V${h} H0Z`); grassL(c, 0, 64, gy); R(c, 10, gy - 26, 40, 26, F('wallh') + `;stroke:${v('wallh2')};stroke-width:.7`); P(c, `M6 ${gy - 26} L30 ${gy - 40} L54 ${gy - 26}Z`, F('roof')); R(c, 64, gy, 60, h - gy, F('pitb')); for (const y of [44, 60, 76, 92]) nail(c, 64, y, 10, 46); shot(c, 64, gy, h); }
+    if (k === 1) { soil(c, `M0 ${gy - 10} L30 ${gy - 10} L100 ${h - 14} L${w} ${h - 14} V${h} H0Z`); grassL(c, 0, 30, gy - 10); for (let i = 0; i < 4; i++) { const t = 0.18 + i * 0.22, x = 30 + 70 * t, y = gy - 10 + (h - gy - 4) * t; nail(c, x, y, 12, 40); } R(c, 100, h - 16, 24, 3, F('dark2')); }
+    if (k === 2) { soil(c, `M0 ${gy} H70 V${h} H0Z`); grassL(c, 0, 70, gy); P(c, `M60 ${gy - 4} L74 ${gy - 4} L82 ${h} L60 ${h}Z`, F('oldwall') + `;stroke:${v('wallh2')};stroke-width:.7`); for (const y of [50, 70, 90]) nail(c, 66, y, 12, 50); }
+    if (k === 3) { soil(c, `M0 ${gy} L22 ${gy} L52 ${h - 16} L72 ${h - 16} L102 ${gy} L${w} ${gy} V${h} H0Z`, 'sand'); grassL(c, 0, 22, gy); grassL(c, 102, w, gy); R(c, 50, h - 18, 24, 3, F('dark2')); for (const t of [0.3, 0.65]) { nail(c, 22 + 30 * t, gy + (h - 16 - gy) * t, 14, 26); const A = K.axis(102 - 30 * t, gy + (h - 16 - gy) * t, 14, 1); K.nailA(c, A, 26); } }
+    if (k === 4) { soil(c, `M0 ${gy} L50 ${gy} L110 ${h - 8} L${w} ${h - 8} V${h} H0Z`); grassL(c, 0, 50, gy); R(c, 26, gy - 6, 20, 6, F('conc2')); P(c, `M30 ${gy - 6} L36 4 L42 ${gy - 6}`, SK('steel3', 1.2) + ';fill:none'); Ln(c, 26, 14, 46, 14, SK('steel3', 1)); for (let i = 0; i < 3; i++) { const t = 0.22 + i * 0.25; nail(c, 50 + 60 * t, gy + (h - 8 - gy) * t, 14, 34); } }
+    if (k === 5) { soil(c, `M0 ${gy} H70 V${h} H0Z`); grassL(c, 0, 70, gy); R(c, 18, gy - 30, 46, 30, F('wallh') + `;stroke:${v('wallh2')};stroke-width:.7`); R(c, 18, gy, 46, 22, F('wallh2', 0.7)); R(c, 70, gy, 54, h - gy, F('pitb')); for (const y of [gy + 30, gy + 46, gy + 62]) nail(c, 70, y, 8, 50); shot(c, 70, gy, h); }
+    R(g, cx, cy, w, h, SK('line', 1) + ';fill:none', { rx: 6 });
+    S.txt(cx + w / 2, cy + h + 14, title, { anchor: 'middle', b: true, fs: 10.5 });
+  };
+  const T = EN ? ['excavation', 'slope', 'old wall', 'cutting', 'at a pylon', 'by a building'] : ['munkagödör', 'rézsű', 'régi támfal', 'bevágás', 'oszlop mellett', 'épület mellett'];
+  for (let i = 0; i < 6; i++) cell(6 + (i % 3) * 131, 6 + Math.floor(i / 3) * 146, i, T[i]);
+});
 
 /* ================================================================== megjelenítés */
 function mk(W, H, label) { return svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'pr-svg own-svg', role: 'img', 'aria-label': label }); }

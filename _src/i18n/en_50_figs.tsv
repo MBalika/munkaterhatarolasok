@@ -87,3 +87,35 @@ e5dcccc	One level, fixed
 6798d40	One level, free
 a481040	Free-standing wall fixed in the ground: deep embedment, large moment.
 834e910	free support
+edb00a3	Berlin-type wall: horizontal lagging between the beams, or vertical planks with a wale
+3a582fa	Applications: excavations, slopes, strengthening an existing retaining wall, cuttings, slopes next to pylon foundations, deepening beside a building.
+811d78d	by a building
+144a4f9	cutting
+8d1d6ec	old wall
+f684c99	slope
+842d85a	d) Next lift
+3d1694d	c) Mesh + shotcrete
+fe202aa	b) Nailing
+bd3e0bb	a) Excavation
+7e13273	light: plain · dark: reinforced pile
+d36fb06	secant, reinforced
+9a63597	wale + struts (excavation side)
+65819bf	arching between the sections
+93433f1	earth and water pressure
+4c77352	guide walls
+5b5be03	concreting with a tremie pipe
+16c9961	excavation under bentonite slurry
+84593f0	PU piles (U-shaped)
+5bf3fb9	AZ piles (Z-shaped)
+0da199e	Built-up: H-beams + Z piles
+f63dd2e	Combined wall: tubular piles + intermediate piles
+250f27c	b (two piles)
+280c86e	interlock in the outer fibre
+25a2d46	Z-profile (Hoesch)
+c535f76	interlock on the wall axis
+60066b6	U-profile (Larssen)
+2e0f664	top: soil side · bottom: excavation side
+1cabfff	Parisian type
+5dce270	Lutetian type
+f01b8d5	vertical planks + wale
+6c1bc5b	H-beam (soldier pile)
