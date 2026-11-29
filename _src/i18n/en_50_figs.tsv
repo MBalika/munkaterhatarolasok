@@ -27,8 +27,6 @@ baf4a20	slip surface
 f8c7514	catch drain
 a8735a0	q ≥ 10 kPa in the design
 b259205	spoil heap: outside the slip surface
-5ec8784	Shored trench from above: rows of struts brace the planking of the two soil faces against each other
-497a72c	Shored utility trench in a street from above; timber struts brace the planking
 c62b443	Reducing the buckling length in two planes
 567f06e	Cross-bracing a wide excavation: posts support the struts vertically, ties and diagonal bracing link them horizontally.
 b0c21bd	Many connections, careful assembly and checking
@@ -119,3 +117,5 @@ f01b8d5	vertical planks + wale
 eca1241	Urban sloped excavation: excavators and workers at the bottom, a truck mixer and pump on the edge
 cb1794c	Work at the bottom of a sloped excavation: footings are formed and reinforced while a pump keeps the pit dry.
 1941fd9	Workers at the bottom of a sloped excavation forming and reinforcing footings while a pump removes the water
+a4bd72f	A deeper trench with a steel shoring system
+c028710	A deeper trench with sheet pile walls, steel wales and rows of steel struts, a worker at the bottom
