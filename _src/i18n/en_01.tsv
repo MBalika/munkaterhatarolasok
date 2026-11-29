@@ -35,7 +35,6 @@ a5e2095	The possible structures – a technology map
 e26c177	Special
 802128e	Already known from deep foundations
 35265f6	The <b>diaphragm wall</b> and the <b>large box</b> (box foundation) are also excavation supports – we discussed them under deep foundations. A diaphragm wall often supports the excavation, keeps out the water and carries the permanent loads all at once.
-14a2b78	Sloped excavation
 6ffc263	The <b>simplest</b> solution – it needs no serious ground engineering technology –, but <b>not necessarily the cheapest</b>. It is only possible where there is no structure right beside the excavation and there is enough room. It takes up a lot of space, a large volume of soil has to be moved and <b>stockpiled</b> (which also needs room), then, once the structure is complete, <b>replaced and compacted in layers</b>. Some soils (e.g. highly plastic clays) are not suitable for backfilling after excavation, or only with stabilisation; wetting and drying of the stockpiled soil can also be a problem.
 8276ab7	The steepest inclination of the slope has to be determined by a <b>stability analysis</b>; in cohesionless granular soil the slope angle <b>cannot be greater than the angle of internal friction</b> (β ≤ φ).
 47c3270	A slope higher than <b>3–5 m</b> should have a <b>berm</b>.
@@ -100,3 +99,20 @@ cdf4fc2	Coarse-grained soil: the steel sheets are driven or vibrated in before e
 e3eadce	In more stable, cohesive soil <b>open planking</b> is allowed: about every second plank can be omitted (the spacing is at most 0,5·m₀). Excavations <b>deeper than 6 m</b> are divided into sections: this gives <b>stepped shoring</b>, where the upper part is about 2×20 cm wider than the lower one.
 9a632f1	Removal is a critical stage too
 73f0b05	Shoring is always removed <b>from the bottom up</b>, keeping pace with the backfill compacted in layers (15–20 cm): a strut may only come out once soil already supports the face below it. The ends of pre-driven sheets always remain at least 30 cm in the soil.
+1789768	<a class="grp1" href="#rezsu"><i>1</i><b>Sloped excavation</b><span>no structure, if there is room</span><em>Chapter 1</em></a>⏎    <a class="grp1" href="#ducolas"><i>2</i><b>Shoring</b><span>the opposite soil faces are braced against each other</span><em>chapters 2–3</em></a>⏎    <a class="grp2" href="#falak"><i>3</i><b>Embedded retaining walls</b><span>wall with spaced reinforcement, sheet pile, pile or diaphragm wall</span><em>chapter 4</em></a>⏎    <a class="grp3" href="#megtamasztas"><i>4</i><b>Supporting the walls</b><span>in deeper excavations: tie-backs or internal propping</span><em>chapter 5</em></a>⏎    <a class="grp3" href="#szegezes"><i>5</i><b>Soil nailing</b><span>reinforcing the soil with nails</span><em>chapter 6</em></a>⏎    <a class="grp4" href="#kulonleges"><i>6</i><b>Special solutions</b><span>freezing, cofferdams in open water, underwater slab</span><em>chapter 7</em></a>
+825b9bc	Sloped excavation
+78f3a99	The cross-section of the slope is a triangle: its area is proportional to H² – which is why for a deep excavation a slope is not necessarily the cheapest solution.
+c40e633	It does not depend on the depth
+bf0dbac	With the cube of the depth
+60a7af4	In direct proportion to the depth
+3e82f76	With the square of the depth
+a2b0ce2	How does the soil volume of a sloped excavation grow with the depth of the excavation (for the same slope inclination)?
+64f1540	Along a clay layer dipping towards the excavation – especially with perched water – the slope may slide; an unexpected rise of the groundwater can also cause slope movement.
+5023a09	The topsoil layer near ground level
+c0a35da	A sand layer dipping away from the excavation
+6dbc223	A horizontal hard clay layer below the excavation bottom
+e7eeea6	A clay layer dipping towards the excavation, especially with perched water
+8065717	Which layer geometry is particularly dangerous for a sloped excavation?
+d9c7acc	Quiz – sloped excavation
+6434a18	Slopes, shoring
+a770c7f	Slope
