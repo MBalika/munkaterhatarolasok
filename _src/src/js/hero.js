@@ -33,18 +33,18 @@ const inP = (t, ph) => t >= P[ph][0] && t < P[ph][1];
 // lépések (a csúszka melletti számláló és a leírás)
 const STEPS = [
   { at: 0, n: 1, title: 'Résvezető gerenda', txt: 'Először a rés két oldalán 1,0–1,5 m magas vasbeton gerendapár készül: ez vezeti a markolót, és megtámasztja a felső, laza talajt.' },
-  { at: P.tL[0], n: 2, title: 'Réselés bentonitos résiszap alatt', txt: 'A markológép a tervezett mélységig, a vízzáró agyagba kiemeli a rést. A kiemelt föld helyét folyamatosan bentonitos résiszap tölti ki – ez támasztja meg a rés falát.' },
+  { at: P.tL[0], n: 2, title: 'Réselés bentonitos résiszap alatt', txt: 'A markológép a tervezett mélységig, a vízzáró agyagba kiemeli a rést. A kiemelt talaj helyét folyamatosan bentonitos résiszap tölti ki – ez támasztja meg a rés falát.' },
   { at: P.cL[0], n: 2, title: 'Vasalási armatúra', txt: 'A daru a résiszappal teli résbe engedi a vasalási armatúrát.' },
   { at: P.bL[0], n: 2, title: 'Betonozás alulról', txt: 'Betonozócsövön át, alulról felfelé betonoznak: a nehezebb beton kiszorítja a résiszapot, amelyet visszavezetnek a keverőtelepre.' },
-  { at: P.tR[0], n: 3, title: 'A szemközti fal', txt: 'A túloldalon ugyanígy, táblánként készül a résfal. A fal körbezárja a munkagödröt, mielőtt egy lapát földet is kiemelnének belőle.' },
+  { at: P.tR[0], n: 3, title: 'A szemközti fal', txt: 'A túloldalon ugyanígy, táblánként készül a résfal. A fal körbezárja a munkagödröt, mielőtt egy lapát talajt is kiemelnének belőle.' },
   { at: P.cap[0], n: 4, title: 'Kész a résfal', txt: 'A táblák tetejét vasbeton fejgerenda fogja össze. A fal teljes mélységben elkészült, és a vízzáró agyagba köt – csak most kezdődik a kiemelés.' },
-  { at: P.d1[0], n: 5, title: 'Kiemelés az 1. dúcsor alá', txt: 'A földet csak kicsivel az első dúcsor szintje alá emelik ki: addig a fal a befogásával, konzolként áll.' },
+  { at: P.d1[0], n: 5, title: 'Kiemelés az 1. dúcsor alá', txt: 'A talajt csak kicsivel az első dúcsor szintje alá emelik ki: addig a fal a befogásával, konzolként áll.' },
   { at: P.s1[0], n: 6, title: '1. dúcsor', txt: 'A falakra acél mellgerenda kerül, a daru a helyére emeli a csőtámaszt, és sajtóval előfeszítik. Csak ezután szabad tovább mélyíteni.' },
   { at: P.d2[0], n: 7, title: 'Kiemelés a 2. dúcsor alá', txt: 'A következő fogás a második dúcsor alá ér. A talajvízszint alatt a falak által körbezárt vizet szivattyúval kiemelik – kívül a talajvíz a helyén marad.' },
   { at: P.s2[0], n: 8, title: '2. dúcsor', txt: 'Mellgerenda, csőtámasz, előfeszítés – ugyanúgy, mint fölötte.' },
   { at: P.d3[0], n: 9, title: 'Kiemelés a 3. dúcsor alá', txt: 'A gödör már a vízzáró agyagban mélyül: alulról sem jut be víz, mert a fal a vízzáró rétegbe köt.' },
   { at: P.s3[0], n: 10, title: '3. dúcsor', txt: 'A legalsó dúcsor kapja a legnagyobb erőt: a földnyomás a mélységgel nő.' },
-  { at: P.d4[0], n: 11, title: 'Kiemelés a végleges szintig', txt: 'Az utolsó fogással a gödör eléri a tervezett alapozási síkot. A kitermelt földet a daru emeli ki a dúcok között.' },
+  { at: P.d4[0], n: 11, title: 'Kiemelés a végleges szintig', txt: 'Az utolsó fogással a gödör eléri a tervezett alapozási síkot. A kitermelt talajt a daru emeli ki a dúcok között.' },
   { at: P.slab[0], n: 12, title: 'Alaplemez', txt: 'A daru kiemeli a kotrót, és elkészül a szerelőbeton és a vasbeton alaplemez. Ezután épülnek a pinceszintek; a dúcokat a födémek elkészültével, alulról felfelé haladva bontják vissza.' },
 ];
 const NSTEP = 12;
@@ -224,7 +224,7 @@ export function initHero() {
   const hoseFlow = svg('path', { fill: 'none', stroke: '#9cd2f7', 'stroke-width': 1, 'stroke-dasharray': '3 7' }, pump);
   svg('animate', { attributeName: 'stroke-dashoffset', from: 0, to: -20, dur: '0.9s', repeatCount: 'indefinite' }, hoseFlow);
 
-  // daruteher: konténer (föld), kötél
+  // daruteher: konténer (talaj), kötél
   const skip = svg('g', {}, gLoad);
   svg('path', { d: 'M -12 -13 L 12 -13 L 9 0 L -9 0 Z', fill: '#7d8792', stroke: '#4f565e', 'stroke-width': 0.8 }, skip);
   const skipSoil = svg('path', { d: 'M -11 -13 Q 0 -21 11 -13 Z', fill: '#8c7250' }, skip);
@@ -319,7 +319,7 @@ export function initHero() {
   svg('path', { d: `M 254 ${H0} V ${H0 - 58} l 6 -3`, stroke: '#5b6067', 'stroke-width': 2.4, fill: 'none' }, gLab);
   for (const [lx, ly] of [lampL, lampR]) { svg('circle', { cx: lx, cy: ly, r: 11, fill: 'url(#hxLamp)' }, gLab); svg('rect', { x: lx - 3.5, y: ly - 2.5, width: 7, height: 5, rx: 1, fill: '#fff3cf' }, gLab); }
 
-  // tehergépkocsi az utcán (a kitermelt föld)
+  // tehergépkocsi az utcán (a kitermelt talaj)
   const TX = 112;
   svg('rect', { x: TX + 30, y: H0 - 29, width: 74, height: 18, rx: 1.5, fill: '#5f6d7a', stroke: '#3e4954', 'stroke-width': 0.8 }, gTruck);
   const tload = svg('path', { fill: '#8c7250' }, gTruck);

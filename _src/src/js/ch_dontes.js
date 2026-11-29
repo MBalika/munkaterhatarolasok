@@ -9,7 +9,7 @@ const OPTS = [
     const r = [], need = 1.5 * p.H + 2;
     if (p.dist < need) return { x: `Nincs hely a rézsűnek: kb. ${fmt(need, 0)} m kellene a szomszédig.`, r };
     r.push([20, 'A legegyszerűbb – nem kell mélyépítési technológia, ha van hely.']);
-    r.push([-10, 'Nagy földtömeg mozgatása, deponálás és rétegenkénti visszatöltés.']);
+    r.push([-10, 'Nagy talajtömeg mozgatása, deponálás és rétegenkénti visszatöltés.']);
     if (p.gw !== 'none') r.push([-30, 'Talajvíz: víztelenítés kell, és a vízszint emelkedése rézsűmozgást okozhat.']);
     if (p.soil === 'puha') r.push([-25, 'Puha talajban nagyon lapos rézsű kell.']);
     if (p.H > 4) r.push([-8, '3–5 m felett padka beépítése célszerű.']);
@@ -30,7 +30,7 @@ const OPTS = [
     const r = [];
     if (p.B > 4.5) return { x: 'Előregyártott táblák csak árokszélességig (kb. 4 m-ig) gazdaságosak.', r };
     if (p.H > 8.5) return { x: 'Kb. 6 m (doboz), csúszósínes rendszerrel kb. 8,5 m mélységig.', r };
-    r.push([30, 'Sokszor felhasználható, gyorsan beemelhető – bármilyen talajban, a földfal sosem áll szabadon.']);
+    r.push([30, 'Sokszor felhasználható, gyorsan beemelhető – bármilyen talajban, a talajfal sosem áll szabadon.']);
     if (p.gw === 'high') r.push([-20, 'Nem vízzáró: víztelenítés kell.']);
     if (p.life === 'veg') r.push([-30, 'Csak ideiglenes.']);
     return { r };
@@ -174,7 +174,7 @@ const OPTS = [
   } },
   { t: 'Belső dúcolás (szembetámasz, ferde dúcok)', href: '#szeles', kind: 'tam', f: (p) => {
     const r = [];
-    if (p.B <= 3) r.push([30, 'Keskeny árokban a két földfal egymásnak támasztható.']);
+    if (p.B <= 3) r.push([30, 'Keskeny árokban a két talajfal egymásnak támasztható.']);
     else if (p.B <= 10) r.push([0, 'Kb. 3 m felett a dúcok kihajlanak: több irányú merevítés vagy ferde dúc kell.']);
     else r.push([-25, 'Széles gödörben nehézkes – csőtámasz vagy horgony kell.']);
     if (p.life === 'veg') r.push([-10, 'Csak a pincefalak és födémek elkészültéig marad.']);
@@ -200,7 +200,7 @@ const OPTS = [
     if (p.B <= 25) r.push([18, 'Szűk, közel derékszögű gödrök, aluljárók, metróállomások jellemző megtámasztása.']); else r.push([-5, 'Hosszú csöveknél a hőtágulás és a kihajlás meghatározó.']);
     if (!p.anch) r.push([20, 'Akkor gazdaságos, ha horgonyozni nem lehet.']);
     if (p.H > 15 && p.dist < 8) r.push([15, 'Merev rendszer: kis falmozgás érzékeny szomszéd mellett.']);
-    r.push([-5, 'Nehezíti a földkiemelést és a belső szerkezet építését.']);
+    r.push([-5, 'Nehezíti a talajkiemelést és a belső szerkezet építését.']);
     return { r };
   } },
   { t: 'Támaszfödém (top-down / milánói módszer)', href: '#topdown', kind: 'tam', f: (p) => {

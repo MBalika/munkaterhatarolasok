@@ -7,7 +7,7 @@ f6a43be	Design uses simple structural models – usually beams on two or three s
 e45aeff	Strut pressure calculator and a simple check
 1b8be7b	From the strut pressure given by the formulas above: strut force, plank and waling moments, strut utilisation – for timber shoring.
 0406fbe	Trench boxes
-ef525ea	Over the last two decades, <b>prefabricated trench boxes</b> that can be reused many times, lifted in quickly and used in any ground conditions have come to the fore. They are typically made in one piece from stiffened steel plates; in many cases only the “lining of the soil face” is in one panel, with hidden walings, or separate stiffening walings are used and braced against each other with screw struts.
+19dbdd2	Over the last two decades, <b>prefabricated trench boxes</b> that can be reused many times, lifted in quickly and used in any ground conditions have come to the fore. They are typically made in one piece from stiffened steel plates; in many cases only the “lining of the soil face” is in one panel, with hidden walings, or separate stiffening walings are used and braced against each other with screw struts.
 9d0423e	The box (two panels with adjustable struts between them) is lifted in and pushed down by the excavator – the worker does not have to step into an unprotected trench. There are two ways to install it: <b>placing</b> it into a trench already dug (only in temporarily stable soil), or <b>sinking it while digging</b> (in loose soil and beside traffic this is compulsory).
 469e36c	Can be installed by machine from the surface
 af641be	Fast, can be reused many times
@@ -20,14 +20,14 @@ f997fb7	The struts get in the way of lifting in long pipes
 155bbed	Trench boxes and the slide rail system
 a104030	Follow the sinking of the box step by step – the 0.5 m digging rule and the 1:20 tilt limit can be checked on the display.
 c5b0ae1	A shield, not shoring
-b49e066	Strictly speaking, a trench box is a <b>passive shield</b>: it does not prevent the soil from moving, it only protects against it – the soil moves until it rests on the panel. That is why the gap between the box and the soil face has to be filled at once. A basic box 4,5 m long with 100 mm panels weighs nearly 3 tonnes – yet an excavator pushes it down with the back of its bucket, corner by corner.
+4122869	Strictly speaking, a trench box is a <b>passive shield</b>: it does not prevent the soil from moving, it only protects against it – the soil moves until it rests on the panel. That is why the gap between the box and the soil face has to be filled at once. A basic box 4,5 m long with 100 mm panels weighs nearly 3 tonnes – yet an excavator pushes it down with the back of its bucket, corner by corner.
 ba3bc9e	Photos – trench boxes
 54a911a	Prefabricated trench box with blue steel panels and tubular struts
 8e80fcd	Prefabricated trench box: two stiffened steel panels with adjustable struts between them
 a96b120	Trench box in an urban utility trench
 6739182	Trench box in an urban utility trench
-1092cfe	Shoring panels between the soil faces, with the struts between them
-92d15b4	The shoring panels press against the soil faces – with the adjustable struts between them
+775b459	Shoring panels between the soil faces, with the struts between them
+fc69c94	The shoring panels press against the soil faces – with the adjustable struts between them
 9ab2c0e	Large-panel shoring during pipe laying
 9a542ec	Large-panel shoring during pipe laying: the pipe is placed below the struts
 1c97488	<span>Video: 03</span>
@@ -45,11 +45,11 @@ e7937e7	Practical rules of thumb
 8adec84	Timber creaks before it breaks
 f586a52	One of the old carpenters’ arguments for pine struts: an overloaded spruce strut creaks loudly before it breaks – it gives a warning. In standard timber shoring to DIN, the maximum buckling length of round struts is only about 2 m.
 7a10a75	Raking struts to the bottom of the excavation
-10717ee	The soil faces do not necessarily have to be braced against each other: the wall can also be supported by <b>raking struts</b> bearing on the bottom of the excavation. But the force of a raking strut also has a <b>vertical component</b> – the strut can rotate out, so its vertical equilibrium also has to be checked, and the strut has to be <b>flat enough</b>.
-799667d	The <b>base slab</b> of the structure to be built can also be used to advantage for support – but then the base slab has to be built in stages: first its inner part is built while an even larger <b>soil support (earth berm)</b> is left sloping at the edge, and the raking struts bear against it – before the full excavation.
+22cd9c3	The soil faces do not necessarily have to be braced against each other: the wall can also be supported by <b>raking struts</b> bearing on the bottom of the excavation. But the force of a raking strut also has a <b>vertical component</b> – the strut can rotate out, so its vertical equilibrium also has to be checked, and the strut has to be <b>flat enough</b>.
+b539dbf	The <b>base slab</b> of the structure to be built can also be used to advantage for support – but then the base slab has to be built in stages: first its inner part is built while an even larger <b>soil support (earth berm)</b> is left sloping at the edge, and the raking struts bear against it – before the full excavation.
 b4cafa2	The construction of the foundation and of the basement walls and their waterproofing is always a problem, because the strutting system can only be removed once the basement structures (walls and slabs) are complete and can take the earth pressure acting as a <b>diaphragm</b>.
 64acee2	What has to be checked?
-90b2839	The buckling of the raking strut and the connection of the strut head; the <b>uplift</b> of the wall (or of the soldiers) from the vertical force; sliding of the foot of the strut and of its thrust block; the stability of the earth berm – and with high groundwater, the <b>uplift</b> of the young base slab too.
+467748d	The buckling of the raking strut and the connection of the strut head; the <b>uplift</b> of the wall (or of the soldiers) from the vertical force; sliding of the foot of the strut and of its thrust block; the stability of the earth berm – and with high groundwater, the <b>uplift</b> of the young base slab too.
 adf90d4	The middle of the excavation stays free
 20ee898	Can be cheaper than horizontal steel struts
 0bd09b0	Does not reach under the neighbouring plot
@@ -74,7 +74,7 @@ bd3309c	Wall selector
 cfa8e31	Rank the walls by one criterion, and tick what your excavation is like. (An indicative, illustrative assessment.)
 1261c1a	Siemens (soldier pile) shoring
 8bd7368	<b>1,25<small>m</small></b><span>lagging must start at this depth at the latest (DIN 4124)</span>
-9ac1e1d	<b>0,5 / 1,0<small>m</small></b><span>at most this much soil face may stand without lagging in granular / stiff cohesive soil</span>
+057276b	<b>0,5 / 1,0<small>m</small></b><span>at most this much soil face may stand without lagging in granular / stiff cohesive soil</span>
 ded44f9	<b>4–6<small>m</small></b><span>stable up to this as a cantilever, without support</span>
 3c2d812	Build the soldier pile wall!
 ea8774c	Deepen the excavation and watch the lagging follow the excavation. What happens if it falls behind?

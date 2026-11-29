@@ -48,7 +48,7 @@ f6476b5	Outside the active sliding wedge of the main wall, so that its passive w
 78bcf26	Right behind the main wall, 0,5 m away
 02e3029	In the middle of the excavation
 d52530e	It does not matter, as long as it is deep enough
-c3bb904	It has to be outside the failure plane; if it stands inside the moving soil wedge, it moves together with the soil and gives no resistance.
+965b063	It has to be outside the failure plane; if it stands inside the moving soil wedge, it moves together with the soil and gives no resistance.
 7e44384	<b>Illustrative model.</b> The slip surface is a Rankine plane for a soil with φ = 30°, drawn from the toe of the wall at 45° + φ/2; real design (external and internal stability, nail pull-out, shotcrete punching) is more complex. The wall has a batter of 1:10.
 d0ad2ea	Excavation depth
 ee3ac60	Nail length / depth
@@ -71,11 +71,11 @@ a60bf7a	m/m
 1d2e789	Nails
 88fb1e8	slip surface (45° + φ/2)
 1012b1e	excavation: −${fmt(e, 1)} m
-bca713c	soil mass acting together
+f803603	soil mass acting together
 aa11e27	≈ gravity wall
 99fed55	<b class="mt-st">Starting state</b>We start by digging the first lift: the soil has to stand on its own in a vertical face for a short time.
 5749fbb	<b class="mt-st">The nailed wall is complete – lifts: ${G.n}</b>The nails “stitch together” the soil: the reinforced block works as a gravity wall. The nails have to reach beyond the slip surface (red dots).
-d2cf8dc	<b class="mt-st">Lift ${lift} – excavation</b>A vertical section of ${fmt(G.hf, 1)} m is dug out (90–180 cm, depending on the cohesion of the soil). The soil face has to stand for this long.
+15f4803	<b class="mt-st">Lift ${lift} – excavation</b>A vertical section of ${fmt(G.hf, 1)} m is dug out (90–180 cm, depending on the cohesion of the soil). The soil face has to stand for this long.
 bc30bce	<b class="mt-st">Lift ${lift} – nails</b>On the grid (${fmt(G.s, 1)} × ${fmt(G.s, 1)} m), the ${fmt(G.L, 1)} m nails are drilled and grouted – or driven, fired with a “gun” – inclined ${fmt(sD.v, 0)}° downwards.
 e20785c	<b class="mt-st">Lift ${lift} – drainage</b>With perched water a surface drain goes behind the shotcrete, or drainage pipes on a 1–3 m grid lead the water through the wall – no water pressure must build up.
 6c4a3ac	<b class="mt-st">Lift ${lift} – mesh</b>A steel mesh of Ø6–8 mm bars at 150 × 150 mm is fixed to the nails (e.g. welded with a piece of flat bar).
@@ -87,7 +87,7 @@ c53627c	Large lift height: only in cohesive soil that stands well.
 cee0207	OK, within the typical ranges
 fa9f2f2	Lifts: ${G.n}, nail rows: ${G.rows.length}, ${fmt(perM, 1)} nails / metre run.
 6521fc7	Driven / fired nail
-50c08e2	Reinforcing bar, steel tube or steel nails are driven or vibrated into the ground – or fired with a compressed-air “gun”: no drilling, no spoil. Where possible, this is the most common method. The ballistic nail launcher fires a bar about 6 m long and 38–40 mm thick into the slope at ~350–400 km/h.
+ec601cf	Reinforcing bar, steel tube or steel nails are driven or vibrated into the ground – or fired with a compressed-air “gun”: no drilling, no spoil. Where possible, this is the most common method. The ballistic nail launcher fires a bar about 6 m long and 38–40 mm thick into the slope at ~350–400 km/h.
 74f902f	fast · no drilling
 acba1d8	Drilled and grouted nail
 f7f55fc	A Ø20–28 mm reinforcing bar is placed with centralisers (spacers) in a pre-drilled bore (typically Ø100–150 mm), which is then filled with cement grout from the bottom up. This is the solution in hard, stony clay and softer rock.

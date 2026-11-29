@@ -17,7 +17,7 @@ ae90e08	Wall and waling
 c471e5e	Free length (tendon)
 b28a10e	Allows movement, no force is transferred to the soil: it carries the force between the head and the fixed length. A high-strength Dywidag bar or, most often, steel strands in a sheath; the bore is filled with cement grout. At least 4 m.
 3b9c8d1	Active slip surface
-f804d4d	The possible slip surface of the retained soil mass. The fixed length has to start beyond it – otherwise the anchor would move together with the moving soil mass.
+3818cf1	The possible slip surface of the retained soil mass. The fixed length has to start beyond it – otherwise the anchor would move together with the moving soil mass.
 b1a08c6	Fixed (grouted) length
 128a1b9	This is where the force is transferred: the grout body transfers the force to the soil by shaft shear. Typically 4–9 m long, extending beyond the active slip surface.
 c90e53a	Strands, spacers
@@ -109,8 +109,8 @@ cdd7ca3	The anchor wall is in the right place
 93d9090	The wedges overlap – reduced resistance
 9908e78	The anchor wall is inside the active wedge – no resistance
 1fe3c0f	The two slip surfaces meet at ground level at most: the full passive wedge can develop in front of the anchor wall. Without prestress the wall moves a few cm before the rod becomes taut.
-b51766f	The passive wedge reaches into the moving soil wedge of the main wall. Move the anchor wall back to at least ${fmt(Lmin, 1)} m – or a deeper, shorter anchor wall is needed.
-419da31	The anchor wall moves together with the soil: the rod gets no resistance. In the wrong place an anchor wall is worth nothing!
+33d2641	The passive wedge reaches into the moving soil wedge of the main wall. Move the anchor wall back to at least ${fmt(Lmin, 1)} m – or a deeper, shorter anchor wall is needed.
+b72bc1b	The anchor wall moves together with the soil: the rod gets no resistance. In the wrong place an anchor wall is worth nothing!
 72269d2	Quiz – support structures
 6e1d562	As a cantilever (without other support), to about what excavation depth are embedded excavation support walls stable?
 483ad0d	to max. 4–6 m

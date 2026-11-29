@@ -33,9 +33,9 @@ ec27db9	strut row (tubular strut)
 f854839	Fewer levels fit
 aa89e00	At a depth of ${fmt(H, 1)} m, ${nSel} levels do not fit sensibly (min. ~1,2 m vertical spacing) – the calculation uses ${n}.
 f76e3b3	Supporting slabs (levels: ${levels.length})
-871049c	The slabs support the wall as diaphragms with great stiffness; they are cast on the ground, without falsework.
-35a7a88	Nailed wall – a soil mass acting like a gravity wall
-3e732c1	The nails “stitch together” the soil mass: nail length ≈ 0,6–1,2·H (here ~${fmt((P.gran ? 1.0 : 0.8) * H, 1)} m), grid 0,5–1,5 m, lifts every 0,9–1,8 m, wall batter max. 1:8–1:10.${H > 14 ? ' Ekkora mélységnél a deformációk már jelentősek lehetnek.' : ''}
+9a1f302	The slabs support the wall as diaphragms with great stiffness; they are cast on the ground, without falsework.
+10789c6	Nailed wall – a soil mass acting like a gravity wall
+c768137	The nails “stitch together” the soil mass: nail length ≈ 0,6–1,2·H (here ~${fmt((P.gran ? 1.0 : 0.8) * H, 1)} m), grid 0,5–1,5 m, lifts every 0,9–1,8 m, wall batter max. 1:8–1:10.${H > 14 ? ' Ekkora mélységnél a deformációk már jelentősek lehetnek.' : ''}
 c844724	 At this depth the deformations can already be significant.
 6d006e7	Dry excavation
 a7fbbd1	The groundwater (−${fmt(gw, 1)} m) is below the excavation level, no watertightness is needed.
@@ -51,11 +51,11 @@ bb232a2	The impermeable layer is at −${fmt(P.imper, 1)} m, and the ${W.t.toLow
 acd77d3	Dewatering switched on
 1a4405f	The groundwater is now below the excavation level – pumping is unnecessary.
 1c45296	Cannot be used in soft, plastic clay
-5c334d9	Soil nailing does not work in soft, plastic clay, organic soil, rubble fill or boulders: the soil face does not stand even between the lifts.
+95ce4fb	Soil nailing does not work in soft, plastic clay, organic soil, rubble fill or boulders: the soil face does not stand even between the lifts.
 378b6b6	Granular soil, fill at the top
 ba435f4	In sandy gravel it only works if the lift (0,9–1,8 m) stands for a short time; in the top 2,5 m of rubble fill, nailing cannot be used – another solution is needed there.
 b8280fa	Works well in hard clay
-fd78021	In hard, stony clay drilled and grouted nails are used; the soil face stands well between the lifts.
+45b1385	In hard, stony clay drilled and grouted nails are used; the soil face stands well between the lifts.
 d95a2e9	The nails reach under the neighbouring plot
 540f0d2	Nails ${fmt(Ln, 1)} m long, the neighbouring building is ${fmt(dist, 1)} m away – a permit is needed, and they can run into the basement or utilities.
 05d8908	On the street side: utilities
@@ -67,7 +67,7 @@ c6f4c35	In granular soil the soil runs out between the piles: a contiguous pile 
 ed36e32	Spaced pile wall in hard clay
 f36f4d8	In very hard clay the soil arches across the 20–60 cm gaps between the piles – this is the most widespread in Hungary.
 c011eea	Soldier pile wall in soft soil
-187a3de	In soft soil the face does not stand until the lagging is installed, and the soil can flow out from behind the planks.
+05c736b	In soft soil the face does not stand until the lagging is installed, and the soil can flow out from behind the planks.
 ba2a693	One of the most economical temporary supports for dry, not too deep excavations; for noise reasons the soldiers are now more often set in bores.
 d413780	Sheet piles in hard clay
 907c364	Slurry wall depth
@@ -99,7 +99,7 @@ add7ab3	Top-down with a soldier pile wall?
 3d994bf	An unusual combination
 9adf726	For the top-down method a diaphragm wall or a pile wall is typically built – a ${WALLS[S.wall].t.toLowerCase()} is rarely used.
 10b2b9b	Roof slab, cramped working space
-b1e7fbd	The surface can be handed back quickly; the excavation proceeds under the slab, through the muck-out opening, in a confined space – ventilation and lighting are needed.
+0b8791b	The surface can be handed back quickly; the excavation proceeds under the slab, through the muck-out opening, in a confined space – ventilation and lighting are needed.
 dab76ec	Movement of the neighbouring building
 bf147ec	${rs === 'ok' ? 'Várhatóan kicsi.' : rs === 'warn' ? 'Közepes – mozgásfigyelés (monitoring) javasolt.' : 'Nagy – süllyedés, dőlés, repedések várhatók!'} Stiffer support (tubular struts, slabs, prestressed anchors) and a greater distance reduce it.${dewOut ? ' A talajvízszint-süllyesztés tovább növeli.' : ''}
 379c5b0	Expected to be small.

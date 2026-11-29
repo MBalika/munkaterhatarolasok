@@ -451,7 +451,7 @@ function excavator(g, M, x, tipY, o = {}) {
     R(e, x - 6, tipY - 8, 12, 8, F('dark2') + `;stroke:${v('dark')};stroke-width:.7`, { rx: 2 });
     C(e, x, tipY - 4, 1.6, F('steel1'));
   } else if (o.tool === 'dig') {
-    // nyitott kanál fogakkal, benne föld (ásás)
+    // nyitott kanál fogakkal, benne talaj (ásás)
     const d = `M${sx2 + 4} ${sy2 - 2} L${x + 9} ${tipY - 9} L${x + 1} ${tipY + 1} L${x - 12} ${tipY - 5} Q${x - 9} ${sy2 - 1} ${sx2 + 4} ${sy2 - 2}Z`;
     P(e, `M${x - 11} ${tipY - 6} Q${x - 4} ${sy2 - 7} ${x + 7} ${tipY - 11}Z`, F(o.soil ?? 'clay') + `;stroke:${v('layer')};stroke-width:.6`);
     P(e, d, F('exc2') + `;stroke:${v('exc3')};stroke-width:.9`);
@@ -1010,7 +1010,7 @@ function dwGrab(g, cx, bot, half, open = 0, full = false) {
   for (const y of [f1, mid - 3, f0 - 5]) R(b, cx - hw, y, 2 * hw, 6, body, { rx: 1 });
   // törzs és villa a kagylók csapjaihoz
   P(b, `M${cx - hw} ${f0} H${cx + hw} L${cx + 13} ${hy - 4} V${hy + 4} H${cx - 13} V${hy - 4}Z`, body);
-  // kagylók (a csap körül nyílnak), vágóél, fogak; teli kanálban föld
+  // kagylók (a csap körül nyílnak), vágóél, fogak; teli kanálban talaj
   const ang = open * 38;
   for (const s of [-1, 1]) {
     const px = cx + s * 7, j = g_(b, { transform: `rotate(${(-s * ang).toFixed(1)} ${px} ${hy})` });
@@ -1150,7 +1150,7 @@ function pit(g, M, x0, x1, bot, o = {}) {
   if (sl) Ln(g, x0, GY, x0 + sl, bot, SK('ground', 1.3));
   if (sr) Ln(g, x1 - sr, bot, x1, GY, SK('ground', 1.3));
 }
-/** Kiemelési szint homlokzati nézetben: a fal előtti talaj eddig van kiemelve; a fölötte szabaddá vált földfal kissé árnyékos. */
+/** Kiemelési szint homlokzati nézetben: a fal előtti talaj eddig van kiemelve; a fölötte szabaddá vált talajfal kissé árnyékos. */
 function level(g, x0, x1, y, o = {}) {
   if (o.shade !== false) R(g, x0, o.top ?? 0, x1 - x0, y - (o.top ?? 0), F('dark', 0.1));
   R(g, x0, y, x1 - x0, 3.2, F('top'));
@@ -1193,7 +1193,7 @@ function boardsF(g, x0, x1, top, bot, o = {}) {
   }
   return b;
 }
-/** Függőleges pallók (csatornapalló vagy fa) metszetben: vékony sáv a földfalon; side: a munkatér iránya */
+/** Függőleges pallók (csatornapalló vagy fa) metszetben: vékony sáv a talajfalon; side: a munkatér iránya */
 function plankS(g, x, top, bot, side, o = {}) {
   const t = o.t ?? 3.6, x0 = side > 0 ? x : x - t;
   R(g, x0, top, t, bot - top, F(o.col ?? 'steel2') + `;stroke:${v(o.col2 ?? 'steel3')};stroke-width:.7`);
@@ -1455,7 +1455,7 @@ PROC.berlini = {
       tag(g, 34, 92, 'acéltartó', { anchor: 'middle', to: [34, 124] });
       tag(g, 70, 300, 'sovány beton', { anchor: 'middle', to: [88, 290] });
     } },
-    { w: 252, t: 'Kiemelés, pallózás', d: 'Fogásonként kiemelik a földet, és a tartók közé párhuzamosan fa- vagy betonpallókat helyeznek; a fapallókat hevedergerendák és ékek feszítik a tartók közé. A szabadon álló földfal legfeljebb 0,5–1 m lehet.', draw(g, M) {
+    { w: 252, t: 'Kiemelés, pallózás', d: 'Fogásonként kiemelik a talajt, és a tartók közé párhuzamosan fa- vagy betonpallókat helyeznek; a fapallókat hevedergerendák és ékek feszítik a tartók közé. A szabadon álló talajfal legfeljebb 0,5–1 m lehet.', draw(g, M) {
       const lev = 182;
       level(g, 0, 252, lev, { top: M.GY });
       bBeams(g, M, 4, lev);
@@ -1570,7 +1570,7 @@ PROC.horgony = {
 
 
 /* ---------- további munkatéri elemek */
-/** Gödör tetszőleges sokszöggel (földpadka, lépcső): pts = [[x, y], …] a bal felső terepponttól a jobb felső terepig */
+/** Gödör tetszőleges sokszöggel (talajpadka, lépcső): pts = [[x, y], …] a bal felső terepponttól a jobb felső terepig */
 function pitP(g, M, ps) {
   const GY = M.GY, x0 = ps[0][0], x1 = ps[ps.length - 1][0];
   R(g, x0, GY - 4.8, x1 - x0, 4.8, F('hill'));
@@ -1675,13 +1675,13 @@ function arokRow(g, y) { const a = waleS(g, AL + 3.6, y, 1, { w: 7, h: 12 }), b 
 PROC.arok = {
   H: 330, GY: 120, layers: [{ k: 'fill', y: 120, lab: 'feltöltés' }, { k: 'clay', y: 142, lab: EN ? 'silty clay' : 'iszapos agyag', ly: 200 }, { k: 'silt', y: 262, lab: EN ? 'silt' : 'iszap' }],
   steps: [
-    { w: 236, t: 'Első fogás', d: 'Az árkot először csak addig mélyítik, ameddig a földfal megtámasztás nélkül biztosan megáll (m₀).', draw(g, M) {
+    { w: 236, t: 'Első fogás', d: 'Az árkot először csak addig mélyítik, ameddig a talajfal megtámasztás nélkül biztosan megáll (m₀).', draw(g, M) {
       pit(g, M, AL, AR, 166);
       spoil(g, M, 14, 56, 15);
       excavator(g, M, 123, 164, { tool: 'dig', reach: 50, lift: 58 });
       dimV(g, AL - 8, M.GY, 166, 'm₀', { ly: 156 });
     } },
-    { w: 236, t: 'Pallózás, dúcolás', d: 'A földfalakat pallókkal terítik be, ezeket hevederek fogják össze, a hevedereket csavaros acéldúcok feszítik szembe.', draw(g, M) {
+    { w: 236, t: 'Pallózás, dúcolás', d: 'A talajfalakat pallókkal terítik be, ezeket hevederek fogják össze, a hevedereket csavaros acéldúcok feszítik szembe.', draw(g, M) {
       pit(g, M, AL, AR, 166);
       spoil(g, M, 14, 56, 15);
       arokPlanks(g, M, 166);
@@ -1708,7 +1708,7 @@ PROC.arok = {
       excavator(g, M, 130, 200, { reach: 52, lift: 76 });
       tag(g, 46, 214, 'ágyazat', { anchor: 'middle', to: [AL + 6, 234] });
     } },
-    { w: 236, t: 'Visszatöltés, bontás', d: 'Rétegenként (15–20 cm) tömörítve töltenek vissza; a dúcokat alulról felfelé bontják – egy dúc csak akkor jöhet ki, ha alatta már föld támaszt.', draw(g, M) {
+    { w: 236, t: 'Visszatöltés, bontás', d: 'Rétegenként (15–20 cm) tömörítve töltenek vissza; a dúcokat alulról felfelé bontják – egy dúc csak akkor jöhet ki, ha alatta már talaj támaszt.', draw(g, M) {
       pit(g, M, AL, AR, 240);
       arokPlanks(g, M, 240);
       backfill(g, AL + 3.6, AR - 3.6, 178, 240);
@@ -1768,11 +1768,11 @@ function fBeam(g, M) { R(g, FW - 9, 250, 18, 70, F('conc1')); R(g, FW - 9, 250, 
 PROC.ferde = {
   H: 340, GY: 120, layers: [{ k: 'fill', y: 120, lab: 'feltöltés' }, { k: 'sand', y: 144, lab: EN ? 'sand' : 'homok' }, { k: 'clay', y: 228, lab: EN ? 'clay' : 'agyag' }],
   steps: [
-    { w: 270, t: 'Földpadka', d: 'A fal mellett rézsűs földpadkát hagynak, a gödör közepét pedig a végleges mélységig kiemelik.', draw(g, M) {
+    { w: 270, t: EN ? 'Soil berm' : 'Talajpadka', d: 'A fal mellett rézsűs talajpadkát hagynak, a gödör közepét pedig a végleges mélységig kiemelik.', draw(g, M) {
       pitP(g, M, [[FW + 4, M.GY], [FW + 4, 150], [66, 150], [160, 250], [270, 250], [270, M.GY]]);
       fBeam(g, M);
       excavator(g, at(M, 250), 182, 252, { tool: 'dig', reach: 44, lift: 26 });
-      tag(g, 84, 214, 'földpadka', { anchor: 'middle' });
+      tag(g, 84, 214, EN ? 'soil berm' : 'talajpadka', { anchor: 'middle' });
     } },
     { w: 260, t: 'Alaplemez középen', d: 'A gödör közepén – a padka lábán túl – elkészül az alaplemez belső része.', draw(g, M) {
       pitP(g, M, [[FW + 4, M.GY], [FW + 4, 150], [66, 150], [160, 250], [260, 250], [260, M.GY]]);
@@ -1790,7 +1790,7 @@ PROC.ferde = {
       pipeL(g, FW + 14, 141, 176, 226, 4.6);
       tag(g, 150, 166, 'ferde dúc', { anchor: 'middle', to: [118, 186] });
     } },
-    { w: 260, t: 'A padka bontása', d: 'A padkát szakaszosan, mezőnként bontják el a dúcok alatt – a többi mezőben addig a föld támaszt.', draw(g, M) {
+    { w: 260, t: 'A padka bontása', d: 'A padkát szakaszosan, mezőnként bontják el a dúcok alatt – a többi mezőben addig a talaj támaszt.', draw(g, M) {
       pitP(g, M, [[FW + 4, M.GY], [FW + 4, 230], [62, 250], [260, 250], [260, M.GY]]);
       fBeam(g, M);
       slab(g, 168, 260, 238, 12);
@@ -2254,14 +2254,14 @@ PROC.topdown = {
       tag(g, 70, 316, 'fúrt cölöp', { anchor: 'middle', to: [TDC - 12, 316] });
       tag(g, 70, 220, 'acél pillér', { anchor: 'middle', to: [TDC - 6, 220] });
     } },
-    { w: 290, t: 'Felső födém', d: 'Kis kiemelés után a felső födém földzsalun, a talajra betonozva készül, földkiadó nyílással. Ez tárcsaként támasztja a falakat, és a forgalom hamar visszatérhet.', draw(g, M) {
+    { w: 290, t: 'Felső födém', d: 'Kis kiemelés után a felső födém földzsalun, a talajra betonozva készül, talajkiadó nyílással. Ez tárcsaként támasztja a falakat, és a forgalom hamar visszatérhet.', draw(g, M) {
       tdWalls(g, M); tdCol(g, M);
       tdTop(g, M);
       car(g, 34, M.GY - 2, 'acc'); car(g, 226, M.GY - 2, 'acc2');
-      tag(g, 197, 166, 'földkiadó nyílás', { anchor: 'middle', to: [197, M.GY + 6] });
+      tag(g, 197, 166, 'talajkiadó nyílás', { anchor: 'middle', to: [197, M.GY + 6] });
       tag(g, 82, 166, 'felső födém', { anchor: 'middle', to: [82, M.GY + 18] });
     } },
-    { w: 290, t: 'Kiemelés a födém alatt', d: 'A födém alatt, szűk térben, kis gépekkel emelnek ki; a földet a nyíláson át szállítják ki. Közben a felszínen zavartalan a forgalom.', draw(g, M) {
+    { w: 290, t: 'Kiemelés a födém alatt', d: 'A födém alatt, szűk térben, kis gépekkel emelnek ki; a talajt a nyíláson át szállítják ki. Közben a felszínen zavartalan a forgalom.', draw(g, M) {
       pit(g, M, TDL + 7, TDR - 7, 214);
       tdWalls(g, M); tdCol(g, M);
       tdTop(g, M);
@@ -2296,7 +2296,7 @@ function nFace(g, top, bot) {
 PROC.szeg = {
   H: 340, GY: 120, layers: [{ k: 'fill', y: 120, lab: 'feltöltés' }, { k: 'clay', y: 140, lab: 'kötött talaj' }, { k: 'clay2', y: 258, lab: 'kemény agyag' }],
   steps: [
-    { w: 250, t: 'Fogás kiemelése', d: 'Fogásonként 1–2 m-t emelnek ki; ennyi ideig a földfalnak magától meg kell állnia.', draw(g, M) {
+    { w: 250, t: 'Fogás kiemelése', d: 'Fogásonként 1–2 m-t emelnek ki; ennyi ideig a talajfalnak magától meg kell állnia.', draw(g, M) {
       pit(g, M, NW, 250, 160);
       excavator(g, at(M, 160), 150, 162, { tool: 'dig', reach: 44, lift: 26 });
       dimV(g, NW + 8, M.GY, 160, '1–2 m', { dx: 6, anchor: 'start' });
@@ -2410,7 +2410,7 @@ PROC.gat = {
       crane(g, at(M, dk), GRr + 1, top, { reach: 41, tipY: 4 });
       arrowV(g, GRr - 16, 60, 96, { w: 2.4, s: 7 });
     } },
-    { w: 240, t: 'Kotrás víz alatt', d: 'A szádfalon belül víz alatt, markolóval kotorják ki a földet a tervezett mélységig.', draw(g, M) {
+    { w: 240, t: 'Kotrás víz alatt', d: 'A szádfalon belül víz alatt, markolóval kotorják ki a talajt a tervezett mélységig.', draw(g, M) {
       R(g, GL + 3, M.GY - 2, GRr - GL - 6, 254 - M.GY + 2, 'fill:url(#pr-riverg)');
       Ln(g, GL + 3, 254, GRr - 3, 254, SK('ground', 1.4));
       gFrame(g); gWalls(g, M);
@@ -2474,7 +2474,7 @@ PROC.vizalatti = {
       crane(mir(g, UR + 1), M, UR + 1, top, { reach: 104, tipY: 6 });
       tag(g, 132, 290, 'a vízzáró réteg mélyen van', { anchor: 'middle' });
     } },
-    { w: 250, t: 'Nedves kiemelés', d: 'A talajvizet nem süllyesztik le: a földet víz alól kotorják ki, a gödörből „mesterséges tó” lesz.', draw(g, M) {
+    { w: 250, t: 'Nedves kiemelés', d: 'A talajvizet nem süllyesztik le: a talajt víz alól kotorják ki, a gödörből „mesterséges tó” lesz.', draw(g, M) {
       uLake(g, M); uWalls(g, M);
       const gr = grab(g, 90, 246, 16, 0.5);
       const dk = uPontoon(g, 136, 222);
@@ -2540,7 +2540,7 @@ PROC.resfal = {
       excavator(g, M, 150, M.GY + 6, { reach: 56, lift: 46 });
       tag(g, 68, M.GY - 30, 'résvezető gerenda', { anchor: 'middle', to: [68, M.GY - 2] });
     } },
-    { w: 240, t: 'Primer harapások', d: 'Szakaszos réselésnél minden második (primer) tábla készül először: két szélét kiharapják, a kiemelt föld helyét folyamatosan bentonitos résiszap tölti ki.', draw(g, M) {
+    { w: 240, t: 'Primer harapások', d: 'Szakaszos réselésnél minden második (primer) tábla készül először: két szélét kiharapják, a kiemelt talaj helyét folyamatosan bentonitos résiszap tölti ki.', draw(g, M) {
       rfBase(g, M, 1);
       slurry(g, 22, M.GY + 11, 30, 318 - M.GY - 11); slurry(g, 68, M.GY + 11, 30, 318 - M.GY - 11);
       [22, 52, 68, 98].forEach((xx) => Ln(g, xx, M.GY + 11, xx, 318, SK('wall', 1)));

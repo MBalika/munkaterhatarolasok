@@ -14,7 +14,7 @@ c3d7736	Diaphragm wall
 79bf70d	Example: MOL Campus, Budapest
 13ee8fb	An excavation of nearly 10 000 m², about 16 m deep, for a four-level underground car park on the bank of the Danube: an 80 cm thick diaphragm wall supported by two rows of anchors which, keyed into the impermeable clay, also keeps out the groundwater.
 5989817	Soil nailing
-6fdc224	Working in steps from the top down, nails are drilled, driven or fired into the soil face on a grid, steel mesh is fixed to the nails, and the face is covered with shotcrete. The soil mass “stitched together” by the nails works together like a gravity wall – the soil holds itself up.
+4be28e5	Working in steps from the top down, nails are drilled, driven or fired into the soil face on a grid, steel mesh is fixed to the nails, and the face is covered with shotcrete. The soil mass “stitched together” by the nails works together like a gravity wall – the soil holds itself up.
 63be4d2	<b>0,9–1,8<small>m</small></b><span>vertical lifts, depending on the cohesion</span>
 f8489d4	<b>0,6–1,2<small>H</small></b><span>nail length as a proportion of the excavation depth</span>
 0ef7228	<b>0,5–1,0<small>m</small></b><span>nail grid, 1,5 m in favourable soil</span>
@@ -22,7 +22,7 @@ b817599	<b>Ø20–28<small>mm</small></b><span>reinforcing bar nail (the most co
 dd685e1	<b>8–15<small>cm</small></b><span>shotcrete (up to 20 cm), with Ø6–8 mm mesh at 150×150</span>
 afa0fb2	<b>1/8–1/10</b><span>the maximum batter of the wall</span>
 82bfabf	The principle: the soil holds itself up
-9e91492	A nailed wall is not a structure built <i>in front of</i> the soil, but a <i>reinforcement</i> of the soil. The closely spaced, <strong>untensioned</strong> steel nails are put into tension by small ground movements and transfer the force by friction along their whole length. So a <strong>soil mass acting together</strong> like a gravity wall is formed, which with a suitable nail length can support even deeper excavations.
+8935779	A nailed wall is not a structure built <i>in front of</i> the soil, but a <i>reinforcement</i> of the soil. The closely spaced, <strong>untensioned</strong> steel nails are put into tension by small ground movements and transfer the force by friction along their whole length. So a <strong>soil mass acting together</strong> like a gravity wall is formed, which with a suitable nail length can support even deeper excavations.
 9ebc5e8	The excavation deepens from the top down, lift by lift: in each lift, excavation → nails → (drainage) → mesh → shotcrete, and the next lift may only follow once the shotcrete has hardened. Among the <a href="#megtamasztas">support structures</a> the method is related to the ground anchor, but differs from it fundamentally (<a href="#szegezes-vs-horgony">5.5</a>).
 78e719e	It is usually built as <strong>temporary</strong> excavation support – for example over the top 2–3 metres above diaphragm walls –, but it is also used for permanent slope stabilisation; then corrosion protection is needed.
 ae83ccf	Nail length and grid
@@ -33,7 +33,7 @@ eab0e04	Construction lift by lift
 875c416	Building a nailed wall
 dfe031a	Excavation → nails → drainage → mesh → shotcrete, repeated lift by lift
 d04b55d	You have to wait for it to harden
-800a226	The next lift may only be excavated once the shotcrete is at least 72 hours old or has reached a strength of about 10,5 MPa. While the lift is open, the exposed soil face has to stand on its own – that is why the soil must be stable for a short time in a vertical face 1–2,5 m high.
+d9c2252	The next lift may only be excavated once the shotcrete is at least 72 hours old or has reached a strength of about 10,5 MPa. While the lift is open, the exposed soil face has to stand on its own – that is why the soil must be stable for a short time in a vertical face 1–2,5 m high.
 152cb58	Nails, mesh, shotcrete, water
 e94b8ca	We distinguish four types of nail: <strong>driven, drilled and grouted, jetted and (possibly) screwed</strong> nails. They are most often made of 20–28 mm reinforcing bar, but can also be made of steel tube or steel bars. Most often – where possible – the reinforcing bar nails are driven in with “guns”.
 4d7f6f3	Nail types and nail head
@@ -51,7 +51,7 @@ e6d5459	Permanent nails need corrosion protection, e.g. epoxy coating, a polyeth
 3f85165	Machines
 6322f02	Simple, small machines: an excavator to dig the lifts, a crawler drilling rig or a drilling mast mounted on an excavator, a grout mixer and pump, a shotcrete machine. They can even work from a crane-suspended platform.
 3efa04d	A nail at 350 km/h
-f6e7083	There is a ballistic nail launcher: a compressed-air “cannon” mounted on an excavator fires a steel or glass-fibre bar about 6 m long and 38–40 mm thick into the slope in a single shot, at about 350–400 km/h – with no drilling and no spoil. It is used mainly to stop shallow slope slips quickly.
+00a7f3a	There is a ballistic nail launcher: a compressed-air “cannon” mounted on an excavator fires a steel or glass-fibre bar about 6 m long and 38–40 mm thick into the slope in a single shot, at about 350–400 km/h – with no drilling and no spoil. It is used mainly to stop shallow slope slips quickly.
 87f46c9	Where can it be used?
 180db90	It can be used in practically any kind of soil – with a few important exceptions. Guess card by card before you turn it over!
 183d6d3	Can it be nailed or not?
@@ -89,10 +89,10 @@ e7d35d4	<b>Testing</b>
 b8dc0f2	trial nails + random sampling
 b149165	a test load record for every anchor
 00b474a	<b>Behaviour</b>
-9a12475	a “stitched-together” soil mass, a gravity wall
+3ee42d3	a “stitched-together” soil mass, a gravity wall
 c0f85bd	support of the wall on the soil beyond the slip surface
 c137730	Construction stages of soil nailing
-f4a18ec	The construction stages of soil nailing: excavation, nailing, steel mesh + shotcrete, further excavation.
+11093c0	The construction stages of soil nailing: excavation, nailing, steel mesh + shotcrete, further excavation.
 f834468	A high nailed wall under construction
 10d1c59	A high nailed wall under construction – the rows of nail heads are clearly visible on the shotcrete face.
 d0b64e0	A shotcrete lift and the next excavation below it

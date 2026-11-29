@@ -36,57 +36,57 @@ e26c177	Special
 802128e	Already known from deep foundations
 35265f6	The <b>diaphragm wall</b> and the <b>large box</b> (box foundation) are also excavation supports – we discussed them under deep foundations. A diaphragm wall often supports the excavation, keeps out the water and carries the permanent loads all at once.
 14a2b78	Sloped excavation
-0c613a2	The <b>simplest</b> solution – it needs no serious ground engineering technology –, but <b>not necessarily the cheapest</b>. It is only possible where there is no structure right beside the excavation and there is enough room. It takes up a lot of space, a large volume of soil has to be moved and <b>stockpiled</b> (which also needs room), then, once the structure is complete, <b>replaced and compacted in layers</b>. Some soils (e.g. highly plastic clays) are not suitable for backfilling after excavation, or only with stabilisation; wetting and drying of the stockpiled soil can also be a problem.
+6ffc263	The <b>simplest</b> solution – it needs no serious ground engineering technology –, but <b>not necessarily the cheapest</b>. It is only possible where there is no structure right beside the excavation and there is enough room. It takes up a lot of space, a large volume of soil has to be moved and <b>stockpiled</b> (which also needs room), then, once the structure is complete, <b>replaced and compacted in layers</b>. Some soils (e.g. highly plastic clays) are not suitable for backfilling after excavation, or only with stabilisation; wetting and drying of the stockpiled soil can also be a problem.
 8276ab7	The steepest inclination of the slope has to be determined by a <b>stability analysis</b>; in cohesionless granular soil the slope angle <b>cannot be greater than the angle of internal friction</b> (β ≤ φ).
 47c3270	A slope higher than <b>3–5 m</b> should have a <b>berm</b>.
 dde2f22	An <b>inward-dipping clay layer</b> is dangerous (especially with perched water), and an unexpected rise of the groundwater can also cause slope movement.
 8f992ff	Nearby <b>sheet pile or pile driving</b> and the dynamic effect of traffic reduce stability.
 46a161a	<b>Draining rainwater</b> away is very important, both in the excavation and at the surface.
 04dfc0d	Above the slope, <b>do not stockpile within the failure plane</b>; in design, according to the standard, a surface surcharge of <b>at least 10 kPa</b> can be taken into account.
-faedcd9	Principle sketch of a sloped trench: β ≤ φ, berm, the stockpiled soil outside the failure plane
+45a6beb	Principle sketch of a sloped trench: β ≤ φ, berm, the stockpiled soil outside the failure plane
 1f4d18c	Principle sketch of a sloped trench. Click to enlarge.
 306ebea	Slope or retaining wall? – space calculator
 9c8b86c	How much space and earthwork does a slope need compared with a vertical, supported wall? Set the depth, the inclination and the distance of the neighbouring building.
 067e448	A large sloped excavation from above
 91a153e	A large sloped excavation – the slope takes up a wide strip around the excavation.
 95dc54d	A sloped excavation close up
-6becc02	A sloped excavation: a free strip remains between the stockpiled soil and the crest of the slope.
-6cbbc43	The volume of soil in a sloped excavation grows with the <b>square</b> of the depth: for a 6 m deep excavation with a 1:1 slope, 18 m³ of extra soil per metre run on each side has to be dug out, stockpiled, then compacted back – at 12 m it is already 72 m³. On an urban plot a supported wall is therefore almost always built.
+15e0a41	A sloped excavation: a free strip remains between the stockpiled soil and the crest of the slope.
+9bfa98b	The volume of soil in a sloped excavation grows with the <b>square</b> of the depth: for a 6 m deep excavation with a 1:1 slope, 18 m³ of extra soil per metre run on each side has to be dug out, stockpiled, then compacted back – at 12 m it is already 72 m³. On an urban plot a supported wall is therefore almost always built.
 c01c598	<span>Videos: 01, 02</span>
 7ecc5ca	Trench shoring
-bdf99e3	Shoring means <b>“bracing one side against the other”</b>: the pressure of the two soil faces bounding the excavation or trench is taken by compression members, <b>struts</b> – so the earth pressures of the two sides push against each other. Since the buckling length of a strut grows with the width of the excavation, the method is used mainly in <b>narrow, 1–3 m wide</b> utility trenches.
+20e6325	Shoring means <b>“bracing one side against the other”</b>: the pressure of the two soil faces bounding the excavation or trench is taken by compression members, <b>struts</b> – so the earth pressures of the two sides push against each other. Since the buckling length of a strut grows with the width of the excavation, the method is used mainly in <b>narrow, 1–3 m wide</b> utility trenches.
 e305fc7	<b>1–3<small>m</small></b><span>typical width of a trench (linear works, utilities)</span>
 d45d27d	<b>48<small>mm</small></b><span>thickness of a traditional 2-inch pine plank</span>
 58bbf5e	<b>0,5 · 1 · 2<small>m</small></b><span>shoring is compulsory above this: fine sand · intermediate soil · hard clay</span>
-22403d8	<b>~1,8<small>t</small></b><span>the mass of one cubic metre of moist soil – the load of a small car</span>
+52308c9	<b>1,8–2<small>t</small></b><span>the mass of one cubic metre of moist soil – the load of a small car</span>
 afe47a9	The elements of the shoring
-6c8b7bc	Traditional shoring is built on site from three elements: the soil face is lined with <b>planks</b>, these are held together by <b>walings</b>, and the walings are braced against each other by <b>struts</b>.
-5675018	In the past all three elements were made of timber: 2-inch (48 mm) planks, timber walings of 12–24 cm side length and round timber struts of 12–16 cm diameter. Today <b>steel</b> is typically used: to line the soil face, <b>Patria</b> and <b>Union</b> trench sheets, or possibly CS corrugated sheets; for walings, hot-rolled I and U sections; for struts, I-beams, tubes or – most often – adjustable-length <b>steel screw struts</b>.
+21222a9	Traditional shoring is built on site from three elements: the soil face is lined with <b>planks</b>, these are held together by <b>walings</b>, and the walings are braced against each other by <b>struts</b>.
+55b2176	In the past all three elements were made of timber: 2-inch (48 mm) planks, timber walings of 12–24 cm side length and round timber struts of 12–16 cm diameter. Today <b>steel</b> is typically used: to line the soil face, <b>Patria</b> and <b>Union</b> trench sheets, or possibly CS corrugated sheets; for walings, hot-rolled I and U sections; for struts, I-beams, tubes or – most often – adjustable-length <b>steel screw struts</b>.
 cab510c	The way the shoring is built depends on the kind of soil, whether it has cohesion, and to what depth it can be dug at all without support, for a short time.
 81afa1f	A trench sheet is not a sheet pile wall
 1a40f2b	Patria and Union trench sheets are thin-walled (3–6 mm) profiled sheets with an effective width of 25–30 cm. Their joint is <b>not watertight</b>, so they are only for shoring, not for keeping out water – unlike the interlocked, watertight steel sheet pile wall (see <a href="#szadfal">Chapter 4</a>).
 e2cc510	The shoring – a 3D model you can take apart
-927de40	Switch between traditional timber and today’s steel shoring, take the layers apart, and look at the load path: soil → plank → waling → strut → opposite face.
+0b162ce	Switch between traditional timber and today’s steel shoring, take the layers apart, and look at the load path: soil → plank → waling → strut → opposite face.
 7ee6103	Vertical steel trench sheets with blue steel walings
 2bf4c6f	Vertical steel trench sheets with horizontal steel walings
 bf93f66	Timber shoring in a utility trench with planks, walings and struts
 6ec84af	Traditional timber shoring in a utility trench: planks, walings, struts
 ad9b2f4	Shored utility trench with pipes laid below the struts
 8640790	Shored utility trench – the pipes are placed in the free space below the rows of struts
-28a0374	How deep will a vertical soil face stand?
-879d1c3	Above the groundwater, in cohesive soil, a vertical soil face is temporarily stable without support down to a certain depth <b>m₀</b>. This depends on the cohesion, the angle of internal friction, the unit weight and the surcharge acting at the edge:
+4e44c52	How deep will a vertical soil face stand?
+b0934c4	Above the groundwater, in cohesive soil, a vertical soil face is temporarily stable without support down to a certain depth <b>m₀</b>. This depends on the cohesion, the angle of internal friction, the unit weight and the surcharge acting at the edge:
 e4b203c	tan
 63d0a49	<i>c</i> cohesion · <i>φ</i> angle of internal friction · <i>γ</i> unit weight · <i>n</i> factor of safety (usually 1,5–2) · <i>p</i> surface surcharge
 5b54e2e	m₀ calculator and planking decision
 4e00797	Set the soil and the planned depth: the calculator shows m₀, the sliding wedge, and which planking method is needed.
 efa1850	It would stand in theory – but in practice it still has to be shored
-c636e8f	In theory the trench could be dug down to m₀ without support. But the exposed soil face is exposed to the weather (drying – shrinkage, soaking), its condition can deteriorate, so for occupational safety it has to be shored in any case:
+6f17cf3	In theory the trench could be dug down to m₀ without support. But the exposed soil face is exposed to the weather (drying – shrinkage, soaking), its condition can deteriorate, so for occupational safety it has to be shored in any case:
 7e7fcfb	<b>H &gt; 0,5 m</b><span>in fine sand</span>
 b929e5f	<b>H &gt; 1,0 m</b><span>in intermediate soil</span>
 9dfe0f5	<b>H &gt; 2,0 m</b><span>in hard clay</span>
 88ea59e	Shoring is always needed if the trench can be subject to dynamic effects (traffic, piling) and beside buildings – and the safety of the shoring has to be checked by calculation.
 f07633d	A shallow trench is not safe either
-9ca736c	In the United States, <b>about 80% of fatal trench collapses</b> happened in trenches shallower than 3 m (10 feet). One cubic metre of soil weighs 1,5–2 tonnes: from behind a 3 m high vertical face, a wedge of roughly 4 tonnes per metre run can slide down.
+4836c1d	In the United States, <b>about 80% of fatal trench collapses</b> happened in trenches shallower than 3 m (10 feet). One cubic metre of soil weighs 1,8–2 tonnes: from behind a 3 m high vertical face, a wedge of roughly 5 tonnes per metre run can slide down.
 ea5dc2b	It happens here too
 f8db50c	In January 2025 in Tarcal, the side of an excavation about 4–5 m deep with almost vertical sides, dug for a sewer repair, collapsed onto a worker, who lost his life. The side of the excavation was probably not adequately secured; the investigation looked into breaches of the occupational safety rules.
 16a30d6	Utility operators’ practice
@@ -113,4 +113,4 @@ ca450bb	Horizontal planking and excavation in steps, stages A–D – drawing
 5c0bbfb	Open and stepped shoring
 e3eadce	In more stable, cohesive soil <b>open planking</b> is allowed: about every second plank can be omitted (the spacing is at most 0,5·m₀). Excavations <b>deeper than 6 m</b> are divided into sections: this gives <b>stepped shoring</b>, where the upper part is about 2×20 cm wider than the lower one.
 9a632f1	Removal is a critical stage too
-c581bf4	Shoring is always removed <b>from the bottom up</b>, keeping pace with the backfill compacted in layers (15–20 cm): a strut may only come out once soil already supports the face below it. The ends of pre-driven sheets always remain at least 30 cm in the soil.
+73f0b05	Shoring is always removed <b>from the bottom up</b>, keeping pace with the backfill compacted in layers (15–20 cm): a strut may only come out once soil already supports the face below it. The ends of pre-driven sheets always remain at least 30 cm in the soil.

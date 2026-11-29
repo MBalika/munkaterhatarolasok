@@ -263,7 +263,7 @@ const PARTS = {
   fej: { t: 'Horgonyfej', d: 'Az erőt a falról a horgonyra a horgonyfejen keresztül adjuk át. A falra alátét (teherelosztó lemez) kerül, ez adja meg a horgony irányát; a pászmákat az ékes horgonytárcsában kúpos ékek rögzítik.' },
   heveder: { t: 'Fal és heveder (mellgerenda)', d: 'Egy horgony több falelemet (cölöpöt, szádpallót, résfalpanelt) támaszt meg a teherelosztó heveder, mellgerenda mentén.' },
   szabad: { t: 'Szabad szakasz (horgonyszár)', d: 'Elmozdulást biztosít, nincs erőátadás a talajra: közvetíti az erőt a fej és a befogott szakasz között. Nagy szilárdságú Dywidag-rúd vagy leggyakrabban acélpászmák, védőcsőben; a furatot cementhabarccsal töltik ki. Legalább 4 m.' },
-  csuszo: { t: 'Aktív csúszólap', d: 'A megtámasztott földtömeg lehetséges csúszólapja. A befogott szakasznak ezen túl kell kezdődnie – különben a horgony a mozgó földtömeggel együtt mozdulna.' },
+  csuszo: { t: 'Aktív csúszólap', d: 'A megtámasztott talajtömeg lehetséges csúszólapja. A befogott szakasznak ezen túl kell kezdődnie – különben a horgony a mozgó talajtömeggel együtt mozdulna.' },
   befogott: { t: 'Befogott (injektált) szakasz', d: 'Itt történik az erőátadás: az injektált test köpenymenti nyírással adja át az erőt a talajnak. Jellemzően 4–9 m hosszú, túlnyúlik az aktív csúszólapon.' },
   paszma: { t: 'Pászmák, távtartók', d: 'Jellemzően 3–7 pászma (a felveendő erő függvényében). Egy Ø15,7 mm-es pászma szakítóereje kb. 279 kN (≈ 28 t) – öt ilyen már több mint 100 t-t bír. A befogott szakaszon távtartók tartják szét őket.' },
   mandzsetta: { t: 'Mandzsettás injektálócső', d: 'A pászmák mellett végigfutó, szelepes (mandzsettás) cső: ezen át történik a nagy nyomású (utó)injektálás, amely szétrepeszti és kiszélesíti az elsődleges habarcstestet.' },
@@ -704,8 +704,8 @@ register('passziv', (root) => {
     oSt.set(0, state, state === 'ok' ? 'rendben' : state === 'warn' ? 'átfedés' : 'éken belül');
     vd.set(state, state === 'ok' ? 'A horgonyfal jó helyen van' : state === 'warn' ? 'Az ékek átfedik egymást – csökkent ellenállás' : 'A horgonyfal az aktív éken belül van – nincs ellenállás',
       state === 'ok' ? 'A két csúszólap legfeljebb a terepen találkozik: a horgonyfal előtt a teljes passzív ék kialakulhat. Feszítés nélkül a fal néhány cm-t mozdul, mire a rúd megfeszül.'
-        : state === 'warn' ? `A passzív ék belelóg a fő fal mozgó földékébe. Told hátrébb a horgonyfalat legalább ${fmt(Lmin, 1)} m-re – vagy mélyebb, rövidebb horgonyfal kell.`
-          : 'A horgonyfal a földdel együtt mozdul: a rúd nem kap ellenállást. Rossz helyen a horgonyfal semmit sem ér!');
+        : state === 'warn' ? `A passzív ék belelóg a fő fal mozgó talajékébe. Told hátrébb a horgonyfalat legalább ${fmt(Lmin, 1)} m-re – vagy mélyebb, rövidebb horgonyfal kell.`
+          : 'A horgonyfal a talajjal együtt mozdul: a rúd nem kap ellenállást. Rossz helyen a horgonyfal semmit sem ér!');
   }
   [sH, sDd, sPhi, sHa, sL, sT].forEach((s) => s.on(() => { if (!anim) ex = 1; draw(); }));
   bGo.onclick = () => { anim = true; t0 = performance.now(); ex = 0; };
@@ -724,5 +724,5 @@ defineQuiz('megtamasztas', 'Kvíz – megtámasztó szerkezetek', [
   { q: 'Mikor gazdaságos jellemzően az acél csőtámaszok alkalmazása?', a: ['Ha horgony nem készíthető, vagy nagyon mély (15–20 m feletti) gödörnél a szomszéd épületek mozgását korlátozni kell', 'Minden 3 m-nél sekélyebb gödörnél', 'Ha a gödör nagyon széles (100 m felett)', 'Csak élővízben'], c: 0, e: 'Ha a talaj vagy a szomszédos földalatti terek miatt horgony nem készíthető, illetve 15–20 m-nél mélyebb munkatérnél, ahol horgonyokkal nem lehetne kellően merev falat építeni.' },
   { q: 'Mi válik meghatározóvá a 10–15 m-nél hosszabb csőtámaszoknál?', a: ['A hőtágulásból eredő tengelyirányú nyomóerő', 'A szél', 'A korrózió', 'A cső saját súlya miatti lehajlás – semmi más'], c: 0, e: 'A napon felmelegedő dúc tágulna, de a falak közé szorítva nem tud – a többleterőre méretezni kell.' },
   { q: 'Mi a top-down (milánói) módszer lényege?', a: ['A falak és a pillérek után előbb a felső födém készül, és a további szinteket a födém alatt emelik ki', 'Előbb kiemelik a teljes gödröt, majd alulról felfelé építenek', 'A födémeket daruval emelik a helyükre', 'A gödröt fagyasztással biztosítják'], c: 0, e: 'Földzsalun elkészül a felső födém, amely tárcsaként megtámasztja a falakat; a további szintek a födém alatt, bányászati módszerrel készülnek.' },
-  { q: 'Hol kell elhelyezni a passzív hátrahorgonyzás horgonyfalát?', a: ['A fő fal aktív csúszóékén kívül, úgy, hogy a passzív éke ne fedje a fő fal aktív ékét', 'Közvetlenül a fő fal mögött, 0,5 m-re', 'A munkagödör közepén', 'Mindegy, csak elég mély legyen'], c: 0, e: 'A szakadólapon kívül kell lennie; ha a mozgó földéken belül áll, a földdel együtt mozdul, és nem ad ellenállást.' },
+  { q: 'Hol kell elhelyezni a passzív hátrahorgonyzás horgonyfalát?', a: ['A fő fal aktív csúszóékén kívül, úgy, hogy a passzív éke ne fedje a fő fal aktív ékét', 'Közvetlenül a fő fal mögött, 0,5 m-re', 'A munkagödör közepén', 'Mindegy, csak elég mély legyen'], c: 0, e: 'A szakadólapon kívül kell lennie; ha a mozgó talajéken belül áll, a talajjal együtt mozdul, és nem ad ellenállást.' },
 ]);

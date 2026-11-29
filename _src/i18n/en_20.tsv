@@ -49,13 +49,13 @@ e2965ab	In nailing, the nails themselves are the support.
 0713c4e	Only the embedment holds it – no anchor, no strut.
 4569710	A trench is a narrow excavation whose width is typically at most 1–3 m, made mostly for linear works (e.g. utilities).
 20dd0ef	Temporary: it is backfilled once the utility is complete.
-7a1a9f5	In coarse-grained, cohesionless soil a vertical soil face temporarily stands without support down to 1–2 m.
+b9616db	In coarse-grained, cohesionless soil a vertical soil face temporarily stands without support down to 1–2 m.
 b287b54	In coarse-grained soil (without apparent cohesion) m₀ = 0 – so pre-driven (steel) planking is needed there.
 6809f71	In cohesionless granular soil the slope angle cannot be greater than the angle of internal friction of the soil.
 75c4e01	For a higher slope (above 3–5 m) it is also advisable to build a berm.
-ae414bf	Above the slope, within the failure plane, we can safely stockpile the excavated soil, since a surface load of 10 kPa is assumed in design anyway.
+0c7b4c6	Above the slope, within the failure plane, we can safely stockpile the excavated soil, since a surface load of 10 kPa is assumed in design anyway.
 c74ec69	It is advisable to specify that nothing is stockpiled within the failure plane; the minimum 10 kPa load only covers the usual variable load.
-7f078e0	Shoring means “bracing one side against the other”: the pressure of the two opposite soil faces is taken by struts in compression.
+e4d120b	Shoring means “bracing one side against the other”: the pressure of the two opposite soil faces is taken by struts in compression.
 7d09fec	So as the excavation gets wider, the buckling length of the struts – and the danger of buckling – grows.
 f7e2254	In traditional timber shoring the struts were typically round timbers 30–40 cm in diameter.
 9613103	The struts were round timbers 12–16 cm in diameter, the planks were 2 inches (48 mm) thick, and the walings were beams of 12–24 cm side length.
@@ -64,7 +64,7 @@ c49bc3f	Shoring is needed for H > 0,5 m in fine sand, H > 1,0 m in intermediate 
 bebd9b6	If m₀ > H, vertical planking can be used: the excavation is dug to full depth, then the faces are lined and strutted.
 5c09f3b	If H > m₀: stepwise driven planking; if H ≫ m₀: horizontal planking with excavation in steps; if m₀ = 0: pre-driven planking.
 ce65b3b	In pre-driven planking timber planks can also be used, since they are driven before excavation.
-69ac062	Pre-driven planking is made of steel only – the sheets are driven or vibrated in, and only then is the soil dug out.
+437777b	Pre-driven planking is made of steel only – the sheets are driven or vibrated in, and only then is the soil dug out.
 eea514a	The advantage of horizontal planking is that the length of the planks is not limited, and they are not damaged during installation, since they do not have to be driven.
 64684b0	It is used when H ≫ m₀, and m₀ is only of the order of decimetres.
 a580abe	In medium- and high-plasticity soil the strut pressure is the smaller of p₁ = (H·γn + q) − 4c and p₂ = 0,2·(H·γn + q).
@@ -72,7 +72,7 @@ a00da6b	The greater of the two has to be taken into account.
 2b9eab8	In an excavation wider than about 3 m, buckling of the struts already has to be considered.
 d9d652f	Then bracing in several directions, raking struts or large-diameter steel tubular struts are needed.
 c271984	In a wide excavation the raking struts can also bear on the inner part of the base slab built in advance.
-9f0abc2	At the edge a sloping soil support (earth berm) is then left, which is later removed in sections.
+4e55234	At the edge a sloping soil support (earth berm) is then left, which is later removed in sections.
 7e4aeea	The soldier pile wall is watertight, so it is an economical solution even with high groundwater.
 68b25bb	A solution for dry excavations without groundwater: water seeps through between the planks.
 b33a9f1	The steel soldiers of a soldier pile wall are typically placed 4–6 m apart.
@@ -107,7 +107,7 @@ b16cecf	And only if there is no structure right beside them. For a deeper excava
 33759eb	Like a soil nail, a ground anchor transfers the force to the soil along its whole length.
 42c1061	The anchor transfers force only along its fixed (grouted) length; the free length only carries it between the head and the fixed length.
 7bd2bec	The fixed length of a ground anchor has to extend beyond the active slip surface.
-c2aae21	Otherwise the anchor would move together with the sliding soil mass.
+044fbff	Otherwise the anchor would move together with the sliding soil mass.
 e26aed2	In Hungary drilled, grouted ground anchors are almost always temporary, with a design life of at most 2 years.
 bf498af	Permanent anchors can also be made, with stricter corrosion protection and the possibility of re-stressing.
 6f8bb57	After hardening, anchors are prestressed to 120–130% of the design load.
@@ -118,17 +118,17 @@ ad2609d	Typical inclination 15–30°, length at most 25–30 m, fixed length 4�
 a258946	The strut has to be designed for them too; the tubes are typically made of S235–S355 steel, 30–150 cm in diameter.
 be7fa39	In the top-down (Milan) method the slabs can be cast on the ground, without falsework.
 8744cda	Further advantages are the great stiffness of the slab supports and the shorter construction time.
-eeb74ed	In top-down construction the excavation takes place above the completed supporting slab, in the open air.
+63a09cb	In top-down construction the excavation takes place above the completed supporting slab, in the open air.
 e8a4740	The excavation proceeds under the supporting slab, in a confined space – ventilation and lighting have to be provided.
 ca08b54	In a passive tieback, because there is no prestress, the movements of the wall are larger, typically a few centimetres.
-e1ef941	The wall is tied to a structure (a wall or a row of piles) located far enough behind the retained soil mass.
+bb043bf	The wall is tied to a structure (a wall or a row of piles) located far enough behind the retained soil mass.
 3864443	A frozen wall forms faster with liquid nitrogen than with brine cooling.
 aab3e66	With nitrogen (−196 °C) about 1–3 weeks, with brine (about −30 °C) about 4–8 weeks – but nitrogen is expensive, so the wall is often maintained with brine.
-92dbb69	The (vertical or horizontal) element lining the soil face – formerly 48 mm timber, today mostly steel trench sheets.
+ca9eda5	The (vertical or horizontal) element lining the soil face – formerly 48 mm timber, today mostly steel trench sheets.
 5ec7bd3	The beam (timber or steel I/U section) holding the planks together, at right angles to them; the struts bear on it.
-f86137a	A compression member bracing the opposite soil faces against each other (round timber, I-beam, tube, steel screw strut).
+5fe0339	A compression member bracing the opposite soil faces against each other (round timber, I-beam, tube, steel screw strut).
 c23fdd1	m₀ (unsupported depth)
-f5e8247	The depth to which a vertical soil face above the groundwater temporarily stands without support: m₀ = 4c/(nγ)·tan(45°+φ/2) − p/γ.
+a3a4ea9	The depth to which a vertical soil face above the groundwater temporarily stands without support: m₀ = 4c/(nγ)·tan(45°+φ/2) − p/γ.
 2652e7d	trench sheet (Patria, Union)
 f71a67c	Thin-walled profiled steel sheet for lining trenches – its joints are not watertight.
 4b76ef3	The four planking methods, by the relationship between m₀ and H.
@@ -137,7 +137,7 @@ b4f3db0	strut pressure
 ebe2215	A reusable shoring frame of prefabricated, stiffened steel panels and adjustable struts.
 f994b17	raking strut
 c551167	In a wide excavation, an inclined member supporting the wall on the bottom of the excavation or on the base slab; its vertical equilibrium also has to be checked.
-1bf6b20	A soil support left beside the wall, which holds the wall by its passive resistance until the raking struts are installed.
+9548f4c	A soil support left beside the wall, which holds the wall by its passive resistance until the raking struts are installed.
 aeae722	soldier pile (Siemens) wall
 44a2a6d	self-hardening slurry
 8dfe565	sheet pile
@@ -150,7 +150,7 @@ a993d82	primary / secondary pile
 a0c7fd3	In a secant wall, first the unreinforced (primary) piles are made, then the reinforced (secondary) piles between them, cutting into them.
 8c6f55b	A reinforced concrete beam tying together the tops of the piles (wall elements) – the supports can also connect to it.
 550f110	At a deeper level, a load-spreading beam fixed to the side of the wall, to which anchors or tubular struts connect.
-fd2cb66	A reinforcing bar, typically 20–28 mm, driven or drilled and grouted into the soil face; it works along its whole length.
+ed48faa	A reinforcing bar, typically 20–28 mm, driven or drilled and grouted into the soil face; it works along its whole length.
 8a5dd97	shotcrete
 2b7d95d	Concrete sprayed onto the face (8–15 (20) cm in nailing, with steel mesh).
 dfae65e	The structure transferring the anchor force to the wall: bearing plate, locking element (wedge, nut).
@@ -161,7 +161,7 @@ f867864	High-strength steel strand; typically 3–7 in one anchor.
 1c4fd2f	prestressing
 815bf9e	Tensioning the anchor after hardening to 80–90% of the design load, then locking it at the head.
 175666d	active slip surface (failure plane)
-8cdc35e	The boundary of the soil wedge behind the wall that tends to slide; the fixed lengths of the anchors and the stockpiles should be outside it.
+b32ff96	The boundary of the soil wedge behind the wall that tends to slide; the fixed lengths of the anchors and the stockpiles should be outside it.
 a6533bb	A large-diameter (30–150 cm) steel tube bracing opposite walls against each other – it also has to be designed for thermal expansion.
 c8884f0	top-down (Milan) method
 3b6f472	First the retaining walls and the top slab are built, and the excavation proceeds downwards under the slabs.

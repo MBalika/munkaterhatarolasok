@@ -95,22 +95,22 @@ e0c3b67	Multi-level tubular strutting in a tight inner-city infill plot, between
 1245474	Large excavation supported by tubular struts
 e8da1f5	A large excavation braced with tubular struts in several directions.
 7fe8827	Supporting slab – the Milan (“top-down”) method
-24a27de	First the retaining walls (diaphragm wall, pile wall) are built. If there are intermediate supports or columns, their foundations (piles) are made from the top and the columns are placed. Then the top slab is cast on the ground as formwork; acting as a <strong>diaphragm</strong>, it supports the retaining walls. The further levels are built by mining methods – through a muck-out opening left in the slabs, a transport tunnel built further away, or a “pocket” built beside the structure.
+a706a92	First the retaining walls (diaphragm wall, pile wall) are built. If there are intermediate supports or columns, their foundations (piles) are made from the top and the columns are placed. Then the top slab is cast on the ground as formwork; acting as a <strong>diaphragm</strong>, it supports the retaining walls. The further levels are built by mining methods – through a muck-out opening left in the slabs, a transport tunnel built further away, or a “pocket” built beside the structure.
 7e86ca5	Technical difficulties
 6400a61	The supports of the slab (columns) have to be made in advance, <strong>out of sight</strong> – the accuracy is an order of magnitude lower than in conventional construction.
-90f1467	The soil has to be excavated under the supporting slab, <strong>in a confined space</strong>.
+b027fe6	The soil has to be excavated under the supporting slab, <strong>in a confined space</strong>.
 cfe23ec	<strong>Ventilation and lighting</strong> of the enclosed working space have to be provided.
 61eb453	The slabs have to be connected <strong>afterwards</strong> to the columns made in advance; the walls of the substructure are built afterwards, hidden by the slabs – monolithic connections are hard to form.
 3d08563	Why is it worth it?
 c018c3b	construction time is shortened: for a building, the superstructure and the substructure can be built in parallel
 fadf5e9	disturbance of the surroundings largely ends, the surface can be reinstated quickly
-04813b9	the slabs can be cast on the ground, without falsework
+856ace9	the slabs can be cast on the ground, without falsework
 3d96654	the slab supports give great stiffness – small wall movement
 dd1c2ca	In Budapest too
 b7ebe0c	Two stations of the M4 metro – <b>Bikás park</b> (Tétényi út) and <b>Újbuda-központ</b> (Bocskai út) – were built by the top-down “Milan” method: here the walls were also supported by the slabs. The method needs a surface closure of only about 6–8 months per station. It got its name from the construction of the Milan M1 metro (1957–1964), where diaphragm walls were first used on a large scale for an underground railway.
 67b9867	Construction stages of the Milan method
 a4b910f	Construction stages of the Milan method – click to enlarge
-94fa178	The essence of the passive anchor is that the wall is supported by an element able to take tension, connected to a structure – e.g. another wall or a row of piles – located <strong>far enough</strong> behind the soil mass it retains.
+ba7ead4	The essence of the passive anchor is that the wall is supported by an element able to take tension, connected to a structure – e.g. another wall or a row of piles – located <strong>far enough</strong> behind the soil mass it retains.
 60267d5	If there is room beside the excavation, the wall can be tied back with reinforcing bars or tie rods – placed 0,8–1,0 m below the surface in a narrow trench – to I or U sections, or possibly piles, driven outside the failure plane. For larger excavations (larger forces), the anchorage is to a pile wall or diaphragm wall, and a reinforced concrete beam is used for the connection.
 be3c0e0	The difference from prestressed anchors: without prestress, the expected movements of the wall are larger, typically <strong>a few centimetres</strong>. As permanent structures they can be made of reinforced concrete or corrosion-protected high-strength steel bars. They are particularly common for supporting quay walls and the deeper sections of open road underpasses; in towns they are rarer because of the lack of space.
 54d178a	Sketch of a passive tieback

@@ -37,7 +37,7 @@ bfbc605	The five steps of ground freezing
 3f7b3d1	Underwater concreting
 f0647e1	From a pontoon, tension piles (GEWI bars, micropiles) are drilled and grouted below the excavation bottom in a dense grid of 2,5–3,5 m.
 d78878a	Anchoring
-2608f12	The groundwater is not lowered: the soil is dredged from under water, and the excavation becomes an “artificial lake”.
+a5c34ac	The groundwater is not lowered: the soil is dredged from under water, and the excavation becomes an “artificial lake”.
 d724932	Wet excavation
 f0abfba	the impermeable layer is deep down
 6a9bfa0	A watertight sheet pile wall (or diaphragm wall) encloses the excavation – but it does not reach the deep impermeable layer.
@@ -49,7 +49,7 @@ f9e6c41	The water is pumped out, and the pier is built in the dry on the concret
 1ec0658	concrete plug
 71ece75	An underwater concrete plug is placed with a tremie pipe: its weight resists the water pressure from below.
 08a4459	Concrete plug
-ae7147d	Inside the sheet pile wall the soil is removed under water with a grab, down to the design depth.
+2d7a7f3	Inside the sheet pile wall the soil is removed under water with a grab, down to the design depth.
 3d4251d	Dredging under water
 49ec094	Along the frame – working from the middle in two directions – the sheet piles are driven all round.
 934d2ae	Driving the sheet piles
@@ -78,15 +78,15 @@ b3de30a	Freeze pipes
 4871b99	Reinforcing mesh is placed on the face, the nail heads are fixed, and the face is covered with 8–15 cm of shotcrete; a drainage mat goes behind it.
 2a15c79	Mesh, shotcrete
 af2c4e3	The nails are drilled (or driven) in at an inclination of 10–20° and grouted.
-8ac5832	The soil is excavated in lifts of 1–2 m; for that time the soil face has to stand on its own.
+8522994	The soil is excavated in lifts of 1–2 m; for that time the soil face has to stand on its own.
 45e7403	Excavating a lift
 ede8f29	Working downwards the intermediate slab and then the base slab are completed. For a building the superstructure can rise upwards at the same time.
 d15e249	Slabs, base slab
-e3b8876	Under the slab, in a confined space, small machines excavate; the soil is taken out through the opening. Meanwhile traffic on the surface is undisturbed.
+fe72c3f	Under the slab, in a confined space, small machines excavate; the soil is taken out through the opening. Meanwhile traffic on the surface is undisturbed.
 42446e7	Excavating under the slab
 7d9ba45	top slab
-46648a4	muck opening
-c7f4e4b	After a shallow excavation the top slab is cast on the ground as formwork, with a muck opening. It props the walls as a diaphragm, and traffic can soon return.
+90ce0e9	muck opening
+473d5ff	After a shallow excavation the top slab is cast on the ground as formwork, with a muck opening. It props the walls as a diaphragm, and traffic can soon return.
 9481558	Top slab
 3d60324	steel column
 7086ca6	From the surface the bored pile of the intermediate support is made, and the steel column is plunged into the fresh concrete.
@@ -145,14 +145,13 @@ f8c3473	Jetting
 1c75238	The small drilling rig sinks a hole of about 10–15 cm down to the bottom of the planned column.
 d2ea338	At the edge the slab and the basement wall are completed; the raking strut can be removed only after that, once the basement structure is finished.
 40098c3	Slab and basement wall
-f36d46b	The berm is removed in sections, bay by bay, under the struts – in the other bays the soil still provides support.
+9e72123	The berm is removed in sections, bay by bay, under the struts – in the other bays the soil still provides support.
 fa32504	Removing the berm
 ef1736d	The wall is propped onto the finished slab with a waling and raking steel struts. The vertical component of the strut force lifts the wall – the strut must be flat.
 33150f7	Raking struts
 1a30716	In the middle of the excavation – beyond the toe of the berm – the inner part of the base slab is built.
 86846c4	Base slab in the middle
-2e92cb2	A sloping earth berm is left next to the wall, and the middle of the excavation is taken down to the final depth.
-1d697b3	Earth berm
+7c6b3f7	A sloping earth berm is left next to the wall, and the middle of the excavation is taken down to the final depth.
 d41d09b	The box is pulled forward along the trench or lifted out section by section; behind it the trench is backfilled in compacted layers.
 ec42dde	Pulling forward, backfilling
 6c1ff93	trench box
@@ -162,16 +161,16 @@ a570c1e	Digging goes on inside the box, at most about 0,5 m ahead, then the box 
 e020582	Digging and lowering
 93f0744	The excavator lifts the trench box on chains into the pre-excavated trench: two steel panels with adjustable struts between them.
 8ae54b3	Placing the box
-1e10e22	Backfilling in compacted layers (15–20 cm); the struts are removed from the bottom up – a strut may come out only when there is soil supporting below it.
+86a27ce	Backfilling in compacted layers (15–20 cm); the struts are removed from the bottom up – a strut may come out only when there is soil supporting below it.
 bd44bac	Backfilling, removal
 029417e	bedding
 ca0410a	The pipe is lowered in the free space between the strut rows and laid on bedding. Walking or standing on the struts is forbidden.
 c402208	The trench is deepened step by step, the planks are driven further down, and a new waling–strut row is installed.
 a181a79	Deepening, driving on
 769857f	screw strut
-daea6d8	The soil faces are covered with planks, held together by walings, and the walings are braced against each other with steel screw struts.
+cb67dc6	The soil faces are covered with planks, held together by walings, and the walings are braced against each other with steel screw struts.
 7a6df75	Planking, strutting
-c0ee9b8	At first the trench is only taken down as far as the soil face will safely stand without support (m₀).
+cb28a7d	At first the trench is only taken down as far as the soil face will safely stand without support (m₀).
 68ca873	Below the locked-off anchor row excavation continues to below the next row – the cycle is repeated row by row down to the bottom.
 04fd6b3	Next row
 932ccd5	stressing jack
@@ -216,5 +215,5 @@ c1497bf	lean concrete
 259ea0d	<a href="#colopfal"><span>4.7</span><b>Spaced, contiguous, secant</b></a>
 
 3308789	There are six groups of solutions for supporting an excavation. The chapters follow the same order:
-5339f4d	<a class="grp1" href="#rezsu"><i>1</i><b>Sloped excavation</b><span>no structure, if there is room</span><em>1.4</em></a>⏎    <a class="grp1" href="#ducolas"><i>2</i><b>Shoring</b><span>the opposite soil faces are braced against each other</span><em>chapters 2–3</em></a>⏎    <a class="grp2" href="#falak"><i>3</i><b>Embedded retaining walls</b><span>wall with spaced reinforcement, sheet pile, pile or diaphragm wall</span><em>chapter 4</em></a>⏎    <a class="grp3" href="#megtamasztas"><i>4</i><b>Supporting the walls</b><span>in deeper excavations: tie-backs or internal propping</span><em>chapter 5</em></a>⏎    <a class="grp3" href="#szegezes"><i>5</i><b>Soil nailing</b><span>reinforcing the soil with nails</span><em>chapter 6</em></a>⏎    <a class="grp4" href="#kulonleges"><i>6</i><b>Special solutions</b><span>freezing, cofferdams in open water, underwater slab</span><em>chapter 7</em></a>
+73c468b	<a class="grp1" href="#rezsu"><i>1</i><b>Sloped excavation</b><span>no structure, if there is room</span><em>1.4</em></a>⏎    <a class="grp1" href="#ducolas"><i>2</i><b>Shoring</b><span>the opposite soil faces are braced against each other</span><em>chapters 2–3</em></a>⏎    <a class="grp2" href="#falak"><i>3</i><b>Embedded retaining walls</b><span>wall with spaced reinforcement, sheet pile, pile or diaphragm wall</span><em>chapter 4</em></a>⏎    <a class="grp3" href="#megtamasztas"><i>4</i><b>Supporting the walls</b><span>in deeper excavations: tie-backs or internal propping</span><em>chapter 5</em></a>⏎    <a class="grp3" href="#szegezes"><i>5</i><b>Soil nailing</b><span>reinforcing the soil with nails</span><em>chapter 6</em></a>⏎    <a class="grp4" href="#kulonleges"><i>6</i><b>Special solutions</b><span>freezing, cofferdams in open water, underwater slab</span><em>chapter 7</em></a>
 0c7fcc1	Each tile takes you to its own chapter. The badge at the top right: <b>▶ number</b> – animated video, <b>▶ BME</b> – real footage on the BME YouTube channel.

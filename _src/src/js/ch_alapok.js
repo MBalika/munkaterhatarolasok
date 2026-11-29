@@ -131,7 +131,7 @@ register('godortipus', (root) => {
     tagTo(S, O, 22, 50, 'szomszéd épület', [-12, 0, 5.5]);
   }
 
-  /* ---- munkaárok: dúcolt közműárok, a fenéken a cső, mellette a kitermelt föld */
+  /* ---- munkaárok: dúcolt közműárok, a fenéken a cső, mellette a kitermelt talaj */
   function utilityTrench(T) {
     const O = oblique(null, { ox: 312, oy: 160, s: 40, a: 0.52, b: 0.42 });
     const S = open3d(O.p(0, 5.5, 0)[1]), g = S.g;
@@ -152,7 +152,7 @@ register('godortipus', (root) => {
     for (const z of [-0.75, -1.95]) for (const [x0, x1] of [[-0.55, -0.4], [0.4, 0.55]]) { const q = [[x0, 0, z + 0.1], [x1, 0, z + 0.1], [x1, 0, z - 0.1], [x0, 0, z - 0.1]]; P(g, O.d(q), WOOD); P(g, O.d(q), `stroke:${v('dark2')};stroke-width:.7;fill:none`); }
     P(g, O.d([[-0.55, 0, -2.32], [0.55, 0, -2.32], [0.55, 0, -2.6], [-0.55, 0, -2.6]]), O.soil('sand'));
     { const [X, Y] = O.p(0, 0, -2.07); K.conduit(g, X, Y, 0.25 * O.s); }
-    // a kitermelt föld a bal oldalon, csövek a jobb oldalon
+    // a kitermelt talaj a bal oldalon, csövek a jobb oldalon
     O.mound(g, -2.4, 2.9, 1.2, 2.5, 0.9);
     for (const x of [2.3, 1.65]) { O.cylY(g, x, 0.26, 0.25, 0.6, 4.6, 'fill:url(#pr-concg)' + `;stroke:${v('conc2')};stroke-width:.8`); const [X, Y] = O.p(x, 0.6, 0.26); K.conduit(g, X, Y, 0.25 * O.s); }
     manAt(S, O, 1.05, 2.0, 0, { face: -1 });
@@ -195,8 +195,8 @@ function initFaktor() {
 const ELV = {
   belso: { t: 'Belső megtámasztás', p: 'Dúcolatok vagy támaszfödémek a munkatérben: a két szemközti fal nyomása egymást „oltja ki”.', ex: ['#ducolas|dúcolás', '#csotamasz|acél csőtámasz', '#topdown|támaszfödém (top-down)'] },
   befog: { t: 'Befogás', p: 'A fal a kiemelési sík alá nyúlik, ott a passzív földellenállás támasztja meg. Önmagában (konzolosan) csak kb. 4–6 m mélységig.', ex: ['#szadfal|szádfal', '#colopfal|cölöpfal', '#berlini|berlini dúcolat', '#jetfal|jet-grouting fal'] },
-  suly: { t: 'Saját vagy bevont súly', p: 'A szerkezet saját súlya, vagy a környezetéből bevont földtömeg súlya tart – ezek a támfalak. A szegezett talajtömb is „súlytámfal-szerűen” dolgozik.', ex: ['#szegezes|talajszegezés', '#jetfal|acél nélküli jet-blokk'] },
-  horgony: { t: 'Hátrahorgonyzás', p: 'A fal húzott elemmel kapaszkodik a megtámasztott földtömeg mögé: talajhorgony vagy passzív horgony. „Tiszta” munkatér, de a szomszéd telek alá nyúlhat.', ex: ['#horgony|talajhorgony', '#passziv|passzív hátrahorgonyzás'] },
+  suly: { t: 'Saját vagy bevont súly', p: 'A szerkezet saját súlya, vagy a környezetéből bevont talajtömeg súlya tart – ezek a támfalak. A szegezett talajtömb is „súlytámfal-szerűen” dolgozik.', ex: ['#szegezes|talajszegezés', '#jetfal|acél nélküli jet-blokk'] },
+  horgony: { t: 'Hátrahorgonyzás', p: 'A fal húzott elemmel kapaszkodik a megtámasztott talajtömeg mögé: talajhorgony vagy passzív horgony. „Tiszta” munkatér, de a szomszéd telek alá nyúlhat.', ex: ['#horgony|talajhorgony', '#passziv|passzív hátrahorgonyzás'] },
 };
 register('egyensuly', (root) => {
   const { ctrls, viz, out } = shell(root);
@@ -477,7 +477,7 @@ register('rezsu', (root) => {
     if (conflict) vd.set('bad', 'Nem fér el – megtámasztott fal kell', `A rézsű (és a terhelésmentes sáv) ${fmt(a + strip - d, 1)} m-rel a szomszéd épület alá nyúlna. Itt függőleges, megtámasztott határolás kell.`);
     else if (sz && beta > phi) vd.set('bad', 'Túl meredek', `Kohéziómentes talajban a rézsű nem lehet meredekebb a belső súrlódási szögnél: β = ${beta}° > φ = ${phi}°.`);
     else if (!sz && beta > 60) vd.set('warn', 'Csak rövid ideig, ellenőrzéssel', 'Kötött talajban meredekebb rézsű is megállhat rövid ideig, de kiszáradás, átázás, rétegvíz rontja – állékonysági vizsgálat kell.');
-    else vd.set('ok', 'Elfér', `A rézsű ${fmt(a, 1)} m széles sávot foglal el oldalanként${padka ? ', 1,5 m-es padkával' : ''}. Ne feledd: a kiemelt földet a szakadólapon kívül kell deponálni, majd rétegesen visszatömöríteni.`);
+    else vd.set('ok', 'Elfér', `A rézsű ${fmt(a, 1)} m széles sávot foglal el oldalanként${padka ? ', 1,5 m-es padkával' : ''}. Ne feledd: a kiemelt talajt a szakadólapon kívül kell deponálni, majd rétegesen visszatömöríteni.`);
   };
   [sH, sPhi, sB, sD].forEach((c) => c.on(draw)); tal.on(draw);
   draw(); autoRedraw(s, draw);
@@ -486,7 +486,7 @@ register('rezsu', (root) => {
 defineQuiz('alapok', 'Kvíz – áttekintés', [
   { q: 'Mi a különbség az alapárok és a munkaárok között?', a: ['Az alapárok egy sávalap, a munkaárok egy egész létesítmény (pl. közmű) számára készül', 'A munkaárok mindig mélyebb 6 m-nél', 'Nincs különbség, a kettő szinonima', 'Az alapárok mindig rézsűs, a munkaárok mindig dúcolt'], c: 0, e: 'Alaptest helyén alapárok/alapgödör, egész építmény számára munkaárok/munkagödör. A munkaárok keskeny (jellemzően 1–3 m), vonalas létesítményekhez.' },
   { q: 'Melyik NEM tartozik a munkagödör nagyságát meghatározó tényezők közé?', a: ['Az építmény méretei', 'A közlekedési, szállítási igények', 'A víztelenítési igények', 'A talaj belső súrlódási szöge'], c: 3, e: 'A gödör nagyságát az építmény méretei, a közlekedési-szállítási igények és a víztelenítési igények határozzák meg. A talaj tulajdonságai (pl. a súrlódási szög) a határolás <i>módját</i> befolyásolják.' },
-  { q: 'Melyik a négy egyensúlyi elv egyike?', a: ['Hátrahorgonyzás a megtámasztandó földtömeg mögé', 'A talaj felfagyasztása mindig', 'A talajvíz megemelése', 'A gödör lefedése fóliával'], c: 0, e: 'Belső megtámasztás, befogás, saját vagy bevont súly, hátrahorgonyzás – és ezek kombinációi.' },
+  { q: 'Melyik a négy egyensúlyi elv egyike?', a: ['Hátrahorgonyzás a megtámasztandó talajtömeg mögé', 'A talaj felfagyasztása mindig', 'A talajvíz megemelése', 'A gödör lefedése fóliával'], c: 0, e: 'Belső megtámasztás, befogás, saját vagy bevont súly, hátrahorgonyzás – és ezek kombinációi.' },
   { q: 'Kohéziómentes szemcsés talajban mekkora lehet legfeljebb a rézsű hajlásszöge?', a: ['A belső súrlódási szög (β ≤ φ)', '45° + φ/2', 'Bármekkora, ha a rézsű rövid', '90°, ha nincs talajvíz'], c: 0, e: 'Kohéziómentes talajban a rézsűhajlás nem lehet nagyobb a belső súrlódási szögnél. A pontos értéket állékonysági vizsgálat adja.' },
   { q: 'Milyen magasság felett célszerű a rézsűbe padkát építeni?', a: ['3–5 m felett', '0,5 m felett', '20 m felett', 'Soha nem célszerű'], c: 0, e: 'Magasabb, 3–5 m-nél nagyobb rézsűnél padka beépítése célszerű.' },
   { q: 'Mekkora felszíni terhelés vehető figyelembe a rézsű méretezésénél szabvány szerint (minimum)?', a: ['10 kPa', '1 kPa', '100 kPa', '0 kPa, mert tilos deponálni'], c: 0, e: 'Célszerű előírni, hogy a szakadólapon belül ne legyen deponálás, ugyanakkor a méretezésben min. 10 kPa felszíni teher figyelembe vehető.' },

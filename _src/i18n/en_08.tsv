@@ -73,7 +73,7 @@ b5db079	Cantilever wall (no separate support)
 0a2359b	Borderline: 4–6 m.
 c39c3d1	With a structure right beside it, the movement of a cantilever wall is too large.
 7e39580	Internal strutting (cross-bracing, raking struts)
-ea28a3d	In a narrow trench the two soil faces can be braced against each other.
+0ea2d20	In a narrow trench the two soil faces can be braced against each other.
 425b491	Above about 3 m the struts buckle: bracing in several directions or raking struts are needed.
 6e05318	Awkward in a wide excavation – tubular struts or anchors are needed.
 e4a71d9	It only stays until the basement walls and slabs are complete.
@@ -92,7 +92,7 @@ db55fb7	Typical support for tight, nearly right-angled excavations, underpasses,
 f845be1	For long tubes, thermal expansion and buckling govern.
 d5699ca	Economical if anchoring is not possible.
 45803c1	A stiff system: small wall movement beside a sensitive neighbour.
-4c39e7a	Hinders excavation and the construction of the internal structure.
+eb99fd1	Hinders excavation and the construction of the internal structure.
 74d5887	Supporting slab (top-down / Milan method)
 e7e5df1	The slabs are permanent parts of the building – not for a temporary excavation.
 d5e3636	At small depth the complicated technology is not worth it.

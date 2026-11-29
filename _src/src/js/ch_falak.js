@@ -241,7 +241,7 @@ register('falMatrix', (root) => {
 
 /* ================================================================== 3. Berlini dúcolat építése */
 register('berliniBuild', (root) => {
-  const { ctrls, viz, out } = shell(root, { foot: 'Szabályok: a pallózás legkésőbb 1,25 m mélységben kezdődjön, utána a szabadon álló földfal magassága szemcsés talajban ≤ 0,5 m, merev kötött talajban ≤ 1,0 m (DIN 4124). A pallóvastagság tájékoztató. A támasz akkor kerül be, amikor a kiemelés 0,5–0,8 m-rel a támaszszint alá ért.' });
+  const { ctrls, viz, out } = shell(root, { foot: 'Szabályok: a pallózás legkésőbb 1,25 m mélységben kezdődjön, utána a szabadon álló talajfal magassága szemcsés talajban ≤ 0,5 m, merev kötött talajban ≤ 1,0 m (DIN 4124). A pallóvastagság tájékoztató. A támasz akkor kerül be, amikor a kiemelés 0,5–0,8 m-rel a támaszszint alá ért.' });
   const zS = slider(ctrls, { label: 'Kiemelési mélység', sym: 'z', min: 0, max: 7.5, step: 0.05, value: 2.6, unit: 'm', d: 2 });
   const play = h('button', { class: 'btn btn-line btn-sm', type: 'button' }, '▶ Kiemelés lejátszása'); ctrls.append(play);
   const sS = slider(ctrls, { label: 'Tartótávolság', sym: 's', min: 1.5, max: 2.5, step: 0.25, value: 2, unit: 'm', d: 2, hint: 'Sűrűn, 1,5–2,5 m-enként.' });
@@ -250,7 +250,7 @@ register('berliniBuild', (root) => {
   const late = toggle(ctrls, { label: 'Hiba: a pallózás lemarad', value: false });
   const fig = figure(viz, 640, 424, 'fig pr-svg');
   const vd = verdict(viz);
-  const st = { z: stat(out, { label: 'Kiemelés', unit: 'm', d: 2 }), zl: stat(out, { label: 'Pallózva', unit: 'm', d: 2 }), op: stat(out, { label: 'Szabad földfal', unit: 'm', d: 2 }), n: stat(out, { label: 'Tartó / 10 m fal', unit: EN ? 'pcs' : 'db', d: 0 }), t: stat(out, { label: 'Pallóvastagság (tájékoztató)' }) };
+  const st = { z: stat(out, { label: 'Kiemelés', unit: 'm', d: 2 }), zl: stat(out, { label: 'Pallózva', unit: 'm', d: 2 }), op: stat(out, { label: EN ? 'Unsupported soil face' : 'Szabad talajfal', unit: 'm', d: 2 }), n: stat(out, { label: 'Tartó / 10 m fal', unit: EN ? 'pcs' : 'db', d: 0 }), t: stat(out, { label: 'Pallóvastagság (tájékoztató)' }) };
   const k = 34, y0 = 68, HF = 7.5, EMB = 2.4, A = 1.6;
   const Y = (d) => y0 + d * k;
   let crumbs = [];
@@ -273,7 +273,7 @@ register('berliniBuild', (root) => {
       K.concrete(gx, x - 11, Math.max(yz, Y(HF)), 22, Y(HF + EMB) - Math.max(yz, Y(HF)), false);
       K.hbeamF(g, x, yz, Y(HF + EMB) - 3, { w: bw - 2, hidden: true });
     }
-    // a kiemelt rész: a földfal árnyékban (a pallók mögött / a szabad sávban)
+    // a kiemelt rész: a talajfal árnyékban (a pallók mögött / a szabad sávban)
     K.R(g, 0, y0, 640, yz - y0, K.F('dark', 0.16));
     // pallók
     for (let i = 0; i < all.length - 1; i++) if (zl > 0.01) K.boardsF(g, all[i] + bw / 2 - 1, all[i + 1] - bw / 2 + 1, Y(0) + 0.5, Y(zl), { h: 0.25 * k });
@@ -317,7 +317,7 @@ register('berliniBuild', (root) => {
     const span = s - 0.15;
     st.z.set(z); st.zl.set(zl); st.op.set(free, free > open + 1e-6 && z > 1.25 ? 'bad' : 'ok'); st.n.set(Math.round(10 / s) + 1);
     st.t.set(span <= 1.5 ? '≈ 5 cm' : span <= 2.4 ? '≈ 5–7,5 cm' : '≈ 7,5–10 cm');
-    if (late.v && free > open + 1e-6 && z > 1.25) vd.set('bad', 'Omlásveszély!', `A pallózás ${fmt(free, 2)} m-rel lemaradt. Megengedett: ${soil.v === 's' ? '0,5' : '1,0'} m – a földfal kiomolhat, a munkást maga alá temetheti.`);
+    if (late.v && free > open + 1e-6 && z > 1.25) vd.set('bad', 'Omlásveszély!', `A pallózás ${fmt(free, 2)} m-rel lemaradt. Megengedett: ${soil.v === 's' ? '0,5' : '1,0'} m – a talajfal kiomolhat, a munkást maga alá temetheti.`);
     else if (sup.v === 'k' && z > 6) vd.set('bad', 'Konzolként túl mély', 'A befogott acéltartók konzolosan csak pár méteres, max. 4–6 m-es kiemelésig állékonyak. Itt dúc vagy horgony kell.');
     else if (sup.v === 'k' && z > 4) vd.set('warn', 'A konzolos működés határán', 'Konzolosan kb. 4–6 m-ig. Mélyebb gödörnél a tartókat dúccal vagy horgonnyal kell gyámolítani.');
     else if (sup.v !== 'k' && z > A + 0.8 && !supOn) vd.set('warn', 'Ideje beépíteni a támaszt', '');
@@ -797,7 +797,7 @@ register('szadStaged', (root) => {
       if (i === cur) { const u = K.vibroUnit(gp, x + wP / 2, yTop + 9, st.v * 1.7, { w: 36, hb: 26, half: 5 }); K.Ln(gp, x + wP / 2, u.top, x + wP / 2, yTop - 260, K.SK('dark', 1.5)); }
       St.txt(x + wP / 2, 396, String(i + 1), { anchor: 'middle', b: true, mono: true });
     }
-    // a talaj a pallók előtt (a lehajtott rész a földben van): áttetsző fátyol + terepvonal
+    // a talaj a pallók előtt (a lehajtott rész a talajban van): áttetsző fátyol + terepvonal
     K.R(g, 0, yG, 640, 404 - yG, K.F('sand', 0.5));
     K.R(g, 0, yG - 1.2, 640, 4.5, K.F('top')); K.Ln(g, 0, yG, 640, yG, K.SK('ground', 1.4));
     K.guideF(g, x0 - 22, x0 + N * wP + 22, yG - 34, { gy: yG });

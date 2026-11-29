@@ -47,11 +47,11 @@ ad65696	Open planking (cohesive soil)
 267ad01	⇲ Take apart
 7160030	Elements – tap them on the drawing too
 bccd3b4	Plank
-415fb75	Lines the soil face. Traditionally pine planks, so-called <b>2-inch (48 mm)</b> thick, 5–6 m long; the end is protected from splitting by a steel strap. In stable, cohesive soil <b>open planking</b> is also possible: about every second plank is left out.
+f9158ad	Lines the soil face. Traditionally pine planks, so-called <b>2-inch (48 mm)</b> thick, 5–6 m long; the end is protected from splitting by a steel strap. In stable, cohesive soil <b>open planking</b> is also possible: about every second plank is left out.
 d147f06	Waling
 59feac8	Holds the planks together and passes the earth pressure acting on them to the struts. A timber beam of <b>12–24 cm</b> side length. Horizontal with vertical planking, vertical with horizontal planking.
 b36e672	Strut
-8b57df8	Compression member: wedged between the two opposite walings, it <b>braces</b> the soil faces against each other – the earth pressures of the two sides “cancel out”. Round timber, <b>12–16 cm</b> in diameter; it has to be checked for compression and <b>buckling</b>.
+5ca544a	Compression member: wedged between the two opposite walings, it <b>braces</b> the soil faces against each other – the earth pressures of the two sides “cancel out”. Round timber, <b>12–16 cm</b> in diameter; it has to be checked for compression and <b>buckling</b>.
 b9d122b	Wedge
 3683b28	A pair of hardwood wedges between the end of the strut and the waling – used to tighten the strut. They have to be knocked tight before every shift.
 8b5fa03	Dog
@@ -64,8 +64,7 @@ ba19774	Steel screw strut (trench prop)
 acca59f	An adjustable-length strut: turning the middle tube extends the <b>left- and right-hand threaded spindles</b> at the two ends at the same time, so the strut can be tightened. It can also be an I-beam or a tube.
 e20171a	Strut head
 91aa8c1	The head plate at the end of the screw strut: it presses against the waling, and the compressive force is transferred through it.
-e7021df	<b>Cross-bracing</b>The pressure of the soil face is taken by the <b>plank</b>, collected by the <b>waling</b>, and the <b>strut</b> in compression passes it to the opposite side – where an equal earth pressure resists it. Tap an element!
-e3c9708	soil face
+6797979	<b>Cross-bracing</b>The pressure of the soil face is taken by the <b>plank</b>, collected by the <b>waling</b>, and the <b>strut</b> in compression passes it to the opposite side – where an equal earth pressure resists it. Tap an element!
 3b36197	earth pressure →
 4ddf827	↙ towards the opposite face
 b23a795	plank
@@ -77,7 +76,7 @@ fc509ad	±0,00 ground level
 98d71fe	⇱ Assemble
 dcbda6a	Intermediate (silty) soil
 1ec5322	d) Pre-driven planking
-50f8e86	m₀ = 0: the soil face does not stand for a moment without support (coarse-grained soil). The steel sheets are driven or vibrated in before excavation.
+da546a1	m₀ = 0: the soil face does not stand for a moment without support (coarse-grained soil). The steel sheets are driven or vibrated in before excavation.
 fb68937	a) Vertical planking
 34f18e2	H ≤ m₀: the excavation can be dug to full depth, then it is lined with planks, walings and struts.
 545b422	c) Horizontal planking, excavation in steps
@@ -89,7 +88,7 @@ b044f56	H > m₀: work proceeds downwards in steps of depth m₀, and after each
 bdf7f49	Factor of safety
 97bf02f	Usually 1,5–2, in some cases 2–3.
 3e28cc4	Surface surcharge
-007e5c7	E.g. soil stored at the edge, traffic; in design typically at least 10 kPa.
+0d5aaa5	E.g. soil stored at the edge, traffic; in design typically at least 10 kPa.
 8e5872f	Planned trench depth
 1963574	Soil for the shoring obligation
 d11925f	intermediate soil – H > 1,0 m
@@ -104,17 +103,17 @@ ccb77b6	a) vertical
 98f677f	c) horizontal
 0976513	d) pre-driven
 3fde38d	not compulsory
-df516c2	 <span>It must be shored in any case for occupational safety (H = ${fmt(H, 1)} m > ${fmt(L, 1)} m): the exposed soil face dries out, soaks up water, its condition deteriorates.</span>
+f823c2c	 <span>It must be shored in any case for occupational safety (H = ${fmt(H, 1)} m > ${fmt(L, 1)} m): the exposed soil face dries out, soaks up water, its condition deteriorates.</span>
 379ccab	 <span>We are below the shoring limit (${fmt(L, 1)} m) – but with dynamic effects (traffic, piling) or near a building it has to be shored even then.</span>
 a0e9a12	green: stands unsupported · red: support needed
 a357997	m₀ as a function of cohesion (the other data fixed)
 ff02b41	<b>Condition: m₀ ≥ H</b> – the excavation can be dug to full depth without support (cohesive soil, above the groundwater).
-3eb41c2	Excavation to full depth – possible because H &lt; m₀: the vertical soil face stands for a short time.
-64577c1	The planks are set vertically against the soil faces: they line the face. In cohesive soil open planking is also possible – about every second plank is left out.
+94ed273	Excavation to full depth – possible because H &lt; m₀: the vertical soil face stands for a short time.
+dc228de	The planks are set vertically against the soil faces: they line the face. In cohesive soil open planking is also possible – about every second plank is left out.
 4235898	The walings holding them together are placed horizontally, at right angles to the planks.
 4b8715a	The walings are braced against each other with struts and wedged – in at least two rows.
 2c2e384	A protected working space: the pipe is placed in the free space below the struts.
-0c3fd11	Removal from the bottom up, keeping pace with the backfill (layers of 15–20 cm): a strut may only come out once compacted soil already supports the face below it. The planks are pulled out last.
+895e8b0	Removal from the bottom up, keeping pace with the backfill (layers of 15–20 cm): a strut may only come out once compacted soil already supports the face below it. The planks are pulled out last.
 cbc68bc	<b>Condition: H &gt; m₀</b> – m₀ is significant (e.g. ~1 m), but smaller than the planned depth.
 d197a07	Excavation of the first step, to depth m₀.
 e80527f	The first frame is complete: the long planks still reach far above ground level, and a waling and strut are placed on them.

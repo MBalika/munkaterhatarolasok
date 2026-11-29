@@ -111,7 +111,7 @@ export function brick(g, x, y, w, hh) {
 export function starters(g, x0, x1, y, n = 4, hh = 12) {
   for (let i = 0; i < n; i++) { const x = x0 + ((x1 - x0) * (i + 0.5)) / n; Ln(g, x, y, x, y - hh, SK('rebar', 1.4, 'stroke-linecap:round')); }
 }
-/** Földdepónia (halom) a terepen, o.k: talajfajta */
+/** Talajdepónia (halom) a terepen, o.k: talajfajta */
 export function heap(g, M, x, w, hh, k = 'clay') { K.spoil(g, M, x, w, hh, k); }
 /** Vasbeton pillér- vagy sávalap talplemeze + felmenő */
 export function footing(g, cx, bot, bw, bh, sw, sh) {
@@ -300,7 +300,7 @@ export function oblique(S, o) {
   };
   /** x irányú rúd (dúc, cső) két pont között a képsíkban */
   O.rodX = (g, x0, x1, y, z, r, st) => { const [ax, ay] = p(x0, y, z), [bx, by] = p(x1, y, z); Ln(g, ax, ay, bx, by, st + `;stroke-width:${(2 * r * s).toFixed(1)};stroke-linecap:butt`); };
-  /** földkupac (depónia): elliptikus halom a terepen, (cx, cy) közép, rx × ry alap, hh magasság; hátulról előre rajzolt, fénnyel árnyalt rácsból */
+  /** talajkupac (depónia): elliptikus halom a terepen, (cx, cy) közép, rx × ry alap, hh magasság; hátulról előre rajzolt, fénnyel árnyalt rácsból */
   O.mound = (g, cx, cy, rx, ry, hh, k = 'clay') => {
     const n = 16, m = 12, zf = (u, w) => { const q = 1 - u * u - w * w; return q > 0 ? hh * Math.pow(q, 0.75) : 0; };
     const L = [-0.45, -0.55, 0.7], ln = Math.hypot(...L);

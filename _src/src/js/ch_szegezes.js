@@ -156,7 +156,7 @@ register('szegfal', (root) => {
     if (blockLabel) {
       const [lx, ly] = blockLabel;
       svg('rect', { x: lx - 92, y: ly - 20, width: 184, height: 42, rx: 8, class: 'mt-labelbox' }, top);
-      txt(top, lx, ly - 1, 'együttdolgozó földtömeg', 't-big t-grp', 'middle');
+      txt(top, lx, ly - 1, 'együttdolgozó talajtömeg', 't-big t-grp', 'middle');
       txt(top, lx, ly + 16, '≈ súlytámfal', 't-lab', 'middle');
     }
     // feliratok
@@ -168,7 +168,7 @@ register('szegfal', (root) => {
     else if (step >= G.total) stepTxt.innerHTML = `<b class="mt-st">Kész a szegezett fal – ${G.n} fogás</b>A szegek „összevarrják” a talajt: a megerősített tömb súlytámfalként dolgozik. A szegeknek túl kell nyúlniuk a csúszólapon (piros pontok).`;
     else {
       const T = [
-        `<b class="mt-st">${lift}. fogás – kiemelés</b>Egy ${fmt(G.hf, 1)} m-es függőleges szakaszt emelnek ki (90–180 cm a talaj kohéziójától függően). Ennyi ideig a földfalnak meg kell állnia.`,
+        `<b class="mt-st">${lift}. fogás – kiemelés</b>Egy ${fmt(G.hf, 1)} m-es függőleges szakaszt emelnek ki (90–180 cm a talaj kohéziójától függően). Ennyi ideig a talajfalnak meg kell állnia.`,
         `<b class="mt-st">${lift}. fogás – szegek</b>A raszterben (${fmt(G.s, 1)} × ${fmt(G.s, 1)} m) fúrják és injektálják – vagy verik, „puskával” lövik – a ${fmt(G.L, 1)} m-es szegeket, ${fmt(sD.v, 0)}°-kal lefelé.`,
         `<b class="mt-st">${lift}. fogás – víztelenítés</b>Rétegvíz esetén a lőttbeton mögé felületszivárgó kerül, vagy 1–3 m-es raszterben dréncsövek vezetik át a vizet a falon – ne alakuljon ki víznyomás.`,
         `<b class="mt-st">${lift}. fogás – háló</b>Ø6–8 mm-es, 150 × 150 mm-es betonacél hálót rögzítenek a szegekre (pl. laposacél darabbal hegesztik).`,
@@ -212,7 +212,7 @@ register('szegfal', (root) => {
 
 /* ================================================================ 2. Szegtípusok */
 const NAILS = {
-  vert: { t: 'Vert / lőtt szeg', d: 'Betonacélt, acélcsövet vagy acél szeget ütve, vibrálva – vagy sűrített levegős „puskával” – juttatnak a talajba: nincs fúrás, nincs kitermelt föld. Ha lehet, leggyakrabban így készül. A ballisztikus szegvető egy kb. 6 m-es, 38–40 mm-es rudat ~350–400 km/h-val lő a rézsűbe.', tag: 'gyors · fúrás nélkül' },
+  vert: { t: 'Vert / lőtt szeg', d: 'Betonacélt, acélcsövet vagy acél szeget ütve, vibrálva – vagy sűrített levegős „puskával” – juttatnak a talajba: nincs fúrás, nincs kitermelt talaj. Ha lehet, leggyakrabban így készül. A ballisztikus szegvető egy kb. 6 m-es, 38–40 mm-es rudat ~350–400 km/h-val lő a rézsűbe.', tag: 'gyors · fúrás nélkül' },
   furt: { t: 'Fúrt-injektált szeg', d: 'Előre fúrt (jellemzően Ø100–150 mm-es) furatba központosítókkal (távtartókkal) helyezik a Ø20–28 mm-es betonacélt, majd alulról felfelé cementhabarccsal töltik ki. Kemény, köves agyagban, puhább kőzetben ez a megoldás.', tag: 'a „standard”' },
   ures: { t: 'Önfúró üreges rúd', d: 'A fúrt-injektált szeg változata: menetes, üreges acélrúd elvesző fúrókoronával. Fúrás közben a rúdon át öblítenek, a végén ugyanazon át injektálnak – egy menetben, béléscső nélkül, omlékony talajban is.', tag: 'fúr + injektál egyszerre' },
   jet: { t: 'Jetelt szeg', d: 'A szeget nagy nyomású habarcssugárral juttatják be: a sugár a talajt fellazítja, és körülötte kialakítja a habarcstestet.', tag: 'nagy nyomású sugár' },

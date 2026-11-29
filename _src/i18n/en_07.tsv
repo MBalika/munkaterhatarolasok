@@ -1,11 +1,11 @@
 fd4ff19	#colopfal|pile wall
 e02dcc0	#berlini|soldier pile wall
 5954640	Own or mobilised weight
-7692f8a	The structure is held by its own weight, or by the weight of the soil mass it mobilises from its surroundings – these are retaining walls. A nailed soil block also works “like a gravity wall”.
+bfb7198	The structure is held by its own weight, or by the weight of the soil mass it mobilises from its surroundings – these are retaining walls. A nailed soil block also works “like a gravity wall”.
 89a1e3c	#szegezes|soil nailing
 7332a2c	#jetfal|jet grout block without steel
 10d45a7	Tieback
-1023e59	The wall grips behind the retained soil mass with a tension member: a ground anchor or a passive anchor. A “clear” working space, but it may reach under the neighbouring plot.
+364bd8a	The wall grips behind the retained soil mass with a tension member: a ground anchor or a passive anchor. A “clear” working space, but it may reach under the neighbouring plot.
 e145653	#passziv|passive tieback
 b8d8a8d	Cantilever
 8724761	Strutted
@@ -66,7 +66,7 @@ fcd9e8a	The slope (and the unloaded strip) would reach ${fmt(a + strip - d, 1)} 
 d89f8c6	Only for a short time, with checks
 5ecddaa	In cohesive soil a steeper slope can stand for a short time, but drying, soaking and perched water weaken it – a stability analysis is needed.
 ed05b22	It fits
-8f91b24	The slope takes up a strip ${fmt(a, 1)} m wide on each side${padka ? ', 1,5 m-es padkával' : ''}. Remember: the excavated soil has to be stockpiled outside the failure plane, then compacted back in layers.
+9516f15	The slope takes up a strip ${fmt(a, 1)} m wide on each side${padka ? ', 1,5 m-es padkával' : ''}. Remember: the excavated soil has to be stockpiled outside the failure plane, then compacted back in layers.
 1e16244	, with a 1.5 m berm
 34d34f5	Quiz – overview
 45e913f	What is the difference between a foundation trench and a trench?
@@ -82,7 +82,7 @@ fb13f7c	Which of these does NOT determine the size of an excavation?
 4e2cf49	The angle of internal friction of the soil
 18b20a4	The size of the excavation is determined by the dimensions of the structure, the traffic and transport needs and the dewatering needs. The soil properties (e.g. the friction angle) affect the <i>type</i> of support.
 b9d270c	Which is one of the four principles of equilibrium?
-80265ca	Tying back behind the soil mass to be retained
+dec7fd0	Tying back behind the soil mass to be retained
 9193dea	Always freezing the soil
 961c2c5	Raising the groundwater
 1827b35	Covering the excavation with sheeting
@@ -109,7 +109,7 @@ afbc5f2	It can only be sloped
 459fb9a	The role of temporary support ends once the underground structure is complete; permanent support becomes part of the structure.
 7470df8	No room for a slope: about ${fmt(need, 0)} m would be needed to the neighbour.
 5cf6902	The simplest – no ground engineering technology needed if there is room.
-76510f6	A large volume of soil to move, stockpile and backfill in layers.
+3843c89	A large volume of soil to move, stockpile and backfill in layers.
 9d7c76c	Groundwater: dewatering is needed, and a rise of the water level can cause slope movement.
 42ad581	In soft soil a very flat slope is needed.
 712027f	Above 3–5 m a berm is advisable.
@@ -124,7 +124,7 @@ c74caad	In coarse-grained soil m₀ = 0: only pre-driven (steel) planking is pos
 2a4e4dd	Trench boxes (shoring frame)
 34f0e21	Prefabricated panels are economical only up to trench width (about 4 m).
 5ecd9a6	About 6 m (box), with a slide rail system to a depth of about 8,5 m.
-52550aa	Reusable many times, quick to lift in – in any soil, the soil face is never left unsupported.
+b3bc542	Reusable many times, quick to lift in – in any soil, the soil face is never left unsupported.
 d13023a	Not watertight: dewatering is needed.
 79daaa8	Temporary only.
 74b39d7	Soldier pile (Siemens) wall

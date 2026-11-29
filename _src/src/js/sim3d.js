@@ -89,10 +89,10 @@ function evaluate(S) {
     if (n < nSel) add('info', 'Kevesebb szint fér el', `${fmt(H, 1)} m mélységben ${nSel} szint nem fér el értelmesen (min. ~1,2 m függőleges távolság) – ${n} szinttel számolunk.`, '#statika');
   } else if (sup === 'topdown') {
     stat = 'ok';
-    add('ok', `Támaszfödémek (${levels.length} szint)`, 'A födémek tárcsaként, nagy merevséggel támasztják a falat; a földre fektetve, zsaluállvány nélkül épülnek.', '#topdown');
+    add('ok', `Támaszfödémek (${levels.length} szint)`, 'A födémek tárcsaként, nagy merevséggel támasztják a falat; a talajra fektetve, zsaluállvány nélkül épülnek.', '#topdown');
   } else if (szeg) {
     stat = H > 14 ? 'warn' : 'ok';
-    add(stat, 'Szegezett fal – súlytámfal-szerű földtömeg', `A szegek a földtömeget „összevarrják”: szeghossz ≈ 0,6–1,2·H (itt ~${fmt((P.gran ? 1.0 : 0.8) * H, 1)} m), raszter 0,5–1,5 m, lépcsők 0,9–1,8 m-enként, fal-meredekség max. 1:8–1:10.${H > 14 ? ' Ekkora mélységnél a deformációk már jelentősek lehetnek.' : ''}`, '#szegezes');
+    add(stat, 'Szegezett fal – súlytámfal-szerű talajtömeg', `A szegek a talajtömeget „összevarrják”: szeghossz ≈ 0,6–1,2·H (itt ~${fmt((P.gran ? 1.0 : 0.8) * H, 1)} m), raszter 0,5–1,5 m, lépcsők 0,9–1,8 m-enként, fal-meredekség max. 1:8–1:10.${H > 14 ? ' Ekkora mélységnél a deformációk már jelentősek lehetnek.' : ''}`, '#szegezes');
   }
 
   // --- víz
@@ -112,9 +112,9 @@ function evaluate(S) {
 
   // --- fal és talaj
   if (szeg) {
-    if (P.soft) add('bad', 'Puha, plasztikus agyagban nem alkalmazható', 'A talajszegezés puha, plasztikus agyagban, szerves talajban, törmelékes feltöltésben és görgetegben nem működik: a földfal a lépcsők között sem áll meg.', '#szegezes');
+    if (P.soft) add('bad', 'Puha, plasztikus agyagban nem alkalmazható', 'A talajszegezés puha, plasztikus agyagban, szerves talajban, törmelékes feltöltésben és görgetegben nem működik: a talajfal a lépcsők között sem áll meg.', '#szegezes');
     else if (P.gran) add('warn', 'Szemcsés talaj, feltöltés felül', 'Homokos kavicsban csak akkor megy, ha a lépcső (0,9–1,8 m) rövid ideig megáll; a felső 2,5 m törmelékes feltöltésben a szegezés nem alkalmazható – ott más megoldás kell.', '#szegezes');
-    else add('ok', 'Kemény agyagban jól működik', 'Kemény, köves agyagban fúrt-injektált szegeket alkalmaznak; a földfal a lépcsők között jól megáll.', '#szegezes');
+    else add('ok', 'Kemény agyagban jól működik', 'Kemény, köves agyagban fúrt-injektált szegeket alkalmaznak; a talajfal a lépcsők között jól megáll.', '#szegezes');
     const Ln = (P.gran ? 1.0 : 0.8) * H, reachN = Ln * Math.cos(12 * D2R);
     if (reachN > dist) add('warn', 'A szegek a szomszéd telek alá nyúlnak', `~${fmt(Ln, 1)} m-es szegek, a szomszéd épület ${fmt(dist, 1)} m-re van – engedély kell, és a pincébe, közműbe ütközhetnek.`, '#szegezes');
     add('info', 'Utca felől: közművek', 'Városi területen a sűrűn kiosztott szegek a közterület alatti közművekbe ütközhetnek.', '#szegezes');
@@ -126,7 +126,7 @@ function evaluate(S) {
       else add('ok', 'Hézagos cölöpfal kemény agyagban', 'Nagyon kemény agyagban a talaj átboltozódik a 20–60 cm-es cölöpközökben – hazánkban ez a legelterjedtebb.', '#colopfal');
     }
     if (wall === 'berlini') {
-      add(P.soft ? 'warn' : 'ok', P.soft ? 'Berlini dúcolat puha talajban' : 'Berlini dúcolat', P.soft ? 'Puha talajban a pallózás beépítéséig a földfal nem áll meg, a talaj kifolyhat a pallók mögül.' : 'Száraz, nem túl mély gödrök egyik leggazdaságosabb ideiglenes megtámasztása; zajvédelmi okból ma inkább furatba helyezik a tartókat.', '#berlini');
+      add(P.soft ? 'warn' : 'ok', P.soft ? 'Berlini dúcolat puha talajban' : 'Berlini dúcolat', P.soft ? 'Puha talajban a pallózás beépítéséig a talajfal nem áll meg, a talaj kifolyhat a pallók mögül.' : 'Száraz, nem túl mély gödrök egyik leggazdaságosabb ideiglenes megtámasztása; zajvédelmi okból ma inkább furatba helyezik a tartókat.', '#berlini');
     }
     if (wall === 'szad') {
       if (S.prof === 'A') add('warn', 'Szádfal kemény agyagban', 'A szádpallók tömör, kemény talajon is áthatolnak, de köves rétegben, kőpadban előfúrás kellhet.', '#szadfal');
@@ -173,7 +173,7 @@ function evaluate(S) {
     const okW = ['res', 'metszo', 'hezagos'].includes(S.wall);
     if (S.wall === 'berlini') add('bad', 'Top-down berlini dúcolattal?', 'A milánói módszerhez a födémeket tartani képes, végleges jellegű határoló szerkezet kell (résfal, cölöpfal).', '#topdown');
     else if (!okW) add('warn', 'Szokatlan párosítás', `A top-down módszernél jellemzően résfalat vagy cölöpfalat készítenek – a ${WALLS[S.wall].t.toLowerCase()} ritkán jön szóba.`, '#topdown');
-    add('info', 'Zárófödém, szűk munkatér', 'A felszín hamar visszaadható; a földkiemelés a födém alatt, a földkiadó nyíláson át, szűk térben folyik – szellőzés, világítás kell.', '#topdown');
+    add('info', 'Zárófödém, szűk munkatér', 'A felszín hamar visszaadható; a talajkiemelés a födém alatt, a talajkiadó nyíláson át, szűk térben folyik – szellőzés, világítás kell.', '#topdown');
   }
 
   // --- szomszéd épület mozgása (szemléltető)
@@ -654,7 +654,7 @@ register('sim3d', (root) => {
       for (const d of M.levels) {
         const g = new THREE.Group(); G.sup.add(g); levelGroups.push({ d, g, slab: true });
         const t = 0.5, y1 = -d, y0 = -d - t, hx = 2.6, z0 = -LP / 2 - 2.6, z1 = -LP / 2 + 2.6;
-        // födém a földkiadó nyílással
+        // födém a talajkiadó nyílással
         g.add(new THREE.Mesh(boxG(-hb, hb, y0, y1, -LP, z0), MAT.slab));
         g.add(new THREE.Mesh(boxG(-hb, hb, y0, y1, z1, 0.04), MAT.slab));
         g.add(new THREE.Mesh(boxG(-hb, -hx, y0, y1, z0, z1), MAT.slab));

@@ -41,7 +41,7 @@ d24f11e	cross-section – the strut rows with equal tributary areas
 49b3fcf	Digging inside the box – at most <b>0,5 m</b> below the edge of the panel.
 d0a938c	The excavator pushes the box down <b>corner by corner</b> with the back of its bucket; the tilt of the struts may be at most <b>1:20</b>.
 076dc09	Repeat. When the top of the basic box is about 20 cm above ground level, the <b>extension</b> is added.
-f4cae8a	At the final depth the edge of the box stands at least 10 cm above ground level. The gap between the box and the soil face is filled at once; ladder, edge protection.
+845cc85	At the final depth the edge of the box stands at least 10 cm above ground level. The gap between the box and the soil face is filled at once; ladder, edge protection.
 ce7f516	Work in the box: the pipe is placed in the free space below the struts.
 d5bd5e5	Moving on: the workers climb out, the box is lifted out and moved on – nobody may be inside while it is being moved. The finished section is backfilled in layers.
 678a935	The trench is dug to full depth – this is only allowed in <b>temporarily stable</b> soil and over a short length.
@@ -102,14 +102,13 @@ fc13907	Angle of the raking strut
 c6df72c	Strut force N
 42e3ecd	Vertical component V
 d76400d	Horizontal reach
-0d21bc7	The retaining wall stands, with the capping beam / waling on it. The <b>middle</b> of the excavation is dug out, but an <b>earth berm</b> is left beside the wall: its passive resistance holds the toe of the wall.
+4de5b23	The retaining wall stands, with the capping beam / waling on it. The <b>middle</b> of the excavation is dug out, but an <b>earth berm</b> is left beside the wall: its passive resistance holds the toe of the wall.
 c10027e	The <b>inner part of the base slab</b> is built, with steel brackets at its edge (or separate thrust blocks).
 612e5f5	<b>Raking struts</b> are placed from the waling to the edge of the base slab; they are preloaded with a jack, then fixed with wedges.
-81daa58	The earth berm is removed in <b>short, 5–7 m sections, alternately</b> – never along the whole length at once.
+d63b2f0	The earth berm is removed in <b>short, 5–7 m sections, alternately</b> – never along the whole length at once.
 583838b	In each excavated section the <b>edge strip</b> of the slab is concreted at once: from then on the slab supports the toe of the wall directly.
 30c96da	The strutting is only removed once the <b>basement walls and slabs</b> are complete and can take the earth pressure as diaphragms.
 d87aa18	Step through the construction sequence – you can also set the angle along the way.
-f4926f3	earth berm
 c9cd665	V = ${fmt(Vv, 0)} kN ↑ (lifts the wall)
 277ab23	basement wall + slab (diaphragm)
 b971b21	illustrative section: 6 m deep excavation, strut head 1,5 m deep
@@ -117,7 +116,7 @@ b971b21	illustrative section: 6 m deep excavation, strut head 1,5 m deep
 717f04b	edge strip
 a955a7b	Quiz – trench shoring
 9de33a1	What does m₀ mean?
-7aa0d80	The depth to which a vertical soil face is temporarily stable without support (above the groundwater)
+75a02a2	The depth to which a vertical soil face is temporarily stable without support (above the groundwater)
 7eb6e21	The maximum allowed vertical distance between struts
 4d00e9f	The compulsory embedment length of the planks below the bottom
 0301522	The minimum width of a trench

@@ -1,9 +1,9 @@
-1419a6f	The sheets are driven or vibrated in before excavation; the soil face is never left unsupported, not even for a moment.
+7349361	The sheets are driven or vibrated in before excavation; the soil face is never left unsupported, not even for a moment.
 0b04205	In fine sand, above what depth must it always be shored?
 1a8ece2	Fine sand 0,5 m, intermediate soil 1,0 m, hard clay 2,0 m – for occupational safety, because of drying and soaking.
 416e2d4	What is the role of the waling in the shoring?
 84cf7b0	It holds the planks together and passes their load to the struts
-e880be9	As a compression member it braces the two soil faces against each other
+0fde69f	As a compression member it braces the two soil faces against each other
 2a96924	It protects the ends of the planks from splitting
 b498ee5	It drains the groundwater from behind the planks
 af79056	Plank → waling → strut → opposite side: this is the load path of cross-bracing.
@@ -46,7 +46,7 @@ a426b6b	The thermal expansion of the strut
 97fb34d	When can the shoring of a wide excavation be removed?
 0e270c2	When the basement walls and slabs are complete and take the earth pressure as diaphragms
 6c35e62	Right after the base slab is concreted
-361be5c	When the excavation is finished
+21dde63	When the excavation is finished
 c0434cc	When the groundwater level recovers
 4f3ab7d	Until then the temporary support carries the earth pressure.
 12ec170	In a passive tieback, what is the wall tied to?
