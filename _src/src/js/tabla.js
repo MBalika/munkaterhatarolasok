@@ -15,11 +15,11 @@ export const TABL = {
       'Lenyomás a távolabbi végen: a kotró a kanala hátával <b>sarokról sarokra</b>, felváltva a bal és a jobb táblát nyomja. A két tábla között legfeljebb 10 cm lehet, így a dúcok dőlése nem lépi túl az <b>1:20</b>-at.',
       'Ugyanez a közelebbi végen: a doboz ismét vízszintes, az éle 0,5 m-rel mélyebben van.',
       'Ismétlés: ásás legfeljebb 0,5 m-rel az él alá, majd lenyomás. Az alapdoboz teteje már csak kb. 20 cm-rel van a terep fölött.',
-      'Rákerül a <b>toldóelem</b>: a kotró a parton hosszirányban a doboz mellé, majd fölé emeli, és a csatlakozókkal a táblák tetejéhez rögzítik.',
+      'Rákerülnek a <b>toldó táblák</b>: a kotró egyenként, a parton hosszirányban a doboz mellé, majd keresztben a helyükre emeli őket, és csapokkal az alaptáblák tetejéhez rögzítik.',
       'Ismétlés kis lépésekben: a talajt sosem ássák 0,5 m-nél mélyebben a tábla éle alá.',
-      'A doboz eléri a végső mélységet (3,5 m).',
-      'A doboz pereme legalább 10 cm-rel a terep fölé ér (itt 20 cm-rel). Bekerül a létra, amely a perem fölé legalább 1 m-rel kinyúlik, és az élvédelem.',
-      'Csőfektetés: a kotró a csövet (KG DN 500, 2,0 m) a két dúcállás között engedi le – a dúcok alatt 1,45 m szabad magasság van –, és a lefektetett cső tokjába tolja. A teher alatt senki sem áll; a munkás csak a betolásnál vezeti a cső végét.',
+      'A doboz eléri a végső mélységet (3,2 m).',
+      'A doboz pereme legalább 10 cm-rel a terep fölé ér (itt 50 cm-rel). Bekerül a létra, amely a perem fölé legalább 1 m-rel kinyúlik, és az élvédelem.',
+      'Csőfektetés: a kotró a csövet (KG DN 500, 2,0 m) a partról a két dúcállás közé emeli és leengedi – a dúcok alatt 1,45 m szabad magasság van –, majd a lefektetett cső tokjába tolja. A teher alatt senki sem áll; a munkás csak a betolásnál vezeti a cső végét.',
       'Visszatöltés és kiemelés felváltva: a munkás kimegy, rétegenként visszatöltenek, közben a nagy gép láncon lépcsőnként emeli a dobozt – a talajfal így sosem marad megtámasztás nélkül. Utána a dobozt a következő szakaszba viszik.',
     ],
   },
@@ -33,24 +33,25 @@ export const TABL = {
     ],
   },
   c: {
-    n: 9, off: 15,
-    cond: '<b>Csúszósínes rendszer</b> – mélyebb árkokhoz és nagy átmérőjű csövekhez: a dúcok csak a sínkereteken vannak, köztük a mező szabad.',
+    n: 8, off: 15,
+    cond: '<b>Csúszósínes rendszer</b> – mélyebb árkokhoz és nagy átmérőjű csövekhez: a dúcok csak a sínkereteken vannak, köztük a mező szabad. Az 5 m-es sínkeretek emeléséhez nagyobb (kb. 30 t-s) kotró kell.',
     texts: [
       'Előkiemelés legfeljebb 1,25 m mélyre.',
       'Beemelik az első lemezeket a két talajfalhoz, a vágóéllel lefelé.',
       'Beemelik a két sínkeretet: egy keret két függőleges acélsínből és a köztük futó görgős kocsiból (dúcból) áll. A lemezek vége a sínek belső vezetőhornyába kerül.',
       'Kb. 0,5 m ásás, majd a kotró a kanala hátával egyenként lenyomja a <b>síneket</b>.',
-      'Utána a <b>lemezeket</b> nyomja le, felváltva – egyik elem sem járhat 0,5 m-nél többel a többi előtt.',
-      'Ismétlés: ásás, sínek, lemezek felváltva, kis lépésekben.',
+      'Ismétlés kis lépésekben: a kotró lenyomja a <b>lemezeket</b>, kiás, majd ismét a síneket nyomja le – egyik elem sem járhat 0,5 m-nél többel a többi előtt.',
       'A toldó lemezek a sínek <b>második (külső) vezetőhornyába</b> kerülnek, az alsó lemezek fölé.',
       'Ismétlés a végső mélységig (4,2 m).',
-      'A görgős kocsi tetszőleges magasságba állítható: magasra húzzák, így alatta nagy átmérőjű cső is befér. A vasbeton csövet (DN 1000, 2,5 m) a két sínkeret között engedik le, és a kocsi alatt a tokba tolják. Egyszeres, kettős, illetve hármas sínnel kb. 3,7, 7,4, illetve 8,5 m mélységig alkalmazható.',
+      'A görgős kocsi tetszőleges magasságba állítható: magasra húzzák, így alatta nagy átmérőjű cső is befér. A vasbeton csövet (DN 1000, 2,5 m) a partról a két sínkeret közé emelik, leengedik, és a kocsi alatt a tokba tolják. Egyszeres, kettős, illetve hármas sínnel kb. 3,7, 7,4, illetve 8,5 m mélységig alkalmazható.',
     ],
   },
 };
 
 /* ================================================================ a widget: léptető + beágyazott 3D-lejátszó */
 const BAR = 3.0;   // egy lépés a jelenetben 3 s
+// lejátszáskor egy-egy lépés ennyi másodpercig tart (a sok mozdulatú lépések lassabban, hogy a gép mozgása valószerű maradjon)
+const DUR = { a: [4.5, 6, 4.5, 5.5, 5.5, 7.5, 8, 7.5, 8, 3.5, 8, 12], b: [4.5, 6, 7], c: [4.5, 7, 7, 9.5, 11, 7, 8, 8] };
 register('duc-tablas', (root) => {
   const { ctrls, viz } = shell(root, { out: false });
   const mode = seg(ctrls, { label: 'Beépítési mód', vert: true, options: [{ v: 'a', t: 'Ásással együtt süllyesztés' }, { v: 'b', t: 'Beállítás kész árokba' }, { v: 'c', t: 'Csúszósínes rendszer' }], value: 'a' });
@@ -72,7 +73,7 @@ register('duc-tablas', (root) => {
     box.append(fr);
   };
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); mount(); } }, { rootMargin: '600px 0px' }); io.observe(box); } else mount();
-  const stp = stepper(stepBox, { n: TABL.a.n, texts: TABL.a.texts, intro: 'Indítsd el a lejátszást, vagy lépj végig a folyamaton lépésenként. Az árok elején metszetet látsz; a 20 t-s kotró az árok tengelyében, a doboz túlsó vége mögött áll.', draw, speed: 0.32, maxDt: 0.2 });
+  const stp = stepper(stepBox, { n: TABL.a.n, texts: TABL.a.texts, intro: 'Indítsd el a lejátszást, vagy lépj végig a folyamaton lépésenként. Az árok elején metszetet látsz; a 20 t-s kotró az árok tengelyében, a doboz túlsó vége mögött áll.', draw, speed: (s) => { const D = DUR[cur]; return 1 / D[Math.min(D.length - 1, Math.max(0, Math.floor(s + 1e-6)))]; }, maxDt: 0.2 });
   const setMode = (m) => { cur = m; cond.innerHTML = TABL[m].cond; stp.reset(TABL[m].n, TABL[m].texts); };
   mode.on(setMode);
   onTheme(() => stp.redraw());

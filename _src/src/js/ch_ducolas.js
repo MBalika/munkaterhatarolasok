@@ -46,7 +46,8 @@ export function stepper(parent, { n, texts, intro, draw, speed = 1.1, maxDt = 0.
   const tick = (t) => {
     const dt = last ? Math.min(maxDt, (t - last) / 1000) : 0.016; last = t;
     const d = target - s;
-    if (Math.abs(d) < 1e-3 || reduced()) s = target; else s += Math.sign(d) * Math.min(Math.abs(d), speed * dt * (Math.abs(d) > 1.5 ? 3 : 1));
+    const sp = typeof speed === 'function' ? speed(s, d) : speed;   // lépésenként eltérő tempó is megadható (lépés/s)
+    if (Math.abs(d) < 1e-3 || reduced()) s = target; else s += Math.sign(d) * Math.min(Math.abs(d), sp * dt * (Math.abs(d) > 1.5 ? 3 : 1));
     draw(s);
     if (s === target) {
       raf = 0; last = 0;
