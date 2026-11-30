@@ -1,7 +1,7 @@
 // Saját animációs videók (video/NN.html + video/NN.mp3) – a Munkatérhatárolás v2 sorozat.
 // A 04–08. és a 10. videó helyett a BME YouTube-videói szerepelnek (lásd YT); a fájlok a video/ mappában maradtak.
 export const VIDEOS = [
-  { n: '01', t: 'Munkaárok dúcolása', d: '2:47', g: 'funk', grp: 1, s: 'm₀, állított · utánhajtott · vízszintes · előrevert pallózás, dúcnyomás' },
+  { n: '01', t: 'Munkaárok dúcolása', d: '2:53', g: 'funk', grp: 1, s: 'm₀, állított · utánhajtott · vízszintes · előrevert pallózás, EC7 dúcnyomás, csőfektetés' },
   { n: '02', t: 'Táblás dúcolat', d: '2:36', g: 'tech house', grp: 1, s: 'Előregyártott dúcolótáblák, süllyesztés ásással együtt, csúszósínes rendszer' },
   { n: '03', t: 'Széles munkagödör dúcolása', d: '2:34', g: 'nu-disco', grp: 1, s: 'Kihajlás, több irányú merevítés, ferde dúcok az alaplemezhez, talajpadka' },
   { n: '09', t: 'Fa, vasbeton és műanyag szádfal', d: '2:32', g: 'reggaeton', grp: 2, s: 'Vezércölöpök, vízöblítés, előfeszítés, PVC pallók (~9 kg/m²)' },
