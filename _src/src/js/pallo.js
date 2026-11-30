@@ -66,7 +66,7 @@ register('duc-pallozas', (root) => {
   viz.append(stepBox);
   let cur = 'a', want = 0, fr = null, ready = false;
   const send = () => { if (ready && fr && fr.contentWindow) fr.contentWindow.postMessage({ type: 'pz', t: want }, '*'); };
-  const draw = (s) => { want = (PALL[cur].off + s) * BAR; send(); };
+  const draw = (s) => { want = (PALL[cur].off + Math.min(s, PALL[cur].n - 0.003)) * BAR; send(); };   // a mód utolsó pillanata ne essen át a következő mód elejére
   addEventListener('message', (e) => { if (fr && e.source === fr.contentWindow && e.data && e.data.type === 'pz-ready') { ready = true; load.remove(); send(); } });
   const mount = () => {
     if (fr) return;
