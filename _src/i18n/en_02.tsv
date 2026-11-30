@@ -193,12 +193,10 @@ e9bae7e	Next step, more planks below; the new, longer wale goes in, the old one 
 726b8e1	Dig to m₀ ≈ 0.6 m; horizontal planks, a vertical wale and a strut.
 c54fe44	First step
 165ef3b	The planks cover the full depth; the pipe lies below the lowest strut row.
-d4f5048	After deepening, the wales are propped, the planks are driven down to the new base and a new strut row follows.
 30e594d	Driving down
 b74fc4e	The lower ends of the long planks stand on the step base; a wale and struts hold them.
 2b39139	First frame
 2b04143	The first step is dug to the depth m₀ that stands unsupported for a short time.
-554e653	Start the playback or step through the process. The excavator stands on the ground and digs from above; behind the section plane the trench continues in perspective.
 c9ee317	screw prop
 6ec2616	steel trench sheet
 f718e20	excavator-mounted vibrator
@@ -212,7 +210,6 @@ c28ebc1	wedge, strut dog
 e24c194	Complete: the sheet toes always stay at least 30 cm in the soil – so the soil cannot flow in below them. The pipe lies below the lowest strut row.
 fb58709	The next step is dug, another wale and strut.
 eb53f58	First wale and strut row: steel wale and screw prop.
-9ecf6b7	The first step is dug under the protection of the sheets – the excavator works from the ground, between the rows of sheets.
 de71ded	The vertical steel sheets (trench sheets) are driven or vibrated in <b>before</b> excavation – here with an excavator-mounted vibrator. They cannot be made of timber: it would not withstand the driving.
 66a4f63	The shoring is complete, the pipe lies below the lowest strut row. The method is slow and needs much manual work – in return it is safe even with an m₀ of a few decimetres.
 dab05b5	The 5th step reaches the final depth; the final wales are braced against each other by three strut rows.
@@ -222,14 +219,9 @@ b49d08f	The trench is dug to m₀ ≈ 0.6 m, horizontal planks (boards) are plac
 8174f4b	Complete: the planks cover the full depth. The pipe lies on a sand bed in the free space below the lowest strut row.
 12e6b20	Again propping, driving down, a new strut row – the top of the planks is now about 20 cm above ground.
 235407c	The next step is dug to the final depth.
-c1ec284	The wales are temporarily propped with posts, the wedges are loosened and the planks are <b>driven down</b> to the new base – here with the back of the excavator bucket through a pressing beam. Then they are wedged again, and a new wale and strut row is added lower down.
-ef3c2d3	The next step is dug (another ~1 m): the excavator reaches down between the strut stations, the plank ends now “hang” at the level of the old base.
 7e0d1c6	The first frame is built: the lower ends of the 3.2 m planks stand on the step base, the upper part still projects far above ground; a wale and a strut go on them.
-7ad631d	Excavation of the first step to m₀ ≈ 1 m – the excavator works from the ground.
 27ccb04	Backfilling compacted in layers (15–20 cm); dismantling proceeds from the bottom up: a strut may only be removed once compacted soil supports below it. The planks are pulled out last.
 d434820	Protected working space: a sand bed is spread, the excavator lowers the pipe between the strut stations, and it is placed in the free space below the lowest strut row.
 77de6f3	The wales are braced against each other with round timber struts and wedged with hardwood wedges; strut dogs fix the struts. Along the trench the strut stations follow each other about every 1.6 m.
 64fe6e6	The wales tying the planks together are placed horizontally, perpendicular to the planks – here in three rows, one above the other in the same plane.
 0fdca56	The planks are set vertically against the soil faces, covering the face; their tops are about 20 cm above ground so that no soil can trickle in. In cohesive soil open planking is possible – about every second plank is omitted.
-1ac3b33	Excavation to the full depth. The excavator stands on the ground about 1.5 m from the trench edge and digs from above in layers; a free strip of at least 0.5 m is left between the spoil heap and the trench edge. This is possible only because H &lt; m₀: the vertical soil face stands for a short time.
-1b01fdc	Choose a method and play – or step through – the construction sequence: the excavator digs from the ground, the workers install the planks, wales and struts, and the pipe is placed below the lowest strut row (H = 3 m).

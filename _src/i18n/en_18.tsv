@@ -91,3 +91,12 @@ f2d7e71	Excavation support walls with intermittent reinforcement
 e1c8a18	Steel member into the jet column
 181b505	Self-hardening slurry wall
 d91adab	Deep mixing rods
+c0656a2	Choose a method and play – or step through – the construction sequence: the excavator stands in the trench axis and digs lengthwise, the workers install the planks, wales and struts, and the pipe is placed below the lowest strut row (H = 3 m).
+199a1ee	After deepening, the wales are propped, the struts loosened and the planks let down one by one to the new base; then a new strut row follows.
+d6d6eeb	Start the playback or step through the process. The excavator stands in the trench axis, behind the digging face, and digs lengthwise; behind the section plane the trench continues in perspective.
+931b944	planks let down one by one
+e805c07	The first step is dug under the protection of the sheets – the excavator stands in the trench axis and digs lengthwise between the rows of sheets.
+1625893	The wales are temporarily propped with posts, the wedges of the struts are loosened and the planks are <b>let down one by one</b> (driven down) to the new base – a worker standing on the ground guides them. Then they are wedged again, and a new wale and strut row is added lower down.
+8aa0d0e	Excavation of the next step (another ~1 m): the excavator digs from behind the face at the end of the shored section; the plank ends now “hang” at the level of the old base.
+263cc0f	Excavation of the first step to m₀ ≈ 1 m – the excavator stands in the trench axis and digs lengthwise.
+f4d72e9	Excavation to the full depth. The excavator stands in the trench axis, behind the digging face, and digs lengthwise, pulling the soil towards itself; it places the spoil to one side, on the spoil heap – a free strip of at least 0.5 m is left between the spoil heap and the trench edge. This is possible only because H &lt; m₀: the vertical soil face stands for a short time.

@@ -122,7 +122,7 @@ one('palloA', 760, 470, (s) => pallo(s, 'a', 4));
 strip('palloB', [
   pstep('b', 1, EN ? 'Dig to m₀' : 'Kiemelés m₀-ig', EN ? 'The first step is dug to the depth m₀ that stands unsupported for a short time.' : 'Az első lépcsőt addig a mélységig emelik ki, amely rövid ideig megtámasztás nélkül is megáll (m₀).'),
   pstep('b', 2, EN ? 'First frame' : 'Első keret', EN ? 'The lower ends of the long planks stand on the step base; a wale and struts hold them.' : 'A hosszú pallók alsó vége a lépcső fenekén áll; heveder és dúcok fogják össze őket.'),
-  pstep('b', 3.45, EN ? 'Driving down' : 'Utánhajtás', EN ? 'After deepening, the wales are propped, the planks are driven down to the new base and a new strut row follows.' : 'Mélyítés után a hevedereket alátámasztják, a pallókat az új fenékig hajtják, újabb dúcsor kerül be.'),
+  pstep('b', 3.45, EN ? 'Letting down' : 'Utánhajtás', EN ? 'After deepening, the wales are propped, the struts loosened and the planks let down one by one to the new base; then a new strut row follows.' : 'Mélyítés után a hevedereket alátámasztják, a dúcokat meglazítják, a pallókat egyesével leengedik az új fenékig, majd újabb dúcsor kerül be.'),
   pstep('b', 7, EN ? 'Complete' : 'Kész', EN ? 'The planks cover the full depth; the pipe lies below the lowest strut row.' : 'A pallók a teljes mélységet takarják; a cső a legalsó dúcsor alatt fekszik.'),
 ]);
 strip('palloC', [

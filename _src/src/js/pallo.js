@@ -1,5 +1,5 @@
 // Pallózási módok lépésről lépésre (2.3) – részletes metszet: a metszősík mögött perspektívában folytatódó árok,
-// a terepen álló kotró (felülről emel ki), kidolgozott munkások, pallók, hevederek, dúcok, ékek, cső a legalsó dúcsor alatt.
+// az árok tengelyében álló, hosszirányban kiemelő kotró (elölnézet), kidolgozott munkások, pallók, hevederek, dúcok, ékek, cső a legalsó dúcsor alatt.
 // A rajzoló (renderPallo) a 2.3 alatti álló ábráknak is ez (figs.js).
 import { register, shell, seg, h, figure, clamp, lerp, fmt, onTheme, EN } from './core.js';
 import { K, stage, autoRedraw } from './scene.js';
@@ -11,7 +11,7 @@ const W = 760, HH = 470, S = 62, GY = 190, H = 3.0;
 const CX = 344, BW = 1.4, XL = CX - (BW * S) / 2, XR = CX + (BW * S) / 2;
 const TP = 0.05, WB = 0.16, RS = 0.07, TS = 0.05;   // palló, heveder, gömbfa dúc sugara, acélpalló
 const y = (z) => GY + z * S;
-const D0 = 4.2, DM = 6.4, DIG = 0.75, MAN = 0.6;   // kamera távolsága, látott árokhossz, a kanál és a munkás helye a metszősík mögött
+const D0 = 5.5, DM = 5.4, DIG = 0.75, MAN = 0.6;   // kamera távolsága, a dúcolt árokszakasz hossza (utána a kiemelés frontja), az oldalt álló gép és a munkás helye a metszősík mögött
 const fd = (d) => D0 / (D0 + d);
 const pp = (x, yy, d) => { const f = fd(d); return [CX + (x - CX) * f, GY + (yy - GY) * f]; };
 const inv = (pt, d) => { const f = fd(d); return [CX + (pt[0] - CX) / f, GY + (pt[1] - GY) / f]; };
@@ -22,7 +22,7 @@ const k01 = (s, a, b = a + 1) => clamp((s - a) / (b - a), 0, 1);
 const win = (s, a, b, f = 0.08) => Math.min(k01(s, a, a + f), 1 - k01(s, b - f, b));
 const scl = (g, f, x = CX, yy = GY) => g_(g, { transform: `translate(${f1(x)} ${f1(yy)}) scale(${f.toFixed(4)}) translate(${f1(-x)} ${f1(-yy)})` });
 const op = (g, o) => (o >= 0.999 ? g : g_(g, { style: `opacity:${Math.max(0, o).toFixed(2)}` }));
-const STA = [1.2, 2.8, 4.4, 6.0];                // dúcállások a metszősík mögött (m); a kotró kanala és a munkások előttük                      // dúcállások az árok hosszában (m)
+const STA = [1.2, 2.8, 4.4];                     // dúcállások a metszősík mögött (m), kb. 1,6 m-enként
 
 /* ================================================================ színátmenetek (egyszer) */
 function defs() {
@@ -165,7 +165,7 @@ function propAt(st, z, fl) {
 /** csőfektetés: a homokágyon guggolva igazítja a csövet */
 const pipeMan = (st, lift = 0) => st.men.push({ d: 0.95, x: CX - 0.42 * S, gy: y(H - 0.15), face: 1, squat: 0.45, hands: [[CX - 0.22 * S, y(PZ) - 0.12 * S - lift * S], [CX - 0.08 * S, y(PZ) - 0.22 * S - lift * S]], grip: [1, 1] });
 
-/* ================================================================ kotrógép (8 t-s, gumilánctalpas), a terepen áll, balra néz */
+/* ================================================================ kotrógép oldalnézetben (8 t-s, gumilánctalpas): az árok mellett áll – emelésnél (cső) és a rázófejes pallóverésnél */
 const LB1 = 3.0, LB2 = 1.8, LBK = 0.74;   // gém, karszár, kanál (m)
 function excavator(g0, o) {
   const s = S, X0 = o.X0, gy = GY, e = g_(g0, { class: 'pz-exc' });
@@ -273,6 +273,125 @@ function excavator(g0, o) {
   return { F: Fp, B: Bp, W: [wx, wy], hook: o.tool !== 'vib' ? [wx + Math.cos(a) * 0.12 * s - Math.sin(a) * 0.47 * s * (o.flip ?? 1), wy + Math.sin(a) * 0.12 * s + Math.cos(a) * 0.47 * s * (o.flip ?? 1)] : null };
 }
 const EX0 = XR + 1.5 * S;                    // a lánctalp eleje 1,5 m-re az árok szélétől
+
+/* ================================================================ kotró elölnézetben: az árok tengelyében, a kiemelés frontja mögött áll,
+   és hosszirányban, maga felé húzva emel ki (kis 3D-s rajzoló: x oldalra, z fel, d a metszősík mögé, m; a szem a terep szintjén) */
+const HEADR = 0.3;                                   // a kiemelés frontjának rézsűje (vízszintes / függőleges)
+const XF = 0.2, DF = DM + HEADR * H + 0.3 + 1.85;     // a gép közepe: a gém a tengelyben (a gém 0,2 m-rel a gép közepétől jobbra ül)
+const EF = { L1: 3.0, L2: 1.65, LB: 0.74, P0: [0.85, 1.25], BL: -0.2 };
+const CAM3 = [0, 0, -D0];
+const v3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], m3 = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const crs3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const nrm3 = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const P3 = (p) => pp(CX + p[0] * S, GY - p[1] * S, p[2]);
+const LIGHT = nrm3([-0.45, 0.8, -0.55]);
+/** egy keret (o: origó, A, B, N: tengelyek) téglatestje; c: [szín a 6 laphoz vagy egy], h: fél méretek */
+function box3(faces, o, A, B, N, ha, hb, hn, col, opt = {}) {
+  const P = (a, b, n) => v3(v3(v3(o, m3(A, a * ha)), m3(B, b * hb)), m3(N, n * hn));
+  const F6 = [[A, [[1, -1, -1], [1, 1, -1], [1, 1, 1], [1, -1, 1]]], [m3(A, -1), [[-1, -1, -1], [-1, -1, 1], [-1, 1, 1], [-1, 1, -1]]],
+    [B, [[-1, 1, -1], [-1, 1, 1], [1, 1, 1], [1, 1, -1]]], [m3(B, -1), [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]]],
+    [N, [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]]], [m3(N, -1), [[-1, -1, -1], [-1, 1, -1], [1, 1, -1], [1, -1, -1]]]];
+  F6.forEach(([n, cs], i) => faces.push({ n, p: cs.map((c) => P(...c)), col: Array.isArray(col) ? col[i] : col, k: opt.k ?? 1, glass: opt.glass && opt.glass[i] }));
+}
+/** rúd (henger helyett nyolcszög-hasáb) két pont között */
+function rod3(faces, a, b, r, col) {
+  const ax = nrm3(sub3(b, a)); let u = crs3(ax, [0, 1, 0]); if (Math.hypot(...u) < 0.2) u = crs3(ax, [1, 0, 0]); u = nrm3(u); const w = crs3(ax, u);
+  const n = 6, ring = (c) => Array.from({ length: n }, (_, i) => v3(c, v3(m3(u, Math.cos((i / n) * 2 * Math.PI) * r), m3(w, Math.sin((i / n) * 2 * Math.PI) * r))));
+  const A = ring(a), B = ring(b);
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n; const nn = nrm3(v3(m3(u, Math.cos(((i + 0.5) / n) * 2 * Math.PI)), m3(w, Math.sin(((i + 0.5) / n) * 2 * Math.PI)))); faces.push({ n: nn, p: [A[i], A[j], B[j], B[i]], col, k: 1 }); }
+}
+/** a lapok kirajzolása: hátsó lapok eldobva, távolabbiak előbb, fény szerinti árnyalás */
+function drawFaces(g, faces) {
+  const vis = faces.filter((f) => { const c = f.p.reduce((s2, q) => v3(s2, q), [0, 0, 0]).map((x) => x / f.p.length); f.c = c; if (f.two) { if (dot3(f.n, sub3(CAM3, c)) < 0) f.n = m3(f.n, -1); return true; } return dot3(f.n, sub3(CAM3, c)) > 1e-4; });
+  vis.forEach((f) => (f.dist = Math.hypot(...sub3(f.c, CAM3))));
+  vis.sort((a, b) => b.dist - a.dist);
+  for (const f of vis) {
+    const q = f.p.map(P3), lit = Math.max(0, dot3(f.n, LIGHT));
+    if (f.glass) { P(g, pts(q), 'fill:url(#pr-glass)' + `;stroke:${v('dark')};stroke-width:.6`); continue; }
+    P(g, pts(q), F(f.col) + `;stroke:${v(f.col === 'exc' || f.col === 'exc2' ? 'exc3' : 'dark')};stroke-width:.5;stroke-linejoin:round`);
+    const sh = (0.42 - 0.42 * lit) * f.k; if (sh > 0.02) P(g, pts(q), F('dark', sh.toFixed(2)));
+  }
+}
+/** a gép rajza. o: { d0 (a gép közepének mélysége), x0, f, h, a (a kanálél és a kanál húrjának szöge, rad), psi (forgás, rad; − : a néző bal keze felé), load, soil } */
+function excFront(g0, o) {
+  const g = g_(g0, { class: 'pz-exc pz-excf' }), faces = [];
+  const d0 = o.d0 ?? DF, x0 = o.x0 ?? XF, X = [1, 0, 0], Z = [0, 1, 0], Dd = [0, 0, 1];
+  const O = [x0, 0, d0], Fw = [0, 0, -1], Lw = [1, 0, 0];
+  const at = (f, l, z, fw = Fw, lw = Lw) => v3(v3(v3(O, m3(fw, f)), m3(lw, l)), [0, z, 0]);
+  // alváz: két lánctalp, középső keret, tolólap elöl
+  for (const sl of [-1, 1]) {
+    box3(faces, at(0, sl * 0.93, 0.31), Dd, X, Z, 1.45, 0.23, 0.31, 'dark');
+    box3(faces, at(-0.02, sl * 0.93, 0.31), Dd, X, Z, 1.3, 0.235, 0.2, 'dark2');   // görgők sávja
+  }
+  box3(faces, at(0, 0, 0.42), Dd, X, Z, 1.0, 0.7, 0.13, 'dark2');
+  box3(faces, at(1.78, 0, 0.21), Dd, X, Z, 0.05, 1.0, 0.2, 'exc');
+  for (const sl of [-1, 1]) rod3(faces, at(1.05, sl * 0.45, 0.38), at(1.72, sl * 0.45, 0.28), 0.06, 'exc2');
+  // felsőváz (forgatva)
+  const ps = o.psi ?? 0, fw = [Math.sin(ps), 0, -Math.cos(ps)], lw = [Math.cos(ps), 0, Math.sin(ps)];
+  const U = (f, l, z) => at(f, l, z, fw, lw), Fv = fw, Lv = lw;
+  box3(faces, U(0, 0, 0.67), Fv, Lv, Z, 0.55, 0.55, 0.05, 'dark');
+  box3(faces, U(-0.15, 0, 1.02), Fv, Lv, Z, 1.05, 1.0, 0.3, 'exc');
+  box3(faces, U(-1.12, 0, 1.0), Fv, Lv, Z, 0.16, 0.98, 0.34, 'exc2');                        // ellensúly
+  box3(faces, U(-0.55, -0.5, 1.43), Fv, Lv, Z, 0.5, 0.45, 0.11, 'exc');                     // motorház
+  box3(faces, U(-0.75, -0.3, 1.7), Fv, Lv, Z, 0.04, 0.04, 0.17, 'dark');                    // kipufogó
+  box3(faces, U(0.3, 0.52, 1.9), Fv, Lv, Z, 0.52, 0.42, 0.58, 'dark2', { glass: [true, false, true, true, false, false] }); // fülke: elöl és oldalt üveg
+  box3(faces, U(0.3, 0.52, 2.5), Fv, Lv, Z, 0.56, 0.46, 0.03, 'exc');                       // tető
+  // munkaeszköz: a gém síkja a gép közepétől 0,2 m-re (a néző bal keze felé), így a tengelyben dolgozik
+  const a = o.a ?? -Math.PI / 2, tipF = o.f, tipH = o.h, LB = EF.LB;
+  const wf = tipF - Math.cos(a) * LB, wh = tipH - Math.sin(a) * LB;
+  const [pf, ph] = EF.P0, dx = wf - pf, dy = wh - ph; let D = Math.hypot(dx, dy); D = Math.min(EF.L1 + EF.L2 - 1e-3, Math.max(Math.abs(EF.L1 - EF.L2) + 1e-3, D));
+  const al = Math.atan2(dy, dx), be = Math.acos((EF.L1 * EF.L1 + D * D - EF.L2 * EF.L2) / (2 * EF.L1 * D)), t1 = al + be;
+  const ef = pf + EF.L1 * Math.cos(t1), eh = ph + EF.L1 * Math.sin(t1);
+  const wR = pf + D * Math.cos(al), hR = ph + D * Math.sin(al);
+  const bl = EF.BL, B0 = U(pf, bl, ph), E1 = U(ef, bl, eh), W1 = U(wR, bl, hR), T1 = U(tipF, bl, tipH);
+  // gém (két szakaszban, „banán”), karszár, hengerek
+  const kneeF = lerp(pf, ef, 0.45) - 0.22 * Math.sin(t1), kneeH = lerp(ph, eh, 0.45) + 0.22 * Math.cos(t1);
+  const K1 = U(kneeF, bl, kneeH);
+  const seg3 = (a3, b3, wl, wn, col) => { const ax = nrm3(sub3(b3, a3)), N = nrm3(crs3(ax, Lv)); box3(faces, m3(v3(a3, b3), 0.5), ax, Lv, N, Math.hypot(...sub3(b3, a3)) / 2, wl, wn, col); };
+  seg3(B0, K1, 0.11, 0.17, 'exc'); seg3(K1, E1, 0.1, 0.14, 'exc');
+  const sax = nrm3(sub3(W1, E1)); const heel = v3(E1, m3(sax, -0.42));
+  seg3(heel, W1, 0.085, 0.11, 'exc');
+  rod3(faces, U(pf + 0.1, bl, ph - 0.35), v3(m3(v3(B0, K1), 0.5), [0, -0.12, 0]), 0.07, 'steel2');            // gémhenger
+  rod3(faces, v3(m3(v3(K1, E1), 0.5), [0, 0.16, 0]), heel, 0.06, 'steel2');                                  // karhenger
+  // kanál: a csukló (W1) és a fogél (T1) között, 0,6 m széles, hátoldala a néző felé ívelve
+  const cax = nrm3(sub3(T1, W1)), cn = nrm3(crs3(Lv, cax));
+  const Q = (u2, v2, l2) => v3(v3(v3(W1, m3(cax, u2 * LB / 0.74)), m3(cn, v2)), m3(Lv, l2));
+  const prof = [[-0.04, -0.08], [-0.02, 0.2], [0.18, 0.42], [0.46, 0.46], [0.66, 0.3], [0.74, 0.06]];
+  for (let i = 0; i < prof.length - 1; i++) { const [u1, w1] = prof[i], [u2, w2] = prof[i + 1]; const nn = nrm3(crs3(sub3(Q(u2, w2, 0), Q(u1, w1, 0)), Lv)); faces.push({ n: nn, p: [Q(u1, w1, -0.3), Q(u2, w2, -0.3), Q(u2, w2, 0.3), Q(u1, w1, 0.3)], col: 'exc2', k: 1, two: true }); }
+  for (const sl of [-1, 1]) faces.push({ n: m3(Lv, sl), p: prof.map(([u2, w2]) => Q(u2, w2, sl * 0.3)), col: 'exc2', k: 0.8, two: true });
+  if ((o.load ?? 0) > 0.05) { const L2 = o.load; faces.push({ n: cn, p: [Q(0.1, 0.05, -0.27), Q(0.62, 0.04, -0.27), Q(0.62, 0.04, 0.27), Q(0.1, 0.05, 0.27)].map((pq) => v3(pq, m3(cn, -0.12 * L2))), col: o.soil ? K.SOIL[o.soil][0] : 'clay', k: 0.6, two: true }); }
+  for (let i = 0; i < 5; i++) box3(faces, Q(0.79, 0.02, -0.24 + i * 0.12), cax, Lv, cn, 0.06, 0.025, 0.02, 'steel3');
+  // fülkében ülő kezelő (sisak, váll) – a fülke üvegén át
+  drawFaces(g, faces);
+  const hd = P3(U(0.32, 0.5, 2.05)), sh = P3(U(0.32, 0.5, 1.78)), f3 = fd(d0);
+  P(g, pts([[sh[0] - 0.17 * S * f3, sh[1] + 0.12 * S * f3], [sh[0] - 0.15 * S * f3, sh[1] - 0.06 * S * f3], [sh[0] + 0.15 * S * f3, sh[1] - 0.06 * S * f3], [sh[0] + 0.17 * S * f3, sh[1] + 0.12 * S * f3]]), F('vest') + ';opacity:.85');
+  C(g, hd[0], hd[1], 0.09 * S * f3, F('skin')); P(g, `M${f1(hd[0] - 0.1 * S * f3)} ${f1(hd[1] - 0.01 * S * f3)} Q${f1(hd[0])} ${f1(hd[1] - 0.2 * S * f3)} ${f1(hd[0] + 0.1 * S * f3)} ${f1(hd[1] - 0.01 * S * f3)}Z`, F('helmet'));
+  return { tip: P3(T1), wrist: P3(W1), tipW: T1 };
+}
+/** kotrási ciklus elölnézetben: a kanál a dúcolt szakasz mögött, a frontnál le, maga felé húzva vág, kiemel, balra fordul és a depóniára ürít.
+    e: a kiemelés mélysége (m), u ∈ [0, 1] */
+function frontDigPose(u, eA, eB) {
+  const fd0 = DF - (DM - 0.25), ff = DF - (DM + HEADR * eB + 0.05);     // a kanál indulása a fenéken (a front tövében) és a vágás vége (a front tetején)
+  const K_ = [[0, fd0 + 0.05, 0.7, rad(-80), 0, 0], [0.16, fd0, -eA + 0.3, rad(-100), 0, 0], [0.3, fd0 - 0.05, -eB + 0.05, rad(-128), 0.1, 0],
+    [0.45, ff + 0.1, -eB * 0.45, rad(-160), 0.6, 0], [0.55, ff - 0.05, 0.25, rad(-195), 1, 0], [0.65, ff + 0.3, 1.5, rad(-190), 1, -0.2],
+    [0.77, 3.0, 1.9, rad(-188), 1, -1.45], [0.86, 3.1, 1.75, rad(-95), 0.05, -1.45], [0.94, fd0, 1.2, rad(-82), 0, -0.3], [1, fd0 + 0.05, 0.7, rad(-80), 0, 0]];
+  let i = 0; while (i < K_.length - 2 && u > K_[i + 1][0]) i++;
+  const A = K_[i], B = K_[i + 1], t = sm(clamp((u - A[0]) / (B[0] - A[0]), 0, 1)), L = (k) => lerp(A[k], B[k], t);
+  const dig = i === 2 ? t : i > 2 ? 1 : 0;
+  return { f: L(1), h: L(2), a: L(3), load: L(4), psi: L(5), dig, dump: i === 7 ? t : 0 };
+}
+/** szállítási / várakozó helyzet elölnézetben: kanál a földön a gép előtt; k = 0 hátrébb (3 m), k = 1 munkahelyzetben */
+const FPARK = { d0: DF + 0.5, f: 2.75, h: 0.16, a: rad(-165), load: 0, psi: 0 };
+const frontRest = (k) => { const u = sm(k); return { d0: lerp(FPARK.d0, DF, u), f: lerp(FPARK.f, DF - (DM - 0.2), u), h: lerp(FPARK.h, 0.7, u), a: lerp(FPARK.a, rad(-80), u), load: 0, psi: 0 }; };
+/** a kiemelt föld a gép bal oldalán (a néző felől balra) – itt üríti a kanalat */
+function backHeap(g, hgt, sk) {
+  if (hgt < 0.05) return;
+  const xc = XF - 3.0, dc = DF - 0.3, n = 14, pt = [];
+  for (let i = 0; i <= n; i++) { const t = i / n, x = xc - 1.2 + 2.4 * t, z = hgt * Math.sin(Math.PI * t) ** 0.8; pt.push(P3([x, z, dc])); }
+  P(g, pts(pt), F(K.SOIL[sk][0]) + `;stroke:${v('layer')};stroke-width:.6`); P(g, pts(pt), `fill:url(#${K.SOIL[sk][1]})`);
+  P(g, pts(pt), F('dark', 0.12));
+}
 /* egy kiemelési fogás: kanál le az árokba, merítés, kiemelés, ürítés a depóniára (a metszősík mögött DIG mélységben) */
 function digPose(u, zFloor, zNew, heapX) {
   const T0 = [CX - 0.15 * S, GY - 1.0 * S], A0 = rad(98);
@@ -298,9 +417,10 @@ function machPose(near) {
 }
 /** munkán kívül: hátrébb áll; a munkaszakaszok [a, b] elején odagördül, a végük után visszagördül */
 function idle(st, s, ivs) {
-  if (st.exc) return;
+  if (st.exc || st.exF) return;
   const near = Math.max(0, ...ivs.map(([a, b]) => (s < a || s > b + RAMP ? 0 : Math.min(k01(s, a, a + RAMP), 1 - k01(s, b, b + RAMP)))));
-  st.exc = { ...machPose(near), soil: st.soil };
+  if (near > 0.001) st.exc = { ...machPose(near), soil: st.soil };   // az árok mellé áll (csőemelés)
+  else st.exF = { ...FPARK };                                          // egyébként az árok tengelyében, a front mögött vár, kanala a terepen
 }
 const mixPose = (A, B, t) => { const r = { ...B, T: [lerp(A.T[0], B.T[0], t), lerp(A.T[1], B.T[1], t)], a: lerp(A.a, B.a, t) }; const xa = A.X0 ?? EX0, xb = B.X0 ?? EX0; if (xa !== EX0 || xb !== EX0) r.X0 = lerp(xa, xb, t); return r; };
 /** gépi művelet az [a, b] szakaszban: odagördül, átvált a művelet helyzetébe, pose(τ), majd vissza alaphelyzetbe */
@@ -350,13 +470,14 @@ function stock(g, kind) {
 /* ================================================================ az árok: perspektivikus folytatás a metszősík mögött */
 function corridor(g, st) {
   const e = st.e;
-  if (e < 0.02) return;
+  if (e < 0.02) { if (st.exF) { backHeap(g, st.heapB ?? 0, st.soil); excFront(g, { ...st.exF, soil: st.soil }); } return; }
   const fl = st.bf != null ? Math.min(e, st.bf) : e;
   const yF = y(e), sk = st.soil;
   const far = (x, yy) => pp(x, yy, DM);
-  // távoli nyílás (az árok folytatódik), bal fal (megvilágított), jobb fal (árnyékos), fenék
-  P(g, pts([far(XL, GY), far(XR, GY), far(XR, yF), far(XL, yF)]), F('pitb'));
-  P(g, pts([far(XL, GY), far(XR, GY), far(XR, yF), far(XL, yF)]), F('dark', 0.62));
+  // a kiemelés frontja (rézsűs talajhomlok a dúcolt szakasz végén), bal fal (megvilágított), jobb fal (árnyékos), fenék
+  const dH = DM + HEADR * e, head = [far(XL, yF), far(XR, yF), pp(XR, GY, dH), pp(XL, GY, dH)];
+  P(g, pts(head), F(K.SOIL[sk][0])); P(g, pts(head), `fill:url(#${K.SOIL[sk][1]})`); P(g, pts(head), F('dark', 0.22));
+  for (const xw of [XL, XR]) P(g, pts([far(xw, GY), far(xw, yF), pp(xw, GY, dH)]), F(K.SOIL[sk][0]) + ';' + `stroke:${v('layer')};stroke-width:.4`);
   const wallL = [[XL, GY], [XL, yF], far(XL, yF), far(XL, GY)], wallR = [[XR, GY], far(XR, GY), far(XR, yF), [XR, yF]];
   P(g, pts(wallL), F(K.SOIL[sk][0])); P(g, pts(wallL), `fill:url(#${K.SOIL[sk][1]})`); P(g, pts(wallL), F('dark', 0.12));
   P(g, pts(wallR), F(K.SOIL[sk][0])); P(g, pts(wallR), `fill:url(#${K.SOIL[sk][1]})`); P(g, pts(wallR), F('dark', 0.38));
@@ -391,6 +512,9 @@ function corridor(g, st) {
       else { const mid = [[x1, y(wl.z)], pp(x1, y(wl.z), DM)]; Ln(gg, mid[0][0], mid[0][1], mid[1][0], mid[1][1], SK('steel3', 1.2)); }
     }
   }
+  // a kotró a front mögött (elölnézet), előtte a közelebbi dúcállások
+  if (st.exF) { backHeap(g, st.heapB ?? 0, sk); const r = excFront(g, { ...st.exF, soil: sk }); st._tip = r.tip;
+    if (st.exF.dump > 0.05 && st.exF.dump < 0.98) for (let i = 0; i < 4; i++) { const t = (st.exF.dump * 1.4 + i * 0.17) % 1, w = r.tip; E(g, w[0] - 3 + i * 2, lerp(w[1] + 3, GY - 3, t), 1.6, 1.1, F(K.SOIL[sk][0])); } }
   // távoli fogó-elemek a dúcállásokban (hátulról előre): függőleges hevederek, alátámasztó oszlopok, dúcok
   for (let i = STA.length - 1; i >= 0; i--) {
     const d = STA[i], f = fd(d);
@@ -586,6 +710,7 @@ export function renderPallo(fig, st, o = {}) {
   const g = St.g;
   // a kiemelt árok: a metszetben kivágás, mögötte a perspektivikus folytatás
   if (st.e > 0.02) { R(g, XL, GY - 4.8, XR - XL, 4.8, F('hill')); }
+  if (st.heapB == null) st.heapB = (st.heap ?? 0) * 0.9;
   corridor(g, st);
   heapDraw(g, sk, st.heap ?? 0);
   stock(g, st.stock);
@@ -599,7 +724,7 @@ export function renderPallo(fig, st, o = {}) {
   front(g, st);
   for (const mn of st.men || []) if (!mn.d) {
     if (mn.sup) { // művezető: a gép munkája közben irányít, egyébként a tervet nézi
-      const busy = st.exc && st.exc.X0 == null;
+      const busy = (st.exc && st.exc.X0 == null) || !!st.exF;
       if (busy) worker(g, { s: S, ...mn, hands: [[mn.x + 0.42 * S, GY - 1.02 * S], [mn.x + 0.72 * S, GY - 1.62 * S]], look: -10 });
       else { const hb = [mn.x + 0.36 * S, GY - 1.08 * S]; worker(g, { s: S, ...mn, look: 18, hands: [[hb[0] + 0.02 * S, hb[1] + 0.1 * S], [hb[0] + 0.12 * S, hb[1] - 0.02 * S]], grip: [1, 1] }); P(g, pts([[hb[0] - 0.02 * S, hb[1] - 0.16 * S], [hb[0] + 0.22 * S, hb[1] - 0.12 * S], [hb[0] + 0.18 * S, hb[1] + 0.2 * S], [hb[0] - 0.06 * S, hb[1] + 0.16 * S]]), F('cloud') + `;stroke:${v('dark2')};stroke-width:1`); for (let k = 0; k < 3; k++) Ln(g, hb[0] + 0.0 * S, hb[1] - 0.08 * S + k * 0.07 * S, hb[0] + 0.14 * S, hb[1] - 0.05 * S + k * 0.07 * S, SK('dark2', 0.8, 'opacity:.6')); }
     } else worker(g, { s: S, ...mn });
@@ -615,7 +740,7 @@ export const PALL = {
   a: {
     cond: '<b>Feltétel: m₀ ≥ H</b> – a gödör a teljes mélységig kiemelhető megtámasztás nélkül (kötött talaj, talajvíz felett).', m0: 3.4, n: 6,
     texts: [
-      'Kiemelés a teljes mélységig. A kotró a terepen, az árok szélétől kb. 1,5 m-re áll, és felülről, rétegenként emeli ki a talajt; a depónia és az árok széle között legalább 0,5 m szabad sáv marad. Ez csak azért tehető meg, mert H &lt; m₀: a függőleges talajfal rövid ideig megáll.',
+      'Kiemelés a teljes mélységig. A kotró az árok tengelyében, a kiemelés frontja mögött áll, és hosszirányban, maga felé húzva emeli ki a talajt; a földet oldalra, a depóniára rakja – a depónia és az árok széle között legalább 0,5 m szabad sáv marad. Ez csak azért tehető meg, mert H &lt; m₀: a függőleges talajfal rövid ideig megáll.',
       'A pallókat függőlegesen a talajfalakhoz állítják, és beterítik vele a falat; a felső végük kb. 20 cm-rel a terep fölé ér, hogy ne pereghessen be talaj. Kötött talajban hézagos pallózás is lehet – kb. minden második palló elmarad.',
       'A pallókra merőlegesen, vízszintesen elhelyezik az összefogó hevedereket – itt három sorban, egymás fölött azonos síkban.',
       'A hevedereket gömbfa dúcokkal szembetámasztják, és keményfa ékekkel kiékelik; a dúcokat dúckapocs rögzíti. A dúcállások az árok hosszában kb. 1,6 m-enként követik egymást.',
@@ -626,10 +751,10 @@ export const PALL = {
   b: {
     cond: '<b>Feltétel: H &gt; m₀</b> – m₀ számottevő (pl. ~1 m), de kisebb a tervezett mélységnél.', m0: 1.0, n: 7,
     texts: [
-      'Kiemelés az első lépcsőben, m₀ ≈ 1 m mélységig – a kotró a terepről dolgozik.',
+      'Kiemelés az első lépcsőben, m₀ ≈ 1 m mélységig – a kotró az árok tengelyében áll, és hosszirányban emel ki.',
       'Elkészül az első keret: a 3,2 m hosszú pallók alsó vége a lépcső fenekén áll, a felső része még messze a terep fölé nyúlik; rájuk heveder és dúc kerül.',
-      'A következő lépcső kiemelése (újabb ~1 m): a kotró a dúcállások között nyúl le, a pallók vége most a régi fenék szintjén „lóg”.',
-      'A hevedereket ideiglenes oszlopokkal alátámasztják, az ékeket meglazítják, és a pallókat <b>utánhajtják</b> az új fenékig – itt a kotró kanalának hátával, nyomógerendán át. Utána újra kiékelnek, és lejjebb új heveder- és dúcsor kerül be.',
+      'A következő lépcső kiemelése (újabb ~1 m): a kotró a dúcolt szakasz végén, a front mögül emel ki; a pallók vége most a régi fenék szintjén „lóg”.',
+      'A hevedereket ideiglenes oszlopokkal alátámasztják, a dúcok ékeit meglazítják, és a pallókat <b>egyesével leengedik</b> (utánhajtják) az új fenékig – a terepen álló munkás vezeti őket. Utána újra kiékelnek, és lejjebb új heveder- és dúcsor kerül be.',
       'Újabb lépcső kiemelése a végső mélységig.',
       'Ismét alátámasztás, utánhajtás, új dúcsor – a pallók felső vége most kb. 20 cm-rel a terep fölött van.',
       'Kész: a pallók a teljes mélységet takarják. A cső a legalsó dúcsor alatti szabad térben, homokágyon fekszik.',
@@ -650,7 +775,7 @@ export const PALL = {
     cond: '<b>Feltétel: m₀ = 0</b> – kohézió nélküli szemcsés talaj (finom homok, kavics), még látszólagos kohézió sincs: a fal egy pillanatig sem áll meg.', m0: 0, n: 6,
     texts: [
       'A függőleges acélpallókat (csatornapallókat) a kiemelés <b>előtt</b> leverik, levibrálják – itt a kotróra szerelt rázófejjel. Fából nem készülhet: a verést nem bírná.',
-      'Az első lépcső kiemelése a pallók védelmében – a kotró a terepről, a pallósorok között dolgozik.',
+      'Az első lépcső kiemelése a pallók védelmében – a kotró az árok tengelyében, a pallósorok között, hosszirányban emel ki.',
       'Első heveder- és dúcsor: acélheveder és csavarorsós acéldúc.',
       'A következő lépcső kiemelése, újabb heveder és dúc.',
       'Kiemelés a végső mélységig, harmadik dúcsor.',
@@ -659,17 +784,19 @@ export const PALL = {
   },
 };
 
-/* ------------------------------------------------ közös: kiemelés kotróval egy szakaszban (s ∈ [a, b]) */
+/* ------------------------------------------------ közös: kiemelés kotróval egy szakaszban (s ∈ [a, b]) – a gép az árok tengelyében,
+   a kiemelés frontja mögött áll, hosszirányban emel ki; a szakasz elején odagördül, a végén hátrébb áll */
 function digging(st, s, a, b, z0, z1, passes = 2, noRamp = false, ramp = RAMP) {
   const t = k01(s, a, b);
   if (t <= 0 || t >= 1) return t >= 1 ? z1 : z0;
   const r = ramp / (b - a), ri = noRamp ? 0 : r;
-  if (t < ri) { st.exc = { ...machPose(t / ri), soil: st.soil }; return z0; }
-  if (t > 1 - r) { st.exc = { ...machPose(1 - (t - (1 - r)) / r), soil: st.soil }; return z1; }
+  st.exc = null;
+  if (t < ri) { st.exF = frontRest(t / ri); return z0; }
+  if (t > 1 - r) { st.exF = frontRest(1 - (t - (1 - r)) / r); return z1; }
   const u = ((t - ri) / (1 - ri - r)) * passes, k = Math.min(passes - 1, Math.floor(u)), uu = u - k;
   const zA = lerp(z0, z1, k / passes), zB = lerp(z0, z1, (k + 1) / passes);
-  const ps = digPose(uu, zA, zB, XL - 1.2 * S);
-  st.exc = { T: ps.T, a: ps.a, load: ps.load, dump: ps.dump, soil: st.soil };
+  const ps = frontDigPose(uu, zA, zB);
+  st.exF = { f: ps.f, h: ps.h, a: ps.a, load: ps.load, psi: ps.psi, dump: ps.dump };
   return lerp(zA, zB, ps.dig);
 }
 const heapH = (vol) => 0.34 * Math.sqrt(Math.max(0, vol));            // depónia magassága (m) a kiemelt mélységből
@@ -721,9 +848,9 @@ function stB(s) {
   else e = 3;
   st.e = e;
   st.heap = heapH(e * 2.4);
-  // utánhajtás: a kanál háta nyomógerendán át lenyomja a pallókat – előbb a bal, aztán a jobb oldalon
+  // utánhajtás: az alátámasztás és a dúclazítás után a pallókat egyesével leengedik az új fenékig – előbb a bal, aztán a jobb oldalon; a terepen álló munkás vezeti
   const W1 = [3.2, 3.8], W2 = [5.2, 5.8];
-  const tw = (w) => k01(s, w[0] + RAMP + 0.06, w[1] - 0.06);
+  const tw = (w) => k01(s, w[0] + 0.08, w[1] - 0.06);
   const dl = (w) => sm(clamp(tw(w) / 0.45, 0, 1)), dr = (w) => sm(clamp((tw(w) - 0.55) / 0.45, 0, 1));
   const dL = dl(W1) + dl(W2), dR = dr(W1) + dr(W2);
   const kp = sm(k01(s, 1, 1.35));
@@ -735,23 +862,21 @@ function stB(s) {
   const po1 = s > 3 && s < 4 ? Math.min(k01(s, 3.0, 3.12), 1 - k01(s, 3.85, 3.95)) : 0;
   const po2 = s > 5 && s < 6 ? Math.min(k01(s, 5.0, 5.12), 1 - k01(s, 5.85, 5.95)) : 0;
   st.posts = [{ z: 0.45, o: po1 }, { z: 1.2, o: po2 }];
-  const pressPose = (side, top) => { const x = side < 0 ? XL + 0.02 * S : XR - 0.02 * S, bt = inv([x, y(top) - 0.12 * S], DIG); return { T: [bt[0] + 0.34 * S, bt[1] - 0.44 * S], a: 0, load: 0, beam: [x, y(top)] }; };
-  for (const w of [W1, W2]) {
-    const base = 1 - L + (w === W2 ? 1 : 0);
-    const pose = (tau) => { if (tau < 0.45) return pressPose(-1, base + sm(tau / 0.45)); if (tau > 0.55) return pressPose(1, base + sm((tau - 0.55) / 0.45)); return mixPose(pressPose(-1, base + 1), pressPose(1, base), sm((tau - 0.45) / 0.1)); };
-    const tau = act(st, s, w[0], w[1], pose);
-    if (tau != null && (tau < 0.45 || tau > 0.55)) st.beam = st.exc.beam;
-  }
   st.extra = (g, St) => {
-    if (st.beam) { K.R(g, st.beam[0] - 0.14 * S, st.beam[1] - 0.12 * S, 0.28 * S, 0.12 * S, K.F('timber') + `;stroke:${K.v('timber2')};stroke-width:.8`); St.force(st.beam[0] + (st.beam[0] < CX ? -26 : 26), st.beam[1] - 44, st.beam[0] + (st.beam[0] < CX ? -8 : 8), st.beam[1] - 18, { c: 'acc', w: 2.4 }); }
     if (po1 > 0.5 || po2 > 0.5) St.tag(XR + 1.5 * S, y(e) - 30, EN ? 'temporary posts' : 'ideiglenes alátámasztás', { to: pp(XR - TP * S - 0.08 * S, y(e) - 20, STA[0]) });
-    if (st.beam) St.tag(XL - 2.2 * S, 30, EN ? 'driving the planks down' : 'utánhajtás', { anchor: 'end', to: [st.beam[0] - (st.beam[0] < CX ? 8 : -8), st.beam[1] - 10] });
+    const lw = [W1, W2].find((w) => s > w[0] + 0.06 && s < w[1] - 0.04);
+    if (lw) { const side = tw(lw) < 0.5 ? -1 : 1, top = side < 0 ? 1 - L + dL : 1 - L + dR; St.tag(side < 0 ? XL - 0.5 * S : XR + 0.5 * S, 22, EN ? 'planks let down one by one' : 'a pallókat egyesével leengedik', { anchor: side < 0 ? 'end' : 'start', to: [side < 0 ? XL + 2 : XR - 2, y(top) + 4] }); }
   };
   st.pipe = s > 6.005 ? { o: 1, laid: sm(k01(s, 6.5, 6.92)) } : null;
   lowering(st, s, 6.005, 6.5);
-  idle(st, s, [W1, W2, [6.005, 6.5]]);
+  idle(st, s, [[6.005, 6.5]]);
   // munkások
   const kk = Math.ceil(s - 0.005), tl = s - (kk - 1);
+  const lwm = [W1, W2].find((w) => s > w[0] + 0.06 && s < w[1] - 0.04);
+  if (lwm) { // a pallót a terepen, az árok szélén állva két kézzel fogja és vezeti lefelé
+    const side = tw(lwm) < 0.5 ? -1 : 1, xp = side < 0 ? XL - 1 : XR + 1;
+    st.men.push({ x: side < 0 ? XL - 0.4 * S : XR + 0.4 * S, gy: GY, face: side < 0 ? 1 : -1, lean: 8, hands: [[xp, GY - 1.12 * S], [xp, GY - 0.86 * S]], grip: [1, 1] });
+  }
   if (kk <= 1 || kk === 3 || kk === 5) sup(st);
   else if (kk === 2) { if (tl < 0.5) holdAt(st, 0.45, 1); else hammerAt(st, 0.45, 1, (tl - 0.5) * 2); }
   else if ((kk === 4 || kk === 6) && tl > 0.8) hammerAt(st, kk === 4 ? 1.2 : 1.95, kk === 4 ? 2 : 3, (tl - 0.8) * 5);
@@ -854,7 +979,7 @@ register('duc-pallozas', (root) => {
   viz.append(stepBox);
   let cur = 'a';
   const draw = (s) => renderPallo(fig, STATE[cur](s));
-  const stp = stepper(stepBox, { n: PALL.a.n, texts: PALL.a.texts, intro: 'Indítsd el a lejátszást, vagy lépj végig a folyamaton lépésenként. A kotró a terepen áll és felülről emel ki; a metszősík mögött az árok perspektívában folytatódik.', draw, speed: 0.32 });
+  const stp = stepper(stepBox, { n: PALL.a.n, texts: PALL.a.texts, intro: 'Indítsd el a lejátszást, vagy lépj végig a folyamaton lépésenként. A kotró az árok tengelyében, a kiemelés frontja mögött áll, és hosszirányban emel ki; a metszősík mögött az árok perspektívában folytatódik.', draw, speed: 0.32 });
   const setMode = (m) => { cur = m; cond.innerHTML = PALL[m].cond; stp.reset(PALL[m].n, PALL[m].texts); };
   mode.on(setMode);
   onTheme(() => stp.redraw());
