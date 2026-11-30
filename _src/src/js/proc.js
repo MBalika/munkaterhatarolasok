@@ -1720,47 +1720,6 @@ PROC.arok = {
   ],
 };
 
-/* ---------------- Táblás dúcolat (dúcolódoboz) – keresztmetszet */
-const TL = 92, TR = 160;
-PROC.tablas = {
-  H: 330, GY: 120, layers: [{ k: 'fill', y: 120, lab: 'feltöltés' }, { k: 'sand', y: 140, lab: EN ? 'sand' : 'homok' }, { k: 'clay', y: 270, lab: EN ? 'clay' : 'agyag' }],
-  steps: [
-    { w: 250, t: 'A doboz behelyezése', d: 'Az előre kiemelt árokba a kotrógép láncon beemeli a dúcolódobozt: két acéltábla, köztük állítható támaszok.', draw(g, M) {
-      pit(g, M, TL, TR, 176);
-      spoil(g, M, 10, 60, 16, 'sand');
-      const [lx, ly, rx] = tbox(g, TL + 3, TR - 3, 104, 184);
-      P(g, `M${lx} ${ly} L${(lx + rx) / 2} ${ly - 30} L${rx} ${ly}`, SK('rope', 1.1));
-      excavator(g, M, (lx + rx) / 2, ly - 30, { reach: 50, lift: 30 });
-    } },
-    { w: 250, t: 'Ásás és süllyesztés', d: 'A dobozon belül ásnak, legfeljebb kb. 0,5 m-rel előre, majd a dobozt a kanállal lenyomják – a kettő felváltva halad.', draw(g, M) {
-      pit(g, M, TL, TR, 214);
-      spoil(g, M, 10, 64, 20, 'sand');
-      tbox(g, TL + 1, TR - 1, M.GY - 6, 196);
-      R(g, TL, 196, TR - TL, 18, F('dark', 0.06));
-      excavator(g, M, 126, 212, { tool: 'dig', reach: 56, lift: 116, soil: 'sand' });
-      dimV(g, TL - 8, 196, 214, '≤ 0,5 m');
-      arrowV(g, TL - 2, 82, 108, { w: 2.4, s: 7 }); arrowV(g, TR + 2, 82, 108, { w: 2.4, s: 7 });
-    } },
-    { w: 250, t: 'Csőfektetés', d: 'A tervezett mélységben a munkások a doboz védelmében fektetik le a vezetéket.', draw(g, M) {
-      pit(g, M, TL, TR, 252);
-      tbox(g, TL + 1, TR - 1, M.GY - 6, 250);
-      R(g, TL + 9, 242, TR - TL - 18, 10, F('gravel')); R(g, TL + 9, 242, TR - TL - 18, 10, 'fill:url(#pr-p-gravel)');
-      conduit(g, 134, 228, 14);
-      worker(g, 106, { GY: 242, pose: 'guide', dir: 1, s: 0.9 });
-      tag(g, 210, 200, 'dúcolódoboz', { anchor: 'middle', to: [TR - 4, 200] });
-    } },
-    { w: 250, t: 'Előrehúzás, visszatöltés', d: 'A dobozt az árok mentén előrehúzzák vagy szakaszonként kiemelik; mögötte rétegenként tömörítve visszatöltenek.', draw(g, M) {
-      pit(g, M, TL, TR, 252);
-      backfill(g, TL, TR, 200, 252);
-      conduit(g, 134, 228, 14);
-      const [lx, ly, rx] = tbox(g, TL + 1, TR - 1, 106, 200);
-      P(g, `M${lx} ${ly} L${(lx + rx) / 2} ${ly - 26} L${rx} ${ly}`, SK('rope', 1.1));
-      excavator(g, M, (lx + rx) / 2, ly - 26, { reach: 52, lift: 26 });
-      arrowV(g, TL - 12, 150, 118, { w: 2.4, s: 7 });
-      tag(g, 42, 226, 'visszatöltés', { anchor: 'middle', to: [TL + 6, 226] });
-    } },
-  ],
-};
 
 /* ---------------- Ferde dúcok a gödör aljára – keresztmetszet */
 const FW = 40;

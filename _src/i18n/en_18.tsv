@@ -136,3 +136,40 @@ a21a86b	The full-length (3.2 m) planks are set: their lower ends stand on the st
 f684a05	Horizontal wales are placed across the planks – for a depth of 3.0 m in two rows, evenly spaced (0.75 and 2.25 m deep).
 cb8a56d	The planks are let down one by one from the surface and stood vertically against the soil walls; their tops end about 20 cm above ground so that no soil can trickle in. In cohesive soil open planking is also possible – about every second plank is omitted.
 5b1e840	Excavation to the full depth. The excavator stands on the trench axis behind the excavation front and digs lengthwise, pulling towards itself; it places the spoil to the side, on the spoil heap – leaving a free strip of at least 0.5 m between the heap and the trench edge. This is possible only because H < m₀: the vertical soil wall stands for a short time.
+2532b0d	Follow the steps on the 3D section: the 20 t excavator stands on the trench axis and pushes the box down corner by corner with the back of its bucket; the 0.5 m digging rule and the 1:20 strut slope can be checked on the display, and the pipe goes in between the two strut stations.
+ff03f10	Installing the trench box by the dig-and-push method
+9783816	Backfill in layers while the box is lifted step by step; then it moves on to the next section.
+c9c69dc	Backfill and extraction
+4ee2756	The pipe is lowered between the two strut stations and pushed into the socket below the struts.
+00a26f8	Digging inside the box at most 0.5 m below the edge, then the bucket back pushes it down corner by corner.
+825aefb	Digging and pushing
+3423bfd	Pre-excavation about 1.2 m deep; the excavator lowers the assembled box into it on a four-leg chain.
+a26a29e	Press play, or step through the process. At the front of the trench you see a section; the 20 t excavator stands on the trench axis behind the far end of the box.
+f05281b	Trench boxes – 3D
+5ea2e8a	The roller carriage can be set at any height: it is raised high, so that a large-diameter pipe fits below it. The concrete pipe (DN 1000, 2.5 m) is lowered between the two rail frames and pushed into the socket under the carriage. With single, double or triple rails the system can be used to about 3.7, 7.4 or 8.5 m depth.
+4b26055	Repeat to the final depth (4.2 m).
+3f1249b	The top plates go into the <b>second (outer) guide groove</b> of the rails, above the lower plates.
+d4b5a31	Repeat: digging, rails and plates in turn, in small steps.
+da45ead	Then the <b>plates</b> are pushed down, alternately – no element may run more than 0.5 m ahead of the others.
+cfd280c	About 0.5 m of digging, then the excavator pushes the <b>rails</b> down one by one with the back of its bucket.
+5969ee6	The two rail frames are lifted in: a frame consists of two vertical steel rails and the roller carriage (strut) running between them. The plate ends go into the inner guide groove of the rails.
+ad0768a	The first plates are lifted in against the two soil walls, cutting edge down.
+804f5c3	Pre-excavation to at most 1.25 m depth.
+bcf9732	<b>Slide rail system</b> – for deeper trenches and large-diameter pipes: the struts are only on the rail frames, and the bay between them is free.
+5c317a2	The box is a <b>passive shield</b>: the soil moves until it rests on the panel – so the gap between the box and the soil wall is filled at once. In loose soil or next to traffic this method is not allowed.
+2df1d86	The assembled box is lowered into the trench on a four-leg chain; nobody may be in the trench meanwhile.
+5db452c	The trench is dug to its full depth (here 2.2 m) at once, slightly wider than the box – this is only allowed in <b>temporarily stable</b> soil and over a short length.
+42639bf	<b>Placing into a dug trench</b> – only in temporarily stable (cohesive) soil, over a short length.
+c58cdc6	Backfilling and extraction in turn: the worker climbs out, the trench is backfilled in layers, and meanwhile the large machine lifts the box step by step on the chain – so the soil wall is never left unsupported. Then the box is moved on to the next section.
+9108738	Pipe laying: the excavator lowers the pipe (PVC DN 500, 2.0 m) between the two strut stations – there is 1.45 m of clear height below the struts – and pushes it into the socket of the laid pipe. Nobody stands under the load; the worker only guides the pipe end while it is pushed in.
+19a10db	The top of the box is at least 10 cm above ground (here 20 cm). The ladder goes in, reaching at least 1 m above the top, and the edge protection.
+82451b1	The box reaches the final depth (3.5 m).
+188ad39	Repeat in small steps: the soil is never dug more than 0.5 m below the panel edge.
+75d2c1d	The <b>extension box</b> goes on: the excavator lifts it lengthwise along the bank next to the box, then over it, and it is fixed to the panel tops with the connectors.
+e759d4e	Repeat: dig at most 0.5 m below the edge, then push. The top of the base box is now only about 20 cm above ground.
+da3bd36	The same at the near end: the box is level again, its edge 0.5 m deeper.
+b00e0cd	Pushing at the far end: with the back of its bucket the excavator pushes <b>corner by corner</b>, alternately on the left and the right panel. The two panels may differ by at most 10 cm, so the struts never slope more than <b>1:20</b>.
+5957c79	Digging inside the box – at most <b>0.5 m</b> below the panel edge. The bucket works in the bay between the two strut stations.
+c19b3a0	The box is lowered into the pre-excavation on a four-leg chain. Nobody may stand in the path of the load; the banksman directs the excavator operator.
+1703b6f	Pre-excavation about 1.2 m deep, one box length long. The excavator stands on the trench axis and digs lengthwise; meanwhile the trench box (two panels with adjustable struts between them) is assembled on the bank.
+601c1f0	<b>Sinking while digging</b> (dig and push) – compulsory in loose soil and next to traffic: the box moves down together with the excavation, and nobody has to step into an unprotected trench.

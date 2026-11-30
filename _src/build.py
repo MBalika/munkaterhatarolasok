@@ -56,7 +56,7 @@ META = {
 def _vidv():  # a videók verziója (VID_V): a video/ és img/thumb/ fájlok tartalmából – új videó után magától változik, a böngésző nem a régit mutatja
     import hashlib
     hh = hashlib.md5()
-    for p in sorted(list((R.parent / 'video').glob('*.html')) + list((R.parent / 'video' / 'en').glob('*.html')) + list((R.parent / 'img' / 'thumb').rglob('*.jpg')) + list((R.parent / 'img' / 'pallo').glob('*.jpg'))):
+    for p in sorted(list((R.parent / 'video').glob('*.html')) + list((R.parent / 'video' / 'en').glob('*.html')) + list((R.parent / 'img' / 'thumb').rglob('*.jpg')) + list((R.parent / 'img' / 'pallo').glob('*.jpg')) + list((R.parent / 'img' / 'tabla').glob('*.jpg'))):
         hh.update(str(p.relative_to(R.parent)).encode()); hh.update(p.read_bytes())
     return hh.hexdigest()[:8]
 

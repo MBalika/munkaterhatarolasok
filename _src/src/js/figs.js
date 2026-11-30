@@ -110,7 +110,14 @@ one('rezsuElv', 640, 380, (s) => {
 
 /* ================================================================== 2.3 pallózási módok – a 3D-s widget jelenetéből renderelt képek (img/pallo/, a widget video/pallo.html-je) */
 const PW = 430, PH = 538;
-const pimg = (name, tt, d) => ({ t: tt, d, W: PW, H: PH, draw: (s) => { s.textContent = ''; svg('image', { href: `img/pallo/${name}.jpg?v=__VID_V__`, x: 0, y: 0, width: PW, height: PH, preserveAspectRatio: 'xMidYMid slice' }, s); } });
+const pimg = (name, tt, d) => ({ t: tt, d, W: PW, H: PH, draw: (s) => { s.textContent = ''; svg('image', { href: `img/${name.includes('/') ? name : 'pallo/' + name}.jpg?v=__VID_V__`, x: 0, y: 0, width: PW, height: PH, preserveAspectRatio: 'xMidYMid slice' }, s); } });
+// 2.5 Táblás dúcolat: a dúcolódoboz beépítése ásással együtt süllyesztve – a 3D-s widget jelenetéből (img/tabla)
+strip('tablas', [
+  pimg('tabla/t1', EN ? 'Placing the box' : 'A doboz behelyezése', EN ? 'Pre-excavation about 1.2 m deep; the excavator lowers the assembled box into it on a four-leg chain.' : 'Kb. 1,2 m-es előkiemelés; a kotró négyágú láncon beleengedi az összeszerelt dobozt.'),
+  pimg('tabla/t2', EN ? 'Digging and pushing' : 'Ásás és lenyomás', EN ? 'Digging inside the box at most 0.5 m below the edge, then the bucket back pushes it down corner by corner.' : 'Ásás a dobozban legfeljebb 0,5 m-rel az él alá, majd a kanál hátával sarkonként lenyomják.'),
+  pimg('tabla/t3', EN ? 'Pipe laying' : 'Csőfektetés', EN ? 'The pipe is lowered between the two strut stations and pushed into the socket below the struts.' : 'A csövet a két dúcállás között engedik le, és a dúcok alatt a tokba tolják.'),
+  pimg('tabla/t4', EN ? 'Backfill and extraction' : 'Visszatöltés, kiemelés', EN ? 'Backfill in layers while the box is lifted step by step; then it moves on to the next section.' : 'Rétegenként visszatöltenek, a dobozt közben lépcsőnként emelik, majd továbbviszik.'),
+]);
 strip('palloA', [
   pimg('a1', EN ? 'Excavation' : 'Kiemelés', EN ? 'The full depth is dug at once – possible only because m₀ ≥ H.' : 'Teljes mélységig kiemelnek – csak azért lehet, mert m₀ ≥ H.'),
   pimg('a2', EN ? 'Planks' : 'Pallók', EN ? 'The planks are let down from the surface and stood against the walls, ~20 cm above ground.' : 'A pallókat a terepről leengedik, és a falakhoz állítják; a terep fölé kb. 20 cm-rel érnek.'),
