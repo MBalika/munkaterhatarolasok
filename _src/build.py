@@ -53,6 +53,14 @@ META = {
 }
 
 
+def _vidv():  # a videók verziója (VID_V): a video/ és img/thumb/ fájlok tartalmából – új videó után magától változik, a böngésző nem a régit mutatja
+    import hashlib
+    hh = hashlib.md5()
+    for p in sorted(list((R.parent / 'video').glob('*.html')) + list((R.parent / 'video' / 'en').glob('*.html')) + list((R.parent / 'img' / 'thumb').rglob('*.jpg'))):
+        hh.update(str(p.relative_to(R.parent)).encode()); hh.update(p.read_bytes())
+    return hh.hexdigest()[:8]
+
+
 def build(src, lang, outname):
     entry = f'{src}/js/main.js'
     if BID:
@@ -76,6 +84,7 @@ def build(src, lang, outname):
         a = 'id="langSw" href="en" hreflang="en" lang="en"'; assert body.count(a) == 1
         body = body.replace(a, 'id="langSw" href="./" hreflang="hu" lang="hu"')
     js = (R / outjs).read_text(encoding='utf-8').replace('</script', '<\\/script')
+    js = js.replace('__VID_V__', _vidv())
 
     TITLE, DESC, OGS, HY = META[lang]
     # saját tárhelyről kiszolgált betűk (fonts/ – @fontsource csomagokból), nincs Google Fonts hívás

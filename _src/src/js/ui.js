@@ -88,7 +88,9 @@ function initNav() {
 
 /* ---------------------------------------------------------------- videók */
 const VMAP = Object.fromEntries(VIDEOS.map((v) => [v.n, v]));
-const thumb = (n) => h('div', { class: 'vthumb' }, h('img', { src: `img/thumb/${EN ? 'en/' : ''}${n}.jpg`, alt: '', loading: 'lazy', decoding: 'async' }), h('span', { class: 'vplay' }), h('span', { class: 'vdur' }, VMAP[n]?.d || ''));
+// a videók és indexképek verziója – a build.py a video/ és img/thumb/ fájlok tartalmából számolja, így új videó után a böngésző nem a régit mutatja
+const VID_V = '__VID_V__';
+const thumb = (n) => h('div', { class: 'vthumb' }, h('img', { src: `img/thumb/${EN ? 'en/' : ''}${n}.jpg?v=${VID_V}`, alt: '', loading: 'lazy', decoding: 'async' }), h('span', { class: 'vplay' }), h('span', { class: 'vdur' }, VMAP[n]?.d || ''));
 let order = VIDEOS.map((v) => v.n), curIdx = 0;
 function openVideo(n) {
   const v = VMAP[n]; if (!v) return;
@@ -96,7 +98,7 @@ function openVideo(n) {
   const m = $('#vmodal');
   $('#vmTitle', m).textContent = `${v.n} · ${v.t}`;
   const fr = $('#vmFrame', m);
-  fr.src = `video/${EN ? 'en/' : ''}${n}.html#autoplay`;
+  fr.src = `video/${EN ? 'en/' : ''}${n}.html?v=${VID_V}#autoplay`;
   $('#vmInfo', m).textContent = `${v.d} · zene: ${v.g}`;
   m.hidden = false;
   document.body.style.overflow = 'hidden';

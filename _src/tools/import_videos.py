@@ -54,3 +54,9 @@ for f in files:
     s = s.replace('</body>', SNIPPET_TAIL + '</body>', 1)
     (out / f'{nn}.html').write_text(s, encoding='utf-8')
     print(nn, f.name, f'{len(s)/1e6:.2f} MB html', f'{(out / (nn + ".mp3")).stat().st_size/1e6:.2f} MB mp3' if m else 'nincs mp3')
+
+# a hangfájl-hivatkozások verziója (NN.mp3?v=…), hogy új zene után ne a gyorsítótárból jöjjön a régi
+if out.resolve() == (pathlib.Path(__file__).resolve().parents[2] / 'video').resolve():
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import version_media
+    version_media.run()
