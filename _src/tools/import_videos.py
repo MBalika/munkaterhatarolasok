@@ -57,6 +57,7 @@ for f in files:
 
 # a hangfájl-hivatkozások verziója (NN.mp3?v=…), hogy új zene után ne a gyorsítótárból jöjjön a régi
 if out.resolve() == (pathlib.Path(__file__).resolve().parents[2] / 'video').resolve():
+    sys.dont_write_bytecode = True
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
     import version_media
     version_media.run()
