@@ -26,7 +26,7 @@ const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: 
  * Lépésenként léptethető, folytonosan animált folyamat.
  * draw(s) – s ∈ [0, n] folytonos; texts[i] az i+1. lépés szövege; intro a 0. állapotban.
  */
-export function stepper(parent, { n, texts, intro, draw, speed = 1.1 }) {
+export function stepper(parent, { n, texts, intro, draw, speed = 1.1, maxDt = 0.05 }) {
   const txtBox = h('div', { class: 'steptext' });
   const prev = h('button', { type: 'button', 'aria-label': 'Előző lépés' }, '◀');
   const next = h('button', { type: 'button' }, 'Következő lépés ▶');
@@ -44,7 +44,7 @@ export function stepper(parent, { n, texts, intro, draw, speed = 1.1 }) {
     play.textContent = playing ? '❚❚ Szünet' : '▶ Lejátszás';
   };
   const tick = (t) => {
-    const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t;
+    const dt = last ? Math.min(maxDt, (t - last) / 1000) : 0.016; last = t;
     const d = target - s;
     if (Math.abs(d) < 1e-3 || reduced()) s = target; else s += Math.sign(d) * Math.min(Math.abs(d), speed * dt * (Math.abs(d) > 1.5 ? 3 : 1));
     draw(s);

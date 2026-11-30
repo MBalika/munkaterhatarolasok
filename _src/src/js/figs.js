@@ -5,7 +5,6 @@
 // a helyét a viewBox előre lefoglalja, így a lusta kirajzolás nem tolja el az oldalt.
 import { h, svg, EN } from './core.js';
 import { K, stage, autoRedraw, oblique } from './scene.js';
-import { renderPallo, palloState } from './pallo.js';
 const { g_, R, P, C, E, Ln, F, SK, v } = K;
 
 const FIG = {};
@@ -109,33 +108,32 @@ one('rezsuElv', 640, 380, (s) => {
   S.tag(446, GY + 26, EN ? 'water drained' : 'vízelvezetés', { anchor: 'start', to: [pad[0] + 24, pad[1] - 3] });
 });
 
-/* ================================================================== 2.3 pallózási módok – a lépésenkénti widget rajzolójával (pallo.js) */
-/** a pallózási jelenet egy állapota; crop: [x, y, w, h] kivágás (lépéssorhoz), bare: feliratok nélkül */
-function pallo(s, mode, t, o = {}) {
-  const St = renderPallo(s, palloState(mode, t), { bare: o.bare });
-  if (o.crop) s.setAttribute('viewBox', o.crop.join(' '));
-  return St;
-}
-const PCROP = [168, 12, 400, 420];
-const pstep = (mode, t, tt, d) => ({ t: tt, d, W: PCROP[2], H: PCROP[3], draw: (s) => pallo(s, mode, t, { bare: true, crop: PCROP }) });
-one('palloA', 760, 470, (s) => pallo(s, 'a', 4));
+/* ================================================================== 2.3 pallózási módok – a 3D-s widget jelenetéből renderelt képek (img/pallo/, a widget video/pallo.html-je) */
+const PW = 430, PH = 538;
+const pimg = (name, tt, d) => ({ t: tt, d, W: PW, H: PH, draw: (s) => { s.textContent = ''; svg('image', { href: `img/pallo/${name}.jpg?v=__VID_V__`, x: 0, y: 0, width: PW, height: PH, preserveAspectRatio: 'xMidYMid slice' }, s); } });
+strip('palloA', [
+  pimg('a1', EN ? 'Excavation' : 'Kiemelés', EN ? 'The full depth is dug at once – possible only because m₀ ≥ H.' : 'Teljes mélységig kiemelnek – csak azért lehet, mert m₀ ≥ H.'),
+  pimg('a2', EN ? 'Planks' : 'Pallók', EN ? 'The planks are let down from the surface and stood against the walls, ~20 cm above ground.' : 'A pallókat a terepről leengedik, és a falakhoz állítják; a terep fölé kb. 20 cm-rel érnek.'),
+  pimg('a3', EN ? 'Wales and struts' : 'Hevederek, dúcok', EN ? 'Two rows of wales, braced by round timber struts with wedges.' : 'Két sor heveder, gömbfa dúcokkal szembetámasztva, kiékelve.'),
+  pimg('a4', EN ? 'Pipe' : 'Cső', EN ? 'The pipe is lowered between two strut stations and pushed into the socket below the lowest strut row.' : 'A csövet két dúcállás között engedik le, és a legalsó dúcsor alatt a tokba tolják.'),
+]);
 strip('palloB', [
-  pstep('b', 1, EN ? 'Dig to m₀' : 'Kiemelés m₀-ig', EN ? 'The first step is dug to the depth m₀ that stands unsupported for a short time.' : 'Az első lépcsőt addig a mélységig emelik ki, amely rövid ideig megtámasztás nélkül is megáll (m₀).'),
-  pstep('b', 2, EN ? 'First frame' : 'Első keret', EN ? 'The lower ends of the long planks stand on the step base; a wale and struts hold them.' : 'A hosszú pallók alsó vége a lépcső fenekén áll; heveder és dúcok fogják össze őket.'),
-  pstep('b', 3.45, EN ? 'Letting down' : 'Utánhajtás', EN ? 'After deepening, the wales are propped, the struts loosened and the planks let down one by one to the new base; then a new strut row follows.' : 'Mélyítés után a hevedereket alátámasztják, a dúcokat meglazítják, a pallókat egyesével leengedik az új fenékig, majd újabb dúcsor kerül be.'),
-  pstep('b', 7, EN ? 'Complete' : 'Kész', EN ? 'The planks cover the full depth; the pipe lies below the lowest strut row.' : 'A pallók a teljes mélységet takarják; a cső a legalsó dúcsor alatt fekszik.'),
+  pimg('b1', EN ? 'First frame' : 'Első keret', EN ? 'Dug to m₀; all the long planks stand on the step base, sticking out far above ground; first wale and strut row.' : 'Kiemelés m₀-ig; az összes hosszú palló a lépcső fenekén áll, és messze kiáll a terep fölé; első heveder- és dúcsor.'),
+  pimg('b2', EN ? 'Letting down' : 'Utánhajtás', EN ? 'After deepening, the wales are propped, the struts loosened and the planks let down one by one to the new base.' : 'Mélyítés után a hevedereket alátámasztják, a dúcokat meglazítják, a pallókat egyesével leengedik az új fenékig.'),
+  pimg('b3', EN ? 'Final depth' : 'Végső mélység', EN ? 'Again for the last step; the plank tops end ~20 cm above ground, and the second strut row goes in.' : 'Ugyanez az utolsó lépcsőben; a pallók teteje kb. 20 cm-rel a terep fölött van, bekerül a második dúcsor.'),
+  pimg('b4', EN ? 'Pipe' : 'Cső', EN ? 'The planks cover the full depth; the pipe lies below the lowest strut row.' : 'A pallók a teljes mélységet takarják; a cső a legalsó dúcsor alatt fekszik.'),
 ]);
 strip('palloC', [
-  pstep('c', 1, EN ? 'First step' : 'Első lépcső', EN ? 'Dig to m₀ ≈ 0.6 m; horizontal planks, a vertical wale and a strut.' : 'Kiemelés m₀ ≈ 0,6 m-ig; vízszintes pallók, függőleges heveder, dúc.'),
-  pstep('c', 1.8, EN ? 'Changing the wales' : 'Hevedercsere', EN ? 'Next step, more planks below; the new, longer wale goes in, the old one comes out.' : 'Újabb lépcső, alá újabb pallók; az új, hosszabb heveder be, a régi ki.'),
-  pstep('c', 4, EN ? 'Step by step' : 'Lépcsőről lépcsőre', EN ? 'The same in every step – the plank length is not limited.' : 'Ugyanez minden lépcsőben – a pallók hossza nincs korlátozva.'),
-  pstep('c', 6, EN ? 'Complete' : 'Kész', EN ? 'The final wales are braced by three strut rows; the pipe lies below the lowest one.' : 'A végső hevedereket három dúcsor feszíti; a cső a legalsó alatt fekszik.'),
+  pimg('c1', EN ? 'First step' : 'Első lépcső', EN ? 'Dig to m₀ ≈ 0.6 m; horizontal planks, a vertical wale and a strut.' : 'Kiemelés m₀ ≈ 0,6 m-ig; vízszintes pallók, függőleges heveder, dúc.'),
+  pimg('c2', EN ? 'Changing the wales' : 'Hevedercsere', EN ? 'Next step, more planks below; the new, longer wale goes in, the old one comes out.' : 'Újabb lépcső, alá újabb pallók; az új, hosszabb heveder be, a régi ki.'),
+  pimg('c3', EN ? 'Step by step' : 'Lépcsőről lépcsőre', EN ? 'The same in every step – the plank length is not limited.' : 'Ugyanez minden lépcsőben – a pallók hossza nincs korlátozva.'),
+  pimg('c4', EN ? 'Complete' : 'Kész', EN ? 'The final wales are braced by two strut rows; the pipe lies below the lowest one.' : 'A végső hevedereket két dúcsor feszíti; a cső a legalsó alatt fekszik.'),
 ]);
 strip('palloD', [
-  pstep('d', 0.3, EN ? 'Driving ahead' : 'Előreverés', EN ? 'The steel trench sheets are driven or vibrated in before any excavation.' : 'Az acélpallókat a kiemelés előtt leverik, levibrálják.'),
-  pstep('d', 1.62, EN ? 'Digging inside' : 'Kiemelés a pallók között', EN ? 'Excavation in steps – the sheets already hold the soil.' : 'Lépcsőnként ásnak – a pallók már megtartják a talajt.'),
-  pstep('d', 4, EN ? 'Strut rows' : 'Dúcsorok', EN ? 'In each step a steel wale and a screw prop.' : 'Lépcsőnként acélheveder és csavarorsós acéldúc.'),
-  pstep('d', 6, EN ? 'Complete' : 'Kész', EN ? 'The sheet toes stay at least 30 cm in the soil, so it cannot flow in below them.' : 'A pallók vége legalább 30 cm-rel a talajban marad, így alattuk nem folyhat be a talaj.'),
+  pimg('d1', EN ? 'Driving ahead' : 'Előreverés', EN ? 'The steel trench sheets are vibrated in before any excavation – here by a vibrator on an excavator.' : 'Az acélpallókat a kiemelés előtt levibrálják – itt kotróra szerelt rázófejjel.'),
+  pimg('d2', EN ? 'Digging inside' : 'Kiemelés a pallók között', EN ? 'Excavation in steps – the sheets already hold the soil.' : 'Lépcsőnként ásnak – a pallók már megtartják a talajt.'),
+  pimg('d3', EN ? 'Strut rows' : 'Dúcsorok', EN ? 'Two rows of steel wales with screw props.' : 'Két sor acélheveder, csavarorsós acéldúcokkal.'),
+  pimg('d4', EN ? 'Complete' : 'Kész', EN ? 'The sheet toes stay at least 30 cm in the soil, so it cannot flow in below them.' : 'A pallók vége legalább 30 cm-rel a talajban marad, így alattuk nem folyhat be a talaj.'),
 ]);
 
 /* ================================================================== 3.2 széles gödör: összetámasztás alátámasztással és merevítéssel */
