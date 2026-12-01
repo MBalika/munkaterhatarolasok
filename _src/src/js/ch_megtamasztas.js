@@ -105,7 +105,7 @@ function wallCalc(o) {
   } else {
     const nL = o.nL; const a1 = Math.min(1.5, 0.22 * H); const aN = Math.max(a1 + 0.6 * (nL - 1), H - 1.2);
     const as = []; for (let i = 0; i < nL; i++) as.push(nL === 1 ? a1 : a1 + (i * (aN - a1)) / (nL - 1));
-    const p = 0.65 * Ka * gam * H; // Peck-féle látszólagos földnyomás homokra
+    const p = 0.65 * Ka * gam * H; // Peck-féle látszólagos talajnyomás homokra
     const T = as.map((ai, i) => {
       const up = i === 0 ? ai : (ai - as[i - 1]) / 2;
       const dn = i === nL - 1 ? (H - ai) / 2 : (as[i + 1] - ai) / 2;
@@ -139,7 +139,7 @@ function wallCalc(o) {
   return res;
 }
 register('fallabor', (root) => {
-  const { ctrls, viz, out } = shell(root, { foot: '<b>Egyszerűsített, szemléltető számítás</b> – Rankine-féle földnyomás (K<sub>a</sub>, K<sub>p</sub>), száraz homogén szemcsés talaj, felszíni teher és talajvíz nélkül; a passzív földnyomást 1/η-val csökkentjük. Konzolos fal: Blum-módszer, d = 1,2·d₀. Egy szinten szabadon támaszkodó: nyomatéki egyensúly a horgonypontra. Egy szinten befogott: Blum-féle egyenértékű tartó, a talp alatti rész 1,2-szeresével. Több szint: Peck-féle 0,65·K<sub>a</sub>·γ·H látszólagos nyomás, a befogás a legalsó támaszra felírt egyensúlyból. Az alakváltozás csak jelleg (rugalmasan ágyazott tartó, torzítva). Részletesen: Földalatti műtárgyak tárgy.' });
+  const { ctrls, viz, out } = shell(root, { foot: '<b>Egyszerűsített, szemléltető számítás</b> – Rankine-féle talajnyomás (K<sub>a</sub>, K<sub>p</sub>), száraz homogén szemcsés talaj, felszíni teher és talajvíz nélkül; a passzív talajnyomást 1/η-val csökkentjük. Konzolos fal: Blum-módszer, d = 1,2·d₀. Egy szinten szabadon támaszkodó: nyomatéki egyensúly a horgonypontra. Egy szinten befogott: Blum-féle egyenértékű tartó, a talp alatti rész 1,2-szeresével. Több szint: Peck-féle 0,65·K<sub>a</sub>·γ·H látszólagos nyomás, a befogás a legalsó támaszra felírt egyensúlyból. Az alakváltozás csak jelleg (rugalmasan ágyazott tartó, torzítva). Részletesen: Földalatti műtárgyak tárgy.' });
   const sType = seg(ctrls, { label: 'Statikai váz', vert: true, options: [
     { v: 'konzol', t: 'a) Szabadon álló, befogott (konzolos)' },
     { v: 'egy-szabad', t: 'b) Egy szinten megtámasztott, szabadon támaszkodó' },
@@ -154,7 +154,7 @@ register('fallabor', (root) => {
   const sE = slider(ctrls, { label: 'Biztonság a passzív oldalon', sym: 'η', min: 1, max: 2, step: 0.1, value: 1.5, hint: 'K<sub>p,d</sub> = K<sub>p</sub> / η' });
   const W = 760, HH = 470;
   const fig = figure(scrollBox(viz), W, HH);
-  const leg = h('div', { class: 'legend', html: '<span><i style="background:var(--mt-act)"></i>aktív földnyomás</span><span><i style="background:var(--mt-pas)"></i>passzív földellenállás (K<sub>p</sub>/η)</span><span><i style="background:var(--accent)"></i>megtámasztás</span><span><i style="background:transparent;border:1.5px dashed var(--bad)"></i>alakváltozás (torzítva)</span><span><i style="background:var(--mt-momc)"></i>nyomatéki ábra M(z)</span>' });
+  const leg = h('div', { class: 'legend', html: '<span><i style="background:var(--mt-act)"></i>aktív talajnyomás</span><span><i style="background:var(--mt-pas)"></i>passzív talajellenállás (K<sub>p</sub>/η)</span><span><i style="background:var(--accent)"></i>megtámasztás</span><span><i style="background:transparent;border:1.5px dashed var(--bad)"></i>alakváltozás (torzítva)</span><span><i style="background:var(--mt-momc)"></i>nyomatéki ábra M(z)</span>' });
   viz.append(leg);
   const sKa = stat(out, { label: 'Aktív tényező K<sub>a</sub>', d: 3 });
   const sKp = stat(out, { label: 'Passzív tényező K<sub>p</sub>', d: 2 });
@@ -248,10 +248,10 @@ register('fallabor', (root) => {
     if (type === 'konzol') {
       if (H > 6) { st = 'bad'; title = 'Túl mély a konzolos falhoz'; msg = 'A befogott falak egyéb megtámasztás nélkül csak pár méteres (max. 4–6 m) kiemelésig állékonyak. Kell horgony, dúc vagy födém!'; }
       else if (H > 4) { st = 'warn'; title = 'A konzolos határ közelében'; msg = 'Konzolosan max. 4–6 m – és csak akkor, ha közvetlenül mellette nincs építmény. Nézd meg, mennyit csökken a befogás és a nyomaték egy horgonnyal!'; }
-      else { title = 'Konzolos fal'; msg = `A fal a passzív földellenállás révén befogott; a talp körül fordul el (C pont). d = 1,2·d₀ = ${fmt(r.d, 1)} m.`; }
-    } else if (type === 'egy-szabad') { title = 'Szabadon támaszkodó talp'; msg = 'Rövidebb fal, de nagyobb mezőnyomaték: a talp kissé elmozdulhat, a fal „két támaszú tartóként” dolgozik (horgony + passzív földellenállás).'; }
+      else { title = 'Konzolos fal'; msg = `A fal a passzív talajellenállás révén befogott; a talp körül fordul el (C pont). d = 1,2·d₀ = ${fmt(r.d, 1)} m.`; }
+    } else if (type === 'egy-szabad') { title = 'Szabadon támaszkodó talp'; msg = 'Rövidebb fal, de nagyobb mezőnyomaték: a talp kissé elmozdulhat, a fal „két támaszú tartóként” dolgozik (horgony + passzív talajellenállás).'; }
     else if (type === 'egy-befogott') { title = 'Befogott talp'; msg = `Hosszabb fal, de kisebb mezőnyomaték: a talp befogása negatív nyomatékot ébreszt. A nulla nyomatékú pont kb. ${fmt(r.x, 2)} m-rel a gödör alja alatt van.`; }
-    else { title = 'Határozatlan, többtámaszú tartó'; msg = 'Mély gödörnél több szinten kell megtámasztani: a támaszerők itt a Peck-féle látszólagos földnyomásból, hatásterület alapján adódnak – a valódi eloszlás az építési fázisoktól is függ.'; }
+    else { title = 'Határozatlan, többtámaszú tartó'; msg = 'Mély gödörnél több szinten kell megtámasztani: a támaszerők itt a Peck-féle látszólagos talajnyomásból, hatásterület alapján adódnak – a valódi eloszlás az építési fázisoktól is függ.'; }
     vd.set(st, title, msg);
   }
   [sType, sH, sPhi, sG, sA, sN, sE].forEach((s) => s.on(draw));
@@ -340,9 +340,9 @@ register('horgonyreszek', (root) => {
     Pp(gf, `M${pts(A(-9, -25), A(-15, -25), A(-15, 25), A(-9, 25))}Z`, F('steel2') + `;stroke:${v('dark')};stroke-width:.8`);
     Pp(gf, `M${pts(A(-15, -15), A(-34, -15), A(-34, 15), A(-15, 15))}Z`, 'fill:url(#pr-cylh)' + `;stroke:${v('dark')};stroke-width:.9`);
     for (const o of [-1, 0, 1]) Pp(gf, `M${pts(A(-30, o * 6.5 - 3.4), A(-41, o * 6.5 - 2), A(-41, o * 6.5 + 2), A(-30, o * 6.5 + 3.4))}Z`, F('acc') + `;stroke:${v('dark2')};stroke-width:.6`);
-    // erő: a földnyomást a fal a hevederen át adja a horgonyra
+    // erő: a talajnyomást a fal a hevederen át adja a horgonyra
     arr(St.ov, 168, 46, 108, 46, 'mt-ar-acc', 2.6, 9);
-    St.txt(174, 50, 'földnyomás → fal → horgony', { fs: 11, b: true });
+    St.txt(174, 50, 'talajnyomás → fal → horgony', { fs: 11, b: true });
     // feliratok
     St.tag(6, HH - 12, 'munkagödör', { fs: 10 });
     St.tag(...A(-34, -34), EN ? 'anchor head' : 'horgonyfej', { fs: 10.5, anchor: 'middle' });
@@ -540,7 +540,7 @@ register('csotamasz', (root) => {
   const sD = slider(ctrls, { label: 'Csőátmérő', sym: 'D', min: 300, max: 1500, step: 10, value: 610, unit: 'mm' });
   const sTk = slider(ctrls, { label: 'Falvastagság', sym: 't', min: 8, max: 30, step: 0.5, value: 12.5, unit: 'mm' });
   const sS = seg(ctrls, { label: 'Acélminőség', options: [{ v: 235, t: 'S235' }, { v: 275, t: 'S275' }, { v: 355, t: 'S355' }], value: 355 });
-  const sN = slider(ctrls, { label: 'Dúcerő a földnyomásból', sym: 'N<sub>Ed</sub>', min: 0, max: 8000, step: 50, value: 2500, unit: 'kN' });
+  const sN = slider(ctrls, { label: 'Dúcerő a talajnyomásból', sym: 'N<sub>Ed</sub>', min: 0, max: 8000, step: 50, value: 2500, unit: 'kN' });
   const sT = slider(ctrls, { label: 'Felmelegedés', sym: 'ΔT', min: 0, max: 40, step: 1, value: 20, unit: '°C' });
   const sB = slider(ctrls, { label: 'Gátoltság', sym: 'b', min: 0.3, max: 0.7, step: 0.05, value: 0.5, d: 2 });
   const tDay = toggle(ctrls, { label: 'Napi hőmérséklet-ciklus (animáció)', value: false });
@@ -627,7 +627,7 @@ register('csotamasz', (root) => {
     if (sL.v > 26) m.push('25–28 m felett közbenső alátámasztás szükséges.');
     if (sL.v > 12) m.push(`${fmt(sL.v, 1)} m: a szállítható (jellemzően 12 m, különleges esetben 14–18 m-es) elemekből toldással állítják össze.`);
     if (c.dN > 0.15 * c.Nb && sL.v >= 10) m.push(`A hőmérsékleti többleterő a teherbírás ${fmt((c.dN / c.Nb) * 100, 0)}%-a – 10–15 m-nél hosszabb dúcnál erre méretezni kell.`);
-    vd.set(u > 1 ? 'bad' : u > 0.85 ? 'warn' : 'ok', u > 1 ? 'Kihajlás!' : u > 0.85 ? 'Közel a határhoz' : 'Megfelel', m.length ? '<ul class="mt-ul">' + m.map((x) => `<li>${x}</li>`).join('') + '</ul>' : 'A dúc a földnyomásból és a felmelegedésből adódó erőt is biztonsággal viseli.');
+    vd.set(u > 1 ? 'bad' : u > 0.85 ? 'warn' : 'ok', u > 1 ? 'Kihajlás!' : u > 0.85 ? 'Közel a határhoz' : 'Megfelel', m.length ? '<ul class="mt-ul">' + m.map((x) => `<li>${x}</li>`).join('') + '</ul>' : 'A dúc a talajnyomásból és a felmelegedésből adódó erőt is biztonsággal viseli.');
   }
   [sL, sD, sTk, sS, sN, sT, sB, tDay].forEach((s) => s.on(draw));
   draw(); autoRedraw(fig, draw);
@@ -704,7 +704,7 @@ register('passziv', (root) => {
     oSt.set(0, state, state === 'ok' ? 'rendben' : state === 'warn' ? 'átfedés' : 'éken belül');
     vd.set(state, state === 'ok' ? 'A horgonyfal jó helyen van' : state === 'warn' ? 'Az ékek átfedik egymást – csökkent ellenállás' : 'A horgonyfal az aktív éken belül van – nincs ellenállás',
       state === 'ok' ? 'A két csúszólap legfeljebb a terepen találkozik: a horgonyfal előtt a teljes passzív ék kialakulhat. Feszítés nélkül a fal néhány cm-t mozdul, mire a rúd megfeszül.'
-        : state === 'warn' ? `A passzív ék belelóg a fő fal mozgó földékébe. Told hátrébb a horgonyfalat legalább ${fmt(Lmin, 1)} m-re – vagy mélyebb, rövidebb horgonyfal kell.`
+        : state === 'warn' ? `A passzív ék belelóg a fő fal mozgó talajékébe. Told hátrébb a horgonyfalat legalább ${fmt(Lmin, 1)} m-re – vagy mélyebb, rövidebb horgonyfal kell.`
           : 'A horgonyfal a talajjal együtt mozdul: a rúd nem kap ellenállást. Rossz helyen a horgonyfal semmit sem ér!');
   }
   [sH, sDd, sPhi, sHa, sL, sT].forEach((s) => s.on(() => { if (!anim) ex = 1; draw(); }));
@@ -724,5 +724,5 @@ defineQuiz('megtamasztas', 'Kvíz – megtámasztó szerkezetek', [
   { q: 'Mikor gazdaságos jellemzően az acél csőtámaszok alkalmazása?', a: ['Ha horgony nem készíthető, vagy nagyon mély (15–20 m feletti) gödörnél a szomszéd épületek mozgását korlátozni kell', 'Minden 3 m-nél sekélyebb gödörnél', 'Ha a gödör nagyon széles (100 m felett)', 'Csak élővízben'], c: 0, e: 'Ha a talaj vagy a szomszédos földalatti terek miatt horgony nem készíthető, illetve 15–20 m-nél mélyebb munkatérnél, ahol horgonyokkal nem lehetne kellően merev falat építeni.' },
   { q: 'Mi válik meghatározóvá a 10–15 m-nél hosszabb csőtámaszoknál?', a: ['A hőtágulásból eredő tengelyirányú nyomóerő', 'A szél', 'A korrózió', 'A cső saját súlya miatti lehajlás – semmi más'], c: 0, e: 'A napon felmelegedő dúc tágulna, de a falak közé szorítva nem tud – a többleterőre méretezni kell.' },
   { q: 'Mi a top-down (milánói) módszer lényege?', a: ['A falak és a pillérek után előbb a felső födém készül, és a további szinteket a födém alatt emelik ki', 'Előbb kiemelik a teljes gödröt, majd alulról felfelé építenek', 'A födémeket daruval emelik a helyükre', 'A gödröt fagyasztással biztosítják'], c: 0, e: 'Földzsalun elkészül a felső födém, amely tárcsaként megtámasztja a falakat; a további szintek a födém alatt, bányászati módszerrel készülnek.' },
-  { q: 'Hol kell elhelyezni a passzív hátrahorgonyzás horgonyfalát?', a: ['A fő fal aktív csúszóékén kívül, úgy, hogy a passzív éke ne fedje a fő fal aktív ékét', 'Közvetlenül a fő fal mögött, 0,5 m-re', 'A munkagödör közepén', 'Mindegy, csak elég mély legyen'], c: 0, e: 'A szakadólapon kívül kell lennie; ha a mozgó földéken belül áll, a talajjal együtt mozdul, és nem ad ellenállást.' },
+  { q: 'Hol kell elhelyezni a passzív hátrahorgonyzás horgonyfalát?', a: ['A fő fal aktív csúszóékén kívül, úgy, hogy a passzív éke ne fedje a fő fal aktív ékét', 'Közvetlenül a fő fal mögött, 0,5 m-re', 'A munkagödör közepén', 'Mindegy, csak elég mély legyen'], c: 0, e: 'A szakadólapon kívül kell lennie; ha a mozgó talajéken belül áll, a talajjal együtt mozdul, és nem ad ellenállást.' },
 ]);

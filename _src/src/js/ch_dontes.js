@@ -168,7 +168,7 @@ const OPTS = [
     const r = [];
     if (p.H > 6) return { x: 'Konzolosan csak kb. 4–6 m kiemelési mélységig állékony.', r };
     if (p.B <= 3) return { x: 'Keskeny árokban a szembetámasz (dúcolás) az egyszerűbb.', r };
-    if (p.H <= 4) r.push([30, 'Kis mélységnél a befogás (passzív földellenállás) elég.']); else r.push([5, 'Határeset: 4–6 m.']);
+    if (p.H <= 4) r.push([30, 'Kis mélységnél a befogás (passzív talajellenállás) elég.']); else r.push([5, 'Határeset: 4–6 m.']);
     if (p.dist < p.H) r.push([-25, 'Közvetlenül mellette álló építménynél a konzolos fal mozgása túl nagy.']);
     return { r };
   } },

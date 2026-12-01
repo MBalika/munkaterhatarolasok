@@ -194,7 +194,7 @@ function initFaktor() {
 /* ---------------------------------------------------------------- egyensúlyi elvek */
 const ELV = {
   belso: { t: 'Belső megtámasztás', p: 'Dúcolatok vagy támaszfödémek a munkatérben: a két szemközti fal nyomása egymást „oltja ki”.', ex: ['#ducolas|dúcolás', '#csotamasz|acél csőtámasz', '#topdown|támaszfödém (top-down)'] },
-  befog: { t: 'Befogás', p: 'A fal a kiemelési sík alá nyúlik, ott a passzív földellenállás támasztja meg. Önmagában (konzolosan) csak kb. 4–6 m mélységig.', ex: ['#szadfal|szádfal', '#colopfal|cölöpfal', '#berlini|berlini dúcolat', '#jetfal|jet-grouting fal'] },
+  befog: { t: 'Befogás', p: 'A fal a kiemelési sík alá nyúlik, ott a passzív talajellenállás támasztja meg. Önmagában (konzolosan) csak kb. 4–6 m mélységig.', ex: ['#szadfal|szádfal', '#colopfal|cölöpfal', '#berlini|berlini dúcolat', '#jetfal|jet-grouting fal'] },
   suly: { t: 'Saját vagy bevont súly', p: 'A szerkezet saját súlya, vagy a környezetéből bevont talajtömeg súlya tart – ezek a támfalak. A szegezett talajtömb is „súlytámfal-szerűen” dolgozik.', ex: ['#szegezes|talajszegezés', '#jetfal|acél nélküli jet-blokk'] },
   horgony: { t: 'Hátrahorgonyzás', p: 'A fal húzott elemmel kapaszkodik a megtámasztott talajtömeg mögé: talajhorgony vagy passzív horgony. „Tiszta” munkatér, de a szomszéd telek alá nyúlhat.', ex: ['#horgony|talajhorgony', '#passziv|passzív hátrahorgonyzás'] },
 };
@@ -245,7 +245,7 @@ register('egyensuly', (root) => {
     // talajvíz: a megtámasztott oldalon a gödör mélységének felénél; a gödörben a fenékig leszívva
     const H = (base - GY) / px, Dw = (toe - GY) / px, hw = H / 2, yw = GY + hw * px;
     const Ka = 0.33, gam = 19, gamS = 10, gw = 10, kp = 0.95;                         // kPa → px
-    const sa = (z) => Ka * gam * Math.min(z, hw) + Ka * gamS * Math.max(0, z - hw);   // aktív földnyomás (hatékony)
+    const sa = (z) => Ka * gam * Math.min(z, hw) + Ka * gamS * Math.max(0, z - hw);   // aktív talajnyomás (hatékony)
     const uw = (z) => gw * Math.max(0, z - hw);                                         // víznyomás a megtámasztott oldalon
     const up = (z) => gw * Math.max(0, z - H);                                          // víznyomás a gödör felől
     const Y = (z) => GY + z * px, xa = wx - 12;
@@ -253,16 +253,16 @@ register('egyensuly', (root) => {
     P(g, `M${wx + 6} ${base} H${ox} V${toe + 40} H${wx + 6}Z`, F('water', 0.13));
     Ln(g, -2, yw, xa, yw, SK('water', 1.4, 'stroke-dasharray:6 4'));
     S.gwMark(150, yw, EN ? 'groundwater' : 'talajvíz');
-    // aktív földnyomás a fal aljáig (a talajvízszintnél megtörik: alatta csak a hatékony súly számít)
+    // aktív talajnyomás a fal aljáig (a talajvízszintnél megtörik: alatta csak a hatékony súly számít)
     const ra = [[xa, GY]]; for (let i = 0; i <= 40; i++) { const z = (Dw * i) / 40; ra.push([xa - sa(z) * kp, Y(z)]); } ra.push([xa, toe]);
     S.press(ra, 'push', 0.16);
-    // víznyomás külön, a földnyomásra rárakva
+    // víznyomás külön, a talajnyomásra rárakva
     const rw = []; for (let i = 0; i <= 30; i++) { const z = hw + ((Dw - hw) * i) / 30; rw.push([xa - sa(z) * kp, Y(z)]); }
     for (let i = 30; i >= 0; i--) { const z = hw + ((Dw - hw) * i) / 30; rw.push([xa - (sa(z) + uw(z)) * kp, Y(z)]); }
     S.press(rw, 'water', 0.22);
     for (let y = GY + 30; y <= toe - 4; y += 31) { const z = (y - GY) / px; S.force(xa - 2 - sa(z) * kp, y, xa - 1, y, { c: 'push' }); }
     for (let y = GY + 30 + 15.5, k = 0; y <= toe - 8; y += 31, k++) { const z = (y - GY) / px; if (z > hw + 0.6 && k % 2) S.force(xa - 2 - (sa(z) + uw(z)) * kp, y, xa - 1, y, { c: 'water', w: 1.8, s: 7 }); }
-    S.txt(wx - 78, GY + 24, 'földnyomás', { c: 'push', b: true, anchor: 'end' });
+    S.txt(wx - 78, GY + 24, 'talajnyomás', { c: 'push', b: true, anchor: 'end' });
     S.txt(xa - (sa(Dw) + uw(Dw)) * kp - 6, toe - 6, 'víznyomás', { c: 'water', b: true, anchor: 'end' });
     if (on.befog) {
       // passzív ellenállás (hatékony) + a gödör felől a fenékig leszívott víz nyomása, rárakva
@@ -304,7 +304,7 @@ register('egyensuly', (root) => {
     S.layerLabs(8);
     // eredmény
     const names = Object.entries(on).filter(([, v2]) => v2).map(([k]) => ELV[k].t.toLowerCase());
-    if (!any) vd.set('bad', 'Nincs egyensúly', 'A földnyomásnak semmi nem tart ellen – a fal kifordul, a gödör beomlik.');
+    if (!any) vd.set('bad', 'Nincs egyensúly', 'A talajnyomásnak semmi nem tart ellen – a fal kifordul, a gödör beomlik.');
     else if (on.befog && !on.belso && !on.horgony && !on.suly) vd.set('warn', 'Konzolos, befogott fal', 'Csak a passzív ellenállás tart: kis mélységig (kb. 4–6 m) és ha közvetlenül mellette nincs építmény.');
     else vd.set('ok', names.length > 1 ? 'Kombinált megoldás' : ELV[Object.keys(on).find((k) => on[k])].t, names.length > 1 ? `Együtt dolgozik: ${names.join(' + ')}. Sok esetben a kombináció adja a megoldást.` : ELV[Object.keys(on).find((k) => on[k])].p);
     clear(exBox);

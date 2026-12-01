@@ -153,7 +153,7 @@ one('szelesMerev', 720, 520, (s) => {
   T(10, 300, 'acél szádfal', 'steel sheet pile wall', [190, 300]);
   T(10, 352, 'hosszgerenda: vízszintes összekötés', 'longitudinal beam: horizontal tie', [283, 288]);
   T(10, 404, 'oszlop (HEB 240)', 'king post (HEB 240)', [250, 414]);
-  T(10, 504, 'fúrt cölöp (Ø 800) az oszlop alatt', 'bored pile (Ø 800) under the post', [253, 458]);
+  T(10, 504, 'fúrt cölöp vagy alaptömb az oszlop alatt', 'bored pile or pad footing under the post', [253, 458]);
   T(712, 470, 'dúc: Ø 508 acélcső', 'strut: Ø 508 steel tube', [500, 398], { anchor: 'end' });
   T(712, 30, 'sarokmerevítés', 'corner brace', [556, 126], { anchor: 'end' });
   T(712, 200, 'átlós merevítés vízszintes síkban', 'diagonal bracing in plan', [356, 296], { anchor: 'end' });
@@ -253,7 +253,7 @@ one('horgonyReszek', 640, 330, (s) => {
   K.pitP(g, M, [[xw + 8, GY], [xw + 8, dig], [W + 4, dig], [W + 4, GY]]);
   // csúszólap
   P(ov, `M${xw} ${dig + 20} L${xw - 168} ${GY}`, SK('push', 1.8, 'stroke-dasharray:8 5'));
-  // földnyomás a falon
+  // talajnyomás a falon
   S.press([[xw - 8, GY], [xw - 8, dig + 20], [xw - 74, dig + 20]], 'push', 0.14);
   K.wallS(g, xw, GY - 10, dig + 34, { t: 16, cap: true });
   const ang = 18, Lf = 196, Lb = 190;
@@ -272,7 +272,7 @@ one('horgonyReszek', 640, 330, (s) => {
   S.tag(20, 300, EN ? 'grout body: transfers the force by skin friction' : 'habarcstest: palástsúrlódással adja át az erőt', { to: A(Lf + Lb * 0.6, 6) });
   S.tag(20, 34, EN ? 'strands in a sheath (free length)' : 'pászmák védőcsőben (szabad hossz)', { anchor: 'start', to: A(Lf * 0.42, 3) });
   S.tag(330, 44, EN ? 'slip surface' : 'csúszólap', { anchor: 'start', to: [xw - 120, GY + 50] });
-  S.tag(626, 256, EN ? 'earth pressure on the wall' : 'földnyomás a falon', { anchor: 'end', to: [xw - 30, 250] });
+  S.tag(626, 256, EN ? 'earth pressure on the wall' : 'talajnyomás a falon', { anchor: 'end', to: [xw - 30, 250] });
 });
 
 /* rudas horgony feje */
@@ -556,7 +556,7 @@ one('zagyfalBolt', GW, GH, (s) => {
   for (let x = 20; x < GW; x += 34) S.force(x, 56, x, yw - 26, { c: 'push', w: 1.6, s: 6 });
   R(g, 0, yw + 24, GW, 10, F('steel2') + `;stroke:${v('steel3')};stroke-width:.8`);
   for (const x of [93, 305]) R(g, x - 6, yw + 34, 12, 100, 'fill:url(#pr-cyl)' + `;stroke:${v('steel3')};stroke-width:.8`);
-  S.tag(390, 30, EN ? 'earth and water pressure' : 'föld- és víznyomás', { anchor: 'end', fs: 10 });
+  S.tag(390, 30, EN ? 'earth and water pressure' : 'talaj- és víznyomás', { anchor: 'end', fs: 10 });
   S.tag(10, 106, EN ? 'self-hardening slurry' : 'önszilárduló zagy', { fs: 10, to: [60, yw - 14] });
   S.tag(200, 100, EN ? 'arching between the sections' : 'boltozódás a szelvények között', { anchor: 'middle', fs: 10, to: [199, yw - 8] });
   S.tag(390, 236, EN ? 'steel section' : 'acélszelvény', { anchor: 'end', fs: 10, to: [358, yw + 10] });

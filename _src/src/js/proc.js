@@ -1919,7 +1919,7 @@ PROC.zagyfal = {
       crane(g, M, 166, gr.top - 4, { reach: 64, tipY: 14 });
       tag(g, 70, 330, 'szilárduló zagy', { anchor: 'middle', to: [70, 300] });
     } },
-    { w: 250, t: 'Kiemelés', d: 'A kiemelés 2–4 hét múlva kezdődhet. A szilárd zagy boltozatként adja át a földnyomást az acélgerendáknak; a szabad felületet fólia védi. Ideiglenes fal: később elbontható.', draw(g, M) {
+    { w: 250, t: 'Kiemelés', d: 'A kiemelés 2–4 hét múlva kezdődhet. A szilárd zagy boltozatként adja át a talajnyomást az acélgerendáknak; a szabad felületet fólia védi. Ideiglenes fal: később elbontható.', draw(g, M) {
       const lev = 238;
       zPanel(g, M, ZP1, 'hard'); zPanel(g, M, ZP2, 'hard'); zPanel(g, M, [214, 260], 'hard');
       level(g, 0, 250, lev, { top: M.GY, shade: false });
@@ -2154,14 +2154,14 @@ PROC.passziv = {
       pRod(g, M);
       rammer(g, 100, M.GY);
     } },
-    { w: 300, t: 'Kiemelés', d: 'Kiemeléskor a fal néhány centimétert elmozdul, a rúd megfeszül, és a horgonyfal előtt kialakul a passzív földellenállás.', draw(g, M) {
+    { w: 300, t: 'Kiemelés', d: 'Kiemeléskor a fal néhány centimétert elmozdul, a rúd megfeszül, és a horgonyfal előtt kialakul a passzív talajellenállás.', draw(g, M) {
       pit(g, M, PW + 2, 300, 238);
       pWalls(g, M);
       pRod(g, M);
       excavator(scl(g, 0.72, 250, 238), at(M, 238), 222, 240, { tool: 'dig', reach: 30, lift: 22 });
       for (let y = 150; y <= 196; y += 15) arrowH(g, PA + 22, PA + 6, y, { w: 2, s: 6, c: 'acc2' });
       arrowH(g, 150, 176, PY - 12, { w: 2.2, s: 7 });
-      tag(g, 96, 300, 'passzív földellenállás', { anchor: 'middle', to: [PA + 14, 196] });
+      tag(g, 96, 300, 'passzív talajellenállás', { anchor: 'middle', to: [PA + 14, 196] });
     } },
   ],
 };

@@ -84,8 +84,8 @@ register('duc-elemek', (root) => {
   const INFO = {
     fa: {
       pallo: ['Palló', 'A talajfalat terítik be vele. Hagyományosan fenyőpalló, ún. <b>2 colos (48 mm)</b> vastagsággal, 5–6 m hosszban; a végét acélpánt védi a hasadástól. Állékony, kötött talajban <b>hézagos pallózás</b> is lehet: kb. minden második palló elmarad.'],
-      heveder: ['Heveder', 'A pallókat fogja össze, és a rájuk jutó földnyomást a dúcoknak adja át. Fagerenda, <b>12–24 cm</b> oldalhosszal. Függőleges pallózásnál vízszintes, vízszintes pallózásnál függőleges.'],
-      duc: ['Dúc', 'Nyomott elem: a két szemközti heveder közé feszítve <b>szembetámasztja</b> a talajfalakat – a két oldal földnyomása „kioltja” egymást. Gömbfa, <b>12–16 cm</b> átmérővel; nyomásra és <b>kihajlásra</b> kell ellenőrizni.'],
+      heveder: ['Heveder', 'A pallókat fogja össze, és a rájuk jutó talajnyomást a dúcoknak adja át. Fagerenda, <b>12–24 cm</b> oldalhosszal. Függőleges pallózásnál vízszintes, vízszintes pallózásnál függőleges.'],
+      duc: ['Dúc', 'Nyomott elem: a két szemközti heveder közé feszítve <b>szembetámasztja</b> a talajfalakat – a két oldal talajnyomása „kioltja” egymást. Gömbfa, <b>12–16 cm</b> átmérővel; nyomásra és <b>kihajlásra</b> kell ellenőrizni.'],
       ek: ['Ék', 'Keményfa ékpár a dúc vége és a heveder között – ezzel feszítik be a dúcot. Minden műszak előtt utána kell ütni.'],
       kapocs: ['Ácskapocs', 'U alakú acélkapocs a dúc és a heveder között: megakadályozza, hogy a dúc kiessen (1,5 m-nél szélesebb ároknál kötelező).'],
     },
@@ -129,7 +129,7 @@ register('duc-elemek', (root) => {
       partBox.append(b);
     }
     const it = sel && INFO[mat.v][sel];
-    info.innerHTML = it ? `<b>${it[0]}</b>${it[1]}` : '<b>Szembetámasz</b>A talajfal nyomását a <b>palló</b> veszi fel, a <b>heveder</b> gyűjti össze, a nyomott <b>dúc</b> pedig a szemközti oldalnak adja át – ott ugyanekkora földnyomás tart neki ellen. Koppints egy elemre!';
+    info.innerHTML = it ? `<b>${it[0]}</b>${it[1]}` : '<b>Szembetámasz</b>A talajfal nyomását a <b>palló</b> veszi fel, a <b>heveder</b> gyűjti össze, a nyomott <b>dúc</b> pedig a szemközti oldalnak adja át – ott ugyanekkora talajnyomás tart neki ellen. Koppints egy elemre!';
   }
   function grp(k) {
     const g = svg('g', { class: 'dc-part', 'data-part': k, style: sel && sel !== k ? 'opacity:.22' : '' }, s);
@@ -225,7 +225,7 @@ register('duc-elemek', (root) => {
         arr(gl, b[0] + 8, b[1] - 5, b[0] - 10, b[1] + 6, K.v('acc'), 2.5, 8);
       }
       const t1 = P(0, -0.3, 0);
-      K.CUR.W = 600; K.tag(gl, t1[0] - 14, t1[1] + 22, 'földnyomás →', { anchor: 'end', fs: 10.5 });
+      K.CUR.W = 600; K.tag(gl, t1[0] - 14, t1[1] + 22, 'talajnyomás →', { anchor: 'end', fs: 10.5 });
       const t2 = P(xs[0], levels[1], z1 + 0.5);
       K.tag(gl, t2[0] + 30, t2[1] + 30, '↙ a szemközti fal felé', { fs: 10.5 });
     }
@@ -292,7 +292,7 @@ register('duc-m0', (root) => {
   const oMode = stat(out, { label: 'Pallózási mód' });
   oMode.el.classList.add('dc-modestat');
   const oDuc = stat(out, { label: 'Dúcolni kell?' });
-  const oEk = stat(out, { label: 'Megcsúszó földék súlya', unit: 't/fm', d: 1 });
+  const oEk = stat(out, { label: 'Megcsúszó talajék súlya', unit: 't/fm', d: 1 });
   const ver = verdict(viz);
   let soil = 'soilC';
   pre.on((k) => { const P0 = M0_PRESETS[k]; soil = P0.soil; sc.set(P0.c, false); sphi.set(P0.phi, false); sg.set(P0.g, false); lim.set(String(P0.lim), false); upd(); });
@@ -382,9 +382,9 @@ const EC7SOIL = {
   homok: { t: 'Finom homok', g: 18, phi: 30, c: 0, k: 'sand' },
 };
 register('duc-nyomas', (root) => {
-  const { ctrls, viz, out } = shell(root, { foot: '<b>Egyszerűsített, szemléltető ellenőrzés az EC7 (MSZ EN 1997-1) szerint, 2*-os tervezési módszerrel (DA2*):</b> a földnyomás a talajjellemzők karakterisztikus értékéből; parciális tényezők a hatásokon: γ<sub>G</sub> = 1,35 (talaj- és víznyomás), γ<sub>Q</sub> = 1,5 (felszíni teher). Az aktív és a közbenső nyomás kötött talajban sem kisebb 0,2·σ′<sub>v</sub>-nél. Talajvíznél a víz alatti talaj térfogatsúlya γ − γ<sub>w</sub>, az árok vize kiszivattyúzva. Fa elemek az EC5 szerint: C24, k<sub>mod</sub> = 0,65 (3. használati osztály, közepes időtartam), γ<sub>M</sub> = 1,3, k<sub>cr</sub> = 0,67; 48 mm-es palló, egyenlő függőleges tehermezők, kéttámaszú tartók. A kihasználtság a hajlítás és a nyírás (dúcnál a kihajlás) közül a nagyobb. Tájékoztató jellegű – nem kiviteli terv.' });
+  const { ctrls, viz, out } = shell(root, { foot: '<b>Egyszerűsített, szemléltető ellenőrzés az EC7 (MSZ EN 1997-1) szerint, 2*-os tervezési módszerrel (DA2*):</b> a talajnyomás a talajjellemzők karakterisztikus értékéből; parciális tényezők a hatásokon: γ<sub>G</sub> = 1,35 (talaj- és víznyomás), γ<sub>Q</sub> = 1,5 (felszíni teher). Az aktív és a közbenső nyomás kötött talajban sem kisebb 0,2·σ′<sub>v</sub>-nél. Talajvíznél a víz alatti talaj térfogatsúlya γ − γ<sub>w</sub>, az árok vize kiszivattyúzva. Fa elemek az EC5 szerint: C24, k<sub>mod</sub> = 0,65 (3. használati osztály, közepes időtartam), γ<sub>M</sub> = 1,3, k<sub>cr</sub> = 0,67; 48 mm-es palló, egyenlő függőleges tehermezők, kéttámaszú tartók. A kihasználtság a hajlítás és a nyírás (dúcnál a kihajlás) közül a nagyobb. Tájékoztató jellegű – nem kiviteli terv.' });
   const soil = seg(ctrls, { label: 'Talaj (karakterisztikus jellemzők)', options: Object.entries(EC7SOIL).map(([v, o]) => ({ v, t: o.t })), value: 'iszap' });
-  const state = seg(ctrls, { label: 'Földnyomási állapot', vert: true, options: [{ v: '0', t: 'Nyugalmi – K₀ (befeszített, merev dúcolat)' }, { v: 'k', t: 'Közbenső – (K₀ + Kₐ)/2' }, { v: 'a', t: 'Aktív – Kₐ (a fal elmozdulhat)' }], value: '0' });
+  const state = seg(ctrls, { label: 'Talajnyomási állapot', vert: true, options: [{ v: '0', t: 'Nyugalmi – K₀ (befeszített, merev dúcolat)' }, { v: 'k', t: 'Közbenső – (K₀ + Kₐ)/2' }, { v: 'a', t: 'Aktív – Kₐ (a fal elmozdulhat)' }], value: '0' });
   const sg = slider(ctrls, { label: 'Térfogatsúly', sym: 'γ', min: 16, max: 22, step: 0.5, value: 19.5, unit: 'kN/m³' });
   const sphi = slider(ctrls, { label: 'Belső súrlódási szög', sym: 'φ′<sub>k</sub>', min: 18, max: 38, step: 1, value: 24, unit: '°' });
   const sc = slider(ctrls, { label: 'Kohézió', sym: 'c′<sub>k</sub>', min: 0, max: 40, step: 1, value: 10, unit: 'kPa' });
@@ -404,7 +404,7 @@ register('duc-nyomas', (root) => {
   const ver = verdict(viz);
   const info = h('div', { class: 'dc-calc' });
   viz.append(info);
-  const oK = stat(out, { label: 'Földnyomási tényező', d: 3 });
+  const oK = stat(out, { label: 'Talajnyomási tényező', d: 3 });
   const oP = stat(out, { label: 'p<sub>Ed</sub> az árokfenéken', unit: 'kPa', d: 1 });
   const oN = stat(out, { label: 'Legnagyobb dúcerő N<sub>Ed</sub>', unit: 'kN', d: 1 });
   const oPal = stat(out, { label: 'Palló kihasználtsága', unit: '%', d: 0 });
@@ -521,7 +521,7 @@ register('duc-ferde', (root) => {
     'A hevedertől a talpkonzolokig <b>ferde dúcok</b> (acélcső) kerülnek be 2,5 m-enként; sajtóval előfeszítik, majd rögzítik.',
     'A talajpadkát <b>rövid, kb. 5 m-es szakaszokban, felváltva</b> bontják – sosem egyszerre a teljes hosszon. Az első ütemben minden második szakasz kerül sorra, és ott azonnal betonozzák a lemez <b>peremsávját</b>.',
     'A második ütemben a többi szakaszt bontják, és ezekben is azonnal elkészül a peremsáv: innentől a lemez közvetlenül megtámasztja a fal lábát.',
-    'A <b>pincefalat</b> közvetlenül a szádfalnak betonozzák (egyoldali zsaluval), elkészül a közbenső <b>födém</b> – a dúcok helyén áttörésekkel. A ferde dúcokat csak ezután bontják; végül a fal felső része és a földszinti födém készül el, és a szerkezet <b>tárcsaként</b> veszi fel a földnyomást.',
+    'A <b>pincefalat</b> közvetlenül a szádfalnak betonozzák (egyoldali zsaluval), elkészül a közbenső <b>födém</b> – a dúcok helyén áttörésekkel. A ferde dúcokat csak ezután bontják; végül a fal felső része és a földszinti födém készül el, és a szerkezet <b>tárcsaként</b> veszi fel a talajnyomást.',
   ];
   let sNow = 0, fr = null, ready = false;
   const send = () => { if (ready && fr && fr.contentWindow) fr.contentWindow.postMessage({ type: 'pz', t: Math.min(6, sNow), x: { a: sa.v, H: sH.v } }, '*'); };
@@ -568,15 +568,15 @@ defineQuiz('ducolas', 'Kvíz – munkaárok dúcolása', [
   { q: 'Durvaszemcsés talajban, ahol látszólagos kohézió sincs (m₀ = 0), melyik módszer alkalmazható?', a: ['Előrevert pallózás – kizárólag acélpallókkal', 'Állított pallózás fapallókkal', 'Hézagos pallózás', 'Vízszintes pallózás, lépcsős mélyítés'], c: 0, e: 'A pallókat a kiemelés előtt leverik, levibrálják; a talajfal egy pillanatig sem áll szabadon.' },
   { q: 'Finomhomokban milyen mélység felett kell mindenképpen dúcolni?', a: ['H > 0,5 m', 'H > 1,0 m', 'H > 2,0 m', 'H > 1,25 m'], c: 0, e: 'Finomhomok 0,5 m, átmeneti talaj 1,0 m, kemény agyag 2,0 m – a kiszáradás, átázás miatt munkavédelmi okból.' },
   { q: 'Mi a heveder szerepe a dúcolatban?', a: ['Összefogja a pallókat, és a rájuk jutó terhet a dúcoknak adja át', 'Nyomott elemként szembetámasztja a két talajfalat', 'A pallók végét védi a hasadástól', 'A talajvizet vezeti el a pallók mögül'], c: 0, e: 'Palló → heveder → dúc → szemközti oldal: ez a szembetámasz teherútja.' },
-  { q: 'Szorosan befeszített dúcolatnál milyen földnyomási állapotból indul ki az EC7 szerinti számítás?', a: ['A nyugalmiból (K₀ = 1 − sin φ′) vagy egy közbensőből – aktív állapot nem tételezhető fel automatikusan', 'Mindig az aktívból, mert az a legkisebb', 'A passzív földellenállásból', 'Csak a víznyomásból'], c: 0, e: 'Ha a fal mozgását dúcok korlátozzák, az aktív határérték és eloszlása nem feltétlenül adja a legkedvezőtlenebb terhelést.' },
+  { q: 'Szorosan befeszített dúcolatnál milyen talajnyomási állapotból indul ki az EC7 szerinti számítás?', a: ['A nyugalmiból (K₀ = 1 − sin φ′) vagy egy közbensőből – aktív állapot nem tételezhető fel automatikusan', 'Mindig az aktívból, mert az a legkisebb', 'A passzív talajellenállásból', 'Csak a víznyomásból'], c: 0, e: 'Ha a fal mozgását dúcok korlátozzák, az aktív határérték és eloszlása nem feltétlenül adja a legkedvezőtlenebb terhelést.' },
   { q: 'Hogyan bontják el a dúcolatot?', a: ['Alulról felfelé, a rétegenkénti visszatöltéssel lépést tartva', 'Felülről lefelé, hogy a munkások kiférjenek', 'Egyszerre, daruval kiemelve', 'Előbb a pallókat húzzák ki, aztán a dúcokat'], c: 0, e: 'Egy dúc csak akkor jöhet ki, ha alatta már tömörített visszatöltés támaszt.' },
   { q: 'Táblás dúcolat ásással együtt süllyesztésekor legfeljebb mennyivel áshatnak a tábla éle alá?', a: ['0,5 m-rel', '1,25 m-rel', '2,0 m-rel', 'Bármennyivel, ha a talaj kötött'], c: 0, e: 'Utána a kotró a kanala hátával, sarokról sarokra nyomja le a dobozt (a dúcok dőlése legfeljebb 1:20).' },
 ]);
 defineQuiz('szeles', 'Kvíz – széles munkagödör', [
   { q: 'Széles munkagödörben a dúcokat oszlopokkal alátámasztják és vízszintesen össze is merevítik. Mi ennek a fő hátránya?', a: ['A dúcokat csak fából lehet elkészíteni', 'A dúcok kritikus ereje csökken', 'Nagyon nehéz a gödörben dolgozni: az oszlopok és merevítések elzárják a munkateret', 'A szomszéd telek alá kell nyúlni'], c: 2, e: 'A kihajlási hossz minden irányban csökken, így elvileg bármilyen széles munkagödör kitámasztható – cserébe a gödör zsúfolt, a gépi munka, a zsaluzás és a vasszerelés nehézkes.' },
-  { q: 'Miért nehéz kb. 3 m-nél szélesebb gödröt vízszintes dúcokkal kitámasztani?', a: ['A hosszú, karcsú dúc kihajlik', 'Mert a földnyomás a szélességgel arányosan nő', 'Mert a heveder elszakad', 'Mert nem fér el a kotró'], c: 0, e: 'A kritikus erő a dúchossz négyzetével csökken (N_cr ∝ 1/L²).' },
+  { q: 'Miért nehéz kb. 3 m-nél szélesebb gödröt vízszintes dúcokkal kitámasztani?', a: ['A hosszú, karcsú dúc kihajlik', 'Mert a talajnyomás a szélességgel arányosan nő', 'Mert a heveder elszakad', 'Mert nem fér el a kotró'], c: 0, e: 'A kritikus erő a dúchossz négyzetével csökken (N_cr ∝ 1/L²).' },
   { q: 'Ha a dúc hossza kétszeresére nő, a kritikus (Euler-) erő…', a: ['a negyedére csökken', 'a felére csökken', 'nem változik', 'kétszeresére nő'], c: 0, e: 'N_cr = π²EI/L² – ezért kell közbenső merevítés vagy nagyobb keresztmetszet.' },
   { q: 'Mit kell külön ellenőrizni ferde dúcoknál?', a: ['A függőleges egyensúlyt: a dúc kifordulhat, ezért kellően laposnak kell lennie', 'Csak a dúc szakítószilárdságát', 'A dúc hőtágulását', 'Semmit, a ferde dúc mindig stabil'], c: 0, e: 'A ferde dúc erejének függőleges összetevője a falat emeli, a talppontot lefelé nyomja.' },
-  { q: 'Mikor bontható el a széles munkagödör dúcolata?', a: ['Ha a pincefalak és födémek elkészültek, és tárcsaként felveszik a földnyomást', 'Rögtön az alaplemez betonozása után', 'A talajkiemelés befejezésekor', 'Amikor a talajvízszint visszaáll'], c: 0, e: 'Addig az ideiglenes megtámasztás viseli a földnyomást.' },
+  { q: 'Mikor bontható el a széles munkagödör dúcolata?', a: ['Ha a pincefalak és födémek elkészültek, és tárcsaként felveszik a talajnyomást', 'Rögtön az alaplemez betonozása után', 'A talajkiemelés befejezésekor', 'Amikor a talajvízszint visszaáll'], c: 0, e: 'Addig az ideiglenes megtámasztás viseli a talajnyomást.' },
   { q: 'Passzív hátrahorgonyzásnál mihez kötik a falat?', a: ['A szakadólapon kívül levert I- vagy U-tartókhoz, a felszín alatt 0,8–1,0 m-re futó acélrudakkal', 'A gödör aljára épített ellentámasz-tömbhöz', 'A szemközti falhoz, csőtámasszal', 'Injektált, feszített talajhorgonyokkal'], c: 0, e: 'A horgonyrudak egy keskeny árokban futnak; ehhez hely kell a gödör mellett.' },
 ]);

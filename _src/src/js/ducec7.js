@@ -1,5 +1,5 @@
 // Munkaárok dúcolatának egyszerű ellenőrzése az EC7 (MSZ EN 1997-1) szerint – tiszta számítás, DOM nélkül.
-// Földnyomás: p_h(z) = K_h·σ′_v(z) + u(z); tervezési érték DA2*: p_Ed = γ_G·p_G + γ_Q·p_Q.
+// Talajnyomás: p_h(z) = K_h·σ′_v(z) + u(z); tervezési érték DA2*: p_Ed = γ_G·p_G + γ_Q·p_Q.
 // Fa elemek az EC5 szerint (C24, k_mod = 0,65 – 3. használati osztály, közepes időtartam; γ_M = 1,3; k_cr = 0,67).
 export const EC = { gG: 1.35, gQ: 1.5, gw: 10, kmod: 0.65, gM: 1.3, kcr: 0.67, fmk: 24, fvk: 4.0, fc0k: 21, E05: 7400 };
 const rad = (d) => (d * Math.PI) / 180;

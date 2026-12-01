@@ -544,7 +544,7 @@ register('sim3d', (root) => {
         put('steel', boxG(x - 0.15, x + 0.15, -toe, 0.35, 0.3, 0.34, 1, segY));
         put('steel', boxG(x - 0.02, x + 0.02, -toe, 0.35, 0.04, 0.3, 1, segY));
       }
-      // pallók: a végük a tartó két öve közé, a földoldali részbe kerül; a palló és a munkatér felőli öv között tartónként
+      // pallók: a végük a tartó két öve közé, a talaj felőli részbe kerül; a palló és a munkatér felőli öv között tartónként
       // függőleges heveder (kantfa) és ékpárok – ezek feszítik a pallókat a talajnak, a tartó övéhez
       const bays = []; for (let i = 0; i < pos.length - 1; i++) bays.push([pos[i] + 0.025, pos[i + 1] - 0.025]);
       if (pos.length) bays.push([pos[pos.length - 1] + 0.025, x1]);

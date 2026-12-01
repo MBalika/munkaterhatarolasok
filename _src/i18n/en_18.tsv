@@ -271,3 +271,88 @@ de7be54	corner brace
 cfba391	strut: Ø 508 steel tube
 ffaab49	bored pile (Ø 800) under the post
 9b8b0f4	longitudinal beam: horizontal tie
+67fbe87	Shoring means <b>“bracing one side against the other”</b>: the pressure of the two soil faces bounding the excavation or trench is taken by compression members, <b>struts</b> – so the earth pressures of the two sides push against each other. Since the buckling length of a strut grows with the width of the excavation, the method is used mainly in <b>narrow, 1–3 m wide</b> utility trenches.
+b7af0cd	Set the soil and the planned depth: the calculator shows m₀, the sliding soil wedge, and which planking method is needed.
+140a827	The horizontal load on the shoring – the <b>strut pressure</b> – is determined to Eurocode 7 (EN 1997-1) from the soil and water conditions, the surface loads, the stiffness of the structure and the <b>relative movement of wall and soil</b>. Preloaded struts hardly let the wall move – and if the movement of the structure is restrained by struts, the limiting value and distribution of active earth pressure do not necessarily give the most unfavourable loading. In a tightly strutted trench, therefore, <b>an active state must not be assumed automatically</b>.
+844c703	σ′<sub>v</sub> – vertical effective stress from the self-weight of the soil and the surface load · u – pore water pressure · K<sub>h</sub> – earth pressure coefficient for the movement state of the wall, not automatically the active one
+3cdb051	If a suitable empirical earth pressure envelope can be applied to the strutted wall.
+46ff5a3	The second-generation EC7 (EN 1997-3) also considers analytical, semi-empirical and numerical models – e.g. spring-supported beam or continuum models – for the earth pressure on retaining structures.
+ae299ba	The geometry of a narrow trench <b>does not by itself justify reducing the earth pressure</b>. The favourable effect of soil arching may only be taken into account with a properly substantiated calculation model.
+4ffd8b0	Characteristic soil parameters, selectable earth pressure state and groundwater: design pressure diagram (DA2*), strut forces, utilisation of planks, wales and struts – for timber shoring.
+37faa8f	Earlier, strut pressure was taken as a uniform equivalent load from empirical formulas: in granular and slightly cohesive soil p = K·(H·γ<sub>n</sub> + q)·tan²(45° − φ/2) with K = 0.6–0.8; in medium and highly cohesive soil p = max[(H·γ<sub>n</sub> + q) − 4c; 0.2·(H·γ<sub>n</sub> + q)]. This is a simplified assumption and <b>not the same as determining earth pressure to EC7</b>: it does not separate the at-rest and active states, does not treat water pressure separately and contains no partial factors.
+eeb18e0	The construction of the foundation and of the basement walls and their waterproofing is always a problem, because the strutting system can only be removed once the basement structures (walls and slabs) are complete and can take the earth pressure acting as a <b>diaphragm</b>.
+7906c46	In <b>walls with spaced reinforcement</b> the reinforcement is provided by closely spaced steel sections (I/H), while the earth pressure is taken directly by the material in the gaps; they are typically built as temporary structures. This group includes the soldier pile wall, the jet grout wall, the reinforced self-hardening slurry wall and the deep mixed wall. In the other three groups the <b>whole wall structure</b> carries the load: the <b>sheet pile wall</b> consists of interlocking piles, the <b>pile wall</b> of a spaced, contiguous or secant row of piles (in a spaced pile wall the soil arches between the piles), and the <b>diaphragm wall</b> of panels concreted under slurry.
+93aa343	The soldier pile wall, the jet grout wall, the reinforced slurry wall and the reinforced deep mixed wall work in the same way structurally: the closely spaced <b>steel I/H sections</b> carry the load to the supports and into the embedment. The difference is the material in the gaps, which takes the earth pressure directly: timber or concrete lagging, or shotcrete; soil concrete made by jet grouting; self-hardening slurry; soil concrete made by deep mixing. This decides whether the wall is <b>watertight</b>.
+eaf9d47	Closely spaced <b>I/H beams</b> – typically at <b>1–2 m</b> – are built into the slurry: they provide the bending resistance. The slurry – with a minimum compressive strength at 28 days of typically <b>0,5–1,4 MPa</b>, depending on the mix – transfers the earth and water pressure to the reinforcing members by <b>arching</b>.
+0d7eb30	Why do the beams have to be close together? See how much the earth and water pressure loads the “arch” of slurry.
+e881ff5	<b>Support slurry.</b> <b>Bentonite slurry</b> is fed continuously into the trench: water with bentonite (a colloidal clay) dispersed in it. It prevents groundwater inflow and counterbalances the water and earth pressure acting on the trench faces – this ensures trench stability. Mixing it requires a separate mixing and settling plant on site.
+98a7637	Excavation support walls usually reach below the bottom of the excavation: their embedment provides one support through the passive earth resistance. As cantilevers – without other support – they are stable only for excavations of a few metres (max. 4–6 m). For a deeper excavation they have to be supported at one or more levels, which gives statically indeterminate continuous beams. The support can be of two kinds: a <b>tie-back</b> reaching behind the wall (ground anchor, passive tie-back) or <b>internal propping</b> placed in the excavation (steel pipe strut, propping slab).
+b4daa10	Wall lab: earth pressure, embedment, moment
+1700788	You will deal with these calculations in more detail in the course <i>Underground structures, deep foundations</i>. The wall lab shows the classical limit equilibrium methods (Blum’s fixed-earth wall, the free-earth wall, the equivalent beam, Peck’s apparent earth pressure) – today’s design works with beams on elastic supports and finite element models.
+0d769d2	The tie rods are not prestressed: the turnbuckle only takes up the slack (by hand, or for large rods with a jack at about 30–60 kN), then the rods are backfilled with compacted sand. The rod only takes force when the wall moves a few centimetres during excavation and the passive earth resistance develops in front of the anchor wall. In the port of Dublin, for example, tie rods up to 29 m long, M140, hold the quay wall.
+6d1c571	The rules of the list: a cantilever wall max. 4–6 m; the soldier pile wall, the spaced pile wall and soil nailing are not watertight, so they can only be used above the groundwater – if the groundwater rises above the excavation level, dewatering is needed; the slurry wall is generally used for excavations at most 7–8 m deep; the vibration of sheet pile driving can reach as far as 20–30 m; anchors can reach 15–20 m under the neighbouring plots, the total length is at most 25–30 m; a tubular strut needs intermediate support above 25–28 m, and above 10–15 m thermal expansion governs. The number of support levels is estimated by a simple, <b>illustrative rule of thumb</b> – real design needs earth pressure and structural calculations (Underground structures course).
+f8c2328	The wall reaches below the excavation level, where it is supported by the passive earth resistance. On its own (as a cantilever) only to a depth of about 4–6 m.
+41baed6	earth pressure
+0819365	Nothing resists the earth pressure – the wall overturns, the excavation collapses.
+e230626	At small depth the embedment (passive earth resistance) is enough.
+1bef4b0	Holds the planks together and passes the earth pressure acting on them to the struts. A timber beam of <b>12–24 cm</b> side length. Horizontal with vertical planking, vertical with horizontal planking.
+0ec10c5	Compression member: wedged between the two opposite walings, it <b>braces</b> the soil faces against each other – the earth pressures of the two sides “cancel out”. Round timber, <b>12–16 cm</b> in diameter; it has to be checked for compression and <b>buckling</b>.
+0a5466b	<b>Cross-bracing</b>The pressure of the soil face is taken by the <b>plank</b>, collected by the <b>waling</b>, and the <b>strut</b> in compression passes it to the opposite side – where an equal earth pressure resists it. Tap an element!
+d35ea0d	earth pressure →
+cc2ebfc	Weight of the sliding soil wedge
+a756777	<b>Simplified, illustrative verification to EC7 (EN 1997-1), Design Approach 2* (DA2*):</b> earth pressure from the characteristic soil parameters; partial factors on the effects: γ<sub>G</sub> = 1.35 (earth and water pressure), γ<sub>Q</sub> = 1.5 (surface load). Active and intermediate pressures are not taken smaller than 0.2·σ′<sub>v</sub>, even in cohesive soil. With groundwater the submerged unit weight is γ − γ<sub>w</sub>, the trench is pumped dry. Timber members to EC5: C24, k<sub>mod</sub> = 0.65 (service class 3, medium-term), γ<sub>M</sub> = 1.3, k<sub>cr</sub> = 0.67; 48 mm planks, equal vertical tributary heights, simply supported beams. Utilisation is the larger of bending and shear (buckling for the strut). For information only – not a construction design.
+b57768a	Earth pressure state
+874a115	Earth pressure coefficient
+8c368ef	The <b>basement wall</b> is cast directly against the sheet piles (with single-sided formwork) and the intermediate <b>floor slab</b> is built – with openings where the struts pass. Only then are the raking struts removed; finally the upper part of the wall and the ground floor slab are completed, and the structure carries the earth pressure as a <b>diaphragm</b>.
+a361105	For tightly preloaded shoring, which earth pressure state does the EC7 calculation start from?
+b915ca3	From the passive earth resistance
+de4bcd4	Because the earth pressure grows in proportion to the width
+d1960ea	When the basement walls and slabs are complete and take the earth pressure as diaphragms
+01894fa	Until then the temporary support carries the earth pressure.
+86e690f	A trench excavated under slurry like a diaphragm wall; instead of concrete, the self-hardening slurry itself (bentonite slurry + cement) hardens. The slurry transfers the earth and water pressure by arching to the closely spaced I/H beams.
+2da028c	<b>Illustrative model:</b> a parabolic compression arch between the flanges of two steel beams, arch thickness = wall thickness / 2, rise = wall thickness / 2; σ = p·L² / (2·t²). Load: earth pressure at rest (K = 0,5) + water pressure, groundwater at −2 m. Safety factor 1,5. Not suitable for design.
+43a4530	Earth and water pressure increase with depth – so it is generally used for excavations at most 7–8 m deep.
+5727283	The weak (0,5–1,4 MPa) but watertight slurry transfers the earth and water pressure to the beams by arching; the beams carry the load to the supports.
+604bfa9	<b>Simplified, illustrative calculation</b> – Rankine earth pressure (K<sub>a</sub>, K<sub>p</sub>), dry homogeneous granular soil, without surface load or groundwater; the passive earth pressure is reduced by 1/η. Cantilever wall: Blum’s method, d = 1,2·d₀. Supported at one level, free-earth: moment equilibrium about the anchor point. Supported at one level, fixed-earth: Blum’s equivalent beam, with 1,2 times the part below the toe. Several levels: Peck’s apparent pressure 0,65·K<sub>a</sub>·γ·H, the embedment from equilibrium written for the lowest support. The deformation is only qualitative (beam on elastic supports, exaggerated). In detail: Underground structures course.
+eca4866	<span><i style="background:var(--mt-act)"></i>active earth pressure</span><span><i style="background:var(--mt-pas)"></i>passive earth resistance (K<sub>p</sub>/η)</span><span><i style="background:var(--accent)"></i>support</span><span><i style="background:transparent;border:1.5px dashed var(--bad)"></i>deformation (exaggerated)</span><span><i style="background:var(--mt-momc)"></i>bending moment diagram M(z)</span>
+5458913	The wall is fixed by the passive earth resistance; it rotates about a point near the toe (point C). d = 1,2·d₀ = ${fmt(r.d, 1)} m.
+f217f4a	A shorter wall, but a larger span moment: the toe can move slightly, the wall works “as a beam on two supports” (anchor + passive earth resistance).
+70f8c1c	A deep excavation has to be supported at several levels: the support forces here come from Peck’s apparent earth pressure, by tributary area – the real distribution also depends on the construction stages.
+37f9f58	earth pressure → wall → anchor
+9ac985a	Strut force from earth pressure
+64c3ec6	The strut safely carries the force from earth pressure and from warming as well.
+33d2641	The passive wedge reaches into the moving soil wedge of the main wall. Move the anchor wall back to at least ${fmt(Lmin, 1)} m – or a deeper, shorter anchor wall is needed.
+965b063	It has to be outside the failure plane; if it stands inside the moving soil wedge, it moves together with the soil and gives no resistance.
+8e5046b	passive earth resistance
+ac1228c	active earth pressure
+d47235b	earth pressure at rest
+53d45c7	earth pressure on the wall
+31970db	earth and water pressure
+ccd7574	The lowest strut level carries the largest force: earth pressure increases with depth.
+eb4eb61	Excavation can start after 2–4 weeks. The hardened slurry transfers the earth pressure to the steel beams by arching; the exposed face is protected with sheeting. A temporary wall: it can be removed later.
+424a452	During excavation the wall moves a few centimetres, the rod is tensioned, and passive earth resistance develops in front of the anchor wall.
+17e44c8	Because of soil arching in a narrow trench, the earth pressure may be reduced in the calculation without separate justification.
+dc7e9e6	The geometry of a narrow trench does not by itself justify reducing the earth pressure: the favourable effect of arching may only be taken into account with a properly substantiated calculation model.
+8616156	The load is carried by steel sections placed every 1–2 m; by arching, the slurry transfers the earth and water pressure to them.
+a915582	The horizontal earth and water pressure acting on the shoring. To EC7, p = K·σ′ + u, where K depends on the movement state of the wall (at rest or intermediate for preloaded shoring); the strut force is the product of the design pressure, the strut spacing and the tributary height.
+44427a8	Water with bentonite dispersed in it (ρ = 1,03–1,12 g/cm³): it prevents groundwater inflow and counterbalances the water and earth pressure on the trench faces.
+b32ff96	The boundary of the soil wedge behind the wall that tends to slide; the fixed lengths of the anchors and the stockpiles should be outside it.
+d46b257	earth pressure at rest (K<sub>0</sub>)
+1ceec61	SOIL SIDE
+e88d434	SOIL SIDE · groundwater
+be412f9	SOIL SIDE – p = ${fmt(p, 0)} kPa at a depth of ${fmt(z, 1)} m
+9a10c36	bored RC piles
+0b722e2	arched RC infill
+b0025b9	precast RC posts
+ffe8e54	cast-in-place RC infill wall
+3956d7a	barrettes (diaphragm wall elements)
+83250f5	Common principle: vertical load-bearing elements standing at intervals, with infill between them. The load is carried to the supports by the beam / pile / barrette; the infill only spans the bay. The infill is made in step with the excavation, cast against the soil on the soil side of the elements: it bears on them and is tied to them with dowels.
+2e86bb1	arched RC infill – cast against the soil
+21e19a0	bored RC pile
+3f32c40	bears on the pile, tied in with dowels
+4c8166c	cast-in-place RC infill – cast against the soil
+fd08ff5	precast RC post, set in a borehole
+9f9d159	barrette (diaphragm wall element), cast in place
+498962c	seated in a groove, tied in with dowels
+de74b35	Shoring a wide excavation (3D model): the struts are supported by posts standing on bored piles or pad footings and by the longitudinal beams laid on the posts; horizontally the longitudinal beams and the diagonal bracing tie them together, with corner braces in the corners.
+dcfa4ce	bored pile or pad footing under the post
