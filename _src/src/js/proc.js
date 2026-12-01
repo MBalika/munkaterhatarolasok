@@ -1435,18 +1435,30 @@ const PROC = {};
 
 /* ---------------- Berlini (Siemens-) dúcolat – homlokzati nézet a munkatér felől */
 const BX = [34, 92, 150, 208];
+let BVIB = false;   // a lépéssor levibrált tartókkal készül (PROC.berliniV): nincs furat, nincs sovány beton
+/** I-tartó felső vége ferde rálátásban: a homlokzati öv teteje (x, y), w: az öv szélessége – az I-szelvény egyértelműen látszik */
+function iTop(g, x, y, w = 9) {
+  const d = w, tf = Math.max(1.3, w * 0.15), tw = Math.max(1.1, w * 0.12), kx = 0.34, ky = -0.4;
+  const q = [[-w / 2, 0], [w / 2, 0], [w / 2, tf], [tw / 2, tf], [tw / 2, d - tf], [w / 2, d - tf], [w / 2, d], [-w / 2, d], [-w / 2, d - tf], [-tw / 2, d - tf], [-tw / 2, tf], [-w / 2, tf]]
+    .map(([u, t]) => `${(x + u + t * kx).toFixed(2)} ${(y + t * ky).toFixed(2)}`);
+  P(g, `M${q.join(' L')}Z`, F('steel1') + `;stroke:${v('steel3')};stroke-width:.7;stroke-linejoin:round`);
+}
 function bBeams(g, M, n, lev, o = {}) {
-  // tartók furatban: a kiemelési szint alatt sovány beton veszi körül (befogás)
-  BX.slice(0, n).forEach((x) => {
-    R(g, x - 10, o.emb ?? 252, 20, 322 - (o.emb ?? 252), F('conc1')); R(g, x - 10, o.emb ?? 252, 20, 322 - (o.emb ?? 252), 'fill:url(#pr-p-conc)');
-    Ln(g, x - 10, lev, x - 10, 322, SK('wall', 1)); Ln(g, x + 10, lev, x + 10, 322, SK('wall', 1)); Ln(g, x - 10, 322, x + 10, 322, SK('wall', 1));
+  // tartók furatban: a kiemelési szint alatt sovány beton veszi körül (befogás); levibrálva (BVIB) közvetlenül a talajban állnak
+  BX.slice(0, n).forEach((x, i) => {
+    if ((o.skip || []).includes(i)) return;
+    if (!BVIB) {
+      R(g, x - 10, o.emb ?? 252, 20, 322 - (o.emb ?? 252), F('conc1')); R(g, x - 10, o.emb ?? 252, 20, 322 - (o.emb ?? 252), 'fill:url(#pr-p-conc)');
+      Ln(g, x - 10, lev, x - 10, 322, SK('wall', 1)); Ln(g, x + 10, lev, x + 10, 322, SK('wall', 1)); Ln(g, x - 10, 322, x + 10, 322, SK('wall', 1));
+    }
     hbeamF(g, x, M.GY - 6, 318);
+    iTop(g, x, M.GY - 7);
   });
 }
 PROC.berlini = {
   H: 360, GY: 130, layers: [{ k: 'fill', y: 130, lab: 'feltöltés' }, { k: 'sand', y: 156, lab: 'homokos kavics' }, { k: 'clay', y: 262, lab: EN ? 'clay' : 'agyag' }],
   steps: [
-    { w: 264, t: 'Tartók furatba', d: 'Az acél I/H- vagy összekapcsolt U-tartókat sűrűn, 1,5–2,5 m-enként juttatják le: veréssel, vibrálással vagy – ma inkább csendesen – furatba helyezve és kibetonozva. A leendő gödörfenék alatt ott dolgozik a befogás.', draw(g, M) {
+    { w: 264, t: 'Tartók furatba', d: 'Az acél I/H- vagy összekapcsolt U-tartókat sűrűn, 1,5–2,5 m-enként előre fúrt furatba helyezik, és a leendő gödörfenék alatt sovány betonnal kibetonozzák: ott dolgozik a befogás. Csendes, rezgésmentes eljárás – ezért terjedt el a beépített területeken.', draw(g, M) {
       bBeams(g, M, 2, M.GY);
       const x = 150, r = rig(g, M, x, { top: 14, headY: 70 });
       auger(g, x, r.headBot, 300, 10, { soilFrom: M.GY, soilTo: 296, soil: 'sand', pat: 'pr-p-sand' });
@@ -1455,7 +1467,7 @@ PROC.berlini = {
       tag(g, 34, 92, 'acéltartó', { anchor: 'middle', to: [34, 124] });
       tag(g, 70, 300, 'sovány beton', { anchor: 'middle', to: [88, 290] });
     } },
-    { w: 252, t: 'Kiemelés, pallózás', d: 'Fogásonként kiemelik a talajt, és a tartók közé párhuzamosan fa- vagy betonpallókat helyeznek; a fapallókat hevedergerendák és ékek feszítik a tartók közé. A szabadon álló talajfal legfeljebb 0,5–1 m lehet.', draw(g, M) {
+    { w: 252, t: 'Kiemelés, pallózás', d: 'Fogásonként kiemelik a talajt, és a tartók közé párhuzamosan fa- vagy betonpallókat helyeznek; a fapallók vége a tartó övei közé kerül, és függőleges heveder meg ékpár feszíti őket a talajnak. A szabadon álló talajfal legfeljebb 0,5–1 m lehet.', draw(g, M) {
       const lev = 182;
       level(g, 0, 252, lev, { top: M.GY });
       bBeams(g, M, 4, lev);
@@ -1487,23 +1499,57 @@ PROC.berlini = {
       excavator(g, at(M, lev), 74, lev + 2, { tool: 'dig', reach: 58, lift: 26, soil: 'clay' });
       tag(g, 150, 290, 'befogás', { anchor: 'middle', to: [150, 270] });
     } },
-    { w: 264, t: 'Visszatöltés, bontás', d: 'A pallókat alulról felfelé, a rétegenként tömörített visszatöltéssel lépést tartva szedik ki; végül a tartókat kihúzzák – újra felhasználhatók.', draw(g, M) {
+    { w: 264, t: 'Visszatöltés', d: 'A pallókat alulról felfelé, a rétegenként tömörített visszatöltéssel lépést tartva szedik ki. A furatba helyezett, kibetonozott tartók a talajban maradnak – nem húzhatók ki.', draw(g, M) {
       const fy = 168;
-      bBeams(g, M, 4, 252);
+      bBeams(g, M, 4, 252, BVIB ? { skip: [2] } : {});
       backfill(g, 0, 264, fy, 252);
       [[34, 92], [150, 208]].forEach(([a, b]) => boardsF(g, a + 4.5, b - 4.5, M.GY + 2, fy - 1));
       boardsF(g, 212.5, 264, M.GY + 2, fy - 1, { wedge: false });
-      // a középső mező pallói már kint, a tartót kihúzzák
+      // a középső mező pallói már kint
       R(g, 96.5, M.GY, 49, fy - M.GY, F('dark', 0.1));
-      R(g, 140, 292, 20, 30, F('sand')); R(g, 140, 292, 20, 30, 'fill:url(#pr-p-sand)');
-      hbeamF(g, 92, M.GY - 6, 318);
-      const top = vibroH(g, 150, 54);
-      hbeamF(g, 150, 54, 290);
-      crane(g, M, 150, top, { reach: 74, tipY: 14 });
       worker(g, 64, { GY: fy, pose: 'guide', dir: 1 });
       tag(g, 34, 216, 'visszatöltés', { anchor: 'middle' });
-      arrowV(g, 176, 150, 110);
+      if (BVIB) {
+        // a levibrált tartót a verőfej kihúzza
+        hbeamF(g, 92, M.GY - 6, 318); iTop(g, 92, M.GY - 7);
+        const top = vibroH(g, 150, 54);
+        hbeamF(g, 150, 54, 290);
+        crane(g, M, 150, top, { reach: 74, tipY: 14 });
+        arrowV(g, 176, 150, 110);
+      } else tag(g, 200, 300, 'a tartók a talajban maradnak', { anchor: 'middle', fs: 9.5 });
     } },
+  ],
+};
+
+/* ---------------- Berlini dúcolat levibrált I-tartókkal – ugyanaz a homlokzati nézet; a tartókat daruról függő vibrációs verőfej juttatja le */
+PROC.berliniV = {
+  H: 360, GY: 130, layers: PROC.berlini.layers,
+  steps: [
+    { w: 264, t: 'Tartók levibrálása', d: 'Az acél I-tartókat 1,5–2,5 m-enként, a kiemelés előtt daruról függő vibrációs verőfejjel juttatják le, a leendő gödörfenék alá – furat és kibetonozás nélkül. Gyors, de zajjal és rezgéssel jár, ezért szomszédos épület mellett inkább furatba helyezik őket.', draw(g, M) {
+      BVIB = true;
+      try {
+        bBeams(g, M, 2, M.GY);
+        // a levibrálás alatt álló tartó: a verőfej pofái fogják a felső végét
+        const x = 150, top = 92, ph = 0.7;
+        hbeamF(g, x, top, 236);
+        const u = vibroUnit(g, x, top + 9, ph, { w: 30, hb: 22, half: 6 });
+        crane(g, M, x, u.top, { reach: 74, tipY: 14 });
+        // rezgés a talajban a tartó körül
+        for (const [r, op] of [[9, 0.75], [15, 0.5], [21, 0.3]]) for (const sd of [-1, 1]) P(g, `M${x + sd * r} ${200 - r * 0.9} Q${x + sd * (r + 4)} 200 ${x + sd * r} ${200 + r * 0.9}`, SK('acc', 1.3, `opacity:${op}`));
+        arrowV(g, x - 26, 104, 140, { w: 2.4, s: 7 });
+        worker(g, 66, { GY: M.GY, pose: 'signal' });
+        // nagyított szelvény: a tartó I-szelvényű
+        const ic = [30, 66];
+        C(g, ic[0], ic[1], 16, F('labbg') + `;stroke:${v('labedge')};stroke-width:.9`);
+        Ln(g, ic[0] + 4, ic[1] + 15.5, 34, M.GY - 9, SK('labline', 1)); C(g, 34, M.GY - 9, 2.1, F('labline'));
+        P(g, `M${ic[0] - 9} ${ic[1] - 10} h18 v3.6 h-7.2 v12.8 h7.2 v3.6 h-18 v-3.6 h7.2 v-12.8 h-7.2Z`, F('steel2') + `;stroke:${v('steel3')};stroke-width:.9;stroke-linejoin:round`);
+        tag(g, 50, 66, 'I-tartó', { anchor: 'start' });
+        tag(g, 112, 30, 'vibrációs verőfej', { anchor: 'end', to: [x - 14, u.mid] });
+        tag(g, 70, 300, 'nincs furat, nincs kibetonozás', { anchor: 'middle', fs: 9.5 });
+      } finally { BVIB = false; }
+    } },
+    ...PROC.berlini.steps.slice(1).map((s, i, a) => ({ ...s, draw(g, M) { BVIB = true; try { s.draw(g, M); } finally { BVIB = false; } },
+      ...(i === a.length - 1 ? { t: 'Visszatöltés, bontás', d: 'A pallókat alulról felfelé, a rétegenként tömörített visszatöltéssel lépést tartva szedik ki; végül a levibrált tartókat vibrációs verőfejjel kihúzzák – újra felhasználhatók.' } : {}) })),
   ],
 };
 
@@ -1809,9 +1855,9 @@ PROC.jet = {
       worker(g, 106, { GY: M.GY, pose: 'guide' });
       arrowV(g, 64, 76, 112, { w: 2.4, s: 7 });
     } },
-    { w: 252, t: 'Közbenső oszlopok', d: 'A primer oszlopok közé szekunder oszlopok kerülnek; az összemetszés zárja a falat, így az kvázi vízzáró.', draw(g, M) {
+    { w: 252, t: 'Közbenső oszlopok', d: 'A primer oszlopok közé szekunder oszlopok kerülnek, ezekbe is acéltaggal; az összemetszés zárja a falat, így az kvázi vízzáró.', draw(g, M) {
       JP.forEach((x) => jcol(g, x, M.GY, 300, { beam: true }));
-      jcol(g, 60, M.GY, 300);
+      jcol(g, 60, M.GY, 300, { beam: true });
       const x = 112, y = 212;
       column(g, x, y + 6, 300, JH + 1, 'jet');
       R(g, x - 4, M.GY, 8, y - M.GY, 'fill:url(#pr-slurryg)');
@@ -1823,7 +1869,7 @@ PROC.jet = {
     { w: 252, t: 'Kiemelés, megtámasztás', d: 'Szilárdulás után kiemelnek; a falat mellgerendával és horgonyokkal támasztják meg. Pallózás nem kell, az acélt szilárd talajbeton veszi körül.', draw(g, M) {
       const lev = 244;
       level(g, 0, 252, lev, { top: M.GY, shade: false });
-      [...JS, 216].forEach((x) => jcol(g, x, M.GY, 300));
+      [...JS, 216].forEach((x) => jcol(g, x, M.GY, 300, { beam: true }));
       JP.forEach((x) => jcol(g, x, M.GY, 300, { beam: true }));
       waleF(g, 0, 252, 186, { h: 11 });
       JP.forEach((x) => aheadF(g, x, 186));

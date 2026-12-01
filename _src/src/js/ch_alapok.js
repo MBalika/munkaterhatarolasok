@@ -359,7 +359,7 @@ function icon(k) {
       for (const d of [1, -1]) { const wx = d > 0 ? 38 : 162; K.waleS(g, wx, 38, d, { w: 5, h: 9 }); K.pipeL(g, wx + d * 5, 39, wx + d * 40, FL - 3, 2.6); R(g, wx + d * 40 - 7, FL - 5, 14, 6, 'fill:url(#pr-concg)'); }
       exc(92, FL, 0.4); break;
     case 'berlini': K.boardsF(g, 0, 200, 0, 56, { h: 8, wedge: false }); for (const x of [22, 74, 126, 178]) K.hbeamF(g, x, -4, 90, { w: 9 }); break;
-    case 'jet': for (let x = 12; x < 210; x += 25) K.column(g, x, -6, 90, 15, 'jet'); for (let x = 12; x < 210; x += 50) K.hbeamF(g, x, -4, 90, { w: 7, hidden: true }); floor(); break;
+    case 'jet': for (let x = 12; x < 210; x += 25) K.column(g, x, -6, 90, 15, 'jet'); for (let x = 12; x < 210; x += 25) K.hbeamF(g, x, -4, 90, { w: 7, hidden: true }); floor(); break;
     case 'zagy': K.slurry(g, 0, -2, 200, 90); for (let x = 20; x < 200; x += 40) K.hbeamF(g, x, -4, 90, { w: 8, hidden: true }); floor(); break;
     case 'dsm': for (let x = 0; x < 200; x += 40) { K.column(g, x + 20, -6, 90, 20.6, 'mix'); Ln(g, x, 0, x, 84, SK('dark2', 0.7, 'opacity:.5')); } for (let x = 20; x < 200; x += 40) K.hbeamF(g, x, -4, 90, { w: 8, hidden: true }); floor(); break;
     case 'szad': K.sheetF(g, -4, -4, 90, { pw: 13, n: 16 }); floor(72); break;

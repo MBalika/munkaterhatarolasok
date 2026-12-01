@@ -78,7 +78,7 @@ export const LAYOUT = (() => {
     const tl = ks.map(textLen);
     // képoldal: alig van rajta szöveg, vagy egyetlen kép/ábra teszi ki a magassága nagyobb részét (képaláírással együtt is)
     const mediaDom = (k) => { const r = k.getBoundingClientRect(); return [...k.querySelectorAll('img, svg, canvas, video, iframe, picture')].some((m) => { const q = m.getBoundingClientRect(); return q.height >= 0.55 * r.height && q.width >= 0.6 * r.width; }); };
-    const media = ks.map((k, i) => !!k.querySelector('img, svg, canvas, video, iframe, picture') && (tl[i] < 40 || mediaDom(k)));
+    const media = ks.map((k, i) => !k.querySelector('.factbar') && !!k.querySelector('img, svg, canvas, video, iframe, picture') && (tl[i] < 40 || mediaDom(k)));   // tényoszlop mellett nem keskenyedhet 34 % alá
     // a csak képet/videót tartalmazó oszlop keskenyebb is lehet (28 %), a szöveges legalább 34 %
     const lo = Math.max(media[0] ? 0.28 : 0.34, f0 - 0.26), hi = Math.min(media[1] ? 0.72 : 0.66, f0 + 0.26);
     // cél: kicsi magasságkülönbség (üres folt) és kompakt blokk

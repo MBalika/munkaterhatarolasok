@@ -223,3 +223,30 @@ b83421b	Pipe laying: the excavator lifts the pipe (PVC DN 500, 2.0 m) from the b
 8b1d914	Pipe laying: the excavator lifts the pipe (PVC DN 500, 2.0 m) from the bank between the two strut stations, lowers it and pushes it into the socket of the laid pipe. The two strut rows support the upper and lower parts of the panel – the panel acts as a <b>simply supported beam</b> – and about 1 m of clear height remains below the lower struts: the pipe fits there, and the worker crouches under them. Nobody stands under the load; the worker only guides the pipe end while it is pushed in.
 204c0d1	Slender struts – round timber, smaller steel sections – have to be supported by intermediate posts and braced horizontally against buckling in a wide excavation. Large-diameter <b>steel tubular struts</b> need this only above a span of about <b>25–28 m</b> (see 5.4). According to the German DIN 4124, the intermediate supports, walers and bracing have to be designed for a transverse force of <b>1/100</b> of the sum of the normal forces in the connected struts – this is why diagonal and corner bracing is placed between the struts.
 b969ecd	Slender struts – round timber, smaller steel sections – have to be supported by intermediate posts and braced horizontally against buckling in a wide excavation. Large-diameter <b>steel tubular struts</b> need this only above a span of about <b>25–28 m</b> (see 5.4). According to the German DIN 4124, the intermediate supports, walers and bracing have to be designed for a transverse force of <b>1/100</b> of the sum of the normal forces in the connected struts – this is why diagonal and corner bracing is placed between the struts.
+d9b6434	A structure that <b>works in the same way</b> as the soldier pile wall, in which the steel members are placed <b>in columns treated with jet grout</b>: <b>each</b> of the spaced, touching or secant jet columns receives a <b>small I/H or tubular section</b>, and it is often combined with reinforced concrete piles. In Hungary it is typically made with single or double fluid (cement grout, or cement grout + air) jet technology.
+8b18d3c	<b>Lagging keeping pace with the excavation.</b> In the gaps the soil is supported, as the excavation proceeds in stages, by parallel <b>timber or concrete lagging boards (panels)</b>. The ends of the timber boards sit between the two flanges of the soldier; at each soldier a <b>vertical batten</b> and a <b>pair of wedges</b> press them against the soil and transfer the load to the soldier's excavation-side flange. Instead of lagging, <b>shotcrete reinforced with steel mesh</b> can also be used.
+0879ac3	boards between the soldier flanges · vertical batten + wedge pair
+edfb6f7	detail
+25b2575	wedge pair
+8301cba	vertical batten
+58cd7f1	horizontal lagging board
+c57711e	Steel I, H or coupled U sections at close spacing, every 1,5–2,5 m; between them, keeping pace with the excavation, timber or concrete lagging – the ends of the timber boards sit between the two flanges of the soldier, and at each soldier a vertical batten and a wedge pair press them against the soil and onto the excavation-side flange of the soldier –, or shotcrete reinforced with steel mesh. Load path: lagging → soldier → support or embedment.
+fda0b46	Secondary columns are placed between the primary columns, each also with a steel section; the overlap closes the wall, making it quasi-watertight.
+a101fe1	The soil is excavated lift by lift, and timber or concrete lagging is placed in parallel between the soldiers; the board ends sit between the soldier flanges, and a vertical batten and a wedge pair press them against the soil. The exposed soil face may be at most 0,5–1 m high.
+3eec44a	Intersecting jet columns (Ø 50–120 cm, spacing: D − 10–20 cm); each receives a small I/H or tubular section, which fits only within 15–20 cm of the bore axis. No lagging and no subsequent filling of the bore are needed.
+68fa216	The five steps of building a soldier pile wall with vibrated I-beams
+5bb7501	With vibrated I-beams
+4e85f9f	The five steps of building a soldier pile wall with soldiers placed in bored holes
+4dda091	With soldiers placed in bored, concreted holes
+8c10641	no bore, no concrete
+4409d9a	vibratory hammer
+1bb3761	I-beam
+c55219e	The steel I-beams are installed every 1,5–2,5 m before the excavation with a vibratory hammer hanging from a crane, down below the future formation level – without boring or concreting. It is fast, but noisy and causes vibration, so next to existing buildings the soldiers are placed in bored holes instead.
+7382764	Vibrating the soldiers in
+4eaecc1	The steel I/H or coupled U sections are placed at close spacing, every 1,5–2,5 m, in pre-bored holes and concreted with lean concrete below the future formation level, where the embedment works. It is a quiet, vibration-free method – that is why it has spread in built-up areas.
+e603b38	reusable many times – <b>vibrated</b> soldiers can be extracted (soldiers placed in bored, concreted holes stay in the ground)
+0197385	The lagging is removed from the bottom up, keeping pace with the backfill compacted in layers; finally the vibrated soldiers are extracted with a vibratory hammer – they can be reused.
+3d67353	the soldiers stay in the ground
+db5e16e	The lagging is removed from the bottom up, keeping pace with the backfill compacted in layers. Soldiers placed in bored, concreted holes stay in the ground – they cannot be extracted.
+6538ef9	Retaining walls (embedded retaining structures)
+c264234	Retaining walls <span class="h2-par">(embedded retaining structures)</span>

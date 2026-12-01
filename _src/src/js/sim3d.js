@@ -544,8 +544,18 @@ register('sim3d', (root) => {
         put('steel', boxG(x - 0.15, x + 0.15, -toe, 0.35, 0.3, 0.34, 1, segY));
         put('steel', boxG(x - 0.02, x + 0.02, -toe, 0.35, 0.04, 0.3, 1, segY));
       }
-      for (let i = 0; i < pos.length - 1; i++) put('timber', worldUV(boxG(pos[i] + 0.15, pos[i + 1] - 0.15, -H, 0, 0.12, 0.2, 1, segY), 1));
-      if (pos.length) put('timber', worldUV(boxG(Math.max(x0, pos[pos.length - 1] + 0.15), x1, -H, 0, 0.12, 0.2, 1, segY), 1));
+      // pallók: a végük a tartó két öve közé, a földoldali részbe kerül; a palló és a munkatér felőli öv között tartónként
+      // függőleges heveder (kantfa) és ékpárok – ezek feszítik a pallókat a talajnak, a tartó övéhez
+      const bays = []; for (let i = 0; i < pos.length - 1; i++) bays.push([pos[i] + 0.025, pos[i + 1] - 0.025]);
+      if (pos.length) bays.push([pos[pos.length - 1] + 0.025, x1]);
+      for (const [a, c] of bays) put('timber', worldUV(boxG(Math.max(x0, a), c, -H, 0, 0.2, 0.28, 1, segY), 1));
+      for (const x of pos) for (const sd of [-1, 1]) {
+        const xa = x + sd * 0.025, xb = x + sd * 0.14, lo = Math.min(xa, xb), hi = Math.max(xa, xb);
+        if (lo < x0 || hi > x1) continue;
+        put('timber', boxG(lo, hi, -H, 0, 0.11, 0.2, 1, segY));                                   // függőleges heveder
+        const wa = x + sd * 0.035, wb = x + sd * 0.17;
+        for (let y = -0.4; y > -H + 0.2; y -= 1.2) put('timber', boxG(Math.min(wa, wb), Math.max(wa, wb), y - 0.12, y, 0.045, 0.11, 1, 1));   // ékpár (a feje az öv szélén túl kilóg)
+      }
     } else if (W === 'hezagos' || W === 'metszo' || W === 'jet') {
       const D = W === 'hezagos' ? 0.8 : W === 'metszo' ? 0.9 : 1.1, sp = W === 'hezagos' ? 1.2 : W === 'metszo' ? 0.75 : 0.95;
       let k = 0;
@@ -556,7 +566,7 @@ register('sim3d', (root) => {
           for (let i = 0; i < p.count; i++) { const yy = p.getY(i), xx = p.getX(i) - x, zz = p.getZ(i) - D / 2; const f = 1 + 0.08 * Math.sin(yy * 2.3 + k * 1.7) + 0.05 * Math.sin(yy * 5.1 + k); p.setX(i, x + xx * f); p.setZ(i, D / 2 + zz * f); }
         }
         put(W === 'jet' ? 'jet' : W === 'metszo' && k % 2 === 0 ? 'conc2' : 'conc', g);
-        if (W === 'jet' && k % 2 === 0) put('steel', boxG(x - 0.12, x + 0.12, -0.1, 0.45, D / 2 - 0.1, D / 2 + 0.1, 1, 1));
+        if (W === 'jet') put('steel', boxG(x - 0.12, x + 0.12, -0.1, 0.45, D / 2 - 0.1, D / 2 + 0.1, 1, 1));
       }
       if (W === 'hezagos') put('shot', boxG(x0, x1, -H, 0, 0.32, 0.42, Math.max(1, Math.round((x1 - x0) / 2)), segY));
       if (W !== 'jet') put('cap', boxG(x0, x1, -0.9, 0.25, -0.1, D + 0.1, 1, 2));

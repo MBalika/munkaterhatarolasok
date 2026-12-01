@@ -55,6 +55,66 @@ function hbeam(p, cx, cy, b, d) {
 }
 /** hátlapos felirat (a jelenetek címkéivel azonos) */
 function pill(p, x, y, text, o = {}) { const sv = p.ownerSVGElement || p; sv.classList.add('pr-svg'); K.CUR.W = +(sv.getAttribute('viewBox') || '0 0 640 0').split(' ')[2]; return K.tag(p, x, y, text, { fs: 10, ...o }); }
+/** Berlini dúcolat felülnézetben. A vízszintes pallók vége a tartó két öve közé, a földoldali részbe kerül; a palló és a munkatér felőli öv közé
+ *  tartónként függőleges heveder (kantfa) és ékpár jön: az ékek a hevederen át a pallókat a talajnak feszítik, a terhet pedig a tartó övére adják.
+ *  xs: a tartók tengelye, yc: a falsík, b × d: a szelvény (öv szélessége × magassága), o.x0/x1: a pallózás a szélső tartókon túl is folytatódik. */
+function berlinPlan(p, xs, yc, b, d, o = {}) {
+  K.defs();
+  const tf = Math.max(1.8, d * 0.13), tw = Math.max(1.6, b * 0.1);
+  const yT = yc - d / 2 + tf, yF = yc + d / 2 - tf, ch = yF - yT;           // a két öv belső síkja
+  const tP = ch * 0.36, tB = ch * 0.36, yP0 = yT + ch * 0.03, yP1 = yP0 + tP, yB1 = yP1 + tB;
+  const wood = 'fill:var(--pr-timber);stroke:var(--pr-timber2);stroke-width:.8;stroke-linejoin:round';
+  // a pallók előtt munkatér, mögöttük talaj
+  if (o.pit !== false) R(p, o.x0 ?? 0, yP1, (o.x1 ?? 640) - (o.x0 ?? 0), (o.H ?? 300) - yP1, 'f-bg2');
+  const bays = [];
+  for (let i = 0; i < xs.length - 1; i++) bays.push([xs[i] + tw / 2 + 0.3, xs[i + 1] - tw / 2 - 0.3]);
+  if (o.x0 != null) bays.unshift([o.x0, xs[0] - tw / 2 - 0.3]);
+  if (o.x1 != null) bays.push([xs[xs.length - 1] + tw / 2 + 0.3, o.x1]);
+  for (const [a, c] of bays) { R(p, a, yP0, c - a, tP, '', { style: wood }); R(p, a, yP0, c - a, tP, '', { fill: 'url(#pr-p-wood)' }); }
+  for (const x of xs) {
+    hbeam(p, x, yc, b, d);
+    for (const sd of [-1, 1]) {
+      const xi = x + sd * (tw / 2 + 0.3), xo = x + sd * (b / 2 - 0.4);           // a gerinc mellett … az öv széléig
+      // függőleges heveder (kantfa) metszetben: évgyűrűk
+      const hx = Math.min(xi, xo), hw = Math.abs(xo - xi);
+      R(p, hx, yP1, hw, tB, '', { style: wood });
+      svg('path', { d: `M${hx + hw * 0.2} ${yP1 + tB} A${hw * 0.5} ${tB * 0.6} 0 0 1 ${hx + hw * 0.8} ${yP1 + tB}`, style: 'fill:none;stroke:var(--pr-timber2);stroke-width:.6;opacity:.8' }, p);
+      // ékpár: a hevederen és az övön fekszik, a külső ék feje az öv szélén túl kilóg (ott verik be)
+      const e0 = x + sd * (tw / 2 + 0.6), e1 = x + sd * (b / 2 + Math.max(1.6, b * 0.09));
+      const yA = yB1, yBt = yF - 0.05;
+      svg('path', { d: pathD([[e0, yA], [e1, yA], [e0, yBt]], true), style: 'fill:var(--pr-timber2);stroke:var(--pr-dark);stroke-width:.5;stroke-linejoin:round' }, p);
+      svg('path', { d: pathD([[e1, yA + 0.35], [e1, yBt], [e0 + sd * 0.6, yBt]], true), style: 'fill:var(--pr-timber);stroke:var(--pr-dark);stroke-width:.5;stroke-linejoin:round' }, p);
+    }
+  }
+  return { tf, tw, yP0, yP1, yB1, yF, tP, tB };
+}
+/** a berlini dúcolat részlete nagyítva: a tartó (cx, yc) körül szaggatott kör, mellette keretben a pallóvég, a függőleges heveder és az ékpár
+ *  box = [x0, y0, x1, y1] a keret, k a nagyítás; o.top: a heveder és a palló felirata a talaj felőli (felső) sávban */
+function berlinDetail(g, cx, yc, b, d, box, k, o = {}) {
+  const [ix0, iy0, ix1, iy1] = box, oy = yc - d / 2 - 5, mx = (ix0 + ix1) / 2, fs = o.fs ?? 10;
+  svg('circle', { cx, cy: yc, r: d * 0.88, style: 'fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:3 2' }, g);
+  const lx = Math.max(ix0 + 20, Math.min(ix1 - 20, cx)), sx = cx + (lx >= cx ? 0.55 : -0.55) * d;
+  L(g, sx, yc + d * 0.66, lx, iy0, 'stroke:var(--ink);stroke-width:.9;stroke-dasharray:3 2');
+  const cid = 'bp-clip-' + Math.random().toString(36).slice(2, 8);
+  const cp = svg('clipPath', { id: cid }, g); svg('rect', { x: ix0, y: iy0, width: ix1 - ix0, height: iy1 - iy0, rx: 8 }, cp);
+  const ig = svg('g', { 'clip-path': `url(#${cid})` }, g);
+  R(ig, ix0, iy0, ix1 - ix0, iy1 - iy0, 'f-soilA'); R(ig, ix0, iy0, ix1 - ix0, iy1 - iy0, '', { fill: 'url(#pr-p-sand)' });
+  const zg = svg('g', { transform: `translate(${mx} ${iy0}) scale(${k}) translate(${-cx} ${-oy})` }, ig);
+  const q = berlinPlan(zg, [cx - 160, cx, cx + 160], yc, b, d, { x0: cx - 160, x1: cx + 160, H: yc + 80 });
+  svg('rect', { x: ix0, y: iy0, width: ix1 - ix0, height: iy1 - iy0, rx: 8, style: 'fill:none;stroke:var(--ink);stroke-width:1.2' }, g);
+  const P = (x, y) => [mx + (x - cx) * k, iy0 + (y - oy) * k];
+  const hx = cx + (q.tw / 2 + 0.3 + b / 2 - 0.4) / 2, ex = cx + b * 0.36;
+  if (o.top) {
+    pill(g, ix0 + 6, iy0 + 11, 'vízszintes palló', { fs, to: P(cx - b * 0.95, (q.yP0 + q.yP1) / 2) });
+    pill(g, ix1 - 6, iy0 + 11, 'függőleges heveder', { fs, anchor: 'end', to: P(hx, (q.yP1 + q.yB1) / 2) });
+    pill(g, ix1 - 6, iy1 - 11, 'ékpár', { fs, anchor: 'end', to: P(ex, (q.yB1 + q.yF) / 2) });
+  } else {
+    pill(g, ix0 + 8, iy1 - 16, 'vízszintes palló', { fs, to: P(cx - b * 0.92, (q.yP0 + q.yP1) / 2) });
+    pill(g, ix1 - 8, iy1 - 34, 'függőleges heveder', { fs, anchor: 'end', to: P(hx, (q.yP1 + q.yB1) / 2) });
+    pill(g, ix1 - 8, iy1 - 13, 'ékpár', { fs, anchor: 'end', to: P(ex, (q.yB1 + q.yF) / 2) });
+    pill(g, ix0 + 8, iy0 + 13, 'részlet', { fs: 9 });
+  }
+}
 /** talaj- és munkatér-háttér felülnézethez */
 function planBg(p, W, yWall0, yWall1, H, soil = 'f-soilA') {
   R(p, 0, 0, W, yWall1, soil);
@@ -79,8 +139,8 @@ const S = (p) => { const g = svg('g', {}, p); return g; };
 
 /* ================================================================== 1. Felülnézet-váltó */
 const PLAN = {
-  berlini: { t: 'Berlini dúcolat', el: 'acél I/H-tartók', fill: 'fa- vagy betonpallók, lőttbeton', wat: ['bad', 'nem vízzáró'], cap: 'Sűrűn, 1,5–2,5 m-enként acél I, H vagy összekapcsolt U szelvények; közöttük a kiemeléssel lépést tartva fa- vagy betonpallók – a fapallókat hevedergerendák és ékek feszítik a tartók közé –, vagy acélhálóval erősített lőttbeton. Teherút: palló → tartó → támasz vagy befogás.' },
-  jet: { t: 'Jet-grouting fal', el: 'acéltag (I/H, cső)', fill: 'metsző jet-oszlopok', wat: ['ok', 'kvázi vízzáró'], cap: 'Egymást metsző jet-oszlopok (Ø 50–120 cm, osztás: D − 10–20 cm); a kis méretű I/H vagy csőszelvény csak a fúrás tengelyének 15–20 cm-es környezetébe fér. Pallózás és utólagos furatkitöltés nem kell.' },
+  berlini: { t: 'Berlini dúcolat', el: 'acél I/H-tartók', fill: 'fa- vagy betonpallók, lőttbeton', wat: ['bad', 'nem vízzáró'], cap: 'Sűrűn, 1,5–2,5 m-enként acél I, H vagy összekapcsolt U szelvények; közöttük a kiemeléssel lépést tartva fa- vagy betonpallók – a fapallók vége a tartó két öve közé kerül, és tartónként függőleges heveder és ékpár feszíti őket a talajnak, a tartó munkatér felőli övéhez –, vagy acélhálóval erősített lőttbeton. Teherút: palló → tartó → támasz vagy befogás.' },
+  jet: { t: 'Jet-grouting fal', el: 'acéltag (I/H, cső)', fill: 'metsző jet-oszlopok', wat: ['ok', 'kvázi vízzáró'], cap: 'Egymást metsző jet-oszlopok (Ø 50–120 cm, osztás: D − 10–20 cm); mindegyikbe egy kis méretű I/H- vagy csőszelvény kerül, amely csak a fúrás tengelyének 15–20 cm-es környezetébe fér. Pallózás és utólagos furatkitöltés nem kell.' },
   zagy: { t: 'Erősített önszilárduló zagyfal', el: 'acél I/H-gerendák', fill: 'szilárdult zagy', wat: ['ok', 'kvázi vízzáró'], cap: 'Résfalszerűen, zagy alatt markolt rés; a beton helyett maga az önszilárduló zagy (bentonitzagy + cement) szilárdul meg. A zagy boltozódva adja át a föld- és víznyomást a sűrűn beépített I/H gerendáknak.' },
   dsm: { t: 'Erősített mélykevert fal', el: 'acél I/H-szelvények', fill: 'talajbeton táblák', wat: ['ok', 'szivárgásgátló'], cap: 'Nedves mélykeveréssel (pl. CSM: kb. 50–60 cm széles, 10–15 m mély táblák) helyben kevert talajbeton; a friss keverékbe sűrűn acél I/H-gerendákat építenek be.' },
   szad: { t: 'Acél szádfal', el: 'acélpallók', fill: '– (folytonos fal)', wat: ['ok', 'vízzáró – teljes vízzárás érhető el'], cap: 'Hornyos zárakkal egymásba fűzött U (Larssen) vagy Z (Hoesch) acélpallók folytonos fala. Ideiglenes falként teljesen visszahúzható és újra felhasználható.' },
@@ -106,20 +166,16 @@ register('falPlan', (root) => {
     planBg(g, W, 0, yc, H);
     if (gw.v) R(g, 0, 26, W, yc - 40, '', { fill: 'url(#pat-water)', opacity: 0.9 });
     if (typ === 'berlini') {
-      R(g, 0, yc, W, H - yc, 'f-bg2');
       const xs = [80, 240, 400, 560];
-      for (let i = 0; i < xs.length - 1; i++) {
-        R(g, xs[i] + 4, yc - 1, xs[i + 1] - xs[i] - 8, 9, 'f-timber', { style: 'stroke:var(--timber2);stroke-width:1' });
-        R(g, xs[i] + 4, yc - 1, xs[i + 1] - xs[i] - 8, 9, '', { fill: 'url(#pat-timber)' });
-        for (const xw of [xs[i] + 9, xs[i + 1] - 9]) svg('path', { d: `M${xw - 4} ${yc + 8} l8 0 l-4 6 z`, style: skin('f-timber2') }, g);
-        leaks.push((xs[i] + xs[i + 1]) / 2);
-      }
-      xs.forEach((x) => hbeam(g, x, yc + 2, 24, 24));
-      note = 'fapalló + ék a tartók között';
+      berlinPlan(g, xs, yc, 24, 24, { x0: 0, x1: W, H: yc + 0.5 });
+      leaks.push((xs[0] + xs[1]) / 2, (xs[2] + xs[3]) / 2);
+      // részlet: a pallóvég a tartó övei között, függőleges hevederrel és ékpárral (nagyítva)
+      berlinDetail(g, 240, yc, 24, 24, [172, 176, 468, 270], 2.6);
+      note = 'pallók a tartók övei között · függőleges heveder + ékpár';
     } else if (typ === 'jet') {
       const D = 72, sp = 60;
       for (let i = 0; i < 10; i++) C(g, 50 + i * sp, yc, D / 2, 'f-grout', { style: 'stroke:var(--concrete2);stroke-width:1.2', opacity: 0.96 });
-      for (let i = 0; i < 10; i++) { C(g, 50 + i * sp, yc, 8, '', { style: 'fill:none;stroke:var(--muted);stroke-dasharray:2 2' }); if (i % 2 === 0) hbeam(g, 50 + i * sp, yc, 11, 11); }
+      for (let i = 0; i < 10; i++) { C(g, 50 + i * sp, yc, 8, '', { style: 'fill:none;stroke:var(--muted);stroke-dasharray:2 2' }); hbeam(g, 50 + i * sp, yc, 11, 11); }
       note = 'Ø 50–120 cm';
     } else if (typ === 'zagy') {
       R(g, 0, yc - 24, W, 48, 'f-grout', { style: 'stroke:var(--concrete2);stroke-width:1' });
@@ -332,8 +388,9 @@ register('berliniBuild', (root) => {
     if (anim) { cancelAnimationFrame(anim); anim = null; play.textContent = '▶ Kiemelés lejátszása'; return; }
     if (zS.v >= 7.45) zS.set(0, false);
     play.textContent = '❚❚ Megállítás';
-    let last = performance.now();
-    const stp = (t) => { const dt = (t - last) / 1000; last = t; const z = Math.min(7.5, zS.v + dt * 0.6); zS.set(z); if (z < 7.5) anim = requestAnimationFrame(stp); else { anim = null; play.textContent = '▶ Kiemelés lejátszása'; } };
+    // a csúszka 0,05 m-re kerekít: a mélységet külön, folytonosan léptetjük (különben a kis lépések elvesznek, és a lejátszás áll)
+    let last = performance.now(), zc = zS.v;
+    const stp = (t) => { const dt = Math.min(0.1, (t - last) / 1000); last = t; zc = Math.min(7.5, zc + dt * 0.6); zS.set(zc); if (zc < 7.5) anim = requestAnimationFrame(stp); else { anim = null; play.textContent = '▶ Kiemelés lejátszása'; } };
     anim = requestAnimationFrame(stp);
   });
   draw(); autoRedraw(fig, () => draw());
@@ -359,16 +416,17 @@ register('hezagosFam', (root) => {
     const v = s.v;
     for (let i = 0; i < 3; i++) {
       const a = xs[i], b = xs[i + 1];
-      if (v === 'berlin') { R(fig, a + 6, yc + 4, b - a - 12, 10, 'f-timber', { style: 'stroke:var(--timber2)' }); }
+      if (v === 'berlin') { if (i === 0) berlinPlan(fig, xs, yc, 26, 26, { x0: 0, x1: W, H: yc + 0.5 }); }
       else if (v === 'lutec') svg('path', { d: `M${a + 14} ${yc + 18} Q ${(a + b) / 2} ${yc - 18} ${b - 14} ${yc + 18} L ${b - 14} ${yc + 32} Q ${(a + b) / 2} ${yc} ${a + 14} ${yc + 32} Z`, style: skin('f-conc', 'stroke:var(--concrete2)') }, fig);
       else R(fig, a + 10, yc + 6, b - a - 20, 20, 'f-conc', { style: 'stroke:var(--concrete2)' });
     }
     for (const x of xs) {
-      if (v === 'berlin') hbeam(fig, x, yc, 26, 26);
+      if (v === 'berlin') { /* a tartókat a berlinPlan rajzolja */ }
       else if (v === 'lutec') { C(fig, x, yc + 6, 24, 'f-conc', { style: 'stroke:var(--concrete2);stroke-width:1.2' }); cageC(fig, x, yc + 6, 17); }
       else if (v === 'paris') { R(fig, x - 16, yc - 14, 32, 40, 'f-conc2', { style: 'stroke:var(--ink);stroke-width:1' }); T(fig, x, yc + 40, 'előregyártott', 't-sm', { 'text-anchor': 'middle' }); }
       else { R(fig, x - 34, yc - 14, 68, 40, 'f-conc', { style: 'stroke:var(--ink);stroke-width:1' }); cageR(fig, x - 28, yc - 8, 56, 28); }
     }
+    if (v === 'berlin') berlinDetail(fig, xs[3], yc, 26, 26, [404, 134, 636, 226], 2.1, { top: true, fs: 9 });
     svg('line', { x1: xs[1], y1: H - 34, x2: xs[2], y2: H - 34, style: 'stroke:var(--muted)' }, fig);
     T(fig, (xs[1] + xs[2]) / 2, H - 40, 'L – elemtávolság', 't-sm', { 'text-anchor': 'middle' });
     const o = FAM[v]; s1.set(o.el); s2.set(o.fill); s3.set(v === 'berlin' ? '1,5–2,5 m' : 'méretezés szerint');
@@ -388,7 +446,6 @@ register('jetPlan', (root) => {
   const dS = slider(ctrls, { label: 'Oszlopátmérő', sym: 'D', min: 50, max: 120, step: 5, value: 90, unit: 'cm', d: 0, hint: 'Szimpla jet 50–100 cm (agyagban 50–70, homokban 80–100 cm), dupla jet kb. 120 cm.' });
   const sS = slider(ctrls, { label: 'Osztástávolság', sym: 's', min: 40, max: 135, step: 5, value: 75, unit: 'cm', d: 0, hint: 'Vízzáráshoz: s = D − (10–20 cm).' });
   const stl = select(ctrls, { label: 'Acéltag', options: STEEL.map((x) => ({ v: x.v, t: x.t })), value: 'hea100' });
-  const every = seg(ctrls, { label: 'Acél kiosztás', options: [{ v: 1, t: 'minden oszlopba' }, { v: 2, t: 'minden másodikba' }], value: 1 });
   const fig = figure(viz, 640, 270);
   const vd = verdict(viz);
   const st = { a: stat(out, { label: 'Átfedés a = D − s', unit: 'cm', d: 0 }), t: stat(out, { label: 'Falvastagság a toroknál', unit: 'cm', d: 0 }), n: stat(out, { label: 'Oszlop / fm', unit: EN ? 'pcs' : 'db', d: 2 }), s: stat(out, { label: 'Acéltag befér?' }) };
@@ -408,7 +465,7 @@ register('jetPlan', (root) => {
       const cx = x0 + i * s * k;
       C(fig, cx, yc, 10 * k, '', { style: 'fill:none;stroke:var(--ok);stroke-width:1;stroke-dasharray:3 2' });
       C(fig, cx, yc, 7.5 * k, '', { style: 'fill:none;stroke:var(--ok);stroke-width:1;stroke-dasharray:1 2' });
-      if (i % every.v === 0) {
+      {
         if (sd.d) C(fig, cx, yc, (sd.d / 20) * k, '', { style: `fill:none;stroke:var(--steelm2);stroke-width:${Math.max(2, 0.8 * k)}` });
         else hbeam(fig, cx, yc, (sd.b / 10) * k, (sd.h / 10) * k);
       }
@@ -441,7 +498,7 @@ register('jetPlan', (root) => {
     else if (a > 25) vd.set('warn', 'Vízzáró, de pazarló', 'A túl sűrű osztás sok oszlopot, sok visszafolyó cementhabarcsot és költséget jelent.');
     else vd.set(fit === 'bad' ? 'warn' : 'ok', fit === 'bad' ? 'Vízzáró fal – de az acéltag nem fér be' : 'Kvázi vízzáró fal', fit === 'bad' ? `A ${sd.t} befoglaló köre ${fmt(db / 10, 1)} cm: nagyobb a tengely 15–20 cm-es környezeténél. A még folyékony, sűrű jetelt talajba csak korlátos méretű acél süllyeszthető – kisebb szelvény vagy cső kell.` : `Átfedés ${a} cm. Az acéltagokat szilárd talajbeton veszi körül: nem kell utólagos furatkitöltés, összemetsző oszlopoknál pallózás sem.`);
   };
-  [dS, sS, stl, every].forEach((c) => c.on(draw)); draw();
+  [dS, sS, stl].forEach((c) => c.on(draw)); draw();
 });
 
 /* ================================================================== 6. Zagyfal boltozódása */
