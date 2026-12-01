@@ -90,7 +90,7 @@ const GLOSS = [
   ['kontraktor eljárás', 'Víz alatti betonozás csövön át úgy, hogy a cső vége végig a friss betonban marad.', '#gat', 't6'],
   ['felúszás', 'A víznyomás felfelé emelő hatása a munkagödör alján; ellene súly és/vagy húzott cölöpök (horgonyok) tartanak.', '#vizalatti', 't6'],
   ['munkagödör, munkaárok', 'Egy egész építmény számára kiemelt gödör; a munkaárok keskeny, jellemzően legfeljebb 1–3 m széles munkagödör vonalas létesítményekhez (közművekhez), amelyet a munka végén visszatemetnek.', '#fogalmak', 't1'],
-  ['rézsűs kiemelés', 'Szerkezet nélküli munkatérhatárolás: sok helyet és nagy földmunkát igényel; kohéziómentes talajban β ≤ φ, a 3–5 m-nél magasabb rézsűbe padka kerül, és a szakadólapon belül nem deponálunk.', '#rezsu', 't1'],
+  ['rézsűs kiemelés', 'Szerkezet nélküli munkatérhatárolás: sok helyet és nagy talajkiemelést igényel; kohéziómentes talajban β ≤ φ, a 3–5 m-nél magasabb rézsűbe padka kerül, és a szakadólapon belül nem deponálunk.', '#rezsu', 't1'],
   ['ideiglenes és végleges határolás', 'Az ideiglenes határolás szerepe a felszín alatti építmény elkészültével megszűnik; a végleges az építmény része lesz (mélygarázs, aluljáró, alagút).', '#egyensuly', 't1'],
   ['kihajlás', 'A karcsú, nyomott dúc oldalirányú kitérése a teherbírás kimerülése előtt; a kritikus erő a dúchossz négyzetével csökken: N<sub>cr</sub> = π²·E·I/L².', '#kihajlas', 't2'],
   ['nyugalmi talajnyomás (K<sub>0</sub>)', 'Befeszített, merev dúcolatnál, ha a fal alig mozdulhat el: K<sub>0</sub> = 1 − sin φ′ (Jáky József képlete); a kohézió itt nem csökkenti a nyomást.', '#ducnyomas', 't2'],

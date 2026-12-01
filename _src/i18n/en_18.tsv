@@ -356,3 +356,14 @@ fd08ff5	precast RC post, set in a borehole
 498962c	seated in a groove, tied in with dowels
 de74b35	Shoring a wide excavation (3D model): the struts are supported by posts standing on bored piles or pad footings and by the longitudinal beams laid on the posts; horizontally the longitudinal beams and the diagonal bracing tie them together, with corner braces in the corners.
 dcfa4ce	bored pile or pad footing under the post
+17c744c	How much space and earthwork does a slope need compared with a vertical, supported wall? Set the depth, the inclination and the distance of the neighbouring building.
+04a43f8	First the retaining walls (diaphragm wall, pile wall) are built. If there are intermediate supports or columns, their foundations (piles) are made from the top and the columns are placed. Then the top slab is cast on the ground as formwork; acting as a <strong>diaphragm</strong>, it supports the retaining walls. The further levels are built by mining methods – through a muck-out opening left in the slabs, a transport tunnel built further away, or a “pocket” built beside the structure.
+91c47f3	A pit dug out for a <b>pad footing</b>. Typically max. 1–2 m deep; in cohesive soil it can be dug with vertical sides for a short time (until it is quickly concreted). The concrete is then poured straight into the pit: the footing fills the pit completely and the pit sides act as the formwork (<b>earth formwork</b>).
+b1dd0fa	A trench dug out for a <b>strip footing</b>. For shallow foundations, mostly only such shallow trenches and pits are made. In cohesive soil the concrete of the strip footing fills the trench completely: the trench sides act as the formwork (<b>earth formwork</b>).
+129c9a7	earth formwork (pit sides)
+7ef43d2	earth formwork (trench sides)
+afe3cec	Disproportionately large earthwork for a narrow trench.
+4f8c148	The top slab is cast on ground formwork and supports the walls as a diaphragm; the further levels are built under the slab by mining methods.
+b320547	After a shallow excavation the top slab is cast on the ground as formwork, with a muck opening. It props the walls as a diaphragm, and traffic can soon return.
+2d528fc	Excavation support without a structure: it needs a lot of space and earthworks; in cohesionless soil β ≤ φ, slopes higher than 3–5 m get a berm, and no spoil is stored inside the failure plane.
+73594e7	Earth + water pressure p

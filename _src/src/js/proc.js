@@ -2259,7 +2259,7 @@ PROC.topdown = {
       tag(g, 70, 316, 'fúrt cölöp', { anchor: 'middle', to: [TDC - 12, 316] });
       tag(g, 70, 220, 'acél pillér', { anchor: 'middle', to: [TDC - 6, 220] });
     } },
-    { w: 290, t: 'Felső födém', d: 'Kis kiemelés után a felső födém földzsalun, a talajra betonozva készül, talajkiadó nyílással. Ez tárcsaként támasztja a falakat, és a forgalom hamar visszatérhet.', draw(g, M) {
+    { w: 290, t: 'Felső födém', d: 'Kis kiemelés után a felső födém talajzsalun, a talajra betonozva készül, talajkiadó nyílással. Ez tárcsaként támasztja a falakat, és a forgalom hamar visszatérhet.', draw(g, M) {
       tdWalls(g, M); tdCol(g, M);
       tdTop(g, M);
       car(g, 34, M.GY - 2, 'acc'); car(g, 226, M.GY - 2, 'acc2');

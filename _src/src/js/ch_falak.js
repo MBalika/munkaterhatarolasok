@@ -550,7 +550,7 @@ register('zagyArch', (root) => {
   const fc = seg(ctrls, { label: '28 napos szilárdság', options: [{ v: 0.5, t: '0,5 MPa' }, { v: 1.0, t: '1,0 MPa' }, { v: 1.4, t: '1,4 MPa' }], value: 1.0 });
   const fig = figure(viz, 640, 290);
   const vd = verdict(viz);
-  const st = { p: stat(out, { label: 'Föld- + víznyomás p', unit: 'kPa', d: 0 }), N: stat(out, { label: 'Ívnyomás N', unit: 'kN/m', d: 0 }), s: stat(out, { label: 'Feszültség σ', unit: 'MPa', d: 2 }), e: stat(out, { label: 'Kihasználtság', unit: '%', d: 0 }) };
+  const st = { p: stat(out, { label: 'Talaj- + víznyomás p', unit: 'kPa', d: 0 }), N: stat(out, { label: 'Ívnyomás N', unit: 'kN/m', d: 0 }), s: stat(out, { label: 'Feszültség σ', unit: 'MPa', d: 2 }), e: stat(out, { label: 'Kihasználtság', unit: '%', d: 0 }) };
   const draw = () => {
     clear(fig);
     const Lb = LS.v, t = tS.v, z = zS.v, f = +fc.v;

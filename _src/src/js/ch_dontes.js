@@ -13,7 +13,7 @@ const OPTS = [
     if (p.gw !== 'none') r.push([-30, 'Talajvíz: víztelenítés kell, és a vízszint emelkedése rézsűmozgást okozhat.']);
     if (p.soil === 'puha') r.push([-25, 'Puha talajban nagyon lapos rézsű kell.']);
     if (p.H > 4) r.push([-8, '3–5 m felett padka beépítése célszerű.']);
-    if (p.B <= 3) r.push([-10, 'Keskeny árokhoz aránytalanul sok földmunka.']);
+    if (p.B <= 3) r.push([-10, 'Keskeny árokhoz aránytalanul sok talajkiemelés.']);
     return { r };
   } },
   { t: 'Munkaárok dúcolása (pallók, hevederek, dúcok)', href: '#ducolas', kind: 'fal', f: (p) => {

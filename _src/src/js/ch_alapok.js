@@ -6,8 +6,8 @@ import { K, MS, stage, autoRedraw, brick, starters, heap, footing, building, obl
 
 /* ---------------------------------------------------------------- gödörtípusok */
 const TIPUS = [
-  { v: 'agodor', t: 'Alapgödör', d: 'Egy <b>pontalap</b> helyéről kiemelt gödör. Jellemzően max. 1–2 m mély; kötött talajban rövid ideig (a gyors bebetonozásig) függőleges falban is kiemelhető. A betont ilyenkor közvetlenül a gödörbe öntik: az alaptest a gödröt teljesen kitölti, a gödör fala a zsaluzat (<b>földzsalu</b>).', w: 'kb. 1,5–3 m', m: '1–2 m' },
-  { v: 'aarok', t: 'Alapárok', d: 'Egy <b>sávalap</b> helyéről kiemelt árok. Síkalapozásnál döntően csak ilyen sekély árkok, gödrök készülnek. Kötött talajban a sávalap betonja az árkot teljesen kitölti: az árok fala a zsaluzat (<b>földzsalu</b>).', w: '0,6–1,5 m', m: '1–2 m' },
+  { v: 'agodor', t: 'Alapgödör', d: 'Egy <b>pontalap</b> helyéről kiemelt gödör. Jellemzően max. 1–2 m mély; kötött talajban rövid ideig (a gyors bebetonozásig) függőleges falban is kiemelhető. A betont ilyenkor közvetlenül a gödörbe öntik: az alaptest a gödröt teljesen kitölti, a gödör fala a zsaluzat (<b>talajzsalu</b>).', w: 'kb. 1,5–3 m', m: '1–2 m' },
+  { v: 'aarok', t: 'Alapárok', d: 'Egy <b>sávalap</b> helyéről kiemelt árok. Síkalapozásnál döntően csak ilyen sekély árkok, gödrök készülnek. Kötött talajban a sávalap betonja az árkot teljesen kitölti: az árok fala a zsaluzat (<b>talajzsalu</b>).', w: '0,6–1,5 m', m: '1–2 m' },
   { v: 'mgodor', t: 'Munkagödör', d: 'Egy <b>egész építmény</b> – pl. pince, mélygarázs – számára kiemelt gödör. Már egy pinceszintnél legalább rézsűs kiemelés vagy megtámasztó szerkezet kell.', w: 'az építmény + munkatér', m: '3–25 m' },
   { v: 'marok', t: 'Munkaárok', d: 'Keskeny munkagödör, jellemzően <b>1–3 m</b> széles, <b>vonalas létesítményekhez</b> (közművek). Ideiglenes: a közmű elkészülte után visszatemetik.', w: '1–3 m', m: '1–6 m' },
 ];
@@ -32,7 +32,7 @@ register('godortipus', (root) => {
   const manAt = (S, O, x, y, z, o = {}) => { const [X, Y] = O.p(x, y, z); K.man(S.g, { x: X, GY: Y, S: O.s, face: 1, ...o }); return [X, Y]; };
   const heapAt = (S, O, x, y, w, hh, k = 'clay') => { const [X, Y] = O.p(x, y, 0); K.spoil(S.g, { GY: Y }, X, w * O.s, hh * O.s, k); };
 
-  /* ---- alapgödör: pontalap földzsaluzattal + a következő alapgödör kiemelve */
+  /* ---- alapgödör: pontalap talajzsaluzattal + a következő alapgödör kiemelve */
   function padPit(T) {
     const O = oblique(null, { ox: 196, oy: 150, s: 48, a: 0.5, b: 0.46 });
     const S = open3d(O.p(0, 4.0, 0)[1]), g = S.g;
@@ -54,12 +54,12 @@ register('godortipus', (root) => {
     S.dimV(O.p(1.3, 0, 0)[0], O.p(1.3, 0, 0)[1], O.p(1.3, 0, -1.1)[1], T.m);
     S.dimH(O.p(-1, 0, 0)[0], O.p(1, 0, 0)[0], O.p(0, 0, -1.4)[1], T.w);
     tagTo(S, O, 22, 200, EN ? 'pad footing' : 'pontalap', [-0.55, 0, -0.5]);
-    tagTo(S, O, 22, 262, 'földzsalu: a gödör fala a zsaluzat', [-1, 0, -0.85]);
+    tagTo(S, O, 22, 262, 'talajzsalu: a gödör fala a zsaluzat', [-1, 0, -0.85]);
     tagTo(S, O, 632, 262, 'alapgödör (kiemelve)', [3.5, 0, -0.7], { anchor: 'end' });
     tagTo(S, O, 262, 92, 'tüskék a pillérhez', [0.15, 0.3, 0.7]);
   }
 
-  /* ---- alapárok: sávalap földzsaluzattal, rajta a felmenő fal; hátul a csatlakozó árok még nyitva */
+  /* ---- alapárok: sávalap talajzsaluzattal, rajta a felmenő fal; hátul a csatlakozó árok még nyitva */
   function stripTrench(T) {
     const O = oblique(null, { ox: 214, oy: 150, s: 50, a: 0.5, b: 0.46 });
     const S = open3d(O.p(0, 4.2, 0)[1]), g = S.g;
@@ -85,7 +85,7 @@ register('godortipus', (root) => {
     S.dimV(O.p(0.6, 0, 0)[0], O.p(0.6, 0, 0)[1], O.p(0.6, 0, -1.0)[1], T.m);
     S.dimH(O.p(-0.3, 0, 0)[0], O.p(0.3, 0, 0)[0], O.p(0, 0, -1.3)[1], T.w);
     tagTo(S, O, 22, 214, 'sávalap', [-0.12, 0, -0.5]);
-    tagTo(S, O, 22, 256, 'földzsalu: az árok fala a zsaluzat', [-0.3, 0, -0.8]);
+    tagTo(S, O, 22, 256, 'talajzsalu: az árok fala a zsaluzat', [-0.3, 0, -0.8]);
     tagTo(S, O, 632, 262, 'alapárok (kiemelve)', [2.8, 0, -0.65], { anchor: 'end' });
     tagTo(S, O, 22, 40, 'felmenő fal', [0, 0.4, wz]);
   }
