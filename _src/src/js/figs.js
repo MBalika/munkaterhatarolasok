@@ -115,7 +115,7 @@ const pimg = (name, tt, d) => ({ t: tt, d, W: PW, H: PH, draw: (s) => { s.textCo
 strip('tablas', [
   pimg('tabla/t1', EN ? 'Placing the box' : 'A doboz behelyezése', EN ? 'Pre-excavation about 1.2 m deep; the excavator lowers the assembled box into it on a four-leg chain.' : 'Kb. 1,2 m-es előkiemelés; a kotró négyágú láncon beleengedi az összeszerelt dobozt.'),
   pimg('tabla/t2', EN ? 'Digging and pushing' : 'Ásás és lenyomás', EN ? 'Digging inside the box at most 0.5 m below the edge, then the bucket back pushes it down corner by corner.' : 'Ásás a dobozban legfeljebb 0,5 m-rel az él alá, majd a kanál hátával sarkonként lenyomják.'),
-  pimg('tabla/t3', EN ? 'Pipe laying' : 'Csőfektetés', EN ? 'The pipe is lowered between the two strut stations and pushed into the socket below the struts.' : 'A csövet a két dúcállás között engedik le, és a dúcok alatt a tokba tolják.'),
+  pimg('tabla/t3', EN ? 'Pipe laying' : 'Csőfektetés', EN ? 'The pipe is lowered between the two strut stations and pushed into the socket below the lower strut row.' : 'A csövet a két dúcállás között engedik le, és az alsó dúcsor alatt a tokba tolják.'),
   pimg('tabla/t4', EN ? 'Backfill and extraction' : 'Visszatöltés, kiemelés', EN ? 'Backfill in layers while the box is lifted step by step; then it moves on to the next section.' : 'Rétegenként visszatöltenek, a dobozt közben lépcsőnként emelik, majd továbbviszik.'),
 ]);
 strip('palloA', [
