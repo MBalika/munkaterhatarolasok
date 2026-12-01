@@ -334,7 +334,7 @@ register('sim3d', (root) => {
   const cH = slider(C, { label: 'Kiemelési mélység', sym: 'H', min: 2, max: 20, step: 0.5, value: S.H, unit: 'm', d: 1 });
   const cB = slider(C, { label: 'Gödör szélessége', sym: 'B', min: 10, max: 36, step: 1, value: S.B, unit: 'm', d: 0 });
   C.append(h('div', { class: 'sim-ctl-h' }, 'Szerkezet'));
-  const cWall = select(C, { label: 'Határoló fal', options: Object.entries(WALLS).map(([v, w]) => ({ v, t: w.t })), value: S.wall });
+  const cWall = select(C, { label: 'Munkatér-határoló fal', options: Object.entries(WALLS).map(([v, w]) => ({ v, t: w.t })), value: S.wall });
   const cSup = seg(C, { label: 'Megtámasztás', options: Object.entries(SUPS).map(([v, t]) => ({ v, t })), value: S.sup });
   const cLev = slider(C, { label: 'Támaszszintek száma', min: 1, max: 3, step: 1, value: S.lev, unit: 'db', d: 0 });
   const supNote = h('div', { class: 'sim-ctl-note' });
@@ -798,7 +798,7 @@ register('sim3d', (root) => {
     return target !== null && waterLevel !== null && Math.abs(waterLevel - target) > 0.01;
   }
   function stepText(p, wf, e, topSlab) {
-    if (!M.szeg && wf < 1) return `<b>1.</b> A határoló fal készül (${M.W.t.toLowerCase()}, talpszint −${fmt(M.toe, 1)} m)`;
+    if (!M.szeg && wf < 1) return `<b>1.</b> A munkatér-határoló fal készül (${M.W.t.toLowerCase()}, talpszint −${fmt(M.toe, 1)} m)`;
     if (M.sup === 'topdown' && e < 0.05) return `<b>2.</b> Zárófödém a terepszinten – a felszín visszaadható, alatta folyik a munka`;
     if (e < M.H - 0.01) {
       let extra = '';

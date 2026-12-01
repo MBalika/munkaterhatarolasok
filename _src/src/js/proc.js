@@ -2196,7 +2196,7 @@ function tdTop(g, M) {
 PROC.topdown = {
   H: 350, GY: 120, gw: 236, layers: [{ k: 'fill', y: 120, lab: 'feltöltés' }, { k: 'sand', y: 146, lab: EN ? 'sand' : 'homok' }, { k: 'clay', y: 252, lab: EN ? 'clay' : 'agyag' }],
   steps: [
-    { w: 290, t: 'Határoló falak', d: 'Először a felszínről elkészülnek a határoló résfalak (vagy cölöpfalak).', draw(g, M) {
+    { w: 290, t: 'Munkatér-határoló falak', d: 'Először a felszínről elkészülnek a határoló résfalak (vagy cölöpfalak).', draw(g, M) {
       wallS(g, TDR, M.GY, 334);
       slurry(g, TDL - 8, M.GY + 4, 16, 330);
       R(g, TDL - 14, M.GY - 3, 28, 10, 'fill:url(#pr-concg)');

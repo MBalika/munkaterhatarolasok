@@ -1,4 +1,4 @@
-/* 04 – Munkatérhatároló falak (fork B) */
+/* 04 – Munkatér-határoló falak (fork B) */
 .fal-cap { font-size: 14.5px; color: var(--ink2); margin: 0; }
 .fal-cap b { font-family: var(--f-display); font-size: 18px; letter-spacing: 0.01em; }
 .fm-list { display: grid; gap: 6px; }

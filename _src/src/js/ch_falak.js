@@ -1,4 +1,4 @@
-// 04 – Munkatérhatároló falak: berlini dúcolat, jet-grouting fal, zagyfal, mélykevert fal, szádfalak, cölöpfal
+// 04 – Munkatér-határoló falak: berlini dúcolat, jet-grouting fal, zagyfal, mélykevert fal, szádfalak, cölöpfal
 import { register, shell, slider, seg, toggle, select, stat, verdict, svg, figure, clear, fmt, clamp, lerp, pathD, h, loop } from './core.js';
 import { defineQuiz } from './ui.js';
 import { EN } from './core.js';
@@ -1036,7 +1036,7 @@ register('colopVert', (root) => {
 });
 
 /* ================================================================== kvíz */
-defineQuiz('falak', 'Kvíz – munkatérhatároló falak', [
+defineQuiz('falak', 'Kvíz – munkatér-határoló falak', [
   { q: 'Milyen távolságban helyezik el általában a berlini dúcolat acéltartóit?', a: ['0,5–1 m-enként', 'Sűrűn, 1,5–2,5 m-enként', '4–6 m-enként', 'mindig pontosan 3 m-re'], c: 1, e: 'Sűrűn, 1,5–2,5 m-enként acél I, H vagy összekapcsolt U szelvényeket juttatnak le: veréssel, vibrálással vagy fúrt lyukba helyezve és kibetonozva.' },
   { q: 'Miért helyezik ma inkább furatba (mint verik) a berlini dúcolat tartóit?', a: ['Mert így vízzáró lesz a fal', 'Zajvédelmi okból – és így a veréssel nehezen átjárható rétegek sem okoznak gondot', 'Mert a furatban nem kell befogni', 'Mert így nem kell pallózni'], c: 1, e: 'Zajvédelem, és a nehezen átverhető rétegek elkerülése. A furatot – különösen a kiemelési szint alatt – megfelelően ki kell tölteni.' },
   { q: 'Mekkora osztástávolság biztosítja a jet-grouting fal vízzárását?', a: ['Az átmérőnél 10–20 cm-rel nagyobb', 'Az átmérővel azonos', 'Az átmérőnél 10–20 cm-rel kisebb', 'Az átmérő fele'], c: 2, e: 'Az átmérőnél 10–20 cm-rel kisebb osztás adja az átfedést – így kvázi vízzáró fal készíthető.' },

@@ -151,6 +151,8 @@ main h1, main h2, main h3, main h4, main h5, .w-title, .quiz-head b { text-align
 .topnav a i::before { content: ""; width: 7px; height: 7px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid color-mix(in srgb, var(--grp) 70%, var(--line2)); }
 .topnav a span { font-weight: 650; font-size: 13px; line-height: 16px; }
 @media (max-width: 1399px) { .topnav { gap: 6px; } .topnav a { padding-inline: 6px 6px; } .tn-cap { padding-left: 6px; letter-spacing: 0.05em; gap: 5px; } .topbar-in { gap: 10px; } }
+/* keskenyebb kijelzőn a hosszabb fejezetnevek (pl. Széles munkagödör, Munkatér-határoló falak) két sorba törhetnek, hogy a sáv ne lógjon túl */
+@media (max-width: 1499px) { .tn-g { gap: 2px; min-width: min-content; } .topnav a { padding-block: 3px 4px; } .topnav a i { line-height: 10px; } .topnav a span { white-space: normal; text-wrap: balance; font-size: 12.5px; line-height: 13px; } }
 .topnav a.done i::before { background: var(--concrete2); border-color: var(--concrete2); }
 .topnav a:hover { background: color-mix(in srgb, var(--grp) 9%, var(--surface)); border-color: color-mix(in srgb, var(--grp) 60%, var(--line2)); color: var(--ink); }
 .topnav a:active { transform: translateY(1px); }
@@ -165,6 +167,7 @@ main h1, main h2, main h3, main h4, main h5, .w-title, .quiz-head b { text-align
 .iconbtn:hover { background: var(--surface3); }
 .iconbtn svg { width: 19px; height: 19px; }
 .menubtn { display: none; }
+@media (max-width: 1339px) { .topnav { gap: 4px; } .tn-row { gap: 2px; } .topnav a { padding-inline: 4px 4px; } .topnav a span { font-size: 12px; } .topbar-in { gap: 8px; } }
 @media (max-width: 1259px) { .topnav { display: none; } .menubtn { display: inline-grid; } .depthro { margin-left: auto; } }
 @media (min-width: 1260px) { .depthro { display: none; } }
 @media (min-width: 1260px) and (max-width: 1679px) { .brand > span { display: none; } }

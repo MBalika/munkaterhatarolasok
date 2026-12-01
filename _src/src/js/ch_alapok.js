@@ -126,7 +126,7 @@ register('godortipus', (root) => {
     O.face(g, [[bx0, 0, bh], [bx1, 0, bh], [bx1, by1, bh], [bx0, by1, bh]], F('wallh2'), 0);
     S.dimV(O.p(6.3, 0, 0)[0], O.p(6.3, 0, 0)[1], O.p(6.3, 0, zp)[1], T.m);
     S.dimH(O.p(-5, 0, 0)[0], O.p(5, 0, 0)[0], O.p(0, 0, zp - 0.9)[1], T.w);
-    tagTo(S, O, 22, 300, 'határoló fal', [-5.3, 0, -4.6]);
+    tagTo(S, O, 22, 266, 'munkatér-határoló fal', [-5.3, 0, -4.6]);
     tagTo(S, O, 448, 74, EN ? 'basement levels' : 'pinceszintek', [2.5, 4.2, -2.4]);
     tagTo(S, O, 22, 50, 'szomszéd épület', [-12, 0, 5.5]);
   }
@@ -318,7 +318,7 @@ const TECH = [
   ['rezsu', 0, 'Rézsűs kiemelés', 'Legegyszerűbb, de sok hely kell', '#rezsu', ''],
   ['arok', 1, 'Munkaárok dúcolása', 'Palló, heveder, dúc – szembetámasz', '#ducolas', '01'],
   ['tabla', 1, 'Táblás dúcolat', 'Előregyártott dúcolótáblák', '#tablas', '02'],
-  ['szeles', 1, 'Széles gödör dúcolása', 'Kihajlás, ferde dúcok', '#szeles', '03'],
+  ['szeles', 1, 'Széles munkagödör dúcolása', 'Kihajlás, ferde dúcok', '#szeles', '03'],
   ['berlini', 2, 'Berlini dúcolat', 'I/H-tartók + pallók, talajvíz felett', '#berlini', 'BME'],
   ['jet', 2, 'Jet-grouting fal', 'Acél jet-oszlopokban, kvázi vízzáró', '#jetfal', 'BME'],
   ['zagy', 2, 'Erősített zagyfal', 'Önszilárduló zagy + acélgerendák', '#zagyfal', 'BME'],

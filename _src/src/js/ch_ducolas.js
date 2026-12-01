@@ -501,7 +501,7 @@ register('duc-nyomas', (root) => {
 
 /* ================================================================ 5. Táblás dúcolat – beépítési módok: tabla.js (3D) */
 
-/* ================================================================ 6. Euler-kihajlás – széles gödör dúcai */
+/* ================================================================ 6. Euler-kihajlás – széles munkagödör dúcai */
 const SECT = {
   fa12: { t: 'Gömbfa dúc Ø12 cm', d: 0.12, mat: 'T' },
   fa16: { t: 'Gömbfa dúc Ø16 cm', d: 0.16, mat: 'T' },
@@ -624,7 +624,7 @@ register('duc-ferde', (root) => {
   const oV = stat(out, { label: 'Függőleges összetevő V', unit: 'kN', d: 0 });
   const oR = stat(out, { label: 'Vízszintes kinyúlás', unit: 'm', d: 1 });
   const texts = [
-    'Áll a munkatérhatároló fal, rajta a fejgerenda / heveder. A gödör <b>közepét</b> kiemelik, de a fal mellett <b>talajpadka</b> marad: ennek passzív ellenállása tartja a fal lábát.',
+    'Áll a munkatér-határoló fal, rajta a fejgerenda / heveder. A gödör <b>közepét</b> kiemelik, de a fal mellett <b>talajpadka</b> marad: ennek passzív ellenállása tartja a fal lábát.',
     'Elkészül az <b>alaplemez belső része</b>, a szélén acél konzolokkal (vagy külön ellentámasz-tömbökkel).',
     'A hevedertől az alaplemez széléig <b>ferde dúcok</b> kerülnek be; sajtóval előfeszítik, majd ékkel rögzítik.',
     'A talajpadkát <b>rövid, 5–7 m-es szakaszokban, felváltva</b> bontják – sosem egyszerre a teljes hosszon.',
@@ -725,10 +725,10 @@ defineQuiz('ducolas', 'Kvíz – munkaárok dúcolása', [
   { q: 'Táblás dúcolat ásással együtt süllyesztésekor legfeljebb mennyivel áshatnak a tábla éle alá?', a: ['0,5 m-rel', '1,25 m-rel', '2,0 m-rel', 'Bármennyivel, ha a talaj kötött'], c: 0, e: 'Utána a kotró a kanala hátával, sarokról sarokra nyomja le a dobozt (a dúcok dőlése legfeljebb 1:20).' },
 ]);
 defineQuiz('szeles', 'Kvíz – széles munkagödör', [
-  { q: 'Széles gödörben a dúcokat oszlopokkal alátámasztják és vízszintesen össze is merevítik. Mi ennek a fő hátránya?', a: ['A dúcokat csak fából lehet elkészíteni', 'A dúcok kritikus ereje csökken', 'Nagyon nehéz a gödörben dolgozni: az oszlopok és merevítések elzárják a munkateret', 'A szomszéd telek alá kell nyúlni'], c: 2, e: 'A kihajlási hossz minden irányban csökken, így elvileg bármilyen széles gödör kitámasztható – cserébe a gödör zsúfolt, a gépi munka, a zsaluzás és a vasszerelés nehézkes.' },
+  { q: 'Széles munkagödörben a dúcokat oszlopokkal alátámasztják és vízszintesen össze is merevítik. Mi ennek a fő hátránya?', a: ['A dúcokat csak fából lehet elkészíteni', 'A dúcok kritikus ereje csökken', 'Nagyon nehéz a gödörben dolgozni: az oszlopok és merevítések elzárják a munkateret', 'A szomszéd telek alá kell nyúlni'], c: 2, e: 'A kihajlási hossz minden irányban csökken, így elvileg bármilyen széles munkagödör kitámasztható – cserébe a gödör zsúfolt, a gépi munka, a zsaluzás és a vasszerelés nehézkes.' },
   { q: 'Miért nehéz kb. 3 m-nél szélesebb gödröt vízszintes dúcokkal kitámasztani?', a: ['A hosszú, karcsú dúc kihajlik', 'Mert a földnyomás a szélességgel arányosan nő', 'Mert a heveder elszakad', 'Mert nem fér el a kotró'], c: 0, e: 'A kritikus erő a dúchossz négyzetével csökken (N_cr ∝ 1/L²).' },
   { q: 'Ha a dúc hossza kétszeresére nő, a kritikus (Euler-) erő…', a: ['a negyedére csökken', 'a felére csökken', 'nem változik', 'kétszeresére nő'], c: 0, e: 'N_cr = π²EI/L² – ezért kell közbenső merevítés vagy nagyobb keresztmetszet.' },
   { q: 'Mit kell külön ellenőrizni ferde dúcoknál?', a: ['A függőleges egyensúlyt: a dúc kifordulhat, ezért kellően laposnak kell lennie', 'Csak a dúc szakítószilárdságát', 'A dúc hőtágulását', 'Semmit, a ferde dúc mindig stabil'], c: 0, e: 'A ferde dúc erejének függőleges összetevője a falat emeli, a talppontot lefelé nyomja.' },
-  { q: 'Mikor bontható el a széles gödör dúcolata?', a: ['Ha a pincefalak és födémek elkészültek, és tárcsaként felveszik a földnyomást', 'Rögtön az alaplemez betonozása után', 'A talajkiemelés befejezésekor', 'Amikor a talajvízszint visszaáll'], c: 0, e: 'Addig az ideiglenes megtámasztás viseli a földnyomást.' },
+  { q: 'Mikor bontható el a széles munkagödör dúcolata?', a: ['Ha a pincefalak és födémek elkészültek, és tárcsaként felveszik a földnyomást', 'Rögtön az alaplemez betonozása után', 'A talajkiemelés befejezésekor', 'Amikor a talajvízszint visszaáll'], c: 0, e: 'Addig az ideiglenes megtámasztás viseli a földnyomást.' },
   { q: 'Passzív hátrahorgonyzásnál mihez kötik a falat?', a: ['A szakadólapon kívül levert I- vagy U-tartókhoz, a felszín alatt 0,8–1,0 m-re futó acélrudakkal', 'A gödör aljára épített ellentámasz-tömbhöz', 'A szemközti falhoz, csőtámasszal', 'Injektált, feszített talajhorgonyokkal'], c: 0, e: 'A horgonyrudak egy keskeny árokban futnak; ehhez hely kell a gödör mellett.' },
 ]);

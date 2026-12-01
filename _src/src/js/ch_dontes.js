@@ -78,7 +78,7 @@ const OPTS = [
   { t: 'Erősített mélykeveréses fal (CSM, colmix, trenchmix)', href: '#dsmfal', kind: 'fal', f: (p) => {
     const r = [];
     if (p.life === 'veg') r.push([-15, 'Ideiglenes, elbontható fal.']);
-    if (p.gw !== 'none') r.push([15, 'Ideiglenes munkatérhatároló és szivárgásgátló fal.']);
+    if (p.gw !== 'none') r.push([15, 'Ideiglenes munkatér-határoló és szivárgásgátló fal.']);
     if (p.soil === 'feltoltes') r.push([-25, 'Törmelékes feltöltés akadályozza a keverést.']);
     if (p.soil === 'kemeny') r.push([-20, 'Kemény, köves talajban nehezen keverhető.']);
     if (p.soil === 'puha') r.push([-5, 'Szerves, puha talajban a kötés bizonytalan.']);
@@ -176,7 +176,7 @@ const OPTS = [
     const r = [];
     if (p.B <= 3) r.push([30, 'Keskeny árokban a két talajfal egymásnak támasztható.']);
     else if (p.B <= 10) r.push([0, 'Kb. 3 m felett a dúcok kihajlanak: több irányú merevítés vagy ferde dúc kell.']);
-    else r.push([-25, 'Széles gödörben nehézkes – csőtámasz vagy horgony kell.']);
+    else r.push([-25, 'Széles munkagödörben nehézkes – csőtámasz vagy horgony kell.']);
     if (p.life === 'veg') r.push([-10, 'Csak a pincefalak és födémek elkészültéig marad.']);
     return { r };
   } },

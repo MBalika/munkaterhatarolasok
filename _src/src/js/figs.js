@@ -143,7 +143,7 @@ strip('palloD', [
   pimg('d4', EN ? 'Complete' : 'Kész', EN ? 'The sheet toes stay at least 30 cm in the soil, so it cannot flow in below them.' : 'A pallók vége legalább 30 cm-rel a talajban marad, így alattuk nem folyhat be a talaj.'),
 ]);
 
-/* ================================================================== 3.2 széles gödör: összetámasztás alátámasztással és merevítéssel */
+/* ================================================================== 3.2 széles munkagödör: összetámasztás alátámasztással és merevítéssel */
 /** x irányú acélcső (dúc): hengeres árnyalás, karimák a végeken */
 function tubeX(g, O, x0, x1, y, z, r) {
   const [ax, ay] = O.p(x0, y, z), [bx] = O.p(x1, y, z), R2 = r * O.s;
