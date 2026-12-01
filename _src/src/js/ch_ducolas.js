@@ -519,9 +519,9 @@ register('duc-ferde', (root) => {
     'Áll a munkatér-határoló fal – itt <b>acél szádfal</b>. A gödör <b>közepét</b> kiemelik, de a fal mellett <b>talajpadka</b> marad: ennek passzív ellenállása tartja a fal lábát. A padka fölött a szádfalra konzolokon <b>heveder</b> kerül.',
     'Elkészül az <b>alaplemez belső része</b>; a szélére acél <b>talpkonzolok</b> kerülnek – ezekre támaszkodnak majd a dúcok.',
     'A hevedertől a talpkonzolokig <b>ferde dúcok</b> (acélcső) kerülnek be 2,5 m-enként; sajtóval előfeszítik, majd rögzítik.',
-    'A talajpadkát <b>rövid, kb. 5 m-es szakaszokban, felváltva</b> bontják – sosem egyszerre a teljes hosszon. Az első ütemben minden második szakasz kerül sorra, és ott azonnal betonozzák a lemez <b>peremsávját</b>.',
-    'A második ütemben a többi szakaszt bontják, és ezekben is azonnal elkészül a peremsáv: innentől a lemez közvetlenül megtámasztja a fal lábát.',
-    'A <b>pincefalat</b> közvetlenül a szádfalnak betonozzák (egyoldali zsaluval), elkészül a közbenső <b>födém</b> – a dúcok helyén áttörésekkel. A ferde dúcokat csak ezután bontják; végül a fal felső része és a földszinti födém készül el, és a szerkezet <b>tárcsaként</b> veszi fel a talajnyomást.',
+    'A dúcsor elkészülte után a fal végig meg van támasztva, ezért a talajpadkát <b>egyben</b> kiemelik. A gépek a belső lemezen állnak, a gém a dúcok között nyúl a padkába.',
+    'A padka helyén a teljes hosszon <b>vasháló</b> készül, a belső lemez kiálló vasaihoz kötve, majd betonozzák a lemez <b>peremsávját</b>: innentől a lemez közvetlenül megtámasztja a fal lábát.',
+    'A <b>pincefal</b> a szádfaltól kb. 1 m-re, a dúcok helyén <b>ablakokkal</b> készül, a felső <b>födémmel</b> együtt; a szádfal és a pincefal közé rétegesen visszatöltenek. A ferde dúcokat csak ezután bontják, végül az ablakokat bebetonozzák – a szerkezet <b>tárcsaként</b> veszi fel a talajnyomást.',
   ];
   let sNow = 0, fr = null, ready = false;
   const send = () => { if (ready && fr && fr.contentWindow) fr.contentWindow.postMessage({ type: 'pz', t: Math.min(6, sNow), x: { a: sa.v, H: sH.v } }, '*'); };
@@ -544,17 +544,18 @@ register('duc-ferde', (root) => {
     // alaprajz: a padkabontás szakaszai (balra a metszet, a gödör eleje)
     clear(plan); K.defs(); plan.classList.add('pr-svg');
     const txt = (x, y, t, cls, o = {}) => svg('text', { x, y, class: cls, text: t, ...o }, plan);
-    txt(10, 16, 'alaprajz a fal mentén – a padka bontási sorrendje (5 m-es szakaszok, balra a metszet)', 't-sm');
+    txt(10, 16, 'alaprajz a fal mentén – a padka kiemelése és a peremsáv (balra a metszet)', 't-sm');
     const n = 8, w = 560 / n;
     K.R(plan, 20, 30, 560, 10, 'fill:url(#pr-cylh)' + `;stroke:${K.v('steel3')};stroke-width:.8`);
     for (let i = 0; i < n; i++) {
-      const first = i % 2 === 1, tt = first ? k01(s, 3.55, 3.95) : k01(s, 4.55, 4.95), dig = first ? k01(s, 3.0, 3.5) : k01(s, 4.0, 4.5);
+      const dig = k01(s, 3.0 + (i % 4) * 0.225, 3.0 + (i % 4 + 0.68) * 0.225), mesh = k01(s, 4.0 + i * 0.04, 4.16 + i * 0.04), tt = k01(s, 4.5 + i * 0.05, 4.65 + i * 0.05);
       const x = 20 + i * w, done = tt > 0.5;
       K.R(plan, x + 2, 42, w - 4, 34, (done ? 'fill:url(#pr-concg)' : K.F('gravel')) + (!done && dig > 0.5 ? ';opacity:.35' : ''), { rx: 2 });
       K.R(plan, x + 2, 42, w - 4, 34, `fill:url(#${done ? 'pr-p-conc' : 'pr-p-gravel'});stroke:${K.v(done ? 'concedge' : 'layer')};stroke-width:.9`, { rx: 2 });
-      txt(x + w / 2, 64, first ? '1.' : '2.', 't-num halo', { 'text-anchor': 'middle' });
-      if (done) txt(x + w / 2, 98, 'peremsáv', 't-sm', { 'text-anchor': 'middle' });
+      if (!done && mesh > 0.5) for (let q = 1; q < 6; q++) { svg('line', { x1: x + 2 + q * (w - 4) / 6, y1: 44, x2: x + 2 + q * (w - 4) / 6, y2: 74, style: `stroke:${K.v('rebar')};stroke-width:1` }, plan); svg('line', { x1: x + 4, y1: 42 + q * 34 / 6, x2: x + w - 4, y2: 42 + q * 34 / 6, style: `stroke:${K.v('rebar')};stroke-width:1` }, plan); }
     }
+    const lab = s < 3 ? 'talajpadka' : s < 4 ? 'a padka egyben kiemelhető' : s < 4.5 ? 'vasháló a teljes hosszon' : 'peremsáv a teljes hosszon';
+    txt(300, 98, lab, 't-sm', { 'text-anchor': 'middle' });
   }
   onTheme(drawAll);
   autoRedraw(plan, drawAll);

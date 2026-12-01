@@ -367,3 +367,15 @@ afe3cec	Disproportionately large earthwork for a narrow trench.
 b320547	After a shallow excavation the top slab is cast on the ground as formwork, with a muck opening. It props the walls as a diaphragm, and traffic can soon return.
 2d528fc	Excavation support without a structure: it needs a lot of space and earthworks; in cohesionless soil β ≤ φ, slopes higher than 3–5 m get a berm, and no spoil is stored inside the failure plane.
 73594e7	Earth + water pressure p
+e0bff3c	Slab built in two stages, construction joint
+d146bd8	edge strip over the full length
+3805cff	rebar mesh over the full length
+7e9b986	the berm can be removed in one go
+1f5558e	plan along the wall – removing the berm and the edge strip (section on the left)
+4ed9d11	The <b>basement wall</b> is built about 1 m from the sheet piles, with <b>openings</b> at the struts, together with the top <b>slab</b>; the gap between the sheet piles and the basement wall is backfilled in layers. Only then are the raking struts removed, and finally the openings are concreted – the structure carries the earth pressure as a <b>diaphragm</b>.
+70e8489	Where the berm was, a <b>rebar mesh</b> is placed over the full length, lapped with the bars projecting from the inner slab, then the <b>edge strip</b> of the slab is cast: from now on the slab supports the toe of the wall directly.
+641c2f2	With the row of struts complete, the wall is supported along its full length, so the soil berm is removed <b>in one go</b>. The machines stand on the inner slab, the boom reaches into the berm between the struts.
+91bb9d1	Shoring a wide excavation with raking struts
+a13792b	The basement wall is built with openings at the struts, together with the top slab, and backfilled behind. Only then are the struts removed and the openings concreted.
+a0284bd	With the struts in place the wall is supported along its full length: the berm is removed in one go, then the mesh and the edge strip are made over the full length.
+43b6b3d	Berm out, edge strip
