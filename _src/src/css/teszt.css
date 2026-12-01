@@ -1,0 +1,46 @@
+/* 11. fejezet – Teszt és fogalomtár: rendezőjáték (rsz-) és fogalomtár (tz-), a Mélyalapozások app mintájára */
+.rsz-gbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rsz-score { font-size: 14px; color: var(--ink2); }
+.rsz-score b { font-family: var(--f-mono); }
+.rsz-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px; min-height: 58px; border-radius: 14px; border: 1.5px dashed var(--line2); background: var(--surface2); }
+.rsz-pool:empty::after { content: "Minden kártya a helyén van."; color: var(--muted); font-size: 14px; align-self: center; }
+.rsz-chip { border: 1.5px solid var(--line2); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 14px; font-weight: 650; font-size: 14px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: border-color 0.15s, background 0.15s, box-shadow 0.15s; max-width: 100%; text-align: center; }
+.rsz-chip:hover { border-color: var(--grp); }
+.rsz-chip.sel { border-color: var(--grp); background: color-mix(in srgb, var(--grp) 14%, var(--surface)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--grp) 25%, transparent); }
+.rsz-chip.drag { position: relative; z-index: 30; cursor: grabbing; box-shadow: var(--shadow-lg); transition: none; }
+.rsz-chip.placed { cursor: default; touch-action: auto; }
+.rsz-chip.ok { border-color: transparent; background: var(--ok-soft); color: var(--ok); }
+.rsz-chip.bad { animation: rsz-shake 0.4s; border-color: var(--bad); }
+@keyframes rsz-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.rsz-bins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rsz-bin { border-radius: 14px; border: 2px solid var(--line); border-top: 5px solid var(--c); background: var(--surface); min-height: 150px; padding: 10px; transition: border-color 0.15s, background 0.15s; outline: none; }
+.rsz-bin[data-k="v"] { --c: var(--g4); } .rsz-bin[data-k="n"] { --c: var(--g3); }
+.rsz-bin-h { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px; padding: 2px 4px 8px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.rsz-bin-h b { font-family: var(--f-display); font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: var(--c); line-height: 1.05; hyphens: none; -webkit-hyphens: none; }
+.rsz-bin-h small { font-size: 12.5px; color: var(--muted); }
+.rsz-bin-l { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.rsz-bin.armed { border-style: dashed; border-top-style: solid; border-color: var(--c); cursor: pointer; }
+.rsz-bin.hover, .rsz-bin.armed:hover, .rsz-bin:focus-visible { border-color: var(--c); background: color-mix(in srgb, var(--c) 8%, var(--surface)); }
+.rsz-fb { min-height: 72px; text-align: center; }
+main .rsz-fb { text-align-last: center; }
+@media (max-width: 520px) { .rsz-bin-h b { font-size: 17px; } .rsz-chip { font-size: 13px; padding: 7px 11px; } .rsz-bin { padding: 8px; } }
+
+.tz-gloss { margin-top: 10px; }
+.tz-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.tz-in { flex: 1 1 320px; min-width: 0; font: 500 16px var(--f-body); padding: 12px 15px; border-radius: 12px; border: 1.5px solid var(--line2); background: var(--surface); color: var(--ink); }
+.tz-in:focus { outline: 2.5px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.tz-cnt { font: 700 13px var(--f-mono); color: var(--muted); white-space: nowrap; }
+.tz-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 14px; }
+.tz-chips button { border: 1.5px solid var(--line2); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 13px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.tz-chips button:hover { background: var(--surface3); }
+.tz-chips button.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.tz-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; }
+@media (max-width: 1000px) { .tz-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .tz-list { grid-template-columns: minmax(0, 1fr); } }
+.tz-gi { --c: var(--accent); position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 13px; background: var(--surface); padding: 28px 14px 12px; min-width: 0; text-align: center; box-shadow: var(--shadow); }
+.tz-gi[data-t="t2"] { --c: var(--g1); } .tz-gi[data-t="t3"] { --c: var(--g2); } .tz-gi[data-t="t4"], .tz-gi[data-t="t5"] { --c: var(--g3); } .tz-gi[data-t="t6"] { --c: var(--g4); }
+.tz-tp { position: absolute; top: 9px; left: 0; right: 0; font: 700 10px/1.2 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--c); }
+.tz-gi dt { font-family: var(--f-display); font-size: 20px; font-weight: 750; line-height: 1.1; color: var(--ink); }
+.tz-gi dd { margin: 6px 0 0; display: flex; flex-direction: column; flex: 1; font-size: 14.5px; color: var(--ink2); line-height: 1.45; }
+main .tz-gi dd > span { text-align: center; text-align-last: center; margin-bottom: 8px; }
+.tz-gi dd a { margin-top: auto; align-self: center; font-weight: 700; white-space: nowrap; font-size: 13.5px; }

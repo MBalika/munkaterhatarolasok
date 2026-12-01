@@ -1,0 +1,70 @@
+# 2026-12-01: Teszt és fogalomtár (11. fejezet): rendezőjáték „Vízzáró vagy nem vízzáró?”, 40 igaz/hamis (20/20), 54 fogalom témakörökkel
+e25ea26	The most important terms in brief. Search for a word or filter by topic – from every term you can jump to the right chapter with one click.
+5552a1d	Decide for each of the forty statements whether it is true. The bar at the bottom shows your score as you go; use <b>Start again</b> to begin anew at any time.
+401a672	Drag the solutions into the right box – or tap a card and then the box.
+855ee79	Sort the walls!
+3d925ed	When the excavation reaches below the groundwater, the first question is whether the wall keeps the water out. Sort the solutions – the “quasi-watertight” walls also belong with the watertight ones.
+7774fb8	Watertight or not?
+23df86d	You have reached the bottom of the pit! Check how much has stuck: first a sorting game with the wall systems, then 40 statements from the material of the page – from sloped excavation to the frozen wall. After each answer you get a short explanation, and at the end a searchable glossary helps you revise.
+f0e99fc	Test and glossary
+3f8191e	<span>sorting game · 40 true/false statements · glossary</span>
+87af54f	<b>Solution</b>Every solution is now in its place. Use Start again to try once more.
+3b0dcae	<b>Get started!</b>Drag the solutions into the right box – or tap a card and then the box.
+8016569	<b>Done!</b>You have sorted all ${SRT.length} solutions, ${st.first} of them at the first attempt. Remember: a watertight wall is only worth something if it is keyed into the impermeable layer – or if the bottom of the pit is sealed too.
+c6c9179	<b>✗ Not quite – ${it.t}</b>${it.e}
+0e0a8d2	Sorted: <b>${st.done}/${SRT.length}</b> · right first time: <b>${st.first}</b>
+267d7d4	Solution
+a247ebe	above the groundwater or with dewatering
+87ca407	Not watertight
+e686b6d	quasi-watertight included
+008c1f0	Watertight
+076445e	Solutions waiting to be sorted
+8a0be20	Heavy, hard-to-drive elements that seal poorly – used as permanent quay walls, in harbours.
+8eeb0b8	Not watertight, but it gives an excavation that can be dewatered – with less technological effort than a secant pile wall.
+79e536a	Pile wall with jet-grout columns in the gaps
+76ab7fc	The connection of the thin trench sheets is not watertight: they are for shoring only, not for keeping out water.
+3713d04	Trench sheet shoring (Patria, Union)
+bc0b5d1	With high and flowing groundwater it can only be used with continuous dewatering; perched water is led through the wall by a surface drain or drainage pipes.
+4855b24	The piles are placed side by side without gaps – yet the wall is not watertight. It is chosen when the soil is not stable but no watertightness is needed.
+166c13e	The soil arches between the piles: it is used above the groundwater or where only seasonal perched water occurs.
+2e6c916	Water seeps through between the planks: it can only be used as temporary excavation support above the groundwater.
+5855250	The frozen pore water glues the grains together: the wall is watertight and load-bearing at the same time – but flowing groundwater can prevent it from closing.
+f733bf3	A temporary excavation support and cut-off wall; the permeability of the soil-cement is ≈ 10<sup>−8</sup> m/s.
+287433b	Reinforced deep-mixed wall (CSM)
+6ef3c2a	The permeability of the hardened slurry is ≈ 10<sup>−9</sup> m/s, like that of a clay layer: for quasi-watertight excavation support this is the optimal technology.
+8b1f2bc	If the column spacing is 10–20 cm smaller than the diameter, the wall is quasi-watertight – this is its great advantage over the soldier pile wall.
+d5e4ba7	Jet-grouting wall with close spacing
+6a6482c	It consists of panels concreted under slurry; keyed into the impermeable clay it also keeps out the groundwater – as at the 16 m deep pit of MOL Campus.
+022f9a0	The reinforced piles cut 10–12 cm into the neighbouring unreinforced piles: a watertight wall can be built, but it is economical less often than a diaphragm wall.
+1cb32ee	The grooved interlocks make the wall continuous and watertight; in a temporary wall the piles can be extracted.
+14219de	No match – try a shorter part of a word.
+5272035	Filter by topic
+430a202	The 1–1.5 m thick, underwater-concreted bottom of a pit excavated under water, held down against buoyancy by tension piles in a 2.5–3.5 m grid.
+81d6646	underwater concrete slab
+e9fd987	How far the crest of the cofferdam rises above the design water level – at least about 0.9 m, or more than the expected wave height.
+7b3af3d	freeboard
+1fcc19f	Water expands by about 9 % when it freezes: around a frozen wall the ground may heave, and on thawing settlement may follow.
+a9c96c9	frost heave
+1bc8186	A hollow jack pulls the nail out of the wall: first on test nails, then as spot checks on the installed nails (in German practice on at least 3 %).
+54bd6f8	pull-out test
+ce323f1	One 0.9–1.8 m excavation lift; the next may only follow once the shotcrete is at least 72 hours old or has reached about 10.5 MPa.
+9e58567	lift (in soil nailing)
+9c22c94	A prestressed, drilled, grouted tension element: it transfers the force of the wall to the soil along the fixed length, beyond the active slip surface; inclined at 15–30°, at most 25–30 m long.
+33abc9c	A wall reaching below the bottom of the excavation, held partly or wholly by its embedment below the pit bottom; its four groups are spaced reinforced walls, sheet pile walls, pile walls and diaphragm walls.
+09e7ad0	In a wide pit the long struts are held by intermediate columns and ties; with two columns the buckling length is L/3, and the critical force is nine times greater in both directions.
+b6ac6bf	cross-bracing
+edacf26	For a prestressed, stiff strutting where the wall can hardly move: K<sub>0</sub> = 1 − sin φ′ (József Jáky’s formula); cohesion does not reduce the pressure here.
+b06c1a5	earth pressure at rest (K<sub>0</sub>)
+a082775	The sideways deflection of a slender compressed strut before its capacity is exhausted; the critical force decreases with the square of the strut length: N<sub>cr</sub> = π²·E·I/L².
+4757108	buckling
+156b9ea	A temporary support loses its role once the underground structure is complete; a permanent one becomes part of the structure (underground car park, underpass, tunnel).
+6655fea	temporary and permanent support
+2abf33b	Excavation support without a structure: it needs a lot of space and earthworks; in cohesionless soil β ≤ φ, slopes higher than 3–5 m get a berm, and no spoil is stored inside the failure plane.
+c72338c	sloped excavation
+cf89dff	A pit excavated for a whole structure; a trench is a narrow excavation, typically at most 1–3 m wide, for linear works (utilities), backfilled at the end of the work.
+5f543a6	excavation, trench
+9059896	Overview, slopes
+d8ff83f	They are almost always temporary, for a service life of at most 2 years. A permanent anchor needs stricter corrosion protection, inspectability and the possibility of re-stressing.
+5d98b9f	In Hungary drilled, grouted ground anchors are typically permanent structures designed for the service life of the building.
+460af99	It becomes nine times greater: the buckling length becomes L/3 in both planes, and the critical force is inversely proportional to the square of the length.
+cb83f6a	With two intermediate columns and ties, the critical force of the long strut in a wide pit triples.

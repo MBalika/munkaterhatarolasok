@@ -53,7 +53,7 @@ export const CHAPTERS = [
   { id: 'tervezo', n: '08', t: '3D gödörtervező', nav: '3D\u00a0tervező', d: 17.5, grp: 0, ng: 5 },
   { id: 'dontes', n: '09', t: 'Melyiket válasszam?', nav: 'Döntés', d: 19.5, grp: 0, ng: 5 },
   { id: 'videotar', n: '10', t: 'Videótár', nav: 'Videótár', d: 21.5, grp: 0, ng: 5 },
-  { id: 'teszt', n: '11', t: 'Önellenőrzés', nav: 'Teszt', d: 23.5, grp: 0, ng: 5 },
+  { id: 'teszt', n: '11', t: 'Teszt és fogalomtár', nav: 'Teszt', d: 23.5, grp: 0, ng: 5 },
 ];
 // a fejlécsáv és a fejezetlista csoportjai (ng): felirat + színcsoport
 const EN_ = (document.documentElement.lang || '').toLowerCase().startsWith('en');

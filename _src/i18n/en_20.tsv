@@ -86,8 +86,6 @@ dfbd478	Thanks to the interlocks of steel sheet piles a watertight wall can be m
 7be2648	The vibrations from driving sheet piles reach only 2–3 m, so they need not be considered in built-up areas.
 e2a38fb	The vibrations can reach as far as 20–30 m – it has to be checked whether they could damage the surrounding buildings.
 fb5bb32	Reinforced concrete sheet piles are used mainly for temporary excavations, because they are easy to extract.
-bf7d45e	In Hungary the plastic sheet pile wall is the most widespread type of sheet pile wall.
-d4a1902	It is not yet widespread in Hungary; steel sheet piles (Larssen and Hoesch types) are used most often.
 5dd8ee5	In a secant pile wall every pile is reinforced, and the reinforced piles are made first.
 1834c96	Only every second pile is reinforced. First the unreinforced (primary) piles are made, then the reinforced ones between them, cutting about 10–12 cm into them.
 863400d	In a spaced pile wall the gap between piles is typically 20–60 cm, but at most equal to the pile diameter.
@@ -106,8 +104,6 @@ b16cecf	And only if there is no structure right beside them. For a deeper excava
 42c1061	The anchor transfers force only along its fixed (grouted) length; the free length only carries it between the head and the fixed length.
 7bd2bec	The fixed length of a ground anchor has to extend beyond the active slip surface.
 044fbff	Otherwise the anchor would move together with the sliding soil mass.
-e26aed2	In Hungary drilled, grouted ground anchors are almost always temporary, with a design life of at most 2 years.
-bf498af	Permanent anchors can also be made, with stricter corrosion protection and the possibility of re-stressing.
 6f8bb57	After hardening, anchors are prestressed to 120–130% of the design load.
 b98d972	After hardening (8–12 days) they are prestressed to 80–90% of the design load, and a test load record is made for every anchor.
 e911561	The shortest ground anchor is about 8 m long, because both the free and the fixed length are at least 4 m.
