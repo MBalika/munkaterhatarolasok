@@ -250,3 +250,24 @@ e603b38	reusable many times – <b>vibrated</b> soldiers can be extracted (soldi
 db5e16e	The lagging is removed from the bottom up, keeping pace with the backfill compacted in layers. Soldiers placed in bored, concreted holes stay in the ground – they cannot be extracted.
 6538ef9	Retaining walls (embedded retaining structures)
 c264234	Retaining walls <span class="h2-par">(embedded retaining structures)</span>
+b0a4924	Shoring a wide excavation (3D model): the struts are supported by posts standing on bored piles and by the longitudinal beams laid on the posts; horizontally the longitudinal beams and the diagonal bracing tie them together, with corner braces in the corners.
+5ad7843	plan along the wall – order of removing the berm (5 m sections, the cross-section on the left)
+2a90dcf	Step through the construction – meanwhile you can set the strut angle and the support force. The front of the pit is shown in cross-section.
+1779861	Raking struts – 3D
+941056a	The <b>basement wall</b> is cast directly against the sheet piles (with single-sided formwork) and the intermediate <b>floor slab</b> is built – with openings where the struts pass. Only then are the raking struts removed; finally the upper part of the wall and the ground floor slab are completed, and the structure carries the earth pressure as a <b>diaphragm</b>.
+6f81667	In the second stage the remaining sections are removed, and the edge strip is cast at once in these as well: from now on the slab supports the toe of the wall directly.
+d691af0	The soil berm is removed in <b>short sections of about 5 m, alternately</b> – never along the whole length at once. In the first stage every other section is removed, and the <b>edge strip</b> of the slab is cast there at once.
+ca00b9f	<b>Raking struts</b> (steel tubes) go in every 2.5 m from the waler to the thrust brackets; they are preloaded with a jack and then locked.
+e530f67	The <b>inner part of the base slab</b> is cast; steel <b>thrust brackets</b> are fixed at its edge – the struts will bear on these.
+00146be	The retaining wall stands – here a <b>steel sheet pile wall</b>. The <b>middle</b> of the pit is excavated, but a <b>soil berm</b> is left along the wall: its passive resistance holds the toe of the wall. Above the berm a <b>waler</b> is placed on brackets on the sheet piles.
+d572e42	Force resolution: N = H / cos α, V = H · tan α (own calculation, illustrative). The vertical component of the raking strut lifts the wall and pushes the foot of the strut downwards. The 3D scene is illustrative: 6 m deep pit, sheet pile wall, strut head 1.5 m deep, struts every 2.5 m.
+5516a78	The basement wall is cast directly against the sheet piles and the floor slab is built with openings at the struts. Only then are the raking struts removed.
+10da891	Basement wall, floor
+283221a	The berm is removed in alternate 5 m sections; in each excavated section the edge strip of the slab is cast at once.
+2196e20	Raking steel tube struts go in every 2.5 m from the waler to the thrust brackets; they are preloaded with a jack and locked.
+d6f841f	The inner part of the base slab is cast; steel thrust brackets are fixed at its edge for the struts.
+b729891	The sheet pile wall stands; the middle of the pit is excavated, a soil berm is left along the wall. Above the berm the waler goes onto the sheet piles.
+de7be54	corner brace
+cfba391	strut: Ø 508 steel tube
+ffaab49	bored pile (Ø 800) under the post
+9b8b0f4	longitudinal beam: horizontal tie

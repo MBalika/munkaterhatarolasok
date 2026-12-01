@@ -503,102 +503,61 @@ register('duc-nyomas', (root) => {
 
 /* ================================================================ 6. Ferde dúcok – talajpadka, alaplemez, erőfelbontás */
 register('duc-ferde', (root) => {
-  const { ctrls, viz, out } = shell(root, { foot: 'Erőfelbontás: N = H / cos α, V = H · tg α (saját számítás, szemléltető). A ferde dúc függőleges összetevője a falat emeli, a dúc talppontját pedig lefelé nyomja.' });
+  const { ctrls, viz, out } = shell(root, { foot: 'Erőfelbontás: N = H / cos α, V = H · tg α (saját számítás, szemléltető). A ferde dúc függőleges összetevője a falat emeli, a dúc talppontját pedig lefelé nyomja. A 3D-s jelenet szemléltető: 6 m mély gödör, szádfal, a dúc feje 1,5 m mélyen, dúcok 2,5 m-enként.' });
   const sa = slider(ctrls, { label: 'A ferde dúc hajlásszöge', sym: 'α', min: 18, max: 55, step: 1, value: 25, unit: '°' });
   const sH = slider(ctrls, { label: 'Vízszintes támaszerő dúconként', sym: 'H', min: 100, max: 600, step: 10, value: 260, unit: 'kN' });
-  const fig = figure(viz, 640, 360, 'fig pr-svg');
+  // 3D-s jelenet (video/szeles.html, mode=ferde): a léptető és a csúszkák üzenetben vezérlik ({ type: 'pz', t, x: { a, H } })
+  const box = h('div', { class: 'pz3d', style: 'position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#c9c2b4' });
+  const load = h('div', { class: 'pz3d-load', style: 'position:absolute;inset:0;display:grid;place-items:center;font:600 14px/1.3 Inter,system-ui,sans-serif;color:#3b3833;text-align:center;padding:0 16px' }, '3D-jelenet betöltése…');
+  box.append(load); viz.append(box);
   const plan = figure(viz, 620, 110);
   const stepBox = h('div', {}); viz.append(stepBox);
   const oN = stat(out, { label: 'Dúcerő N', unit: 'kN', d: 0 });
   const oV = stat(out, { label: 'Függőleges összetevő V', unit: 'kN', d: 0 });
   const oR = stat(out, { label: 'Vízszintes kinyúlás', unit: 'm', d: 1 });
   const texts = [
-    'Áll a munkatér-határoló fal, rajta a fejgerenda / heveder. A gödör <b>közepét</b> kiemelik, de a fal mellett <b>talajpadka</b> marad: ennek passzív ellenállása tartja a fal lábát.',
-    'Elkészül az <b>alaplemez belső része</b>, a szélén acél konzolokkal (vagy külön ellentámasz-tömbökkel).',
-    'A hevedertől az alaplemez széléig <b>ferde dúcok</b> kerülnek be; sajtóval előfeszítik, majd ékkel rögzítik.',
-    'A talajpadkát <b>rövid, 5–7 m-es szakaszokban, felváltva</b> bontják – sosem egyszerre a teljes hosszon.',
-    'Minden kibontott szakaszban azonnal betonozzák a lemez <b>peremsávját</b>: innentől a lemez közvetlenül megtámasztja a fal lábát.',
-    'A dúcolatot csak akkor bontják, amikor a <b>pincefalak és födémek</b> elkészültek, és tárcsaként fel tudják venni a földnyomást.',
+    'Áll a munkatér-határoló fal – itt <b>acél szádfal</b>. A gödör <b>közepét</b> kiemelik, de a fal mellett <b>talajpadka</b> marad: ennek passzív ellenállása tartja a fal lábát. A padka fölött a szádfalra konzolokon <b>heveder</b> kerül.',
+    'Elkészül az <b>alaplemez belső része</b>; a szélére acél <b>talpkonzolok</b> kerülnek – ezekre támaszkodnak majd a dúcok.',
+    'A hevedertől a talpkonzolokig <b>ferde dúcok</b> (acélcső) kerülnek be 2,5 m-enként; sajtóval előfeszítik, majd rögzítik.',
+    'A talajpadkát <b>rövid, kb. 5 m-es szakaszokban, felváltva</b> bontják – sosem egyszerre a teljes hosszon. Az első ütemben minden második szakasz kerül sorra, és ott azonnal betonozzák a lemez <b>peremsávját</b>.',
+    'A második ütemben a többi szakaszt bontják, és ezekben is azonnal elkészül a peremsáv: innentől a lemez közvetlenül megtámasztja a fal lábát.',
+    'A <b>pincefalat</b> közvetlenül a szádfalnak betonozzák (egyoldali zsaluval), elkészül a közbenső <b>födém</b> – a dúcok helyén áttörésekkel. A ferde dúcokat csak ezután bontják; végül a fal felső része és a földszinti födém készül el, és a szerkezet <b>tárcsaként</b> veszi fel a földnyomást.',
   ];
-  let sNow = 0;
-  const stp = stepper(stepBox, { n: 6, texts, intro: 'Lépj végig az építés menetén – közben a szöget is állíthatod.', draw: (s) => { sNow = s; drawAll(); }, speed: 0.9 });
+  let sNow = 0, fr = null, ready = false;
+  const send = () => { if (ready && fr && fr.contentWindow) fr.contentWindow.postMessage({ type: 'pz', t: Math.min(6, sNow), x: { a: sa.v, H: sH.v } }, '*'); };
+  addEventListener('message', (e) => { if (fr && e.source === fr.contentWindow && e.data && e.data.type === 'pz-ready') { ready = true; load.remove(); send(); } });
+  const mount = () => {
+    if (fr) return;
+    fr = h('iframe', { src: `video/szeles.html?w&mode=ferde&lang=${EN ? 'en' : 'hu'}&v=__VID_V__&t=0&a=${sa.v}`, title: EN ? 'Raking struts – 3D' : 'Ferde dúcok – 3D', loading: 'eager', style: 'position:absolute;inset:0;width:100%;height:100%;border:0;display:block' });
+    box.append(fr);
+  };
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); mount(); } }, { rootMargin: '600px 0px' }); io.observe(box); } else mount();
+  const stp = stepper(stepBox, { n: 6, texts, intro: 'Lépj végig az építés menetén – közben a dúc hajlásszögét és a támaszerőt is állíthatod. A gödör elején metszetet látsz.', draw: (s) => { sNow = s; drawAll(); }, speed: 0.2, maxDt: 0.2 });
   [sa, sH].forEach((c) => c.on(drawAll));
   function drawAll() {
     const s = sNow, a = sa.v, H = sH.v;
     const N = H / Math.cos(rad(a)), Vv = H * Math.tan(rad(a));
-    const drop = 4.5, reach = drop / Math.tan(rad(a));
+    const reach = (6.0 - 0.6 - 0.4 - 1.5) / Math.tan(rad(a));   // a dúc vízszintes kinyúlása a fejtől a talpig (a 3D-s jelenet méreteivel)
     oN.set(N); oV.set(Vv, a <= 30 ? 'ok' : a <= 40 ? 'warn' : 'bad'); oR.set(reach);
-    const k01 = (x, p, q = p + 1) => clamp((x - p) / (q - p), 0, 1);
-    const FW = 640, FH = 360, S = 31, xw = 84, GY = 66, y = (d) => GY + d * S, X = (m) => xw + m * S, D = 6;
-    const St = stage(fig, { W: FW, H: FH, GY, layers: [{ k: 'fill', y: GY }, { k: 'gravel', y: GY + 12 }, { k: 'clay', y: y(D) + 10 }] });
-    const { g } = St, M = St.M;
-    // kiemelés: a gödör közepe lefelé halad, a fal mellett talajpadka marad (a 4. lépéstől szakaszosan bontják)
-    const ex = k01(s, 0, 0.85), De = D * ex, bermGone = k01(s, 3, 4.2);
-    /* a padka a dúc vonala alatt marad: a teteje és a rézsűje kb. 0,35 m-rel a dúc alatt fut */
-    const footX = 1.2 + reach, topW = 1.0, dT = 1.5 + (topW - 0.15) * Math.tan(rad(a)) + 0.4, toe = Math.max(topW + 1.2, footX - 0.7);
-    if (De > 0.02) K.pitP(g, M, [[X(0), GY], [X(0), y(De)], [FW + 4, y(De)], [FW + 4, GY]]);
-    if (De > dT && bermGone < 1) {
-      const tx = topW + (toe - topW) * ((De - dT) / (D - dT));
-      const d = `M${X(0)} ${y(dT)} H${X(topW)} L${X(tx)} ${y(De)} H${X(0)}Z`, gb = K.g_(g, { style: `opacity:${(1 - bermGone * 0.8).toFixed(2)}` });
-      K.P(gb, d, K.F('gravel')); K.P(gb, d, 'fill:url(#pr-p-gravel)'); K.P(gb, `M${X(0)} ${y(dT)} H${X(topW)} L${X(tx)} ${y(De)}`, K.SK('ground', 1.4));
-      if (s < 3.4 && ex >= 1) St.tag(X(0.35), y((dT + D) / 2 + 0.9), EN ? 'soil berm' : 'talajpadka', { fs: 10.5 });
-    }
-    // alaplemez – belső rész, majd peremsáv
-    const slabIn = k01(s, 1, 1.6), slabEdge = k01(s, 4, 4.8), st = 0.6 * S, sx = X(Math.min(footX - 0.3, 9));
-    if (slabIn > 0) K.slab(K.g_(g, { style: `opacity:${slabIn}` }), sx, FW + 4, y(D) - st, st);
-    if (slabEdge > 0) K.slab(g, X(0), X(0) + (sx - X(0)) * slabEdge, y(D) - st, st, { fresh: slabEdge < 1 });
-    // gépek, emberek
-    if (s < 1) { const sc = (0.9 * S) / MS, tx = X(7.4), fy = y(De), gg = K.scl(g, sc, tx, fy); K.excavator(gg, K.at(M, fy), tx, fy - 12, { tool: 'dig', reach: 52, soil: 'gravel' }); }
-    if (s > 3.03 && s < 4.2 && bermGone < 0.98) { const sc = (0.9 * S) / MS, tx = X(toe + 0.2), fy = y(D) - st, gg = K.scl(g, sc, tx, fy); K.excavator(gg, K.at(M, fy), tx, fy - 14 - 30 * (1 - bermGone), { tool: 'dig', reach: 60, soil: 'gravel' }); }
-    K.man(g, { x: 40, GY, S, face: 1 });
-    if (slabIn > 0.5 && s < 3) K.man(g, { x: X(footX + 1.5), GY: y(D) - st, S, face: -1, hands: [null, [X(footX + 0.9), y(D) - st - 1.1 * S]] });
-    // fal (szádfal) fejgerendával
-    K.sheetS(g, xw - 4, GY - 8, y(D + 2.9));
-    K.concrete(g, xw - 12, GY - 12, 16, 13, false);
-    // ferde dúc
-    const rk = k01(s, 2, 2.6) * (1 - k01(s, 5, 5.7));
-    const hx = X(0.15), hy = y(1.5), fx = X(footX), fy = y(D) - st;
-    if (rk > 0) {
-      const gs = K.g_(g, rk < 1 && s > 5 ? { style: `opacity:${rk}` } : {}), k2 = s > 5 ? 1 : rk;
-      K.waleS(gs, xw, hy, 1, { w: 10, h: 17 });
-      K.pipeL(gs, hx + 10, hy, lerp(hx + 10, fx, k2), lerp(hy, fy - 4, k2), 5.2);
-      if (k2 > 0.97) K.P(gs, `M${fx - 9} ${fy} L${fx + 3} ${fy - 13} L${fx + 12} ${fy}Z`, K.F('steel3') + `;stroke:${K.v('dark')};stroke-width:.8`);   // acél konzol / ellentámasz
-      if (rk > 0.95) {
-        // erőfelbontás a dúcfejnél
-        const sc2 = 70 / 600;
-        St.force(hx + 16 + H * sc2, hy, hx + 16, hy, { c: 'push', w: 2.6 });
-        St.force(hx + 16, hy + Vv * sc2 + 6, hx + 16, hy + 6, { c: 'warn', w: 2.6 });
-        St.txt(hx + 22 + H * sc2, hy + 4, `H = ${fmt(H, 0)} kN`, { b: true, c: 'push' });
-        St.txt(hx + 24, hy + Math.max(26, Vv * sc2) + 20, `V = ${fmt(Vv, 0)} kN ↑ (emeli a falat)`, { b: true, c: 'warn' });
-        St.tag((hx + fx) / 2 + 26, (hy + fy) / 2 - 30, `α = ${fmt(a, 0)}°  N = ${fmt(N, 0)} kN`, { to: [(hx + fx) / 2 + 6, (hy + fy) / 2 - 4] });
-      }
-    }
-    // pincefal + födém az utolsó lépésben
-    const perm = k01(s, 5, 5.8);
-    if (perm > 0) {
-      const gp = K.g_(g, { style: `opacity:${perm}` });
-      K.concrete(gp, xw + 2, y(0.3), 11, (D - 0.3) * S - st, false);
-      K.slab(gp, xw + 13, FW + 4, y(2.9), 9); K.slab(gp, xw + 13, FW + 4, y(0.3), 9);
-      for (const m of [6, 12]) K.concrete(gp, X(m), y(0.3) + 9, 9, y(D) - st - y(0.3) - 9, false);
-      if (perm > 0.6) St.tag(X(7.2), y(2.9) - 20, 'pincefal + födém (tárcsa)', { to: [X(6.8), y(2.9) + 2] });
-    }
-    St.tag(8, FH - 12 - 8 * St.fk, 'szemléltető metszet: 6 m mély gödör, a dúc feje 1,5 m mélyen', { fs: 10 });
-    // alaprajz: padkabontás szakaszai
+    send();
+    const k01 = (x, p, q) => clamp((x - p) / (q - p), 0, 1);
+    // alaprajz: a padkabontás szakaszai (balra a metszet, a gödör eleje)
     clear(plan); K.defs(); plan.classList.add('pr-svg');
-    txt(plan, 10, 16, 'alaprajz a fal mentén – a padka bontási sorrendje (5–7 m-es szakaszok)', 't-sm');
+    const txt = (x, y, t, cls, o = {}) => svg('text', { x, y, class: cls, text: t, ...o }, plan);
+    txt(10, 16, 'alaprajz a fal mentén – a padka bontási sorrendje (5 m-es szakaszok, balra a metszet)', 't-sm');
     const n = 8, w = 560 / n;
     K.R(plan, 20, 30, 560, 10, 'fill:url(#pr-cylh)' + `;stroke:${K.v('steel3')};stroke-width:.8`);
     for (let i = 0; i < n; i++) {
-      const odd = i % 2 === 0; const tt = odd ? k01(s, 3, 3.5) : k01(s, 3.5, 4);
+      const first = i % 2 === 1, tt = first ? k01(s, 3.55, 3.95) : k01(s, 4.55, 4.95), dig = first ? k01(s, 3.0, 3.5) : k01(s, 4.0, 4.5);
       const x = 20 + i * w, done = tt > 0.5;
-      K.R(plan, x + 2, 42, w - 4, 34, done ? 'fill:url(#pr-concg)' : K.F('gravel'), { rx: 2 });
+      K.R(plan, x + 2, 42, w - 4, 34, (done ? 'fill:url(#pr-concg)' : K.F('gravel')) + (!done && dig > 0.5 ? ';opacity:.35' : ''), { rx: 2 });
       K.R(plan, x + 2, 42, w - 4, 34, `fill:url(#${done ? 'pr-p-conc' : 'pr-p-gravel'});stroke:${K.v(done ? 'concedge' : 'layer')};stroke-width:.9`, { rx: 2 });
-      txt(plan, x + w / 2, 64, odd ? '1.' : '2.', 't-num halo', { 'text-anchor': 'middle' });
-      if (done) txt(plan, x + w / 2, 98, 'peremsáv', 't-sm', { 'text-anchor': 'middle' });
+      txt(x + w / 2, 64, first ? '1.' : '2.', 't-num halo', { 'text-anchor': 'middle' });
+      if (done) txt(x + w / 2, 98, 'peremsáv', 't-sm', { 'text-anchor': 'middle' });
     }
   }
   onTheme(drawAll);
-  autoRedraw(fig, drawAll);
+  autoRedraw(plan, drawAll);
   drawAll();
 });
 

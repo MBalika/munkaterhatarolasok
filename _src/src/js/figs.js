@@ -144,49 +144,33 @@ strip('palloD', [
 ]);
 
 /* ================================================================== 3.2 széles munkagödör: összetámasztás alátámasztással és merevítéssel */
-/** x irányú acélcső (dúc): hengeres árnyalás, karimák a végeken */
-function tubeX(g, O, x0, x1, y, z, r) {
-  const [ax, ay] = O.p(x0, y, z), [bx] = O.p(x1, y, z), R2 = r * O.s;
-  R(g, ax, ay - R2, bx - ax, 2 * R2, 'fill:url(#pr-cylh)' + `;stroke:${v('steel3')};stroke-width:.8`);
-  for (const xx of [ax + 2, bx - 4]) R(g, xx, ay - R2 - 2, 2.4, 2 * R2 + 4, F('steel3'));
-}
-one('szelesMerev', 640, 400, (s) => {
-  const W = 640, H = 400, O = oblique(null, { ox: 92, oy: 118, s: 34, a: 0.5, b: 0.42 });
-  const S = open3d(s, W, H, 54);
-  const B = 9.0, dig = 4.6, L = 8.4, zs = -1.3;
-  const cav = { x0: 0, x1: B, y0: -0.01, y1: L, z: -dig };
-  const blk = { x0: -2.8, x1: B + 3.2, Y: 9.6, zb: -6.2, layers: [{ k: 'fill', z: 0 }, { k: 'clay', z: -0.6 }, { k: 'sand', z: -3.6 }], cavs: [cav] };
-  O.block(S.g, blk);
-  const cg = O.cavity(S.g, blk, cav, { left: 'fill:url(#pr-sheetg)', back: 'fill:url(#pr-sheetg)' });
-  // szádfal hullámai a bal és a hátsó falon
-  for (let y = 0.25; y < L; y += 0.5) P(cg, O.d([[0.02, y, 0.15], [0.02, y, -dig]]).slice(0, -1), SK('dark', 0.8, 'opacity:.45'));
-  for (let x = 0.25; x < B; x += 0.5) P(cg, O.d([[x, L - 0.02, 0.15], [x, L - 0.02, -dig]]).slice(0, -1), SK('dark', 0.8, 'opacity:.4'));
-  // munkások a gödör fenekén, az oszlopok között
-  manAt(S, O, 4.4, 2.2, -dig, { in: cg, face: 1, lean: 14, squat: 0.2 });
-  manAt(S, O, 7.4, 4.9, -dig, { in: cg, face: -1, lean: 6 });
-  const rows = [7.0, 4.6, 2.2], px = [3.0, 6.0];
-  // hevederek (bal és jobb fal), vízszintes összekötések az oszlopok fölött, átlós merevítés a dúcsík alatt
-  O.box(cg, 0, 0.32, 0.4, L - 0.2, zs - 0.22, zs + 0.22, STEEL);
-  O.box(cg, B - 0.32, B, 0.4, L - 0.2, zs - 0.22, zs + 0.22, STEEL);
-  for (const x of px) O.box(cg, x - 0.13, x + 0.13, rows[2] - 0.15, rows[0] + 0.15, zs - 0.46, zs - 0.2, STEEL);
-  const dg = (a, b) => { const [x1, y1] = O.p(...a), [x2, y2] = O.p(...b); Ln(cg, x1, y1, x2, y2, SK('steel3', 2.4, 'stroke-linecap:round')); Ln(cg, x1, y1 - 0.8, x2, y2 - 0.8, SK('steel1', 0.8, 'opacity:.7')); };
-  for (let i = 0; i < 2; i++) { const ya = rows[i + 1], yb = rows[i]; dg([px[0], ya, zs - 0.3], [px[1], yb, zs - 0.3]); dg([px[1], ya, zs - 0.3], [px[0], yb, zs - 0.3]); }
-  // oszlopok (függőleges alátámasztás) és dúcok, hátulról előre
-  for (const y of rows) {
-    for (const x of px) {
-      O.box(cg, x - 0.11, x + 0.11, y - 0.11, y + 0.11, -dig, zs - 0.46, STEEL);
-      O.box(cg, x - 0.4, x + 0.4, y - 0.4, y + 0.4, -dig, -dig + 0.25, { front: 'fill:url(#pr-s-conc)', right: 'fill:url(#pr-s-conc)', top: F('conc1') });
-    }
-    tubeX(cg, O, 0.32, B - 0.32, y, zs, 0.2);
-  }
-  // a gödör fenekéről nézve: a dúcok, oszlopok és merevítések „erdeje”
-  tagTo(S, O, 14, 30, EN ? 'strut (steel tube)' : 'dúc (acélcső)', [1.2, rows[0], zs + 0.1]);
-  tagTo(S, O, 626, 30, EN ? 'horizontal tie between the struts' : 'vízszintes összekötés a dúcok között', [px[1], rows[0] - 0.6, zs - 0.33], { anchor: 'end' });
-  tagTo(S, O, 626, 66, EN ? 'diagonal bracing in plan' : 'átlós merevítés vízszintes síkban', [4.5, 5.8, zs - 0.3], { anchor: 'end' });
-  tagTo(S, O, 14, 352, EN ? 'vertical support (post)' : 'függőleges alátámasztás (oszlop)', [px[0], rows[2], zs - 1.6]);
-  tagTo(S, O, 14, 386, EN ? 'wale on the sheet pile wall' : 'heveder a szádfalon', [0.25, 1.0, zs]);
-  tagTo(S, O, 626, 386, EN ? 'crowded working space' : 'zsúfolt munkatér', [6.6, 3.0, -dig + 0.6], { anchor: 'end' });
+/* A 3D-s jelenetből renderelt kép (…/mt2/videos/w_szeles, mode=merev), rajta a feliratok: a horgonypontok a kép koordinátáiban (720 × 520). */
+one('szelesMerev', 720, 520, (s) => {
+  const W = 720, H = 520, S = open3d(s, W, H, 0);
+  svg('image', { href: 'img/szeles/merev.jpg?v=__VID_V__', x: 0, y: 0, width: W, height: H, preserveAspectRatio: 'xMidYMid slice' }, S.g);
+  const T = (x, y, hu, en, to, a = {}) => S.tag(x, y, EN ? en : hu, { to, fs: 11.5, ...a });
+  T(10, 150, 'heveder konzolokon', 'waler on brackets', [168, 241]);
+  T(10, 300, 'acél szádfal', 'steel sheet pile wall', [190, 300]);
+  T(10, 352, 'hosszgerenda: vízszintes összekötés', 'longitudinal beam: horizontal tie', [283, 288]);
+  T(10, 404, 'oszlop (HEB 240)', 'king post (HEB 240)', [250, 414]);
+  T(10, 504, 'fúrt cölöp (Ø 800) az oszlop alatt', 'bored pile (Ø 800) under the post', [253, 458]);
+  T(712, 470, 'dúc: Ø 508 acélcső', 'strut: Ø 508 steel tube', [500, 398], { anchor: 'end' });
+  T(712, 30, 'sarokmerevítés', 'corner brace', [556, 126], { anchor: 'end' });
+  T(712, 200, 'átlós merevítés vízszintes síkban', 'diagonal bracing in plan', [356, 296], { anchor: 'end' });
+  T(712, 330, 'zsúfolt munkatér', 'congested working space', [408, 262], { anchor: 'end' });
+  // a vezetővonalak a képen: fehér vonal sötét szegéllyel, hogy a mintás háttéren is látsszanak
+  S.top.querySelectorAll('.pr-tag line').forEach((l) => { const c = l.cloneNode(); c.setAttribute('style', 'stroke:rgba(12,14,16,.8);stroke-width:3.6;stroke-linecap:round'); l.parentNode.insertBefore(c, l); l.setAttribute('style', 'stroke:#fff;stroke-width:1.6;stroke-linecap:round'); });
+  S.top.querySelectorAll('.pr-tag circle').forEach((c) => c.setAttribute('style', 'fill:#fff;stroke:rgba(12,14,16,.9);stroke-width:1.3'));
 });
+
+/* 3.3 ferde dúcok: a 3D-s widget jelenetéből renderelt képek (img/szeles, a widget video/szeles.html-je, mode=ferde) */
+strip('szelesFerde', [
+  pimg('szeles/f1', EN ? 'Soil berm' : 'Talajpadka', EN ? 'The sheet pile wall stands; the middle of the pit is excavated, a soil berm is left along the wall. Above the berm the waler goes onto the sheet piles.' : 'Áll a szádfal; a gödör közepét kiemelik, a fal mellett talajpadka marad. A padka fölött a szádfalra kerül a heveder.'),
+  pimg('szeles/f2', EN ? 'Base slab in the middle' : 'Alaplemez középen', EN ? 'The inner part of the base slab is cast; steel thrust brackets are fixed at its edge for the struts.' : 'Elkészül az alaplemez belső része; a szélére acél talpkonzolok kerülnek a dúcok számára.'),
+  pimg('szeles/f3', EN ? 'Raking struts' : 'Ferde dúcok', EN ? 'Raking steel tube struts go in every 2.5 m from the waler to the thrust brackets; they are preloaded with a jack and locked.' : 'A hevedertől a talpkonzolokig 2,5 m-enként ferde acélcső dúcok kerülnek be; sajtóval előfeszítik, majd rögzítik.'),
+  pimg('szeles/f4', EN ? 'Removing the berm' : 'A padka bontása', EN ? 'The berm is removed in alternate 5 m sections; in each excavated section the edge strip of the slab is cast at once.' : 'A padkát 5 m-es szakaszokban, felváltva bontják; minden kibontott szakaszban azonnal betonozzák a lemez peremsávját.'),
+  pimg('szeles/f5', EN ? 'Basement wall, floor' : 'Pincefal, födém', EN ? 'The basement wall is cast directly against the sheet piles and the floor slab is built with openings at the struts. Only then are the raking struts removed.' : 'A pincefalat közvetlenül a szádfalnak betonozzák, elkészül a födém – a dúcok helyén áttörésekkel. A ferde dúcokat csak ezután bontják.'),
+]);
 
 /* kihajlási hossz két síkban: oldalnézet és felülnézet, alátámasztás nélkül és alátámasztással */
 function buckle(S, x0, x1, y, n, amp, c, vert) {
