@@ -310,11 +310,12 @@ function vazScene(s, k) {
   if (k === 1 || k === 3) S.tag(xw + 16, bot - 4, EN ? 'free support' : 'szabad támaszkodás', { fs: 10, anchor: 'start' });
   return S;
 }
+const pimgD = (name) => { const p = pimg(name, '', ''); return { W: p.W, H: p.H, draw: p.draw }; };   // 3D-ből renderelt csempe (a felirat a képen van, nyelvenként külön kép)
 strip('statikaVaz', [
-  { t: EN ? 'Cantilever' : 'Konzolos fal', d: EN ? 'Free-standing wall fixed in the ground: deep embedment, large moment.' : 'Szabadon álló, a talajban befogott fal: nagy befogási mélység és nyomaték.', W: 220, H: 260, draw: (s) => vazScene(s, 0) },
-  { t: EN ? 'One level, free' : 'Egy támasz, támaszkodó', d: EN ? 'Supported at one level, freely supported at the toe: short embedment.' : 'Egy szinten megtámasztott, a talpán szabadon támaszkodó fal: rövid befogás.', W: 220, H: 260, draw: (s) => vazScene(s, 1) },
-  { t: EN ? 'One level, fixed' : 'Egy támasz, befogott', d: EN ? 'Supported at one level and fixed at the toe: longer embedment, smaller span moment.' : 'Egy szinten megtámasztott és befogott fal: hosszabb befogás, kisebb mezőnyomaték.', W: 220, H: 260, draw: (s) => vazScene(s, 2) },
-  { t: EN ? 'Several levels' : 'Több támasz', d: EN ? 'Supported at several levels: continuous beam, short embedment.' : 'Több szinten megtámasztott fal: többtámaszú tartó, rövid befogás.', W: 220, H: 260, draw: (s) => vazScene(s, 3) },
+  { t: EN ? 'Cantilever' : 'Konzolos fal', d: EN ? 'Free-standing wall fixed in the ground: deep embedment, large moment.' : 'Szabadon álló, a talajban befogott fal: nagy befogási mélység és nyomaték.', ...pimgD(`megtam/st1${EN ? '_en' : ''}`) },
+  { t: EN ? 'One level, free' : 'Egy támasz, támaszkodó', d: EN ? 'Supported at one level, freely supported at the toe: short embedment.' : 'Egy szinten megtámasztott, a talpán szabadon támaszkodó fal: rövid befogás.', ...pimgD(`megtam/st2${EN ? '_en' : ''}`) },
+  { t: EN ? 'One level, fixed' : 'Egy támasz, befogott', d: EN ? 'Supported at one level and fixed at the toe: longer embedment, smaller span moment.' : 'Egy szinten megtámasztott és befogott fal: hosszabb befogás, kisebb mezőnyomaték.', ...pimgD(`megtam/st3${EN ? '_en' : ''}`) },
+  { t: EN ? 'Several levels' : 'Több támasz', d: EN ? 'Supported at several levels: continuous beam, short embedment.' : 'Több szinten megtámasztott fal: többtámaszú tartó, rövid befogás.', ...pimgD(`megtam/st4${EN ? '_en' : ''}`) },
 ]);
 
 /* a talajhorgony részei */
