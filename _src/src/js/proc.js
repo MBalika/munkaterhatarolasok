@@ -2301,10 +2301,10 @@ function nFace(g, top, bot) {
 PROC.szeg = {
   H: 340, GY: 120, layers: [{ k: 'fill', y: 120, lab: 'feltöltés' }, { k: 'clay', y: 140, lab: 'kötött talaj' }, { k: 'clay2', y: 258, lab: 'kemény agyag' }],
   steps: [
-    { w: 250, t: 'Fogás kiemelése', d: 'Fogásonként 1–2 m-t emelnek ki; ennyi ideig a talajfalnak magától meg kell állnia.', draw(g, M) {
+    { w: 250, t: 'Fogás kiemelése', d: 'Fogásonként 0,9–1,8 m-t emelnek ki; a szegek és a lőttbeton elkészültéig a talajfalnak magától meg kell állnia.', draw(g, M) {
       pit(g, M, NW, 250, 160);
       excavator(g, at(M, 160), 150, 162, { tool: 'dig', reach: 44, lift: 26 });
-      dimV(g, NW + 8, M.GY, 160, '1–2 m', { dx: 6, anchor: 'start' });
+      dimV(g, NW + 8, M.GY, 160, '0,9–1,8 m', { dx: 6, anchor: 'start' });
     } },
     { w: 260, t: 'Szegek', d: 'A szegeket 10–20°-os lejtéssel befúrják (vagy beverik), és habarccsal kiinjektálják.', draw(g, M) {
       pit(g, M, NW, 260, 160);
