@@ -1037,25 +1037,51 @@ register('colopPlan', (root) => {
     const typ = g > 0.5 ? 'h' : g < -0.5 ? 'm' : 'e';
     const n = 6, k = Math.min(1.6, 600 / ((n - 1) * s + D)), W = 640, yc = 128;
     const x0 = (W - (n - 1) * s * k) / 2;
-    R(fig, 0, 0, W, yc, 'f-soilE'); R(fig, 0, 0, W, yc, '', { fill: 'url(#pat-clay)' });
-    if (gw.v) R(fig, 0, 20, W, yc - 30, '', { fill: 'url(#pat-water)' });
-    R(fig, 0, yc + (D / 2) * k * 0.2, W, 270, 'f-bg2');
-    // jet
-    if (typ === 'h' && jet.v) for (let i = 0; i < n - 1; i++) C(fig, x0 + (i + 0.5) * s * k, yc - (D / 2) * k * 0.55, Math.max((g / 2 + 18) * k, (D / 2) * k * 0.7), 'f-ice', { opacity: 0.9, style: 'stroke:var(--ice2)' });
-    // felületvédelem
-    if (typ === 'h' && fv.v) for (let i = 0; i < n - 1; i++) { const xa = x0 + i * s * k + (D / 2) * k * 0.7, xb = x0 + (i + 1) * s * k - (D / 2) * k * 0.7; svg('path', { d: `M${xa} ${yc + (D / 2) * k * 0.72} Q ${(xa + xb) / 2} ${yc + (D / 2) * k * 0.35} ${xb} ${yc + (D / 2) * k * 0.72}`, style: `fill:none;stroke:var(--shot);stroke-width:${Math.max(4, 12 * k)}` }, fig); }
+    // alaprajz: fent a talaj, lent a munkatér. A kiemelt felület (a talaj határa) a cölöpök előtt a cölöp homlokán fut;
+    // hézagos falnál a cölöpközökben a talaj boltozatként kissé hátrébb áll, és a lőttbeton közvetlenül erre a felületre kerül (hézag nélkül).
+    const r = (D / 2) * k, th = (25 * Math.PI) / 180, ya = yc + r * Math.sin(th), dxa = r * Math.cos(th);
+    const xs = Array.from({ length: n }, (_, i) => x0 + i * s * k);
+    const crown = yc - Math.min(0.18 * Math.max(g, 0) * k, r * 0.6);   // a talajboltozat tetőpontja a hézag közepén
+    let face = `M0 0 L${W} 0 L${W} ${ya}`;
+    for (let i = n - 1; i > 0; i--) {
+      const xb = xs[i] - dxa, xa = xs[i - 1] + dxa;
+      face += ` L${xs[i] + dxa} ${ya} L${xb} ${ya}` + (typ === 'h' ? ` Q${(xa + xb) / 2} ${2 * crown - ya} ${xa} ${ya}` : ` L${xa} ${ya}`);
+    }
+    face += ` L${xs[0] - dxa} ${ya} L0 ${ya}Z`;
+    R(fig, 0, 0, W, 270, 'f-bg2');
+    svg('path', { d: face, class: 'f-soilE' }, fig); svg('path', { d: face, style: 'fill:url(#pat-clay)' }, fig);
+    if (gw.v) svg('path', { d: face, style: 'fill:url(#pat-water)' }, fig);
+    // jet-oszlopok a hézagok mögött: mindkét cölöpbe belemetszenek, a kiemelés a talajfelületig vágja őket
+    if (typ === 'h' && jet.v) {
+      const cid = 'cpj' + Math.random().toString(36).slice(2, 8), cp = svg('clipPath', { id: cid }, fig); svg('path', { d: face }, cp);
+      for (let i = 0; i < n - 1; i++) C(fig, (xs[i] + xs[i + 1]) / 2, yc - r * 0.35, Math.max((g / 2 + 18) * k, r * 0.7), 'f-ice', { opacity: 0.9, style: 'stroke:var(--ice2)', 'clip-path': `url(#${cid})` });
+    }
+    // felületvédelem: a talajfelületre lőtt beton hálóval, mögötte (a talaj felől) szivárgó
+    const t = Math.min(Math.max(5, 12 * k), r - (ya - yc) - 1), th2 = Math.asin(Math.min(0.999, (ya + t - yc) / r)), dxb = r * Math.cos(th2);
+    if (typ === 'h' && fv.v) for (let i = 0; i < n - 1; i++) {
+      const xa = xs[i] + dxa, xb = xs[i + 1] - dxa, xm = (xa + xb) / 2, qy = 2 * crown - ya;
+      svg('path', { d: `M${xa} ${ya} Q${xm} ${qy} ${xb} ${ya} L${xs[i + 1] - dxb} ${ya + t} Q${xm} ${qy + t} ${xs[i] + dxb} ${ya + t}Z`, style: 'fill:var(--shot);stroke:var(--concrete2);stroke-width:.8' }, fig);
+      svg('path', { d: `M${xa} ${ya + t / 2} Q${xm} ${qy + t / 2} ${xb} ${ya + t / 2}`, style: 'fill:none;stroke:var(--steelm2);stroke-width:1;stroke-dasharray:3 2' }, fig);
+      C(fig, xm, crown - Math.max(3, 4 * k) + 1, Math.max(3, 4 * k), '', { style: 'fill:var(--surface);stroke:var(--water);stroke-width:1.6' });
+    }
     for (let pass = 0; pass < 2; pass++) for (let i = 0; i < n; i++) {
       const prim = typ === 'm' && i % 2 === 0;
       if (typ === 'm' ? (pass === 0) !== prim : pass === 1) continue;
-      const cx = x0 + i * s * k;
-      C(fig, cx, yc, (D / 2) * k, prim ? 'f-grout' : 'f-conc', { style: 'stroke:var(--concrete2);stroke-width:1.2' });
+      const cx = xs[i];
+      C(fig, cx, yc, r, prim ? 'f-grout' : 'f-conc', { style: 'stroke:var(--concrete2);stroke-width:1.2' });
       if (!prim) cageC(fig, cx, yc, (D / 2 - 8) * k);
       if (typ === 'm') T(fig, cx, yc + 4, (prim ? 'P' : 'S') + (prim ? i / 2 + 1 : (i + 1) / 2), 't-num', { 'text-anchor': 'middle' });
     }
-    // szivárgás
+    if (typ === 'h' && fv.v) {
+      const xm = (xs[0] + xs[1]) / 2;
+      T(fig, xm, ya + t + 16, 'lőttbeton + háló', 't-sm', { 'text-anchor': 'middle' });
+      T(fig, xm, crown - 2 * Math.max(3, 4 * k) - 6, 'szivárgó', 't-sm halo', { 'text-anchor': 'middle' });
+    }
+    // szivárgás a hézagokon át: lőttbetonnál a szivárgó gyűjti, jet-oszlopnál csak kevés jut át
     if (gw.v && typ !== 'm') for (let i = 0; i < n - 1; i++) {
-      const xm = x0 + (i + 0.5) * s * k;
-      if (typ === 'h' && jet.v) ar(fig, xm, 26, xm, yc + 52, 'var(--water)', 1, 5);
+      const xm = (xs[i] + xs[i + 1]) / 2;
+      if (typ === 'h' && jet.v) ar(fig, xm, 26, xm, yc - r * 0.2, 'var(--water)', 1, 5);
+      else if (typ === 'h' && fv.v) ar(fig, xm, 26, xm, crown - 2 * Math.max(3, 4 * k) - 16, 'var(--water)', 2.4, 8);
       else ar(fig, xm, 26, xm, yc + 80, 'var(--water)', typ === 'h' ? 3 : 1.6, typ === 'h' ? 10 : 7);
     }
     L(fig, x0 + s * k, yc + (D / 2) * k + 22, x0 + 2 * s * k, yc + (D / 2) * k + 22, 'stroke:var(--muted)');

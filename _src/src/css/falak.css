@@ -76,3 +76,9 @@
 .sp-card p.sp-k { font-size: 12.5px; color: var(--muted); }
 .sp-card p.sp-k b { color: var(--ink); }
 .sp-note { font-size: 13px; color: var(--muted); text-align: center; margin: -6px 0 18px; }
+
+/* cölöpfal-típusok kártyái (4.7): alaprajz, rövid leírás, vízzárás-jelző */
+.cp-grid .sp-card { gap: 7px; }
+.cp-w { align-self: center; margin-top: auto; padding: 3px 10px; border-radius: 99px; font: 700 12px/1.3 var(--f-mono); border: 1px solid currentColor; }
+.cp-w.bad { color: var(--bad); } .cp-w.ok { color: var(--ok); } .cp-w.warn { color: var(--warn, #b7791f); }
+.cp-more { margin-bottom: 4px; }

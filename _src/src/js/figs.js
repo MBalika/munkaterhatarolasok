@@ -636,6 +636,35 @@ one('sp_wood', SPW, SPH, (s) => {
   }
 });
 
+/* ------------------------------------------------------------------ cölöpfal-típusok alaprajzban (kártyák, 240 × 104): fent a talaj, lent a munkatér */
+function cpPlan(s, kind) {
+  const { g } = paper(s, SPW, SPH);
+  const n = 4, D = 34, sp = kind === 'h' || kind === 'j' ? 58 : kind === 'e' ? 34 : 27, r = D / 2, yc = 46;
+  const sec = kind === 'm' || kind === 'mr', x0 = (SPW - (n - 1) * sp) / 2, xs = Array.from({ length: sec ? 7 : n }, (_, i) => x0 - (sec ? sp * 1.5 : 0) + i * sp);
+  const th = (25 * Math.PI) / 180, ya = yc + r * Math.sin(th), dxa = r * Math.cos(th), gap = sp - D, crown = yc - Math.min(0.3 * gap, r * 0.6);
+  let face = `M0 0 L${SPW} 0 L${SPW} ${ya}`;
+  for (let i = xs.length - 1; i > 0; i--) {
+    const xb = xs[i] - dxa, xa = xs[i - 1] + dxa;
+    face += ` L${xs[i] + dxa} ${ya} L${xb} ${ya}` + (kind === 'h' ? ` Q${(xa + xb) / 2} ${2 * crown - ya} ${xa} ${ya}` : ` L${xa} ${ya}`);
+  }
+  face += ` L${xs[0] - dxa} ${ya} L0 ${ya}Z`;
+  R(g, 0, 0, SPW, SPH, F('pitb'));
+  P(g, face, 'fill:url(#pr-s-clay)');
+  if (kind === 'j') for (let i = 0; i < xs.length - 1; i++) C(g, (xs[i] + xs[i + 1]) / 2, yc - 6, gap / 2 + 9, F('grout1') + `;stroke:${v('grout2')};stroke-width:1`);
+  if (kind === 'h') for (let i = 0; i < xs.length - 1; i++) {   // lőttbeton hálóval a talajfelületen, mögötte szivárgó
+    const xa = xs[i] + dxa, xb = xs[i + 1] - dxa, xm = (xa + xb) / 2, qy = 2 * crown - ya, t = 5;
+    P(g, `M${xa} ${ya} Q${xm} ${qy} ${xb} ${ya} L${xb - 1} ${ya + t} Q${xm} ${qy + t} ${xa + 1} ${ya + t}Z`, F('conc2') + `;stroke:${v('conc2')};stroke-width:.6`);
+    C(g, xm, crown - 2.5, 2.6, F('labbg') + `;stroke:${v('water')};stroke-width:1.2`);
+  }
+  const pile = (x, prim) => {
+    C(g, x, yc, r, (prim ? F('grout1') : 'fill:url(#pr-s-conc)') + `;stroke:${v('conc2')};stroke-width:1.1`);
+    if (!prim) { C(g, x, yc, r - 4.5, SK('rebar', 1.1) + ';fill:none'); for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; C(g, x + (r - 4.5) * Math.cos(a), yc + (r - 4.5) * Math.sin(a), 1.4, F('rebar')); } }
+  };
+  if (kind === 'm' || kind === 'mr') { xs.forEach((x, i) => { if (i % 2 === 0) pile(x, true); }); xs.forEach((x, i) => { if (i % 2) { pile(x, false); if (kind === 'mr') hPlan(g, x, yc, 13, 15); } }); }
+  else xs.forEach((x) => pile(x, false));
+}
+for (const k of ['h', 'e', 'm', 'mr', 'j']) one('cp_' + k, SPW, SPH, (s) => cpPlan(s, k));
+
 /* résfal (markolásos, zagy alatti technológia) lépései – hosszmetszet */
 one('resfalLepes', GW, GH, (s) => {
   const GY = 70, bot = 266, S = sec(s, GW, GH, GY, [['fill', GY], ['clay', GY + 12], ['sand', GY + 120]]), { g } = S;

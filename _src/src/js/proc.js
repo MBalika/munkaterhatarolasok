@@ -2063,8 +2063,19 @@ function cGuide(g, M, x1 = 250) {
   R(g, 0, M.GY - 3, x1, 16, 'fill:url(#pr-concg)' + `;stroke:${v('conc2')};stroke-width:.8`);
   R(g, 0, M.GY - 3, x1, 16, 'fill:url(#pr-p-conc)');
 }
+/** alaprajz a lépés képének alján: a cölöpök felülnézetben, a metszet alatt egy vonalban (P: primer, vasalatlan; S: szekunder, vasalt) */
+function cPlan(g, W, o = {}) {
+  const y0 = 364, yc = y0 + 21;
+  R(g, 4, y0, W - 8, 42, 'fill:url(#pr-s-sand)' + `;stroke:${v('labline')};stroke-width:.9`, { rx: 6 });
+  if (o.guide) { const x1 = Math.min(W - 6, o.guide); for (const yy of [yc - CH - 5, yc + CH - 1]) { R(g, 6, yy, x1 - 6, 6, 'fill:url(#pr-concg)' + `;stroke:${v('dark2')};stroke-width:.8`); } }
+  for (const x of o.hole ?? []) C(g, x, yc, CH, F('bore') + `;stroke:${v('dark2')};stroke-width:1;stroke-dasharray:3 2`);
+  for (const x of o.P ?? []) C(g, x, yc, CH, 'fill:url(#pr-s-conc2)' + `;stroke:${v('dark2')};stroke-width:1.1`);
+  for (const x of o.S ?? []) { C(g, x, yc, CH, 'fill:url(#pr-s-conc)' + `;stroke:${v('dark2')};stroke-width:1.2`); C(g, x, yc, CH - 4, SK('rebar', 1.2, 'stroke-dasharray:3 2') + ';fill:none'); }
+  for (const x of o.mark ?? []) C(g, x, yc, CH + 3, SK('acc', 1.6) + ';fill:none');
+  tag(g, W - 6, y0 - 9, EN ? 'plan' : 'alaprajz', { anchor: 'end', fs: 9 });
+}
 PROC.colop = {
-  H: 360, GY: 130, layers: [{ k: 'fill', y: 130, lab: 'feltöltés' }, { k: 'sand', y: 150, lab: EN ? 'sand' : 'homok' }, { k: 'clay', y: 250, lab: EN ? 'clay' : 'agyag' }],
+  H: 412, GY: 130, layers: [{ k: 'fill', y: 130, lab: 'feltöltés' }, { k: 'sand', y: 150, lab: EN ? 'sand' : 'homok' }, { k: 'clay', y: 250, lab: EN ? 'clay' : 'agyag' }],
   steps: [
     { w: 236, t: 'Vezetőgerenda', d: 'Felül beton vezetőgerenda készül: kijelöli a cölöpök helyét, vezeti a fúrást, és biztosítja a cölöpfejek pontos helyét.', draw(g, M) {
       cGuide(g, M, 150);
@@ -2073,6 +2084,8 @@ PROC.colop = {
       CSe.slice(0, 3).forEach((x) => { Ln(g, x - CH, M.GY - 3, x - CH, M.GY + 13, SK('conc2', 0.8, 'stroke-dasharray:3 2')); Ln(g, x + CH, M.GY - 3, x + CH, M.GY + 13, SK('conc2', 0.8, 'stroke-dasharray:3 2')); });
       excavator(g, M, 176, M.GY + 12, { tool: 'dig', reach: 30, lift: 34 });
       tag(g, 74, 186, 'vezetőgerenda', { anchor: 'middle', to: [74, M.GY + 8] });
+      tag(g, 230, 300, EN ? 'section in the wall plane' : 'metszet a fal síkjában', { anchor: 'end', fs: 9 });
+      cPlan(g, 236, { guide: 150, hole: [...CPr.slice(0, 3), ...CSe.slice(0, 3)] });
     } },
     { w: 252, t: 'Primer cölöpök', d: 'Először minden második cölöp készül el, vasalás nélkül, szándékosan gyengébb betonnal (CFA- vagy béléscsöves fúrással).', draw(g, M) {
       [24, 72].forEach((x) => cpile(g, x, 'P'));
@@ -2084,6 +2097,7 @@ PROC.colop = {
       auger(g, x, r.headBot, tip, CH, { soilFrom: M.GY + 13, soilTo: tip - 4, soil: 'sand', pat: 'pr-p-sand' });
       arrowV(g, x - 30, 214, 176, { w: 2.4, s: 7 });
       tag(g, 72, 330, 'primer (vasalatlan)', { anchor: 'middle', to: [72, 304] });
+      cPlan(g, 252, { guide: 252, P: [24, 72], hole: [120], mark: [120] });
     } },
     { w: 252, t: 'Szekunder cölöp', d: 'Néhány órával később a primerek közé fúrják a szekunder cölöpöt: a fúró 10–12 cm-t „belevág” a szomszédos primerekbe.', draw(g, M) {
       CPr.slice(0, 4).forEach((x) => cpile(g, x, 'P'));
@@ -2095,6 +2109,7 @@ PROC.colop = {
       auger(g, x, r.headBot, tip, CH, { soilFrom: M.GY + 13, soilTo: tip - 4, soil: 'sand', pat: 'pr-p-sand' });
       spin(g, x, r.headBot + 32, 22);
       tag(g, 40, 220, 'átfúrás', { anchor: 'middle', to: [x - CH + 2, 220] });
+      cPlan(g, 252, { guide: 252, P: CPr.slice(0, 4), hole: [96], mark: [96] });
     } },
     { w: 236, t: 'Vasalás', d: 'A frissen betonozott szekunder cölöpbe belenyomják a vasalási armatúrát – ezek a vasalt cölöpök viszik a nyomatékot.', draw(g, M) {
       CPr.slice(0, 4).forEach((x) => cpile(g, x, 'P'));
@@ -2108,6 +2123,7 @@ PROC.colop = {
       crane(g, M, 96, ctop - 20, { reach: 98, tipY: 10 });
       arrowV(g, 64, 92, 126, { w: 2.4, s: 7 });
       tag(g, 48, 330, 'szekunder (vasalt)', { anchor: 'middle', to: [48, 304] });
+      cPlan(g, 236, { guide: 236, P: CPr.slice(0, 4), S: [48, 96], mark: [96] });
     } },
     { w: 252, t: 'Fejgerenda, kiemelés', d: 'A cölöpfejeket vasbeton fejgerenda fogja össze; a kiemeléssel lépést tartva mellgerenda és horgonyok (vagy dúcok) készülnek.', draw(g, M) {
       const lev = 244;
@@ -2120,6 +2136,7 @@ PROC.colop = {
       excavator(g, at(M, lev), 90, lev + 2, { tool: 'dig', reach: 48, lift: 22 });
       tag(g, 180, 104, EN ? 'capping beam' : 'fejgerenda', { anchor: 'middle', to: [180, M.GY - 2] });
       tag(g, 96, 172, EN ? 'waling beam' : 'mellgerenda', { anchor: 'middle', to: [96, 188] });
+      cPlan(g, 252, { P: [...CPr, 264], S: [...CSe, 240] });
     } },
   ],
 };

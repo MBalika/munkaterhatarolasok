@@ -453,3 +453,29 @@ a5ffa88	Steel sheet piles
 d1fa33c	Sheet pile connection close up
 a0a9a7c	All 12 animated videos in one place – each 2–2,5 minutes long, each with different music. In the player, <span class="kbd">Space</span> = pause, <span class="kbd">F</span> = full screen, <span class="kbd">Esc</span> = close; at the bottom of the window you can page between the videos. Most of the wall structures are shown not by animations but by real BME footage – you will find these <a href="#valos">below</a>.
 02c8fb5	The Romans already used timber sheet piling, and until the 19th century it was made only of timber. The steel sheet pile wall appeared in 1902 in Bremen (Tryggve Larssen). In seawater, a steel wall can lose about 3,75 mm of thickness in 50 years – plastic does not corrode, but its resistance is much lower.
+45a4b9c	Anchored pile wall in a deep excavation – Várgarázs (Castle Garage), first stage
+b841ede	Pile wall anchored in several rows along waling beams – Várgarázs (Castle Garage), first stage
+8c8893f	Building a secant pile wall – in section and in plan
+7751b3d	<b>Typical uses:</b> urban underground construction pits (underground car parks, underpasses), permanent support of road cuttings.
+35d7116	<b>Support:</b> the pile wall can be a cantilever or have temporary or permanent supports (steel tube struts, ground anchors, structural props). These connect at the top to the reinforced concrete <b>capping beam</b> that ties the piles together, and deeper to <b>waling beams</b> fixed to the face of the piles.
+c4c754c	<b>Perched water, surface protection:</b> especially for permanent walls, perched water appearing periodically between the piles must be drained. Usually a <b>reinforcing mesh is fixed to the pile wall and sprayed with concrete</b> (shotcrete), with a surface drain or geotextile behind it and properly protected drain pipes between the piles.
+e542886	An excavation that can be dewatered – with less technological effort than a secant wall.
+d4e7434	The gaps between the piles are closed by jet grouting columns.
+9f3c68c	Gaps filled with jet columns
+dd0d6f8	For larger bending moments and deeper excavations.
+6f290b5	Like the secant wall, but a steel I/H section is also placed in the reinforced (secondary) piles.
+5119950	Secant, reinforced
+78a271c	Compared with a diaphragm wall it is economical only in special cases, so it is rarely built.
+d8d4727	A concrete guide wall at the top. First every second, unreinforced (primary) pile is made; a few hours later the reinforced (secondary) pile between them cuts about 10–12 cm into its neighbours.
+438d65c	Secant
+5931e7e	When the soil is not stable by itself (granular soil) but no watertightness is needed – or when a dense layout is required structurally.
+2353817	The piles stand directly next to each other, without gaps.
+a3725c6	Contiguous
+ff520cf	The gap is 20–60 cm, at most D – depending on the arching of the soil. A surface drain and meshed shotcrete go between the piles.
+547c945	This type is common in Hungary: in stiff clay or soft rock, above the groundwater or with only periodic perched water – also for tight urban sites.
+b157e67	With gaps
+3eef7e3	A pile wall can be <b>temporary or permanent</b>: it retains the excavation and can act as a foundation at the same time.
+087c47b	<b>Technology:</b> in Hungary mainly <b>CFA</b> piles (up to 20–24 m), less often cased or slurry-supported bored piles (greater length); for shallower pits precast, driven or bored micropiles.
+1b14ca8	Pile walls are retaining walls of cast-in-place reinforced concrete piles, usually made by replacement boring. According to the pile layout the wall is <b>with gaps</b>, <b>contiguous</b> or <b>secant</b>.
+1759fdd	drain
+91515ba	section in the wall plane
