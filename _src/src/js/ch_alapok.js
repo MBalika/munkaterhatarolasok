@@ -324,7 +324,7 @@ const TECH = [
   ['zagy', 2, 'Erősített zagyfal', 'Önszilárduló zagy + acélgerendák', '#zagyfal', 'BME'],
   ['dsm', 2, 'Mélykevert fal', 'Helyben kevert talajbeton + acél', '#dsmfal', 'BME'],
   ['szad', 2, 'Acél szádfal', 'Zárakkal kapcsolt, vízzáró, visszahúzható', '#szadfal', 'BME'],
-  ['szadanyag', 2, 'Fa, vb., műanyag szádfal', 'Végleges partfalak, kikötők', '#szadanyag', '09'],
+  ['szadanyag', 2, 'Fa, vb., műanyag szádfal', 'Végleges partfalak, kikötők', '#szadanyag', ''],
   ['colop', 2, 'Cölöpfal', 'Hézagos, érintkező, összemetsző', '#colopfal', 'BME'],
   ['resfal', 2, 'Réselt fal (résfal)', 'Merev, vízzáró, gyakran végleges', '#resfal', 'BME'],
   ['horgony', 3, 'Talajhorgony', 'Feszített, injektált – tiszta munkatér', '#horgony', '12'],

@@ -1,10 +1,9 @@
 // Saját animációs videók (video/NN.html + video/NN.mp3) – a Munkatérhatárolás v2 sorozat.
-// A 04–08. és a 10. videó helyett a BME YouTube-videói szerepelnek (lásd YT); a fájlok a video/ mappában maradtak.
+// A 04–08. és a 10. videó helyett a BME YouTube-videói szerepelnek (lásd YT); a 09. (fa, vasbeton és műanyag szádfal) videót a szerző kérésére töröltük (2026-12-03).
 export const VIDEOS = [
   { n: '01', t: 'Munkaárok dúcolása', d: '2:53', g: 'funk', grp: 1, s: 'm₀, állított · utánhajtott · vízszintes · előrevert pallózás, EC7 dúcnyomás, csőfektetés' },
   { n: '02', t: 'Táblás dúcolat', d: '2:36', g: 'tech house', grp: 1, s: 'Előregyártott dúcolótáblák, süllyesztés ásással együtt, csúszósínes rendszer' },
   { n: '03', t: 'A széles munkagödör dúcolása ferde dúcokkal', d: '2:34', g: 'nu-disco', grp: 1, s: 'Kihajlás, több irányú merevítés, ferde dúcok az alaplemezhez, talajpadka' },
-  { n: '09', t: 'Fa, vasbeton és műanyag szádfal', d: '2:32', g: 'reggaeton', grp: 2, s: 'Vezércölöpök, vízöblítés, előfeszítés, PVC pallók (~9 kg/m²)' },
   { n: '11', t: 'Talajszegezés', d: '2:43', g: 'breakbeat', grp: 3, s: 'Lépcsős mélyítés, szegek, háló, lőttbeton, kihúzóvizsgálat' },
   { n: '12', t: 'Talajhorgony', d: '2:53', g: 'deep house', grp: 3, s: 'Horgonyfej, szabad és befogott szakasz, injektálás, feszítés 80–90%-ra' },
   { n: '13', t: 'Acél csőtámaszok', d: '2:35', g: 'synthwave', grp: 3, s: 'Kihajlás, hőtágulás, mellgerenda, mély városi munkaterek' },
@@ -17,7 +16,6 @@ export const VIDEOS = [
 ];
 export const VGROUPS = [
   { grp: 1, t: 'Dúcolások', ids: ['01', '02', '03'] },
-  { grp: 2, t: 'Munkatér-határoló falak (befogott támszerkezetek)', ids: ['09'] },
   { grp: 3, t: 'Megtámasztás és szegezés', ids: ['12', '15', '13', '14', '11'] },
   { grp: 4, t: 'Különleges megoldások', ids: ['16', '17', '18'] },
   { grp: 0, t: 'Összefoglalás', ids: ['19'] },
