@@ -4,7 +4,12 @@ import { defineQuiz } from './ui.js';
 import { stepper } from './ch_ducolas.js';
 import { K, stage, autoRedraw, building } from './scene.js';
 
-const txt = (p, x, y, t, cls = 't-lab', anchor = 'start', extra = {}) => svg('text', { x, y, class: cls, 'text-anchor': anchor, text: t, ...extra }, p);
+const txt = (p, x, y, t, cls = 't-lab', anchor = 'start', extra = {}) => {   // az a_b, a_{bc} jelölésből valódi alsó index lesz
+  if (!/_/.test(String(t))) return svg('text', { x, y, class: cls, 'text-anchor': anchor, text: t, ...extra }, p);
+  const el = svg('text', { x, y, class: cls, 'text-anchor': anchor, ...extra }, p); let dn = false;
+  String(t).replace(/([^_]+)|_(\{[^}]*\}|[A-Za-z0-9]+)/g, (m, a, b) => { const ts = svg('tspan', a != null ? (dn ? { dy: -3 } : {}) : { dy: 3, 'font-size': '76%' }, el); ts.textContent = a != null ? a : b.replace(/[{}]/g, ''); dn = a == null; return ''; });
+  return el;
+};
 const scrollBox = (p) => { const d = h('div', { class: 'mt-scroll' }); p.append(d); return d; }; // mobilon vízszintesen görgethető ábra
 function arr(parent, x1, y1, x2, y2, cls = 'mt-ar-ink', w = 2, hd = 8) {
   const g = svg('g', { class: cls }, parent);
@@ -14,6 +19,23 @@ function arr(parent, x1, y1, x2, y2, cls = 'mt-ar-ink', w = 2, hd = 8) {
   return g;
 }
 const P = (pts) => 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L ');
+
+/* ---------------------------------------------------------------- paraméteres 3D-ablak: a megtam.html ?lab módja (a méreteket és a rajzelemeket üzenetben kapja) */
+const camFit = (x0, x1, y0, y1, ax = 0.3, ay = 0.2, fov = 36) => {
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, s = Math.max((x1 - x0) / 1.7, y1 - y0), d = (s / (2 * Math.tan(rad(fov / 2)))) * 1.1, n = Math.hypot(ax, ay, 1);
+  return { pos: [cx + (d * ax) / n, Math.max(1.6, cy + (d * ay) / n), d / n], tgt: [cx, cy, 0], fov };
+};
+function lab3d(viz, mode, lab, name, q = '') {
+  const box = h('div', { class: 'pz3d', style: 'position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#c9c2b4' });
+  const load = h('div', { class: 'pz3d-load', style: 'position:absolute;inset:0;display:grid;place-items:center;font:600 14px/1.3 Inter,system-ui,sans-serif;color:#3b3833;text-align:center;padding:0 16px' }, '3D-jelenet betöltése…');
+  box.append(load); viz.append(box);
+  let fr = null, ready = false, last = null;
+  const post = () => { if (ready && fr && fr.contentWindow && last) fr.contentWindow.postMessage({ type: 'pz', t: last.t, x: { lab: { gk: last.gk, par: last.par, items: last.items } } }, '*'); };
+  addEventListener('message', (e) => { if (fr && e.source === fr.contentWindow && e.data && e.data.type === 'pz-ready') { ready = true; load.remove(); post(); } });
+  const mount = () => { if (fr) return; fr = h('iframe', { src: `video/megtam.html?w&mode=${mode}&lab=${lab}&lang=${EN ? 'en' : 'hu'}&v=__VID_V__&t=0${q}`, title: name, loading: 'eager', style: 'position:absolute;inset:0;width:100%;height:100%;border:0;display:block' }); box.append(fr); };
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); mount(); } }, { rootMargin: '500px 0px' }); io.observe(box); } else mount();
+  return { el: box, send(t, gk, par, items) { last = { t, gk, par, items }; post(); } };
+}
 
 /* ================================================================ 1. FAL-LABOR – statikai vázak */
 // Rankine, száraz homogén szemcsés talaj, felszíni teher nélkül; nyomások kN/m², erők kN/m.
@@ -153,10 +175,10 @@ register('fallabor', (root) => {
   const sA = slider(ctrls, { label: 'Horgony / dúc szintje', sym: 'a', min: 0.5, max: 4, step: 0.1, value: 1.5, unit: 'm' });
   const sN = slider(ctrls, { label: 'Támaszszintek száma', sym: 'n', min: 2, max: 4, step: 1, value: 3 });
   const sE = slider(ctrls, { label: 'Biztonság a passzív oldalon', sym: 'η', min: 1, max: 2, step: 0.1, value: 1.5, hint: 'K<sub>p,d</sub> = K<sub>p</sub> / η' });
-  const W = 760, HH = 470;
-  const fig = figure(scrollBox(viz), W, HH);
+  const L3 = lab3d(viz, 'horgony', 'fal', 'Fal-labor: talajnyomás, befogás, nyomaték');
   const leg = h('div', { class: 'legend', html: '<span><i style="background:var(--mt-act)"></i>aktív talajnyomás</span><span><i style="background:var(--mt-pas)"></i>passzív talajellenállás (K<sub>p</sub>/η)</span><span><i style="background:var(--accent)"></i>megtámasztás</span><span><i style="background:transparent;border:1.5px dashed var(--bad)"></i>alakváltozás (torzítva)</span><span><i style="background:var(--mt-momc)"></i>nyomatéki ábra M(z)</span>' });
   viz.append(leg);
+  for (const [k, v] of [['--mt-act', 'rgba(222,74,58,.75)'], ['--mt-pas', 'rgba(60,140,230,.8)'], ['--mt-momc', '#f0b429']]) leg.style.setProperty(k, v);
   const sKa = stat(out, { label: 'Aktív tényező K<sub>a</sub>', d: 3 });
   const sKp = stat(out, { label: 'Passzív tényező K<sub>p</sub>', d: 2 });
   const sD = stat(out, { label: 'Befogási mélység d', unit: 'm', d: 2 });
@@ -173,71 +195,37 @@ register('fallabor', (root) => {
     if (sA.v > sH.v - 1) sA.set(Math.max(0.5, sH.v - 1), false);
     const H = sH.v;
     const r = wallCalc({ type, phi: sPhi.v, gam: sG.v, H, eta: sE.v, a: sA.v, nL: sN.v });
-    const Lt = r.Ltot;
-    const y0 = 74, sc = (HH - y0 - 30) / Math.max(Lt, 6);
-    const Y = (z) => y0 + z * sc;
-    const xw = 330, t2 = 6.5;
-    const St = stage(fig, { W, H: HH, GY: y0, layers: [{ k: 'sand', y: y0 }] });
-    const g = St.g, ov = St.ov;
-    K.pit(g, St.M, -4, xw - t2, Y(H));
-    St.tag(552, y0 + 20, 'megtámasztott talaj', { anchor: 'end', fs: 10 });
-    St.tag(46, Y(H) + 18, 'munkagödör', { fs: 10 });
-    // nyomásábrák
-    const ps = 150 / Math.max(r.Ka * sG.v * Lt, r.Kpd * sG.v * (r.Lcalc - H), type === 'tobb' ? r.peck : 0, 1);
-    // aktív (jobb oldalon, a fal felé mutat)
-    const act = [];
-    for (let i = 0; i <= 60; i++) { const z = (i / 60) * r.Lcalc; const pa = type === 'tobb' && z <= H ? r.peck : r.Ka * sG.v * z; act.push([xw + t2 + pa * ps, Y(z)]); }
-    svg('path', { d: P([[xw + t2, y0], ...act, [xw + t2, Y(r.Lcalc)]]) + ' Z', class: 'mt-act' }, ov);
-    for (let z = 0.5; z < r.Lcalc; z += Math.max(0.8, r.Lcalc / 9)) { const pa = type === 'tobb' && z <= H ? r.peck : r.Ka * sG.v * z; if (pa * ps > 10) arr(ov, xw + t2 + pa * ps, Y(z), xw + t2 + 2, Y(z), 'mt-ar-act', 1.4, 6); }
-    // passzív (bal oldalon a gödör alatt)
-    const pas = [];
-    for (let i = 0; i <= 40; i++) { const z = H + (i / 40) * (r.Lcalc - H); pas.push([xw - t2 - r.Kpd * sG.v * (z - H) * ps, Y(z)]); }
-    svg('path', { d: P([[xw - t2, Y(H)], ...pas, [xw - t2, Y(r.Lcalc)]]) + ' Z', class: 'mt-pas' }, ov);
-    // megtámasztások a fal mögött / előtt
-    r.T.forEach((t, i) => {
-      const yy = Y(t.z);
-      if (type === 'tobb') {
-        K.pipeH(g, -8, xw - t2 - 8, yy, { r: 4.6 });
-        St.txt(xw - 26, yy - 10, `T${i + 1} = ${fmt(t.T, 0)} kN/m`, { anchor: 'end', b: true, mono: true });
-      } else {
-        K.anchorA(K.scl(g, 1.7, xw - t2 - 8, yy), K.axis(xw - t2 - 8, yy, 20, 1), 0, 72, 56);
-        arr(ov, xw - 78, yy, xw - 34, yy, 'mt-ar-acc', 2.5, 9);
-        St.txt(xw - 82, yy - 8, `T = ${fmt(t.T, 0)} kN/m`, { anchor: 'end', b: true, mono: true });
-      }
-    });
-    // fal (vasbeton), a Blum-féle 20 % többlet világosabb
-    K.wallS(g, xw, y0 - 8, Y(Lt), { t: 2 * t2 });
-    if (r.d > r.d0 + 0.01) { K.R(g, xw - t2, Y(r.Lcalc), 2 * t2, Y(Lt) - Y(r.Lcalc), K.F('halo', 0.42)); K.Ln(g, xw - t2 - 5, Y(r.Lcalc), xw + t2 + 5, Y(r.Lcalc), K.SK('labline', 1, 'stroke-dasharray:3 2')); }
-    r.T.forEach((t) => {
-      const yy = Y(t.z);
-      K.waleS(g, xw - t2, yy, -1);
-      if (type !== 'tobb') K.aheadS(K.scl(g, 1.5, xw - t2 - 8, yy), K.axis(xw - t2 - 8, yy, 20, 1));
-    });
-    // helyettesítő erők (C)
-    r.forces.filter((f) => f.kind === 'C').forEach((f) => { arr(ov, xw + 66, Y(f.z), xw + t2 + 2, Y(f.z), 'mt-ar-ink', 2, 8); St.txt(xw + 70, Y(f.z) + 4, 'C (Blum)', { fs: 10.5, b: true }); });
-    // alakváltozás
-    const load = (z) => (type === 'tobb' && z <= H ? r.peck : r.Ka * sG.v * z);
-    const wd = deflect(Lt, H, load, r.supports);
-    const wmax = Math.max(...wd.map((p) => Math.abs(p[1])), 1e-9);
-    const ws = 46 / wmax;
-    svg('path', { d: P(wd.map(([z, w]) => [xw - w * ws, Y(z)])), class: 'mt-defl', fill: 'none' }, ov);
-    // méretek
-    St.dimV(16, Y(0), Y(H), `H = ${fmt(H, 1)} m`);
-    St.dimV(16, Y(H), Y(Lt), `d = ${fmt(r.d, 1)} m`);
-    // munkás a gödör alján (lépték)
-    K.man(g, { x: 150, GY: Y(H), S: sc, face: 1 });
-    // nyomatéki ábra jobbra, külön táblán
-    const mx0 = 668, mw = 82;
-    K.R(g, 572, 10, 180, HH - 20, K.F('labbg', 0.94) + `;stroke:${K.v('labedge')};stroke-width:1`, { rx: 10 });
-    const Mabs = Math.max(...r.I.M.map(Math.abs), 1);
-    svg('line', { x1: mx0, y1: y0, x2: mx0, y2: Y(Lt), class: 's-muted', 'stroke-width': 1 }, ov);
-    svg('line', { x1: mx0 - 6, y1: y0, x2: mx0 + 6, y2: y0, class: 's-muted', 'stroke-width': 1 }, ov);
-    svg('line', { x1: mx0 - 6, y1: Y(H), x2: mx0 + 6, y2: Y(H), class: 's-muted', 'stroke-width': 1 }, ov);
-    const mp = r.I.z.map((z, i) => [mx0 - (r.I.M[i] / Mabs) * mw * 0.95, Y(z)]);
-    svg('path', { d: P([[mx0, y0], ...mp, [mx0, Y(r.I.z[r.I.z.length - 1])]]) + ' Z', class: 'mt-mom' }, ov);
-    St.txt(mx0, 36, 'M(z)', { anchor: 'middle', b: true, mono: true });
+    const Lt = r.Ltot, gam = sG.v, zc = (z) => -Math.min(z, 34), xs = -0.8, items = [];
+    const pa = (z) => (type === 'tobb' && z <= H ? r.peck : r.Ka * gam * z);
+    const ps = (0.36 * Math.max(Lt, 6)) / Math.max(r.Ka * gam * Lt, r.Kpd * gam * (r.Lcalc - H), type === 'tobb' ? r.peck : 0, 1); // a nyomásábrák léptéke (m / kPa)
+    // aktív talajnyomás a megtámasztott oldalon (a fal felé mutat)
+    const act = []; for (let i = 0; i <= 40; i++) { const z = (i / 40) * r.Lcalc; act.push([xs - pa(z) * ps, zc(z)]); }
+    items.push({ k: 'poly', p: [[xs, 0], ...act, [xs, zc(r.Lcalc)]], f: 'rgba(222,74,58,.36)', s: '#ff7b6c', w: 3 });
+    for (let z = Math.max(0.8, r.Lcalc / 9); z < r.Lcalc - 0.2; z += Math.max(0.8, r.Lcalc / 9)) if (pa(z) * ps > 0.6) items.push({ k: 'arr', a: [xs - pa(z) * ps, zc(z)], b: [xs - 0.06, zc(z)], s: '#ffc2ba', w: 3.5, hd: 18 });
+    // passzív talajellenállás a gödör alatt
+    const pas = []; for (let i = 0; i <= 30; i++) { const z = H + (i / 30) * (r.Lcalc - H); pas.push([r.Kpd * gam * (z - H) * ps, zc(z)]); }
+    items.push({ k: 'poly', p: [[0, -H], ...pas, [0, zc(r.Lcalc)]], f: 'rgba(60,140,230,.4)', s: '#7dbcff', w: 3 });
+    // támaszerők
+    r.T.forEach((t, i) => items.push({ k: 'arr', a: [3.8, -t.z], b: [1.15, -t.z], s: '#ffb020', w: 7, hd: 26 }, { k: 'txt', p: [4.0, -t.z], al: 'left', size: 26, t: type === 'tobb' ? `T_${i + 1} = ${fmt(t.T, 0)} kN/m` : `T = ${fmt(t.T, 0)} kN/m` }));
+    // a Blum-féle helyettesítő erő és a 20 % többlet határa
+    r.forces.filter((f) => f.kind === 'C').forEach((f) => items.push({ k: 'arr', a: [xs - 2.8, zc(f.z)], b: [xs - 0.05, zc(f.z)], s: '#ffffff', w: 6, hd: 24 }, { k: 'txt', p: [xs - 3.0, zc(f.z)], al: 'right', size: 25, t: 'C (Blum)' }));
+    if (r.d > r.d0 + 0.01) items.push({ k: 'line', p: [[xs - 0.7, zc(r.Lcalc)], [0.7, zc(r.Lcalc)]], s: '#ffffff', w: 3, dash: [10, 8] });
+    // alakváltozás (torzítva)
+    const wd = deflect(Lt, H, pa, r.supports), wmax = Math.max(...wd.map((p) => Math.abs(p[1])), 1e-9), ws = 1.5 / wmax;
+    items.push({ k: 'line', p: wd.map(([z, w]) => [0.14 + w * ws, zc(z)]), s: '#ff4a3a', w: 6, dash: [18, 13], halo: 1 });
+    // méretek, feliratok
+    items.push({ k: 'dim', a: [10.6, 0], b: [10.6, -H], t: `H = ${fmt(H, 1)} m`, size: 27 }, { k: 'dim', a: [10.6, -H], b: [10.6, zc(Lt)], t: `d = ${fmt(r.d, 1)} m`, size: 27 });
+    items.push({ k: 'txt', p: [xs - 5.2, 1.1], t: 'megtámasztott talaj', size: 23 });
+    // nyomatéki ábra külön táblán
+    const xM = 17.0, mw = 2.5, Mabs = Math.max(...r.I.M.map(Math.abs), 1), zE = r.I.z[r.I.z.length - 1], ax = 'rgba(255,255,255,.75)';
+    items.push({ k: 'poly', p: [[xM - mw - 0.9, 2.5], [xM + mw + 0.9, 2.5], [xM + mw + 0.9, zc(Lt) - 0.7], [xM - mw - 0.9, zc(Lt) - 0.7]], f: 'rgba(20,24,29,.66)' });
+    items.push({ k: 'line', p: [[xM, 0], [xM, zc(Lt)]], s: ax, w: 2.5 }, { k: 'line', p: [[xM - 0.35, 0], [xM + 0.35, 0]], s: ax, w: 2.5 }, { k: 'line', p: [[xM - 0.35, -H], [xM + 0.35, -H]], s: ax, w: 2.5 });
+    items.push({ k: 'poly', p: [[xM, 0], ...r.I.z.map((z, i) => [xM + (r.I.M[i] / Mabs) * mw * 0.95, zc(z)]), [xM, zc(zE)]], f: 'rgba(255,196,60,.62)', s: '#ffc43c', w: 3 });
+    items.push({ k: 'txt', p: [xM, 1.55], t: 'M(z)', size: 30, bare: 1 });
     const iM = r.I.M.findIndex((m) => m === r.Mmax);
-    if (iM >= 0) St.txt(mx0 - (r.Mmax / Mabs) * mw * 0.5, Y(r.I.z[iM]) + 4, `${fmt(Math.abs(r.Mmax), 0)}`, { anchor: 'middle', b: true, mono: true });
+    if (iM >= 0) items.push({ k: 'txt', p: [xM + (r.Mmax / Mabs) * mw * 0.5, zc(r.I.z[iM])], t: `${fmt(Math.abs(r.Mmax), 0)}`, size: 26, bare: 1 });
+    const hg = { D: H, toe: zc(Lt), rows: r.T.map((t) => -t.z), ang: 15, LF: 5, LB: 4, phi: sPhi.v };
+    L3.send(5, JSON.stringify(hg), { hg, cam: camFit(-Math.max(10.4, 0.8 + 0.36 * Math.max(Lt, 6) + 1.6), 21.2, zc(Lt) - 1.5, 3.2) }, items);
     // kijelzők
     sKa.set(r.Ka); sKp.set(r.Kp);
     sD.set(r.d, r.d > 1.5 * H ? 'warn' : null);
@@ -256,7 +244,7 @@ register('fallabor', (root) => {
     vd.set(st, title, msg);
   }
   [sType, sH, sPhi, sG, sA, sN, sE].forEach((s) => s.on(draw));
-  draw(); autoRedraw(fig, draw);
+  draw();
 });
 
 /* ================================================================ 2. A talajhorgony részei */
@@ -367,8 +355,7 @@ register('horgonytervezo', (root) => {
   const sLb = slider(ctrls, { label: 'Befogott szakasz', sym: 'L<sub>b</sub>', min: 3, max: 12, step: 0.5, value: 7, unit: 'm', hint: 'Jellemzően 4–9 m.' });
   const sP = slider(ctrls, { label: 'Telekhatár a faltól', min: 0, max: 20, step: 0.5, value: 4, unit: 'm' });
   const tB = toggle(ctrls, { label: 'Szomszéd épület pincével (−3,5 m)', value: true });
-  const W = 760, HH = 430;
-  const fig = figure(scrollBox(viz), W, HH);
+  const L3 = lab3d(viz, 'horgony', 'terv', 'Horgonytervező');
   const sLf = stat(out, { label: 'Szükséges szabad szakasz', unit: 'm', d: 1 });
   const sL = stat(out, { label: 'Teljes horgonyhossz', unit: 'm', d: 1 });
   const sR = stat(out, { label: 'Vízszintes kinyúlás', unit: 'm', d: 1 });
@@ -386,48 +373,26 @@ register('horgonytervezo', (root) => {
     const L = LfReq + Lb;
     const R = L * Math.cos(al), zEnd = a + L * Math.sin(al);
     const over = R - sP.v;
-    const xw = 150, y0 = 88;
-    const sc = Math.min(34, (W - xw - 30) / Math.max(R + 2, 14), (HH - y0 - 20) / Math.max(H + 2.6, zEnd + 1.5));
-    const X = (x) => xw + x * sc, Y = (z) => y0 + z * sc;
-    const St = stage(fig, { W, H: HH, GY: y0, layers: [{ k: 'fill', y: y0 }, { k: 'sand', y: y0 + Math.round(0.8 * sc) }] });
-    const g = St.g, ov = St.ov;
-    K.pit(g, St.M, -4, xw - 10, Y(H));
+    const cl = Math.cos(al), sl = Math.sin(al), xr = -0.4, AP = (u) => [xr - u * cl, -a - u * sl], Pd = sP.v, xp = xr - Pd, yB = -Math.max(H + 3.2, zEnd + 1.6);
+    const bx1 = xp - 0.8, bx0 = bx1 - 14, bOn = tB.v && bx1 - bx0 > 3, items = [];
+    let hit = false, uHit = 0;
+    if (tB.v) for (let u = 0; u <= L; u += 0.1) { const x = u * cl, z = a + u * sl; if (x >= Pd + 0.8 && x <= Pd + 14.8 && z <= 3.5 + 0.3) { hit = true; uHit = u; break; } }
     // telekhatár + szomszéd
-    const xp = X(sP.v);
-    svg('rect', { x: xp, y: y0, width: W - xp, height: HH - y0, class: 'mt-neigh' }, g);
-    let hit = false;
-    if (tB.v) {
-      const bx0 = xp + 0.8 * sc, bx1 = Math.min(W - 6, xp + 14 * sc);
-      if (bx1 - bx0 > 2 * sc) building(g, bx0, y0, (bx1 - bx0) / sc, 3, sc, { base: 3.5 });
-      St.tag((bx0 + bx1) / 2, y0 + 1.9 * sc, 'pince', { fs: 10, anchor: 'middle' });
-      // ütközés vizsgálat
-      for (let u = 0; u <= L; u += 0.1) { const x = u * Math.cos(al), z = a + u * Math.sin(al); if (X(x) >= bx0 && X(x) <= bx1 && z <= 3.5 + 0.3) { hit = true; break; } }
-    }
-    svg('line', { x1: xp, y1: 14, x2: xp, y2: HH, class: 's-warn', 'stroke-width': 2, 'stroke-dasharray': '8 5' }, ov);
-    St.tag(xp - 6, HH - 10, 'telekhatár', { fs: 10, anchor: 'end' });
-    St.tag(xp + 6, HH - 10, 'szomszéd telek →', { fs: 10.5 });
+    items.push({ k: 'line', p: [[xp, bOn ? 11.5 : 4.5], [xp, yB + 0.3]], s: '#ffb020', w: 5, dash: [20, 13], halo: 1 });
+    items.push({ k: 'txt', p: [xp, yB + 1.1], t: 'telekhatár', al: 'left', dx: 14, size: 24, c: '#1b1e22', bg: 'rgba(255,176,32,.95)' }, { k: 'txt', p: [xp, yB + 1.1], t: '← szomszéd telek', al: 'right', dx: -14, size: 24 });
+    if (bOn) items.push({ k: 'txt', p: [(bx0 + bx1) / 2, -1.9], t: 'pince', size: 24 });
     // csúszólap
-    svg('line', { x1: xw, y1: Y(H), x2: X(H / Math.tan(th)), y2: y0, class: 'mt-slip', 'stroke-width': 2, 'stroke-dasharray': '8 6' }, ov);
-    St.txt(X(H / Math.tan(th)) + 6, y0 + 16, `csúszólap (${fmt(45 + phi / 2, 0)}°)`, { c: 'push', b: true, fs: 10.5 });
-    // horgony: védőcsöves szabad szakasz + injektált befogott szakasz (a jelenet léptékében nagyítva)
-    const f = clamp(sc / 13, 1.25, 2.3), hx = xw - 18, tA = K.axis(hx, Y(a) - (18 * Math.tan(al)), sAl.v, 1), k0 = 18 / Math.cos(al);
-    K.anchorA(K.scl(g, f, hx, Y(a) - 18 * Math.tan(al)), tA, 0, (LfReq * sc + k0) / f, (Lb * sc) / f);
-    // fal, heveder, horgonyfej
-    K.wallS(g, xw - 5, y0 - 7, Y(H + 2.5), { t: 10 });
-    K.waleS(g, xw - 10, Y(a) - 10 * Math.tan(al), -1);
-    K.aheadS(K.scl(g, Math.min(1.6, f), hx, Y(a) - 18 * Math.tan(al)), tA);
-    St.tag(8, Y(H) + 18, 'gödör', { fs: 10 });
-    // csúszólap-metszés és ráhagyás
-    const P0 = [X(0), Y(a)], Pf = [X(LfReq * Math.cos(al)), Y(a + LfReq * Math.sin(al))], Pe = [X(R), Y(zEnd)];
-    const Ps = [X(uS * Math.cos(al)), Y(a + uS * Math.sin(al))];
-    svg('circle', { cx: Ps[0], cy: Ps[1], r: 4, class: 'f-bad' }, ov);
-    St.txt((Ps[0] + Pf[0]) / 2, (Ps[1] + Pf[1]) / 2 - 10, `+${fmt(LfReq - uS, 1)} m`, { anchor: 'middle', c: 'push', b: true, mono: true });
-    St.txt((P0[0] + Pf[0]) / 2, (P0[1] + Pf[1]) / 2 + 22, ['L', { sub: 'f' }, `= ${fmt(LfReq, 1)} m`], { anchor: 'middle', b: true });
-    St.txt((Pf[0] + Pe[0]) / 2, (Pf[1] + Pe[1]) / 2 + 28, ['L', { sub: 'b' }, `= ${fmt(Lb, 1)} m`], { anchor: 'middle', b: true });
-    if (hit) svg('circle', { cx: Pe[0], cy: Pe[1], r: 18, class: 'mt-hitc' }, ov);
-    // H méret, munkás a gödörben
-    St.dimV(26, y0, Y(H), `H = ${fmt(H, 1)} m`);
-    K.man(g, { x: 92, GY: Y(H), S: sc, face: 1 });
+    items.push({ k: 'line', p: [[xr, -H], [xr - H / Math.tan(th), 0]], s: '#ff5a4a', w: 5, dash: [22, 15], halo: 1 });
+    items.push({ k: 'txt', p: [xr - H / Math.tan(th), 0], t: `csúszólap (${fmt(45 + phi / 2, 0)}°)`, dy: -40, size: 24, c: '#ffc2ba' });
+    // csúszólap-metszés, ráhagyás, szakaszhosszak
+    items.push({ k: 'dot', p: AP(uS), r: 11 });
+    items.push({ k: 'txt', p: AP((uS + LfReq) / 2), t: `+${fmt(LfReq - uS, 1)} m`, dy: -40, size: 25, bare: 1, c: '#ffc2ba' });
+    items.push({ k: 'txt', p: AP(LfReq * 0.45), t: `L_f = ${fmt(LfReq, 1)} m`, dy: 48, size: 26 }, { k: 'txt', p: AP(LfReq + Lb / 2), t: `L_b = ${fmt(Lb, 1)} m`, dy: 58, size: 26 });
+    if (hit) items.push({ k: 'ring', p: AP(uHit + 0.5), r: 40, w: 8 });
+    items.push({ k: 'dim', a: [5.4, 0], b: [5.4, -H], t: `H = ${fmt(H, 1)} m`, dx: 94, size: 27 });
+    const hg = { D: H, toe: -(H + 2.5), rows: [-a], ang: sAl.v, LF: LfReq + 0.4 / cl, LB: Lb, phi };
+    const bld = bOn ? { x0: bx0, x1: bx1, fl: 3, base: 3.5 } : null;
+    L3.send(5, JSON.stringify([hg, bld]), { hg, bld, cam: camFit(xr - Math.max(R + 2.5, Pd + 7), 8.5, yB, bOn ? 7.5 : 3.4) }, items);
     // kijelzők
     sLf.set(LfReq, LfReq === 4 ? null : null);
     sL.set(L, L > 30 ? 'bad' : L > 25 ? 'warn' : 'ok');
@@ -445,7 +410,7 @@ register('horgonytervezo', (root) => {
     vd.set(st, st === 'ok' ? (over > 0 ? 'Geometriailag rendben' : 'Rendben') : st === 'warn' ? 'Figyelem' : 'Így nem jó', msgs.length ? '<ul class="mt-ul">' + msgs.map((m) => `<li>${m}</li>`).join('') + '</ul>' : 'A befogott szakasz a csúszólapon túl kezdődik, és a horgony a saját telken marad.');
   }
   [sH, sA, sAl, sPhi, sLb, sP, tB].forEach((s) => s.on(draw));
-  draw(); autoRedraw(fig, draw);
+  draw();
 });
 
 /* ================================================================ 4. Próbaterhelés és lekötés */
@@ -459,6 +424,7 @@ register('horgonyproba', (root) => {
   const bGo = h('button', { type: 'button', class: 'btn btn-line btn-sm' }, '▶ Próbaterhelés indítása');
   ctrls.append(bGo);
   const W = 760, HH = 380;
+  const L3 = lab3d(viz, 'horgony', 'proba', 'Horgony próbaterhelése', '&cam=5.6,-0.9,6.6,0.9,-2.15,-0.5,34');
   const fig = figure(scrollBox(viz), W, HH);
   const g = svg('g', {}, fig);
   const sPp = stat(out, { label: 'Próbaterhelés P<sub>p</sub>', unit: 'kN', d: 0 });
@@ -522,6 +488,7 @@ register('horgonyproba', (root) => {
       txt(g, X(lo[0]) + 8, Y(lo[1]) + 4, `lekötés: ${fmt(lo[1], 0)} kN`, 't-num halo');
       txt(g, X(D.pts[D.hold][0]) + 8, Y(D.pts[D.hold][1]) - 6, 'tartás – kúszás mérése', 't-sm halo');
     }
+    L3.send(3.36 + 0.42 * clamp(last[1] / D.Pp, 0, 1), 'p', null, [{ k: 'hud', x: 0.035, y: 0.09, al: 'left', size: 34, t: `P = ${fmt(last[1], 0)} kN` }, { k: 'hud', x: 0.035, y: 0.2, al: 'left', size: 27, t: `fejelmozdulás: ${fmt(last[0], 1)} mm` }]);
     sPp.set(D.Pp);
     const u = D.Pp / D.Fpk * 100;
     sU.set(u, u > 80 ? 'bad' : u > 70 ? 'warn' : 'ok');
@@ -545,8 +512,10 @@ register('csotamasz', (root) => {
   const sT = slider(ctrls, { label: 'Felmelegedés', sym: 'ΔT', min: 0, max: 40, step: 1, value: 20, unit: '°C' });
   const sB = slider(ctrls, { label: 'Gátoltság', sym: 'b', min: 0.3, max: 0.7, step: 0.05, value: 0.5, d: 2 });
   const tDay = toggle(ctrls, { label: 'Napi hőmérséklet-ciklus (animáció)', value: false });
-  const W = 760, HH = 440;
+  const W = 760, HH = 200;
+  const L3 = lab3d(viz, 'cso', 'cso', 'Csőtámasz: kihajlás és hőtágulás');
   const fig = figure(scrollBox(viz), W, HH);
+  fig.classList.add('mt-chart');
   const oNcr = stat(out, { label: 'Euler-féle kritikus erő', unit: 'kN', d: 0 });
   const oNb = stat(out, { label: 'Kihajlási ellenállás N<sub>b,Rd</sub>', unit: 'kN', d: 0 });
   const oDT = stat(out, { label: 'Hőmérsékleti többleterő', unit: 'kN', d: 0 });
@@ -566,39 +535,23 @@ register('csotamasz', (root) => {
     const dT = tDay.v ? sT.v * (0.5 - 0.5 * Math.cos(((hour - 7) / 24) * 2 * Math.PI)) : sT.v; // 7 óra körül minimum, 19 óra körül maximum
     const c = calc(sL.v, dT);
     const NEd = sN.v + c.dN, u = NEd / c.Nb;
-    // ------- felső rész: keresztmetszet a gödrön át
-    const y0 = 50, xl = 60, xr = W - 60, ys = 122, yb = 236;
-    const St = stage(fig, { W, H: HH, GY: y0, layers: [{ k: 'fill', y: y0 }, { k: 'sand', y: y0 + 14 }] });
-    const g = St.g;
-    // nap
-    const sunx = tDay.v ? xl + ((hour - 6) / 14) * (xr - xl) : W - 96;
-    const suny = tDay.v ? 34 - Math.sin(((hour - 6) / 14) * Math.PI) * 16 + 6 : 24;
-    if (!tDay.v || (hour > 6 && hour < 20)) { svg('circle', { cx: sunx, cy: suny, r: 17, class: 'mt-sun', opacity: 0.22 }, g); svg('circle', { cx: sunx, cy: suny, r: 10.5, class: 'mt-sun' }, g); }
-    K.pit(g, St.M, xl + 14, xr - 14, yb);
-    K.wallS(g, xl + 7, y0 - 7, yb + 26, { t: 14 }); K.wallS(g, xr - 7, y0 - 7, yb + 26, { t: 14 });
-    const sc = (xr - xl - 52) / sL.v;                         // a metszet vízszintes léptéke (px/m)
-    K.waleS(g, xl + 14, ys, 1, { w: 12, h: clamp(0.5 * sc, 22, 44) }); K.waleS(g, xr - 14, ys, -1, { w: 12, h: clamp(0.5 * sc, 22, 44) });
-    const x1 = xl + 26, x2 = xr - 26;
-    const bow = clamp((u - 0.6) / 0.4, 0, 1.4) * 22 * (u > 1 ? 1.6 : 1);
-    const pts = []; for (let i = 0; i <= 40; i++) { const f = i / 40; pts.push([x1 + (x2 - x1) * f, ys - Math.sin(Math.PI * f) * bow]); }
-    const thick = clamp((sD.v / 1000) * sc, 7, 36);
-    if (sL.v > 26) { const xm = (x1 + x2) / 2; K.R(g, xm - 5, ys + thick / 2, 10, yb - ys - thick / 2 + 22, 'fill:url(#pr-cyl)' + `;stroke:${K.v('steel3')};stroke-width:.8`); K.R(g, xm - 13, ys + thick / 2, 26, 5, K.F('steel3')); St.tag(xm + 14, ys + 84, 'közbenső alátámasztás (cölöpön)', { fs: 10 }); }
-    svg('path', { d: P(pts), class: 'mt-strut-edge', 'stroke-width': thick + 1.6, fill: 'none', 'stroke-linecap': 'butt' }, g);
-    svg('path', { d: P(pts), class: u > 1 ? 'mt-strut-bad' : 'mt-strut-l', 'stroke-width': thick, fill: 'none', 'stroke-linecap': 'butt' }, g);
-    svg('path', { d: P(pts), class: 'mt-strut-hl', 'stroke-width': thick * 0.22, fill: 'none', transform: `translate(0 ${-thick * 0.24})` }, g);
-    svg('path', { d: P(pts), class: 'mt-strut-sh', 'stroke-width': thick * 0.2, fill: 'none', transform: `translate(0 ${thick * 0.36})` }, g);
-    // homloklemezek és karimás illesztések 12 m-enként
-    for (const x of [x1, x2 - 3.4]) K.R(g, x, ys - thick / 2 - 4, 3.4, thick + 8, K.F('steel3'));
+    // ------- felső rész: a munkagödör 3D-ben – a dúcok a felmelegedéssel pirosodnak, túlterhelve kihajlanak
+    const Lm = sL.v, rr = sD.v / 2000, bow = u > 1 ? Math.min(0.07 * Lm, 0.3 + (u - 1) * 1.2) : 0, post = sL.v > 26;
+    const yT = -0.4 + rr + 0.75, z0 = -2.6, aw = Math.min(2.8, Lm * 0.22), col = u > 1 ? '#ff4a3a' : '#ffb020', items = [];
     const nSeg = Math.ceil(sL.v / 12);
-    for (let i = 1; i < nSeg; i++) { const f = i / nSeg; const x = x1 + (x2 - x1) * f, yy = ys - Math.sin(Math.PI * f) * bow; K.R(g, x - 3, yy - thick / 2 - 4.5, 6, thick + 9, K.F('steel3')); K.Ln(g, x, yy - thick / 2 - 4.5, x, yy + thick / 2 + 4.5, K.SK('dark', 0.8)); }
-    arr(St.ov, x1 - 30, ys, x1 - 8, ys, 'mt-ar-acc', 3, 9); arr(St.ov, x2 + 30, ys, x2 + 8, ys, 'mt-ar-acc', 3, 9);
-    // lépték: munkás a gödörfenéken
-    if (sc < 78) K.man(g, { x: x1 + (x2 - x1) * 0.2, GY: yb, S: Math.min(sc, 62), face: 1 });
-    St.txt((x1 + x2) / 2, ys + thick / 2 + 26, `L = ${fmt(sL.v, 1)} m · Ø${fmt(sD.v, 0)}×${fmt(sTk.v, 1)} mm · S${sS.v}`, { anchor: 'middle', b: true, mono: true });
-    St.txt((x1 + x2) / 2, ys + thick / 2 + 44, `${nSeg} db ${sL.v / nSeg <= 12 ? '≤12' : fmt(sL.v / nSeg, 1)} m-es csőelem, karimás toldással`, { anchor: 'middle', fs: 10.5 });
-    if (tDay.v) St.tag(xl + 34, yb - 12, `${String(Math.floor(hour)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60)).padStart(2, '0')} · ΔT = ${fmt(dT, 1)} °C · N = ${fmt(NEd, 0)} kN`, { fs: 10.5 });
-    // a diagram táblája
-    K.R(g, -2, yb + 24, W + 4, HH - yb - 22, K.F('labbg') + `;stroke:${K.v('labedge')};stroke-width:1`);
+    items.push({ k: 'dim', a: [-Lm / 2, 0.7, -28.6], b: [Lm / 2, 0.7, -28.6], t: `L = ${fmt(sL.v, 1)} m · Ø${fmt(sD.v, 0)}×${fmt(sTk.v, 1)} mm · S${sS.v}`, dy: -36, size: 27 });
+    items.push({ k: 'arr', a: [-Lm / 2 + 0.3, yT, z0], b: [-Lm / 2 + 0.3 + aw, yT, z0], s: col, w: 8, hd: 28 }, { k: 'arr', a: [Lm / 2 - 0.3, yT, z0], b: [Lm / 2 - 0.3 - aw, yT, z0], s: col, w: 8, hd: 28 });
+    items.push({ k: 'txt', p: [0, yT, z0], t: `N_{Ed} + ΔN_T = ${fmt(NEd, 0)} kN`, size: 27, bd: col });
+    items.push({ k: 'hud', x: 0.5, y: 0.93, size: 24, t: `${nSeg} db ${sL.v / nSeg <= 12 ? '≤12' : fmt(sL.v / nSeg, 1)} m-es csőelem, karimás toldással` });
+    if (post) items.push({ k: 'txt', p: [0.5, -7.2, z0 - 0.6], al: 'left', dx: 16, size: 23, t: 'közbenső alátámasztás (cölöpön)' });
+    if (tDay.v) items.push({ k: 'hud', x: 0.03, y: 0.09, al: 'left', size: 26, t: `${String(Math.floor(hour)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60)).padStart(2, '0')} · ΔT = ${fmt(dT, 1)} °C · N = ${fmt(NEd, 0)} kN` });
+    const sC = Math.max(Lm, 13);
+    L3.send(4, JSON.stringify([Lm, rr, Math.round(bow * 20), post]), { cs: { B: Lm, r: rr, post }, bow, hot: dT / 40, sun: tDay.v ? clamp(Math.sin(((hour - 5.5) / 14) * Math.PI), 0, 1) : 1,
+      cam: { pos: [0.34 * sC, 0.5 * sC + 1.5, 0.92 * sC + 1], tgt: [0, -5.2, -0.42 * sC], fov: 42 } }, items);
+    // ------- alsó rész: a diagram táblája
+    const St = stage(fig, { W, H: HH, GY: 0, layers: [{ k: 'sand', y: 0 }] });
+    const g = St.g;
+    K.R(g, -2, -2, W + 4, HH + 4, K.F('labbg') + `;stroke:${K.v('labedge')};stroke-width:1`);
     // ------- alsó rész: N_b,Rd(L) görbe
     const px0 = 80, py0 = HH - 34, pw = W - 120, ph = 132;
     const Nmax = Math.max(calc(4, 0).Npl, NEd) * 1.05;
@@ -632,7 +585,7 @@ register('csotamasz', (root) => {
   }
   [sL, sD, sTk, sS, sN, sT, sB, tDay].forEach((s) => s.on(draw));
   draw(); autoRedraw(fig, draw);
-  loop(fig, (t, dt) => { if (!tDay.v) return; hour = (hour + dt * 1.6) % 24; draw(); });
+  loop(L3.el, (t, dt) => { if (!tDay.v) return; hour = (hour + dt * 1.6) % 24; draw(); });
 });
 
 /* ================================================================ 7. Passzív hátrahorgonyzás – hol álljon a horgonyfal? */
@@ -646,8 +599,7 @@ register('passziv', (root) => {
   const sT = slider(ctrls, { label: 'A horgonyrúd mélysége', min: 0.8, max: 1.0, step: 0.05, value: 0.9, unit: 'm', d: 2, hint: 'Jellemzően 0,8–1,0 m-re a felszín alatt, keskeny árokban.' });
   const bGo = h('button', { type: 'button', class: 'btn btn-line btn-sm' }, '▶ Kiemelés');
   ctrls.append(bGo);
-  const W = 760, HH = 380;
-  const fig = figure(scrollBox(viz), W, HH);
+  const L3 = lab3d(viz, 'passziv', 'pas', 'Hol álljon a horgonyfal?');
   const oMin = stat(out, { label: 'Szükséges távolság L<sub>min</sub>', unit: 'm', d: 1 });
   const oRat = stat(out, { label: 'L / H', d: 2 });
   const oSt = stat(out, { label: 'Állapot' });
@@ -661,46 +613,20 @@ register('passziv', (root) => {
     const Lmin = xa + ha * cp;
     const inside = L < (H + d - ha) * ca; // a horgonyfal alja az aktív éken belül
     const state = inside ? 'bad' : L < Lmin ? 'warn' : 'ok';
-    const xw = 170, y0 = 100;
-    const sc = Math.min(30, (W - xw - 30) / Math.max(L + 3, Lmin + 2, 8), (HH - y0 - 20) / (H + d + 1));
-    const X = (x) => xw + x * sc, Y = (z) => y0 + z * sc;
-    const e = ex * H;
-    const mv = ex * (state === 'ok' ? 6 : state === 'warn' ? 12 : 22); // px – torzított elmozdulás
-    const St = stage(fig, { W, H: HH, GY: y0, layers: [{ k: 'sand', y: y0 }] });
-    const g = St.g, ov = St.ov;
-    if (e > 0.02) K.pit(g, St.M, -4, X(0) - 3 - mv * 0.5, Y(e));
-    // a horgonyrúd keskeny árka (visszatöltve)
-    svg('rect', { x: X(0), y: y0, width: X(L) - X(0), height: sT.v * sc + 5, class: 'mt-trench' }, g);
-    // ékek
-    svg('path', { d: P([[X(0), Y(H + d)], [X(xa), y0], [X(0), y0]]) + ' Z', class: 'mt-wedge-a' }, ov);
-    svg('path', { d: P([[X(L), Y(ha)], [X(xpS), y0], [X(L), y0]]) + ' Z', class: 'mt-wedge-p' }, ov);
-    svg('line', { x1: X(0), y1: Y(H + d), x2: X(xa), y2: y0, class: 'mt-slip', 'stroke-width': 2, 'stroke-dasharray': '8 6' }, ov);
-    svg('line', { x1: X(L), y1: Y(ha), x2: X(xpS), y2: y0, class: 's-steel', 'stroke-width': 2, 'stroke-dasharray': '8 6' }, ov);
-    St.txt(X(xa * 0.35), Y((H + d) * 0.45), 'aktív ék', { anchor: 'middle', c: 'push', b: true });
-    St.txt(X(L) + 10, Y(ha) + 4, '← passzív ék', { b: true });
-    // horgonyrúd (a húzással pirosodik) és feszítőzár
-    const xTop = X(0) - mv * 0.9, tension = ex * (state === 'bad' ? 0.3 : 1), yr = Y(sT.v);
-    svg('line', { x1: xTop - 6, y1: yr, x2: X(L) - mv * 0.15 + 6, y2: yr, class: 'mt-rod', 'stroke-width': 4, style: `stroke: color-mix(in srgb, var(--bad) ${Math.round(tension * 100)}%, var(--steelm2))` }, g);
-    const xm = (xTop + X(L)) / 2;
-    K.R(g, xm - 12, yr - 5, 24, 10, 'fill:url(#pr-cylh)' + `;stroke:${K.v('dark')};stroke-width:.8`, { rx: 3 });
-    K.Ln(g, xm - 4, yr - 5, xm - 4, yr + 5, K.SK('dark', 0.7)); K.Ln(g, xm + 4, yr - 5, xm + 4, yr + 5, K.SK('dark', 0.7));
-    St.tag(xm, yr + 22, 'feszítőzár', { fs: 10, anchor: 'middle' });
-    // fő fal: acél szádfal, kissé a gödör felé dől; a rúd fejlemezzel fogja
-    const rot = K.g_(g, { transform: `rotate(${((Math.atan2(mv * 0.7, Y(H + d) - y0 + 8) * 180) / Math.PI).toFixed(2)} ${X(0)} ${Y(H + d)}) translate(${(-mv * 0.2).toFixed(1)} 0)` });
-    K.sheetS(rot, X(0) - 2, y0 - 8, Y(H + d));
-    K.R(g, xTop - 10, yr - 9, 4, 18, K.F('steel3')); K.R(g, xTop - 15, yr - 4, 5, 8, K.F('dark2'), { rx: 1 });
-    // horgonyfal (rövid szádfal vagy vasbeton tömb) a rúd végén
-    K.sheetS(g, X(L) - 2 - mv * 0.15, y0 + 3, Y(ha));
-    K.R(g, X(L) + 4 - mv * 0.15, yr - 9, 4, 18, K.F('steel3')); K.R(g, X(L) + 8 - mv * 0.15, yr - 4, 5, 8, K.F('dark2'), { rx: 1 });
+    const e = ex * H, mv = ex * (state === 'ok' ? 0.2 : state === 'warn' ? 0.4 : 0.75), mvA = mv * (state === 'bad' ? 0.92 : state === 'warn' ? 0.45 : 0.12); // m – torzított elmozdulás
+    const xm = -0.19, items = [];
+    // ékek a metszeten: a fő fal aktív éke és a horgonyfal passzív éke
+    items.push({ k: 'poly', p: [[xm, -(H + d)], [xm - xa, 0], [xm, 0]], f: 'rgba(222,74,58,.3)' }, { k: 'line', p: [[xm, -(H + d)], [xm - xa, 0]], s: '#ff5a4a', w: 5, dash: [22, 15], halo: 1 });
+    items.push({ k: 'poly', p: [[xm - L, -ha], [xm - xpS, 0], [xm - L, 0]], f: 'rgba(60,140,230,.36)' }, { k: 'line', p: [[xm - L, -ha], [xm - xpS, 0]], s: '#4aa8ff', w: 5, dash: [22, 15], halo: 1 });
+    items.push({ k: 'txt', p: [xm - xa * 0.3, -(H + d) * 0.42], t: 'aktív ék', size: 27, c: '#ffc2ba' }, { k: 'txt', p: [xm - L + Math.min(ha * cp, L) * 0.3, -ha * 0.45], t: 'passzív ék', size: 25, c: '#c4e1ff' });
     // méretek
-    svg('line', { x1: X(0), y1: y0 - 34, x2: X(L), y2: y0 - 34, class: 's-muted' }, ov);
-    for (const x of [X(0), X(L)]) svg('line', { x1: x, y1: y0 - 39, x2: x, y2: y0 - 29, class: 's-muted' }, ov);
-    St.txt((X(0) + X(L)) / 2, y0 - 40, `L = ${fmt(L, 2)} m`, { anchor: 'middle', b: true, mono: true });
-    svg('line', { x1: X(0), y1: y0 - 62, x2: X(Lmin), y2: y0 - 62, class: 's-ok', 'stroke-dasharray': '4 3' }, ov);
-    St.txt(X(Lmin) + 6, y0 - 58, ['L', { sub: 'min' }, `= ${fmt(Lmin, 1)} m`], { c: 'ok', b: true, fs: 10.5 });
-    if (e > 1) St.dimV(26, y0, Y(e), `H = ${fmt(H, 1)} m`);
-    if (ex > 0.95) St.txt(X(0) - mv - 14, y0 + 22, '← néhány cm', { anchor: 'end', c: 'push', b: true, fs: 10.5 });
-    if (e > 2) K.man(g, { x: 96, GY: Y(e), S: sc, face: 1 });
+    items.push({ k: 'dim', a: [xm - L, 2.0], b: [xm, 2.0], t: `L = ${fmt(L, 2)} m`, dy: -36, size: 27 });
+    items.push({ k: 'dim', a: [xm - Lmin, 3.9], b: [xm, 3.9], t: `L_{min} = ${fmt(Lmin, 1)} m`, dy: -36, size: 25, s: '#58d68d', c: '#a8f3c5', dash: [12, 9] });
+    if (e > 1) items.push({ k: 'dim', a: [5.6, 0], b: [5.6, -e], t: `H = ${fmt(H, 1)} m`, dx: 92, size: 27 });
+    if (ex > 0.95) items.push({ k: 'txt', p: [1.3 + mv, 1.0], t: 'néhány cm →', al: 'left', size: 25, c: '#ffc2ba' });
+    items.push({ k: 'txt', p: [xm - L * 0.45, -sT.v], t: 'feszítőzár', dy: 46, size: 23 });
+    const pv = { D: H, toe: -(H + d), LA: L, aTop: 0.15, aToe: -ha, yR: -sT.v };
+    L3.send(4, JSON.stringify(pv), { pv, ex, mv, mvA, cam: camFit(-Math.max(L + 3.5, Lmin + 2.5, 9), 9.5, -(H + d + 1.2), 5.4) }, items);
     oMin.set(Lmin); oRat.set(L / H);
     oSt.set(0, state, state === 'ok' ? 'rendben' : state === 'warn' ? 'átfedés' : 'éken belül');
     vd.set(state, state === 'ok' ? 'A horgonyfal jó helyen van' : state === 'warn' ? 'Az ékek átfedik egymást – csökkent ellenállás' : 'A horgonyfal az aktív éken belül van – nincs ellenállás',
@@ -710,8 +636,8 @@ register('passziv', (root) => {
   }
   [sH, sDd, sPhi, sHa, sL, sT].forEach((s) => s.on(() => { if (!anim) ex = 1; draw(); }));
   bGo.onclick = () => { anim = true; t0 = performance.now(); ex = 0; };
-  draw(); autoRedraw(fig, draw);
-  loop(fig, () => { if (!anim) return; ex = clamp((performance.now() - t0) / 3500, 0, 1); if (ex >= 1) anim = false; draw(); });
+  draw();
+  loop(L3.el, () => { if (!anim) return; ex = clamp((performance.now() - t0) / 3500, 0, 1); if (ex >= 1) anim = false; draw(); });
 });
 
 /* ================================================================ 3D-s, léptethető építési sorrend (video/megtam.html – a w_megtam jelenet;

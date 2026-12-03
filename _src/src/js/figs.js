@@ -439,68 +439,8 @@ one('milano3d', 640, 400, (s) => {
 
 /* a horgonyok felhasználási területei – kis jelenetek */
 const UW = 260, UH = 170;
-function useScene(s, k) {
-  const W = UW, H = UH;
-  if (k === 'tamfal') {
-    const S = sec(s, W, H, 54, [['fill', 54], ['clay', 64], ['sand', 120]]), { g, M } = S;
-    K.pitP(g, M, [[154, 54], [154, 140], [W + 4, 140], [W + 4, 54]]);
-    K.wallS(g, 148, 48, 160, { t: 12, cap: true });
-    anchorAt(g, 142, 76, 18, -1, 50, 54); anchorAt(g, 142, 112, 18, -1, 44, 54);
-    K.man(g, { x: 210, GY: 140, S: 20, face: -1 });
-  } else if (k === 'alagut') {
-    const S = sec(s, W, H, 26, [['clay', 26], ['rock', 46]]), { g } = S;
-    const cx = 130, cy = 104;
-    for (let i = 0; i < 9; i++) { const a = Math.PI * (1.08 + i * 0.105); const x0 = cx + 50 * Math.cos(a), y0 = cy + 50 * Math.sin(a) * 0.95; anchorAt(g, x0, y0, 180 - a * 180 / Math.PI, -1, 8, 30, { head: false }); }
-    P(g, `M${cx - 52} ${cy + 52} L${cx - 52} ${cy} A52 50 0 0 1 ${cx + 52} ${cy} L${cx + 52} ${cy + 52}Z`, 'fill:url(#pr-s-conc)' + `;stroke:${v('conc2')};stroke-width:1.2`);
-    P(g, `M${cx - 42} ${cy + 52} L${cx - 42} ${cy} A42 40 0 0 1 ${cx + 42} ${cy} L${cx + 42} ${cy + 52}Z`, F('pitb'));
-    R(g, cx - 42, cy + 40, 84, 12, F('dark2', 0.8)); K.car(g, cx - 18, cy + 40, 'acc2');
-  } else if (k === 'hidfo') {
-    const S = sec(s, W, H, 92, [['fill', 92], ['clay', 104], ['sand', 140]]), { g } = S;
-    R(g, 120, 32, 12, 64, 'fill:url(#pr-concg)'); P(g, `M${126} 32 L${30} 88 M126 40 L50 88 M126 48 L70 88`, SK('steel3', 1.4));
-    P(g, `M126 32 L246 76 M126 40 L246 80`, SK('steel3', 1.4));
-    R(g, 0, 84, W, 6, F('conc2'));
-    K.concrete(g, 14, 88, 46, 26, false);
-    for (const x of [22, 36, 50]) anchorAt(g, x, 114, 90, 1, 6, 30, { head: false });
-  } else if (k === 'felusz') {
-    const S = sec(s, W, H, 56, [['fill', 56], ['sand', 66], ['clay', 134]]), { g, M } = S;
-    K.water(g, 0, 70, W, 64);
-    K.concrete(g, 60, 52, 140, 70, false); R(g, 72, 60, 116, 52, F('pitb'));
-    for (const x of [80, 130, 180]) anchorAt(g, x, 122, 90, 1, 8, 34, { head: false });
-    for (const x of [100, 160]) S.force(x, 112, x, 86, { c: 'water', w: 2.2, s: 7 });
-  } else if (k === 'torony') {
-    const S = sec(s, W, H, 128, [['fill', 128], ['clay', 138]]), { g } = S;
-    P(g, `M124 128 L128 20 L132 20 L136 128Z`, F('wallh') + `;stroke:${v('wallh2')};stroke-width:.8`);
-    C(g, 130, 22, 4, F('steel2')); for (const a of [0, 120, 240]) { const r = a * Math.PI / 180; Ln(g, 130, 22, 130 + 46 * Math.cos(r - 1.2), 22 + 46 * Math.sin(r - 1.2), SK('wallh', 3.4, 'stroke-linecap:round')); }
-    K.concrete(g, 98, 124, 64, 14, false);
-    for (const x of [104, 156]) anchorAt(g, x, 138, 90, 1, 4, 24, { head: false });
-  } else if (k === 'viz') {
-    const S = sec(s, W, H, 110, [['sand', 110], ['clay', 138]]), { g } = S;
-    K.water(g, 0, 70, 120, 40); K.water(g, 140, 92, W - 140, 18);
-    K.concrete(g, 110, 46, 30, 64, false); P(g, `M118 46 L118 30 L132 30 L132 46`, SK('steel3', 2));
-    K.concrete(g, 80, 106, 120, 12, false);
-    for (const x of [92, 124, 156, 188]) anchorAt(g, x, 118, 90, 1, 4, 26, { head: false });
-    for (const x of [30, 60]) S.force(x, 88, x + 20, 88, { c: 'water', w: 2, s: 6 });
-  } else if (k === 'szikla') {
-    const S = sec(s, W, H, 40, [['rock', 40]]), { g, M } = S;
-    K.pitP(g, M, [[60, 40], [190, 140], [W + 4, 140], [W + 4, 40]]);
-    for (let i = 0; i < 4; i++) { const t = 0.15 + i * 0.22, x = 60 + 130 * t, y = 40 + 100 * t; anchorAt(g, x, y, 15, -1, 16, 40); }
-    R(g, 196, 136, 64, 6, F('dark2')); K.car(g, 210, 136, 'acc2');
-  } else if (k === 'kikoto') {
-    const S = sec(s, W, H, 48, [['fill', 48], ['sand', 60], ['clay', 140]]), { g, M } = S;
-    K.pitP(g, M, [[150, 48], [150, 150], [W + 4, 150], [W + 4, 48]]);
-    K.water(g, 150, 78, W - 150, 72);
-    K.wallS(g, 146, 42, 160, { t: 12, cap: true });
-    anchorAt(g, 140, 64, 18, -1, 50, 40); anchorAt(g, 140, 98, 18, -1, 50, 40);
-    P(g, `M176 64 H254 L246 92 H186Z`, F('push') + `;stroke:${v('dark')};stroke-width:.8`); R(g, 196, 46, 30, 18, F('wallh') + `;stroke:${v('wallh2')};stroke-width:.8`);
-  } else {
-    const S = sec(s, W, H, 50, [['fill', 50], ['clay', 64], ['sand', 130]]), { g, M } = S;
-    K.pitP(g, M, [[150, 50], [168, 150], [W + 4, 150], [W + 4, 50]]);
-    P(g, `M138 44 L156 44 L176 152 L138 152Z`, F('oldwall') + `;stroke:${v('wallh2')};stroke-width:.9`);
-    for (let y = 56; y < 150; y += 12) Ln(g, 138, y, 138 + 18 + (y - 44) * 0.18, y, SK('wallh2', 0.7, 'opacity:.7'));
-    anchorAt(g, 160, 80, 16, -1, 50, 44); anchorAt(g, 166, 118, 16, -1, 50, 44);
-  }
-}
-for (const k of ['tamfal', 'alagut', 'hidfo', 'felusz', 'torony', 'viz', 'szikla', 'kikoto', 'regi']) one('use_' + k, UW, UH, (s) => useScene(s, k));
+// a kilenc alkalmazás kis képe a megtam 3D-jelenet ?mode=use módjából készült (img/megtam/use_<név>.jpg)
+for (const k of ['tamfal', 'alagut', 'hidfo', 'felusz', 'torony', 'viz', 'szikla', 'kikoto', 'regi']) one('use_' + k, UW, UH, (s) => { s.textContent = ''; svg('image', { href: `img/megtam/use_${k}.jpg?v=__VID_V__`, x: 0, y: 0, width: UW, height: UH, preserveAspectRatio: 'xMidYMid slice' }, s); });
 
 /* ================================================================== 4. fejezet: falszerkezetek (galériaképek, 400 × 300) */
 const GW = 400, GH = 300;

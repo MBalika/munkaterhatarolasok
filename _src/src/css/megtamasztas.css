@@ -111,3 +111,6 @@ figure.mt-fig figcaption { font-size: 13px; color: var(--muted); margin-top: 6px
 
 .mt-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; }
 @media (max-width: 640px) { .mt-scroll svg.fig:not(.pr-scene) { min-width: 620px; } }
+@media (max-width: 640px) { .mt-scroll svg.mt-chart { min-width: 620px; } }
+[data-w="fallabor"] .legend > span { display: inline-block; }
+[data-w="fallabor"] .legend > span > i { display: inline-block; vertical-align: -0.12em; margin-right: 0.45em; }
