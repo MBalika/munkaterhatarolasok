@@ -448,36 +448,273 @@
   <div class="fam-h"><span>4/4</span><b>Résfal</b></div>
 
   <div class="sub" id="resfal"><span class="tag">4.8</span><h3>Réselt fal (résfal)</h3></div>
-  <div class="two-col">
-    <div class="prose">
-      <p>A résfalak <b>függőleges falú árok (rés) vasalásával és kibetonozásával</b> jönnek létre. Leggyakrabban talajmegtámasztásként alkalmazzuk, ritkábban alapozási szerkezetként – a mélyalapozásoknál részletesen tárgyaltuk. Munkatérhatárolásként akkor választják, ha a gödör <b>mély</b>, a <b>talajvíz</b> magasan áll, a szomszédos épületek mozgása kritikus, és a fal a <b>végleges szerkezet része</b> lehet – ilyenkor a munkatérhatárolás egyben az alapozási rendszer is. Megtámasztása horgonyokkal, csőtámaszokkal vagy top-down födémekkel történik (lásd a <a href="#megtamasztas">megtámasztó szerkezeteknél</a>).</p>
-      <ol>
-        <li><b>Résvezető gerenda.</b> A rés két oldalán 1,0–1,5 m magas, 20–25 cm széles vasbeton gerendapár készül: vezeti a réskanalat, megtámasztja a felső laza talajt, és ez a kitűzési alapbázis.</li>
-        <li><b>Résiszap.</b> A résbe folyamatosan <b>bentonitos résiszap</b> (zagy) kerül: víz és benne diszpergált bentonit (kolloid agyagféleség). Megakadályozza a talajvíz beáramlását, és ellensúlyozza a rés oldalfalainál ható víz- és talajnyomást – ez biztosítja a résállékonyságot. Keveréséhez a helyszínen külön keverő-ülepítő telep kell.</li>
-        <li><b>Réstáblák kiemelése.</b> Két eljárás létezik: <b>markológép</b> (réskanál) vagy marókerekes <b>hydrofraise</b> (réshasító). Ez utóbbinál a talajt a bentonitos zaggyal együtt marótárcsák, kések, görgők segítségével szivattyúzzák ki; a telepen szétválasztják a talajt és a zagyot, a kitermelt talajt elszállítják, a megtisztított zagyot visszajuttatják a résbe. A tábla végére <b>szakaszoló palló</b> kerül, belefűzött vízzáró duzzadószalaggal.</li>
-        <li><b>Vasalási armatúra elhelyezése.</b> A darura függesztett armatúrát a résbe engedik, és a résvezetőn rögzítik.</li>
-        <li><b>Betonozás.</b> Betonozócsövön át, alulról felfelé betonoznak: a beton kiszorítja a zagyot.</li>
-      </ol>
-      <p>A markolás történhet <b>szakaszos réseléssel</b> – ekkor minden második réstábla készül el először, és csak azután a közbenső panelek –, vagy lehet folyamatos.</p>
+  <div class="rf-scope">
+    <div class="rf-sc here"><span class="rf-sc-k">Ebben a fejezetben</span><b>Munkatér-határoló szerkezet</b><p>A résfal itt <b>munkatérhatárolás</b>: a munkagödör oldalát támasztja meg és kizárja a talajvizet – dúcolva, horgonyozva vagy födémekkel megtámasztva (lásd a <a href="#megtamasztas">megtámasztó szerkezeteknél</a>); gyakran egyben a mélygarázs végleges oldalfala is.</p></div>
+    <a class="rf-sc there" href="https://melyalapozasok.vercel.app#resfal" target="_blank" rel="noopener" style="--xc:#9b3cab"><span class="rf-sc-k">Mélyalapozások · 7. fejezet ↗</span><b>Alapozási szerkezet</b><p>Ugyanez a fal mélyalapozásként: teherhordó résfalként vagy rövidebb réspillérként (barettként) a cölöphöz hasonlóan viszi le az épület függőleges terhét a teherbíró rétegig.</p></a>
+  </div>
+  <p class="rf-sc-note">A technológia – résvezető gerenda, bentonitzagy, réselés, armatúra, víz alatti betonozás – mindkét esetben ugyanaz, ezért a két fejezet tartalma azonos; csak a szerkezet szerepe más.</p>
+  <div class="prose rf-lead"><p>Képzelj el egy 60 cm széles, 30 méter mély árkot, amely tele van egy zöldesszürke, iszapszerű folyadékkal – és mégsem omlik be, pedig oldalról jelentős talaj- és víznyomás van. A résfal a terepszint alatt, egy ilyen <b>függőleges falú árok vasalásával és kibetonozásával</b> kialakított fal. A trükk a folyadékban rejlik: a bentonitzagy tartja meg a rést addig, amíg a beton a helyére nem kerül.</p></div>
+
+  <nav class="rf-nav" aria-label="A fejezet részei">
+    <a href="#rf-fal"><span>4.8.1</span><b>Fal a talajban</b></a>
+    <a href="#rf-lepesek"><span>4.8.2</span><b>Építés lépésről lépésre</b></a>
+    <a href="#rf-zagy"><span>4.8.3</span><b>A bentonitzagy</b></a>
+    <a href="#rf-allek"><span>4.8.4</span><b>Résállékonyság</b></a>
+    <a href="#rf-beton"><span>4.8.5</span><b>Betonozás, ellenőrzés</b></a>
+    <a href="#rf-mikor"><span>4.8.6</span><b>Mikor igen, mikor nem?</b></a>
+  </nav>
+
+  <!-- ============================================================ 4.8.1 -->
+  <div class="sub sub2" id="rf-fal"><span class="tag">4.8.1</span><h4>Fal a talajban</h4></div>
+  <div class="prose">
+    <p>Hazánkban az <b>1960-as évektől</b> alkalmazzák. A résfal réstáblák (panelek) sorozatából áll: minden táblát bentonitos zagy védelmében kimarkolnak, majd vasalási armatúrát engednek bele, és víz alatti betonozással kitöltik. Nagy mélységig, gyakorlatilag tetszőleges hosszban és alaprajzi elrendezésben készülhet – cserébe nagy költségű, speciális gépparkot igényel, ezért <b>drága technológia</b>.</p>
+    <p>Leggyakrabban <b>talajmegtámasztásként</b> találkozunk vele: munkagödör határolásaként meglévő épület mellett, ahol vízzárás is kell, vagy úgy, hogy a résfal egyben a végleges építmény (mélygarázs, aluljáró, alagút) <b>oldalfala</b> is lesz. Ritkábban rövidebb <b>réspillérek</b> készülnek, a cölöpökhöz hasonlóan, tisztán alapozási szerkezetként – de fajlagosan általában a cölöp az olcsóbb.</p>
+  </div>
+  <div class="factbar rf-fb4">
+    <div class="fact"><b>40–120<small>cm</small></b><span>a rés szélessége (40–(50)–60–80–100–120 cm)</span></div>
+    <div class="fact"><b>2,8–6,5<small>(8) m</small></b><span>az egyszerre elkészített réstábla alaprajzi hossza</span></div>
+    <div class="fact"><b>10–30<small>m</small></b><span>a szokásos résmélység</span></div>
+    <div class="fact"><b>100–120<small>m</small></b><span>ilyen mély is lehet a rés</span></div>
+  </div>
+  <div class="rf-row">
+    <div class="card accent rf-uses">
+      <h4>Mire használják?</h4>
+      <ul>
+        <li>munkagödrök oldalhatárolása (támszerkezet),</li>
+        <li>mélygarázsok, aluljárók végleges oldalfala,</li>
+        <li>mélyalapozás (réspillérek, teherhordó résfal),</li>
+        <li>szivárgásgátló fal: gátak alatti szivárgás megakadályozása, szennyezett területek utólagos körülzárása,</li>
+        <li>partfal, lejtőstabilizálás.</li>
+      </ul>
     </div>
-    <div>
-      <div class="factbar">
-        <div class="fact"><b>40–120<small>cm</small></b><span>résszélesség: jellemzően 40, (50), 60, 80, 100 vagy 120 cm</span></div>
-        <div class="fact"><b>10–30<small>m</small></b><span>általános résmélység (de lehet 100–120 m is)</span></div>
-        <div class="fact"><b>2,8–6,5<small>m</small></b><span>egyszerre elkészített réspillér alaprajzi hossza (akár 8 m)</span></div>
-        <div class="fact"><b>1,03–1,12<small>g/cm³</small></b><span>a bentonitos résiszap sűrűsége</span></div>
+  </div>
+
+  <div class="callout hazai">
+    <b class="t">Példa: MOL Campus, Budapest</b>
+    <p>Közel 10 000 m²-es, kb. 16 m mély munkagödör négyszintes mélygarázshoz a Duna partján: 80 cm vastag, két horgonysorral megtámasztott résfal, amely a vízzáró agyagba kötve a talajvizet is kizárja.</p>
+  </div>
+
+  <div class="w rf-wfig" data-w="rf-anat" data-title="Egy résfal anatómiája" data-sub="Mélygarázs munkagödre résfallal – vidd az egeret (vagy koppints) a részekre!" data-tag="Ábra"></div>
+
+  <!-- ============================================================ 4.8.2 -->
+  <div class="sub sub2" id="rf-lepesek"><span class="tag">4.8.2</span><h4>Építés lépésről lépésre</h4></div>
+  <div class="prose">
+    <p>A réselés történhet <b>szakaszosan</b> – ekkor előbb minden második (primer) tábla készül el, és csak utána a közbensők (szekunderek) –, vagy <b>folyamatosan</b>, a táblákat egymás után építve. A betonozás viszont mindig szakaszonként történik: a táblákat <b>szakaszoló elemekkel</b> (pallóval vagy csővel) határolják le. A szakaszos réselés hat lépése:</p>
+  </div>
+  <div class="pr-strip" data-proc="resfal" aria-label="A szakaszos réselés hat lépése"></div>
+  <p class="g3-swipe">← húzd oldalra a lépésekhez →</p>
+
+  <div class="w" data-w="rf-epito" data-title="Réstábla-építő" data-sub="Építs meg egy 30 m hosszú, 20 m mély falszakaszt: felül felülnézet, alul hosszmetszet. Léptesd a fázisokat – vagy kattints egy táblára!" data-layout="wide"></div>
+
+  <h5 class="h4">A résvezető gerenda – a résfal „sablonja”</h5>
+  <div class="prose">
+    <p>A rés két oldalán, a terepszint közelében készülő két vasbeton gerenda a teljes munka alapja. Szélessége <b>20–25 cm</b>, magassága <b>1,0–1,5 m</b>; készülhet egyenes falként vagy L alakban, kifelé nyúló talppal. A két gerendát általában dúcokkal szembetámasztják egymással, ezért többtámaszú tartóként kell méretezni. Feladatai:</p>
+    <ul class="rf-cols2">
+      <li>védi a rés peremét, például a réselőgép hatása ellen,</li>
+      <li>megtámasztja a laza, felső talajt,</li>
+      <li>megakadályozza a zagyszivárgást a laza, feltöltött talajban,</li>
+      <li>biztosítja a réselőszerszám vezetését,</li>
+      <li>kitűzési alapbázis,</li>
+      <li>vezeti a zagyot a ki- és bejuttatáskor.</li>
+    </ul>
+  </div>
+  <div class="rf-row c2">
+    <figure class="rf-figcard"><div class="rf-figbox" data-rffig="gw-I"></div><figcaption><b>Résvezető gerenda:</b> két, egymással szembetámasztott vasbeton fal</figcaption></figure>
+    <figure class="rf-figcard photo zoom"><div class="rf-figbox"><img src="img/rf/s079-2.jpg" loading="lazy" alt="Résvezető gerendapár zsaluzása"></div><figcaption>Résvezető gerendapár zsaluzása</figcaption></figure>
+  </div>
+
+  <h5 class="h4">A talaj kiemelése: markoló vagy marógép</h5>
+  <div class="rf-row c2">
+    <div class="card accent rf-machine">
+      <div class="rf-figbox" data-rffig="grab"></div>
+      <h4>Résmarkoló (réskanál)</h4>
+      <p>Merev rudas (<b>Kelly</b>) vagy kötélen függő, hidraulikus vagy mechanikus (köteles) erőátvitelű gép. A munka <b>ciklikus</b>: leengedés – harapás – kiemelés – ürítés – újra leengedés. Egy harapás hossza jellemzően <b>2,8–2,9 m</b>: ez a réskanál nyitott szélessége, és egyben a legrövidebb kiemelhető réstábla is.</p>
+    </div>
+    <div class="card accent rf-machine">
+      <div class="rf-figbox" data-rffig="cutter"></div>
+      <h4>Hydrofraise (résmaró)</h4>
+      <p>Folyadékszállítású, fúró-maró berendezés: a talajt a bentonitzaggyal együtt, ellentétesen forgó <b>marótárcsákkal</b> aprítja és szivattyúzza ki; kint szétválasztják, a zagyot megtisztítják, és visszajuttatják a résbe. Nagy mélységig, bármely talajban és <b>kőzetben</b> is alkalmazható, pontosabb, szebb felületet ad – de nagyon drága.</p>
+    </div>
+  </div>
+
+
+  <div class="callout hazai">
+    <b class="t">A 4-es metró résfalai</b>
+    <p>Magyarországon a hydrofraise-t eddig a 4-es metró építésénél vetették be: a <b>Szent Gellért téren 40 m</b>, a <b>Fővám téren 48,3 m</b> mély résfal készült, a Duna közvetlen közelében.</p>
+  </div>
+
+  <div class="gal-h">Résfalépítés képekben</div>
+  <div class="gal">
+    <figure><img src="img/rf/s080-2.jpg" loading="lazy" alt="Köteles réselőgép"><figcaption>Köteles réselőgép</figcaption></figure>
+    <figure><img src="img/rf/s080-1.jpg" loading="lazy" alt="Különböző réskanalak"><figcaption>Réskanalak: a nyitott kanál szélessége adja a harapás hosszát</figcaption></figure>
+    <figure><img src="img/rf/s085-1.jpg" loading="lazy" alt="Kiemelés réskanállal, zagyos résből"><figcaption>A réselő kanál a zaggyal töltött résből emeli ki a talajt</figcaption></figure>
+    <figure><img src="img/rf/s081-1.jpg" loading="lazy" alt="Hydrofraise marógép a munkaterületen"><figcaption>Hydrofraise réselő gép a CH épület előtt – ezt használták a Gellért- és Fővám téri állomásokhoz</figcaption></figure>
+    <figure><img src="img/rf/s081-2.jpg" loading="lazy" alt="A hydrofraise marótárcsái közelről"><figcaption>Marótárcsák fogakkal – kőzetben is dolgoznak</figcaption></figure>
+    <figure><img src="img/rf/s082-1.jpg" loading="lazy" alt="Két ellentétesen forgó marótárcsa"><figcaption>A két, ellentétesen forgó tárcsa középre tereli a törmeléket</figcaption></figure>
+    <figure><img src="img/rf/s083-2.jpg" loading="lazy" alt="Zagykezelő berendezés a munkaterületen"><figcaption>Zagykezelő telep: keverés, tárolás, tisztítás – a CH épület előtti parkolóban</figcaption></figure>
+  </div>
+
+  <h5 class="h4">Szakaszoló palló és armatúra</h5>
+  <div class="rf-row c2">
+    <figure class="rf-figcard photo zoom">
+      <div class="rf-figbox"><img src="img/rf/s086-2.jpg" loading="lazy" alt="Szakaszoló palló behelyezése a résbe"></div>
+      <h5>Szakaszoló palló</h5>
+      <p>A primer tábla két végére betonozás előtt <b>szakaszoló pallót</b> (vagy csövet) engednek. Ez kijelöli a réstáblák szakaszhatárát, helyet ad a <b>duzzadószalag</b> beépítésének (ez tömíti majd a táblák közti hézagot), védi az elkészült táblát a következő kiemelés során, és megvezeti a réselőszerszámot.</p>
+    </figure>
+    <figure class="rf-figcard photo zoom">
+      <div class="rf-figbox"><img src="img/rf/s088-2.jpg" loading="lazy" alt="Vasalási armatúra beemelése daruval"></div>
+      <h5>Vasalási armatúra</h5>
+      <p>A rácsszerűen összeszerelt, átlós betétekkel kellően merevített <b>vasalási armatúrát</b> rendszerint egy darabban, daruval emelik be a résbe. A beemelés feltétele az armatúra statikai méretezése, a beépített segédszerkezetek, az emelő- és rögzítőelemek és az <b>emelési terv</b> szerinti mozgatás – egy 20–30 m-es armatúra emelése komoly daruművelet.</p>
+    </figure>
+  </div>
+
+  <!-- ============================================================ 4.8.3 -->
+  <div class="sub sub2" id="rf-zagy"><span class="tag">4.8.3</span><h4>A bentonitzagy</h4></div>
+  <div class="prose">
+    <p>A réselt fal sajátos „alapanyaga” a víz és a benne diszpergált bentonit keveréke, a <b>bentonitos résiszap</b> (zagy). A bentonit igen finom szemcséjű, kolloid agyagféleség, amely döntő mértékben <b>montmorillonitból</b> áll. Réseléshez csak <b>aktivált „Na” bentonit</b> használható; a zagy viszkozitása CMC-vel (cellulózszármazékkal) növelhető.</p>
+    <p>A zagy két dolgot csinál egyszerre: <b>megakadályozza a talajvíz beáramlását</b>, és <b>ellensúlyozza</b> a rés oldalfalaira ható víz- és talajnyomást. A keveréséhez a helyszínen külön keverő-ülepítő „telepet” kell biztosítani: itt készül, itt pihen, és ide tér vissza tisztításra a résből kiszorított vagy kiszivattyúzott zagy.</p>
+  </div>
+  <div class="rf-row c2">
+    <div class="factbar rf-col">
+      <div class="fact"><b>1,03–1,12<small>g/cm³</small></b><span>a zagy sűrűsége réseléskor</span></div>
+      <div class="fact"><b>≥ 1,0–1,5<small>m</small></b><span>min. ennyivel kell a zagyszintnek a talajvízszint felett lennie</span></div>
+    </div>
+    <div class="callout tudtad">
+      <b class="t">Kocsonya, ami folyik</b>
+      <p>A bentonitzagy <b>tixotróp</b>: nyugalomban kocsonyásan megdermed, keverve, szivattyúzva újra folyik. A rés falánál a víz egy része beszivárog a talajba, a bentonitlemezkék pedig vékony, szinte vízzáró <b>iszaplepényt</b> raknak le a felületen – ezen keresztül adja át a zagy a nyomását a talajszemcséknek.</p>
+    </div>
+  </div>
+  <figure class="rf-figcard rf-figwide">
+    <div class="rf-scroll" data-rffig="zagykor"></div>
+    <span class="rf-scrollhint">← húzd oldalra az ábrát →</span>
+    <ol class="rf-legend">
+      <li><i>1</i><span><b>Marótárcsák</b> – a fenéken aprítják a talajt</span></li>
+      <li><i>2</i><span><b>Bontószivattyú</b> – a talajjal terhelt zagyot szívja fel</span></li>
+      <li><i>3</i><span><b>Homoktalanító</b> – leválasztja a talajszemcséket</span></li>
+      <li><i>4</i><span><b>Tartály</b> – a tisztított zagy tárolója</span></li>
+      <li><i>5</i><span><b>Centrifugálszivattyú</b> – a zagyot visszajuttatja a résbe</span></li>
+      <li><i>6</i><span><b>Leválasztott talaj</b> – elszállításra</span></li>
+      <li><i>7</i><span><b>Centrifugálszivattyú</b> – a friss zagyot a tartályba nyomja</span></li>
+      <li><i>8</i><span><b>Bentonitkeverő</b> – itt készül a friss zagy</span></li>
+      <li><i>9</i><span><b>Bentonitsiló</b> – a bentonitpor tárolója</span></li>
+      <li><i>10</i><span><b>Vízhozzáadás</b> a keverőbe</span></li>
+    </ol>
+    <figcaption>A zagy körforgása hydrofraise-zel végzett réselésnél: a résből kiemelt, talajjal terhelt zagyot (barna) a homoktalanító megtisztítja, a tisztított és a friss zagy (zöldessárga) a tartályból jut vissza a résbe – a zagyszint a résben így végig a talajvízszint felett tartható</figcaption>
+  </figure>
+
+  <!-- ============================================================ 4.8.4 -->
+  <div class="sub sub2" id="rf-allek"><span class="tag">4.8.4</span><h4>Résállékonyság – miért nem omlik be?</h4></div>
+  <div class="two-col g3-mid" data-nobal>
+    <div class="prose">
+      <p>A résállékonyság dönti el, <b>milyen hosszú réstáblát</b> lehet egyszerre kiemelni. A legkisebb hossz 2,8–2,9 m – a réskanál egy harapása. Befolyásolja a <b>talaj</b>, a <b>talajvízszint</b>, a <b>felszíni terhek</b>, a <b>rés mélysége</b>, a <b>résvezető gerenda</b>, a <b>zagy minősége</b> és a <b>rés hossza</b>.</p>
+      <p>A rés falán kívülről a talajvíz és a talaj nyom, belülről a zagy. A zagynyomásnak a víznyomással és a talajnyomással együtt kell egyensúlyt tartania. Mivel a zagy csak kicsit nehezebb a víznél, a „győzelemhez” szint­előny kell: a <b>zagyszintnek a résben mindig legalább 1,0–1,5 m-rel a talajvízszint felett</b> kell lennie.</p>
+    </div>
+    <button class="vcard" data-video="v3" data-nosub type="button"></button>
+  </div>
+  <div class="rf-row c2-wide" data-nobal>
+    <figure class="rf-figcard">
+      <div class="rf-figbox rf-scroll" data-rffig="press"></div>
+      <figcaption>Nyomások a rés jobb oldali falán: belülről a zagynyomás (σ<sub>p</sub>, balra rajzolva), kívülről a víznyomás (σ<sub>v</sub>) és – külön tengelyen rajzolva – a talajnyomás (σ<sub>x</sub>). A véges hosszú táblánál a boltozódás miatt σ<sub>x</sub> a mélységgel egy határértékhez tart, és messze elmarad a Rankine-félétől. Szemléltető számpélda: homok, φ = 32°, γ = 18 kN/m³ (a talajvíz alatt γ′ = 10 kN/m³), h = 2,0 m, t = 0,5 m, ρ = 1,08 g/cm³ (γ<sub>b</sub> = 10,8 kN/m³), L = 5,6 m, a rés 20 m mély</figcaption>
+    </figure>
+    <div class="rf-stack">
+      <div class="formula">
+        <span class="f">σ<sub>p</sub> = (z − t)·γ<sub>b</sub></span>
+        <span class="fl"><i>zagynyomás</i> – z: mélység a terepszinttől, t: a zagyszint mélysége, γ<sub>b</sub>: a bentonitzagy térfogatsúlya</span>
       </div>
-      <div class="callout">
-        <b class="t">Példa: MOL Campus, Budapest</b>
-        <p>Közel 10 000 m²-es, kb. 16 m mély munkagödör négyszintes mélygarázshoz a Duna partján: 80 cm vastag, két horgonysorral megtámasztott résfal, amely a vízzáró agyagba kötve a talajvizet is kizárja.</p>
+      <div class="formula">
+        <span class="f">σ<sub>v</sub> = (z − h)·γ<sub>v</sub></span>
+        <span class="fl"><i>víznyomás</i> – h: a talajvízszint mélysége, γ<sub>v</sub>: a víz térfogatsúlya (≈ 10 kN/m³)</span>
+      </div>
+      <div class="callout rf-grow">
+        <b class="t">Az egyensúly feltétele</b>
+        <p>A rés minden mélységben akkor áll meg, ha σ<sub>p</sub> ≥ σ<sub>v</sub> + σ<sub>x</sub>. A példában a talpon 211 kPa zagynyomás áll szemben 199 kPa víz- és talajnyomással – Rankine-féle talajnyomással (246 kPa) a rés beomlana. A különbséget a <b>boltozódás</b> adja.</p>
       </div>
     </div>
   </div>
-  <div class="pr-strip" data-proc="resfal" aria-label="A résfal szakaszos réselésének hat lépése"></div>
 
-  <div data-ytc="f_41-sJhGK8"></div>
+  <h5 class="h4">Silóhatás: a talajnyomás nem nő a végtelenségig</h5>
+  <div class="prose">
+    <p>Egy hosszú, sík falnál a talajnyomás a mélységgel lineárisan nő (Rankine). A réstábla viszont <b>véges hosszú</b>: a mozogni „akaró” talajék a tábla két végénél a szomszédos, nyugalomban lévő talajra támaszkodik, <b>boltozódás</b> alakul ki – mint a gabonasilóban, ahol a fal súrlódása miatt alul sem nő a nyomás a végtelenségig. A talajnyomás így a mélységgel egy <b>határértékhez tart</b>. Erre leggyakrabban a <b>Schneebeli-képletet</b> alkalmazzuk (de sok más is létezik):</p>
+  </div>
+  <div class="formula rf-schnee">
+    <span class="f"><span class="nw">σ<sub>x</sub> = <span class="rf-frac"><span>L·γ</span><span>sin 2φ</span></span>·K<sub>a</sub>·(1 − e<sup>−z·sin 2φ / L</sup>)</span> <wbr><span class="nw">− <span class="rf-frac"><span>c</span><span>tg φ</span></span>·(1 − K<sub>a</sub>)</span></span>
+    <span class="fl">L: réshossz · γ: a talaj térfogatsúlya · φ, c: nyírószilárdsági paraméterek · K<sub>a</sub> = tg²(45° − φ/2). Kis mélységben visszaadja a Rankine-féle K<sub>a</sub>·γ·z − 2c·√K<sub>a</sub> értéket, nagy mélységben a talajnyomás (c = 0 esetén) L·γ·K<sub>a</sub>/sin 2φ felé tart.</span>
+  </div>
+  <div class="callout">
+    <b class="t">A lényeg egy mondatban</b>
+    <p><b>Rövidebb réstábla → erősebb boltozódás → kisebb talajnyomás → állékonyabb rés.</b> Ezért nem lehet tetszőlegesen hosszú táblát nyitni, és ezért 2,8–6,5 (8) m a jellemző táblahossz.</p>
+  </div>
 
-  <aside class="xref" aria-label="Kapcsolódó tananyagok"><span class="xref-h">Ugyanez a technológia máshol is</span><div class="xref-list"><a href="https://melyalapozasok.vercel.app#rf-fal" target="_blank" rel="noopener" style="--xc:#9b3cab"><span class="xa">7.1</span><b>Mélyalapozások ↗</b><small>Résfal mint mélyalapozás: teherhordó fal és barett a talajban</small></a><a href="https://sikalapokaterohatasok.vercel.app#ureg" target="_blank" rel="noopener" style="--xc:#6b7f2a"><span class="xa">CH3</span><b>Síkalapokat érő hatások ↗</b><small>Köln, 2009: a résfal hibáján betörő talaj és a beomlott városi levéltár</small></a></div></aside>
+  <div class="w" data-w="rf-silo" data-title="Silóhatás egy pillantással" data-sub="Húzd a réshosszt: hogyan boltozódik a talaj a tábla két végénél, és mennyivel kisebb a talajnyomás a Rankine-félénél? (Homok, φ = 32°, γ′ = 10 kN/m³.)"></div>
+
+  <div class="callout figyelem">
+    <b class="t">Ha a zagyszint leesik…</b>
+    <p>Hirtelen zagyveszteség – ha a zagy például egy durva kavicsrétegbe, régi csatornába vagy pincébe szivárog el – percek alatt lecsökkentheti a szintkülönbséget a talajvízhez képest. Ilyenkor azonnal zagyot kell pótolni, ezért a telepen mindig van tartalék.</p>
+  </div>
+
+  <div data-ytc="f_41-sJhGK8" data-kick="A résfal a valóságban"></div>
+
+  <!-- ============================================================ 4.8.5 -->
+  <div class="sub sub2" id="rf-beton"><span class="tag">4.8.5</span><h4>Betonozás, ellenőrzés</h4></div>
+  <div class="prose">
+    <p>A betonozás a <b>víz alatti betonozás</b> szabályai szerint, betonozótölcsérrel és kontraktorcsővel történik: a beton alulról felfelé tölti ki a rést, miközben a könnyebb zagyot kiszorítja – a zagyot kiszivattyúzzák, és visszavezetik a telepre. A kontraktorcső vége mindig a friss betonba merül, így a beton nem keveredik a zaggyal.</p>
+  </div>
+  <figure class="rf-figcard rf-figwide">
+    <div class="rf-scroll" data-rffig="beton"></div>
+    <span class="rf-scrollhint">← húzd oldalra az ábrát →</span>
+    <figcaption>Betonozás víz alatt: a réstáblába két betonozócső (kontraktorcső) kerül, a beton alulról tölti ki a rést. A betonozási szintig felbetonozott, zaggyal keveredett fejet a visszavésési szintig elbontják</figcaption>
+  </figure>
+  <div class="card rf-rules">
+    <h4>A betonozás szabályai</h4>
+    <ul>
+      <li>A betonozást a réselés befejezése után <b>mielőbb</b>, de legkésőbb <b>4–5 óra</b> múlva meg kell kezdeni.</li>
+      <li>Előtte <b>aljtisztítást</b> kell végezni: a rés aljára ülepedett talaj- és homokszemcséket el kell távolítani.</li>
+      <li><b>Folyamatos</b> betonozásra van szükség, megszakítás nélkül.</li>
+      <li>A fal felső, kb. <b>30–50 cm</b> vastag része zaggyal keveredett, ezt el kell bontani, vésni, és újra kell betonozni – erre kerül a <b>fejgerenda</b>.</li>
+      <li>A betonminőséget a fal elkészülte után általában <b>radioaktív izotópos</b> vagy <b>szeizmikus</b> vizsgálattal ellenőrzik.</li>
+    </ul>
+  </div>
+  <div class="rf-row c2">
+    <figure class="rf-figcard"><div class="rf-figbox" data-rffig="shapes"></div><figcaption>Réselt szerkezeti elemek alaprajza: a tábla lehet egyenes, de T vagy kereszt alakú is</figcaption></figure>
+    <figure class="rf-figcard"><div class="rf-figbox" data-rffig="cover"></div><figcaption>Vasalási részlet: a betonnak a vasak között is át kell folynia (szabad távolság), és mindenhol el kell érnie az előírt betontakarást</figcaption></figure>
+  </div>
+
+  <div class="gal-h">Amit a kiemelés után látunk</div>
+  <div class="gal elo-gg" style="--n:5">
+    <figure><img src="img/rf/s090-1.jpg" loading="lazy" alt="Réstábla betonozása mixerből, belvárosi munkaterületen"><figcaption>Betonozás belvárosi foghíjtelken</figcaption></figure>
+    <figure><img src="img/rf/s091-2.jpg" loading="lazy" alt="Résfal táblacsatlakozása"><figcaption>Két tábla csatlakozása</figcaption></figure>
+    <figure><img src="img/rf/s091-3.jpg" loading="lazy" alt="Hibahely egy résfal felületén"><figcaption>Hibahely: zárvány, fészkesség</figcaption></figure>
+    <figure><img src="img/rf/s091-4.jpg" loading="lazy" alt="Durva, fészkes résfalfelület"><figcaption>Durva, fészkes felület</figcaption></figure>
+    <figure><img src="img/rf/s092-2.jpg" loading="lazy" alt="Fejgerenda vasalása a résfal tetején"><figcaption>A fejgerenda vasalása a visszavésett falfejen</figcaption></figure>
+  </div>
+
+  <!-- ============================================================ 4.8.6 -->
+  <div class="sub sub2" id="rf-mikor"><span class="tag">4.8.6</span><h4>Mikor igen, mikor nem?</h4></div>
+  <div class="proscons">
+    <div class="pro"><h5>Előnyök</h5><ul>
+      <li>tetszőleges alaprajzban variálható kialakítás</li>
+      <li>nagy teherbírás, kis süllyedés</li>
+      <li>mással gazdaságosan meg nem oldható szerkezetek építhetők, például mélygarázsok</li>
+      <li>vízszintes és függőleges teherviselés</li>
+      <li>nincs szükség talajvízszint-süllyesztésre</li>
+      <li>tetszés szerinti mélység, zsaluzás és dúcolás nélkül</li>
+      <li>viszonylag zaj- és rázkódásmentes</li>
+      <li>a felszerkezettel jól összekapcsolható, próbaterhelhető</li>
+    </ul></div>
+    <div class="con"><h5>Gondot jelent, ha…</h5><ul>
+      <li>kőzet vagy nagyon kemény agyag van – ilyenkor csak hydrofraise-zel készülhet</li>
+      <li>a réstáblákban régi épületmaradványok, közművek bukkannak fel</li>
+      <li>üregek, pincék vannak</li>
+      <li>a résállékonyság csak nagyon nehezen biztosítható: puha agyag, tőzeg, folyós (víz alatti) homok, nagyon magas talajvízszint</li>
+    </ul></div>
+  </div>
+
+  <div class="callout tudtad">
+    <b class="t">Fal és alap egyben</b>
+    <p>Egy belvárosi mélygarázsnál a résfal háromszor dolgozik: építés közben <b>megtámasztja a munkagödröt</b> és kizárja a talajvizet, később a garázs <b>végleges oldalfala</b> lesz, a felette álló épület terhét pedig <b>mélyalapként</b> viszi le. Ritkábban független munkatér-határoló szerkezetként ideiglenesen készül. Végleges állapotban nem veszi át egyáltalán az épület függőleges terheit.</p>
+  </div>
+
+  <div class="quiz" data-quiz="rf"></div>
 
   <div class="w" data-w="falMatrix" data-title="Falválasztó" data-sub="Rangsorold a falakat egy szempont szerint, és jelöld be, milyen a te munkagödröd. (Tájékoztató, szemléltető értékelés.)"></div>
 

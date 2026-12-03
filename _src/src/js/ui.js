@@ -1,6 +1,6 @@
 // Oldalkeret: téma, navigáció, szintléc, videók, galéria, YouTube, fülek, kvíz, igaz/hamis
 import { $, $$, h, fmt, clamp, fireTheme, EN } from './core.js';
-import { VIDEOS, VGROUPS, YT, YT_GROUPS, CHAPTERS, NAVGROUPS, MAXDEPTH } from './data.js';
+import { VIDEOS, XVIDEOS, VGROUPS, YT, YT_GROUPS, CHAPTERS, NAVGROUPS, MAXDEPTH } from './data.js';
 
 /* ---------------------------------------------------------------- téma */
 function initTheme() {
@@ -87,18 +87,18 @@ function initNav() {
 }
 
 /* ---------------------------------------------------------------- videók */
-const VMAP = Object.fromEntries(VIDEOS.map((v) => [v.n, v]));
+const VMAP = Object.fromEntries([...VIDEOS, ...XVIDEOS].map((v) => [v.n, v]));
 // a videók és indexképek verziója – a build.py a video/ és img/thumb/ fájlok tartalmából számolja, így új videó után a böngésző nem a régit mutatja
 const VID_V = '__VID_V__';
-const thumb = (n) => h('div', { class: 'vthumb' }, h('img', { src: `img/thumb/${EN ? 'en/' : ''}${n}.jpg?v=${VID_V}`, alt: '', loading: 'lazy', decoding: 'async' }), h('span', { class: 'vplay' }), h('span', { class: 'vdur' }, VMAP[n]?.d || ''));
+const thumb = (n) => h('div', { class: 'vthumb' }, h('img', { src: `img/thumb/${EN ? 'en/' : ''}${VMAP[n]?.thumb || n}.jpg?v=${VID_V}`, alt: '', loading: 'lazy', decoding: 'async' }), h('span', { class: 'vplay' }), h('span', { class: 'vdur' }, VMAP[n]?.d || ''));
 let order = VIDEOS.map((v) => v.n), curIdx = 0;
 function openVideo(n) {
   const v = VMAP[n]; if (!v) return;
   curIdx = order.indexOf(n);
   const m = $('#vmodal');
-  $('#vmTitle', m).textContent = `${v.n} · ${v.t}`;
+  $('#vmTitle', m).textContent = v.src ? `${v.app} · ${v.t}` : `${v.n} · ${v.t}`;
   const fr = $('#vmFrame', m);
-  fr.src = `video/${EN ? 'en/' : ''}${n}.html?v=${VID_V}#autoplay`;
+  fr.src = v.src ? `${v.src}video/${EN ? 'en/' : ''}${n}.html#autoplay` : `video/${EN ? 'en/' : ''}${n}.html?v=${VID_V}#autoplay`;
   $('#vmInfo', m).textContent = `${v.d} · zene: ${v.g}`;
   m.hidden = false;
   document.body.style.overflow = 'hidden';
@@ -114,7 +114,7 @@ function initVideos() {
   $$('.vcard[data-video]').forEach((b) => {
     const v = VMAP[b.dataset.video]; if (!v) return;
     b.classList.add('grp' + v.grp);
-    b.append(thumb(v.n), h('div', { class: 'vmeta' }, h('div', { class: 'vk' }, `Animációs videó · ${v.n}`), h('b', {}, v.t), h('span', {}, v.s)));
+    b.append(thumb(v.n), h('div', { class: 'vmeta' }, h('div', { class: 'vk' }, v.src ? `Animációs videó · ${v.app}` : `Animációs videó · ${v.n}`), h('b', {}, v.t), ...(b.hasAttribute('data-nosub') ? [] : [h('span', {}, v.s)])));
     b.addEventListener('click', () => openVideo(v.n));
     b.setAttribute('aria-label', `Videó lejátszása: ${v.t}`);
   });

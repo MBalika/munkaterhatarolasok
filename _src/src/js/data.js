@@ -14,6 +14,11 @@ export const VIDEOS = [
   { n: '18', t: 'Víz alatti alaplemez lehorgonyzással', d: '2:39', g: 'melodic house', grp: 4, s: 'Szádfalas körbezárás, horgonyok, víz alatti betonozás, felúszás ellen' },
   { n: '19', t: 'Záró: mélygarázs munkagödre', d: '2:30', g: 'afro house', grp: 0, s: 'Kvíz: melyik megoldást választanád? Döntési szempontok, ismétlés' },
 ];
+// A Mélyalapozások app animációs videói, amelyek itt is szerepelnek (a 4.8 Résfal azonos a Mélyalapozások 7. fejezetével);
+// a lejátszó a Mélyalapozások oldaláról tölti be őket, a videótárban nem szerepelnek.
+export const XVIDEOS = [
+  { n: 'v3', t: 'Résállékonyság', d: '2:19', g: 'lo-fi', grp: 2, s: 'Zagynyomás, víznyomás és talajnyomás; silóhatás, zagyszint, réstábla-hossz', src: 'https://melyalapozasok.vercel.app/', thumb: 'mp_v3', app: 'Mélyalapozások' },
+];
 export const VGROUPS = [
   { grp: 1, t: 'Dúcolások', ids: ['01', '02', '03'] },
   { grp: 3, t: 'Megtámasztás és szegezés', ids: ['12', '15', '13', '14', '11'] },

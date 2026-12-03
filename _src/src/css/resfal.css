@@ -1,0 +1,202 @@
+/* 4.8 Résfal – a Mélyalapozások 7. fejezetéből (resfal.css + resfal2.css) változatlanul átvett elrendezés, a kút-részek nélkül
+   (a két fejezet tartalma azonos: itt munkatér-határoló, ott alapozási szerkezetként) */
+/* C07 Résfalak + C08 Kút, szekrény, keszon (F5) */
+.rf-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 8px; margin: 6px 0 8px; }
+.rf-nav a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 9px; border-radius: 12px; border: 1px solid var(--line); border-left: 4px solid var(--grp); background: var(--surface); text-decoration: none; color: var(--ink); box-shadow: var(--shadow); transition: transform 0.15s, box-shadow 0.15s; }
+.rf-nav a:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.rf-nav a span { font: 700 11px/1 var(--f-mono); color: var(--grp); letter-spacing: 0.08em; }
+.rf-nav a b { font: 800 18px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: 0.02em; }
+@media (max-width: 600px) { .rf-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rf-nav a b { font-size: 16px; } }
+
+/* anatómia, típusok – információs sáv és jelmagyarázat */
+.rf-info { min-height: 4.6em; padding: 10px 14px; border-radius: 12px; background: var(--surface2); border-left: 4px solid var(--grp); font-size: 15px; }
+.rf-info b { display: block; font: 800 20px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 4px; color: var(--grp); }
+.rf-info span { display: block; text-align: justify; hyphens: manual; }
+.rf-leg { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.rf-legi { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line2); background: var(--surface); border-radius: 999px; padding: 4px 11px 4px 4px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--ink2); }
+.rf-legi i { font: 800 11.5px/1 var(--f-mono); font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--grp); color: #fff; }
+.rf-legi:hover, .rf-legi.on { border-color: var(--grp); background: color-mix(in srgb, var(--grp) 12%, var(--surface)); color: var(--ink); }
+.rf-hot { cursor: pointer; outline: none; }
+.rf-hot circle { transition: r 0.15s; }
+.rf-hot:hover circle, .rf-hot.on circle, .rf-hot:focus-visible circle { fill: var(--accent); r: 13px; }
+
+/* kiírások */
+.rf-span { grid-column: 1 / -1; }
+.rf-why { margin: 6px 0 0; padding-left: 1.2em; }
+.rf-why li { margin: 2px 0; }
+.verdict p { margin: 4px 0 0; }
+.rf-dots { margin-left: auto; }
+.rf-dots button { min-width: 34px; padding: 6px 8px; font-family: var(--f-mono); }
+@media (max-width: 700px) { .rf-dots { margin-left: 0; } }
+.w-ctrls .btn-sm { align-self: flex-start; }
+
+/* képletek */
+.rf-frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; line-height: 1.15; }
+.rf-frac > span:first-child { border-bottom: 1.2px solid currentColor; padding: 0 3px 1px; }
+.rf-frac > span:last-child { padding: 1px 3px 0; }
+.rf-schnee .f { font-size: 1.22em; }
+.rf-figw { max-width: 760px; margin-inline: auto; }
+.rf-figw img { width: 100%; }
+
+/* ábrák */
+
+.factbar.rf-fb2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rf-pair img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+figure.fig-ppt.rf-figw { max-width: 600px; margin: 22px auto; }
+/* keskeny kijelzőn az ábrák vízszintesen görgethetők, hogy a feliratok olvashatók maradjanak */
+@media (max-width: 640px) {
+  .w[data-w^="rf-"] .w-viz { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .w[data-w^="rf-"] .w-viz > svg.fig { min-width: 540px; }
+  .w[data-w^="rf-"] .w-viz > svg.rf-anatfig, .w[data-w^="rf-"] .w-viz > svg.rf-epfig { min-width: 640px; }
+  .rf-info { min-height: 0; }
+}
+
+/* átnézés: a kiírások töltsék ki a sort akkor is, ha alattuk teljes szélességű értékelés áll
+   (az auto-fit rács a teljes sort átfogó elem miatt nem ejti el az üres oszlopokat) */
+.w-out:has(> .rf-span) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.w-out:has(> .rf-span):has(> .stat:nth-child(3):nth-last-child(2)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.w-out:has(> .rf-span):has(> .stat:nth-child(2):nth-last-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .w-out:has(> .rf-span) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+/* a jelmagyarázat indexes felirata egy egységként törjön (az inline-flex nem szedi szét a σ-t és az indexét) */
+.legend .rf-lg { display: inline; }
+
+/* C07 Résfalak – saját ábrák és rendezett elrendezés (G5) */
+svg.rf-svg { width: 100%; height: auto; display: block; }
+svg.rf-svg .rf-t { font: 600 15px var(--f-body); fill: var(--ink2); }
+svg.rf-svg .rf-ts { font: 600 13px var(--f-body); fill: var(--ink2); }
+svg.rf-svg .rf-tn { font: 700 13px var(--f-mono); fill: var(--ink); }
+svg.rf-svg .rf-tb { font: 800 17px var(--f-display); fill: var(--ink); letter-spacing: 0.03em; text-transform: uppercase; }
+svg.rf-svg .rf-tbig { font: 700 26px var(--f-body); font-style: italic; fill: var(--ink); }
+svg.rf-svg .rf-badge { font: 800 15px var(--f-mono); fill: var(--surface); }
+svg.rf-svg .rf-tn15 { font-size: 15px; }
+svg.rf-svg .rf-onfill { paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; stroke-linejoin: round; }
+svg.rf-svg .t-water { fill: var(--water); }
+svg.rf-svg .t-bad { fill: var(--bad); }
+
+/* ábrakártya: keret + ábra + felirat */
+.rf-figcard { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 14px 12px; box-shadow: var(--shadow); min-width: 0; display: flex; flex-direction: column; }
+.rf-figcard > .rf-figbox { flex: 1; display: flex; align-items: center; }
+.rf-figcard > .rf-figbox > svg, .rf-figcard > .rf-figbox > div { width: 100%; }
+.rf-figcard figcaption, .rf-figcap { font-size: 13.5px; color: var(--muted); line-height: 1.45; margin-top: 10px; text-align: justify; hyphens: manual; }
+.rf-figcard figcaption b { color: var(--ink); }
+.rf-figcard.photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; }
+.rf-figwide { margin: 18px 0; }
+.rf-row { display: grid; gap: 18px; margin: 18px 0; align-items: stretch; }
+.rf-row.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rf-row.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rf-row.c2-wide { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .rf-row.c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rf-row.c3 > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 680px) { .rf-row.c2, .rf-row.c3, .rf-row.c2-wide { grid-template-columns: minmax(0, 1fr); } .rf-row.c3 > :last-child { grid-column: auto; } }
+.rf-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.rf-stack > * { margin: 0 !important; }
+.rf-stack > .rf-grow { flex: 1; }
+
+/* 7.1: tények négy oszlopban, alkalmazási kártya + videó */
+.factbar.rf-fb4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 800px) { .factbar.rf-fb4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rf-row .vcard { margin: 0; height: 100%; }
+.rf-row > .card { display: flex; flex-direction: column; }
+.rf-row > .card ul { margin: 0; }
+.rf-cols2 { columns: 2; column-gap: 34px; }
+.rf-cols2 li { break-inside: avoid; }
+@media (max-width: 680px) { .rf-cols2 { columns: 1; } }
+
+/* 7.2: a hat lépés kártyái */
+.rf-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 18px 0 22px; }
+@media (max-width: 900px) { .rf-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .rf-steps { grid-template-columns: minmax(0, 1fr); } }
+.rf-step { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.rf-stepviz { border-bottom: 1px solid var(--line); }
+.rf-step figcaption { padding: 10px 14px 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: baseline; }
+.rf-stepn { grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--grp); color: var(--surface); font: 800 15px/1 var(--f-mono); align-self: start; }
+.rf-step figcaption b { font: 800 19px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink); }
+.rf-stepd { font-size: 14px; line-height: 1.45; color: var(--ink2); text-align: justify; hyphens: manual; }
+
+/* a fotókártyák szövege */
+.rf-figcard h5 { font: 800 20px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: 0.02em; margin: 12px 0 4px; color: var(--ink); }
+.rf-figcard > p { margin: 0; font-size: 15px; line-height: 1.55; text-align: justify; hyphens: manual; }
+/* gépkártyák ábrával */
+.rf-machine { display: flex; flex-direction: column; }
+.rf-machine .rf-figbox { margin: -4px -4px 12px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+
+/* a zagy útja – jelmagyarázat */
+.rf-legend { list-style: none; padding: 0; margin: 12px 0 0; columns: 2; column-gap: 28px; font-size: 14px; color: var(--ink2); }
+.rf-legend li { break-inside: avoid; margin: 0 0 6px; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: baseline; text-align: left; }
+.rf-legend li > i { font: 800 12px/1 var(--f-mono); font-style: normal; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--grp); color: var(--surface); }
+@media (max-width: 680px) { .rf-legend { columns: 1; } }
+
+/* széles ábrák keskeny kijelzőn vízszintesen görgethetők, hogy a feliratok olvashatók maradjanak */
+.rf-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+@media (max-width: 760px) {
+  .rf-scroll > svg.rf-zagy { min-width: 720px; }
+  .rf-scroll > svg.rf-beton { min-width: 760px; }
+  .rf-scroll > svg.rf-press { min-width: 470px; }
+  .rf-scrollhint { display: block; }
+}
+.rf-scrollhint { display: none; font: 600 11.5px/1.2 var(--f-mono); color: var(--muted); margin: 6px 0 0; letter-spacing: 0.04em; }
+
+/* képletek a nyomásábra mellett */
+.rf-stack .formula { margin: 0; }
+.rf-stack .formula .fl { flex-basis: 100%; }
+
+/* igazítások */
+.rf-stack > .callout { align-content: start; }
+.rf-figcard.photo > .rf-figbox { flex: none; }
+.rf-cols2 > li:first-child { margin-top: 0; }
+.factbar.rf-col { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; margin: 0; }
+.rf-row > .factbar.rf-col { height: 100%; }
+.rf-row > .callout { margin: 0; align-content: start; }
+.rf-rules ul { columns: 2; column-gap: 34px; }
+.rf-rules li { break-inside: avoid; }
+@media (max-width: 760px) { .rf-rules ul { columns: 1; } }
+
+.factbar.rf-col .fact { display: flex; flex-direction: column; justify-content: center; }
+
+/* 7.1 „Mire használják?” – egyedül álló kártya: a felsorolás két hasábban */
+.rf-uses ul { columns: 2; column-gap: 34px; }
+.rf-uses li { break-inside: avoid; }
+@media (max-width: 680px) { .rf-uses ul { columns: 1; } }
+
+/* a Mélyalapozások közös stílusaiból a résfal-fejezethez szükséges részek */
+:root { --hu: #b8336a; --bento: #7d7a2e; --rebar: #a2552a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hu: #f06ba0; --bento: #c4bf6a; --rebar: #d07a44; } }
+:root[data-theme="dark"] { --hu: #f06ba0; --bento: #c4bf6a; --rebar: #d07a44; }
+.f-rebar { fill: var(--rebar); } .f-bento { fill: var(--bento); }
+.callout.hazai::before { content: "HU"; font-size: 12px; background: var(--hu); }
+.callout.hazai { background: color-mix(in srgb, var(--hu) 6%, var(--surface)); }
+.card.accent { border-top: 4px solid var(--grp); }
+.g3-swipe { display: none; font: 600 12px var(--f-mono); color: var(--muted); letter-spacing: 0.06em; margin: -14px 0 18px; }
+@media (max-width: 980px) { .g3-swipe { display: block; } }
+.g3-mid { align-items: center; }
+.gal.elo-gg { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); overflow: visible; scroll-snap-type: none; padding: 2px 0 6px; gap: 14px; }
+@media (max-width: 900px) { .gal.elo-gg { grid-template-columns: repeat(min(var(--n, 3), 3), minmax(0, 1fr)); } }
+@media (max-width: 620px) { .gal.elo-gg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 960px) { .rf-row.c2 .vcard, .rf-row.c3 .vcard, .rf-row.c2-wide .vcard { grid-template-columns: minmax(0, 1fr); } }
+.rf-info span, .rf-figcard figcaption, .rf-figcap, .rf-stepd, .rf-figcard > p { text-align: center; text-align-last: center; }
+.rf-info > b { text-align: center; }
+.rf-step figcaption { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.rf-stepn { align-self: center; }
+.rf-stepd { hyphens: none; text-wrap: balance; }
+
+/* a résfal alfejezetei (4.8.1–4.8.6): a 4.8 alatti szint, kisebb címmel */
+.sub.sub2 { margin: 42px 0 14px; }
+.sub.sub2 h4 { font-family: var(--f-display); font-size: clamp(23px, 2.8vw, 29px); font-weight: 750; margin: 0; }
+h5.h4 { font-family: var(--f-display); font-size: 21px; font-weight: 700; margin: 26px 0 10px; letter-spacing: 0.01em; }
+
+/* melyik fejezet mire vonatkozik: itt munkatér-határoló, a Mélyalapozásokban alapozási szerkezet */
+.rf-scope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 8px 0 6px; }
+@media (max-width: 680px) { .rf-scope { grid-template-columns: minmax(0, 1fr); } }
+.rf-sc { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 15px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; min-width: 0; }
+.rf-sc.here { border-top: 4px solid var(--grp); background: color-mix(in srgb, var(--grp) 7%, var(--surface)); }
+.rf-sc.there { border-top: 4px solid var(--xc, var(--steel)); transition: transform 0.15s, box-shadow 0.15s; }
+.rf-sc.there:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.rf-sc-k { font: 700 11.5px/1.2 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--grp); text-align: center; }
+.rf-sc.there .rf-sc-k { color: var(--xc, var(--steel)); }
+.rf-sc > b { font: 800 22px/1.1 var(--f-display); text-align: center; }
+.rf-sc > p { margin: 0; font-size: 15px; line-height: 1.55; text-align: justify; text-align-last: center; hyphens: manual; }
+.rf-sc-note { text-align: center; color: var(--muted); font-size: 14.5px; margin: 10px auto 4px; max-width: 760px; }
+
+/* a Schneebeli-képlet keskeny kijelzőn a két tag között törik (a tagok egyben maradnak) */
+.rf-schnee .f { white-space: normal; }
+.rf-schnee .f > .nw { white-space: nowrap; display: inline-block; }
+@media (max-width: 480px) { .rf-schnee .f { font-size: 1.02em; } .formula.rf-schnee { padding-inline: 14px; } }

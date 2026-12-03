@@ -1,0 +1,286 @@
+2f3537d	For a city-centre underground car park the diaphragm wall works three times: during construction it <b>supports the excavation</b> and keeps out the groundwater, later it becomes the <b>permanent side wall</b> of the car park, and it carries the load of the building above it down as a <b>deep foundation</b>. Less often it is built temporarily, as an independent excavation support structure. In the final state it then carries none of the building’s vertical loads.
+b9d5f01	Wall and foundation in one
+76341d4	trench stability can only be ensured with great difficulty: soft clay, peat, flowing (submerged) sand, very high groundwater table
+4164029	there are cavities or cellars
+172c865	old building remains or utilities turn up in the panels
+188d5f6	there is rock or very hard clay – then it can only be built with a hydrofraise
+a99a45f	It is a problem if…
+a575d53	easy to connect to the superstructure, can be load-tested
+b923bdf	relatively free of noise and vibration
+a44a13f	any depth, without formwork or strutting
+493bd76	no groundwater lowering is needed
+7c65c04	carries both horizontal and vertical loads
+fbe2c11	structures can be built that could not be solved economically otherwise, e.g. underground garages
+0573d7a	high bearing capacity, small settlement
+d426d55	a layout that can be varied in any plan shape
+57a481f	When yes, when no?
+df7b8b1	Reinforcement of the capping beam on the trimmed wall head
+49d3c43	Reinforcement of the capping beam on top of the diaphragm wall
+e5b0806	Rough, honeycombed surface
+eecab31	Rough, honeycombed diaphragm wall surface
+579860b	Defect: inclusion, honeycombing
+90a2b3f	A defect on the surface of a diaphragm wall
+c9513e3	The joint between two panels
+b92a65d	Panel joint of a diaphragm wall
+847b36f	Concreting on a city-centre infill site
+27607dc	Concreting a panel from a truck mixer on a city-centre site
+5208e7e	What we see after excavation
+4c425c6	Reinforcement detail: the concrete must also flow between the bars (clear spacing) and reach the required cover everywhere
+7aca4e0	Plan of trench-built structural elements: a panel can be straight, but also T-shaped or cross-shaped
+7e8eb73	After the wall is finished, the concrete quality is usually checked by <b>radioactive isotope</b> or <b>seismic</b> testing.
+e6009f5	The top approx. <b>30–50 cm</b> of the wall is mixed with slurry; it must be broken out, chiselled and re-concreted – the <b>capping beam</b> sits on it.
+fef4642	<b>Continuous</b> concreting is required, without interruption.
+2ef7156	Before that, <b>base cleaning</b> is needed: the soil and sand grains settled at the bottom of the trench must be removed.
+4aa26b6	Concreting must start <b>as soon as possible</b> after excavation is finished, but no later than <b>4–5 hours</b> afterwards.
+575f47a	The rules of concreting
+aae1b5d	Underwater concreting: two concreting pipes (tremies) go into a panel; the concrete fills the trench from the bottom. The head, concreted up to the casting level and mixed with slurry, is broken back to the cut-off level
+af25c55	← swipe sideways for the figure →
+ae067a5	Concreting follows the rules of <b>underwater concreting</b>, with a concreting hopper and a tremie pipe: the concrete fills the trench from the bottom up while displacing the lighter slurry – the slurry is pumped out and returned to the plant. The end of the tremie pipe is always immersed in the fresh concrete, so the concrete does not mix with the slurry.
+1d58edf	Concreting, inspection
+40027af	A sudden loss of slurry – if the slurry leaks, for example, into a coarse gravel layer, an old sewer or a cellar – can reduce the level difference relative to the groundwater within minutes. Then slurry must be topped up immediately, which is why there is always a reserve at the plant.
+9e4f793	If the slurry level drops…
+b911fca	Drag the trench length: how does the soil arch at the two ends of the panel, and how much smaller is the earth pressure than the Rankine value? (Sand, φ = 32°, γ′ = 10 kN/m³.)
+7e4b8db	The silo effect at a glance
+cc52503	<b>Shorter panel → stronger arching → smaller earth pressure → more stable trench.</b> That is why a panel of arbitrary length cannot be opened, and why 2.8–6.5 (8) m is the typical panel length.
+2c8a9d5	The point in one sentence
+de61221	<span class="f">σ<sub>x</sub> = <span class="rf-frac"><span>L·γ</span><span>sin 2φ</span></span>·K<sub>a</sub>·(1 − e<sup>−z·sin 2φ / L</sup>) − <span class="rf-frac"><span>c</span><span>tan φ</span></span>·(1 − K<sub>a</sub>)</span>⏎    <span class="fl">L: trench length · γ: unit weight of the soil · φ, c: shear strength parameters · K<sub>a</sub> = tan²(45° − φ/2). At small depth it gives back the Rankine value K<sub>a</sub>·γ·z − 2c·√K<sub>a</sub>, at great depth the earth pressure (for c = 0) tends to L·γ·K<sub>a</sub>/sin 2φ.</span>
+2dc1a50	For a long, plane wall the earth pressure increases linearly with depth (Rankine). A panel, however, is <b>of finite length</b>: at both ends of the panel the soil wedge that “wants” to move leans on the adjacent soil at rest, and <b>arching</b> develops – as in a grain silo, where because of wall friction the pressure does not grow indefinitely even at the bottom. So the earth pressure <b>tends to a limit</b> with depth. The most commonly used expression for this is the <b>Schneebeli formula</b> (but many others exist):
+4ee1f0b	Silo effect: the earth pressure does not grow indefinitely
+e9dab21	The trench stands at every depth if σ<sub>p</sub> ≥ σ<sub>v</sub> + σ<sub>x</sub>. In the example, at the bottom a slurry pressure of 211 kPa faces 199 kPa of water and earth pressure – with Rankine earth pressure (246 kPa) the trench would collapse. The difference is provided by <b>arching</b>.
+f12f5d6	The condition of equilibrium
+bcb2b4f	<span class="f">σ<sub>v</sub> = (z − h)·γ<sub>v</sub></span>⏎        <span class="fl"><i>water pressure</i> – h: depth of the groundwater table, γ<sub>v</sub>: unit weight of water (≈ 10 kN/m³)</span>
+ee0dbab	<span class="f">σ<sub>p</sub> = (z − t)·γ<sub>b</sub></span>⏎        <span class="fl"><i>slurry pressure</i> – z: depth below ground level, t: depth of the slurry level, γ<sub>b</sub>: unit weight of the bentonite slurry</span>
+39379c9	Pressures on the right-hand wall of the trench: from inside the slurry pressure (σ<sub>p</sub>, drawn to the left), from outside the water pressure (σ<sub>v</sub>) and – drawn on a separate axis – the earth pressure (σ<sub>x</sub>). For a panel of finite length, because of arching σ<sub>x</sub> tends to a limit with depth and falls far short of the Rankine value. Illustrative numerical example: sand, φ = 32°, γ = 18 kN/m³ (below the groundwater table γ′ = 10 kN/m³), h = 2.0 m, t = 0.5 m, ρ = 1.08 g/cm³ (γ<sub>b</sub> = 10.8 kN/m³), L = 5.6 m, trench depth 20 m
+9ac228b	The wall of the trench is pressed by groundwater and soil from outside, and by the slurry from inside. The slurry pressure must balance the water pressure and the earth pressure together. As the slurry is only slightly heavier than water, “winning” needs a head advantage: the <b>slurry level in the trench must always be at least 1.0–1.5 m above the groundwater table</b>.
+e43e0a9	Trench stability decides <b>how long a panel</b> can be excavated at once. The minimum length is 2.8–2.9 m – one bite of the grab. It is influenced by the <b>soil</b>, the <b>groundwater level</b>, <b>surface loads</b>, the <b>depth of the trench</b>, the <b>guide wall</b>, the <b>quality of the slurry</b> and the <b>length of the trench</b>.
+9b58f97	Trench stability – why doesn’t it collapse?
+04431eb	The slurry cycle in hydrofraise trenching: the soil-laden slurry (brown) taken from the trench is cleaned by the desander, and the cleaned and fresh slurry (greenish-yellow) returns to the trench from the tank – so the slurry level in the trench can be kept above the groundwater table throughout
+a1ec4a7	<i>10</i><span><b>Adding water</b> to the mixer</span>
+36a4ab8	<i>9</i><span><b>Bentonite silo</b> – storage for the bentonite powder</span>
+12a0bdd	<i>8</i><span><b>Bentonite mixer</b> – the fresh slurry is made here</span>
+5fb3c3e	<i>7</i><span><b>Centrifugal pump</b> – pushes the fresh slurry into the tank</span>
+6b7d811	<i>6</i><span><b>Separated soil</b> – for removal</span>
+a5d0091	<i>5</i><span><b>Centrifugal pump</b> – returns the slurry to the trench</span>
+6414ae7	<i>4</i><span><b>Tank</b> – storage for the cleaned slurry</span>
+b899a7b	<i>3</i><span><b>Desander</b> – separates the soil grains</span>
+547c53d	<i>2</i><span><b>Suction pump</b> – draws up the soil-laden slurry</span>
+65cbe8f	<i>1</i><span><b>Cutter wheels</b> – they break up the soil at the bottom</span>
+e004583	Bentonite slurry is <b>thixotropic</b>: at rest it sets like a jelly, and when stirred or pumped it flows again. At the wall of the trench part of the water seeps into the soil, and the bentonite platelets deposit a thin, almost impermeable <b>filter cake</b> on the surface – through this the slurry transfers its pressure to the soil grains.
+58a55ab	A jelly that flows
+316dc9c	<b>≥ 1.0–1.5<small>m</small></b><span>the slurry level must be at least this far above the groundwater table</span>
+7294631	<b>1.03–1.12<small>g/cm³</small></b><span>density of the slurry during trenching</span>
+1e0955b	The slurry does two things at once: it <b>prevents groundwater from flowing in</b>, and it <b>counterbalances</b> the water and earth pressure acting on the side walls of the trench. Mixing it requires a separate mixing and settling “plant” on site: this is where it is made, where it rests, and where the slurry displaced or pumped out of the trench returns for cleaning.
+307e8af	The special “raw material” of the diaphragm wall is a mixture of water and bentonite dispersed in it, the <b>bentonite slurry</b>. Bentonite is a very fine-grained colloidal clay consisting predominantly of <b>montmorillonite</b>. Only <b>activated “Na” bentonite</b> can be used for trenching; the viscosity of the slurry can be increased with CMC (a cellulose derivative).
+a5417f0	Bentonite slurry
+1d52300	The <b>reinforcement cage</b>, assembled as a grid and sufficiently stiffened with diagonal bars, is usually lifted into the trench in one piece by crane. The conditions for lifting are the structural design of the cage, the built-in auxiliary members, the lifting and fixing elements and handling according to the <b>lifting plan</b> – lifting a 20–30 m cage is a serious crane operation.
+a2fcecb	Lifting a reinforcement cage with a crane
+c5af9e1	Before concreting, <b>stop ends</b> (planks or tubes) are lowered at both ends of the primary panel. They mark the boundary between panels, make room for installing the <b>swelling waterstop</b> (which will seal the joint between the panels), protect the finished panel during the next excavation, and guide the excavating tool.
+3430ad0	Stop end
+008410b	Placing a stop end in the trench
+9b652ad	Stop end and reinforcement
+0936fb1	Slurry treatment plant: mixing, storage, cleaning – in the car park in front of the CH building
+2ee36f8	Slurry treatment plant on site
+bba28e4	The two counter-rotating wheels direct the cuttings to the centre
+4732003	Two counter-rotating cutter wheels
+9f83282	Cutter wheels with teeth – they work in rock too
+e50e5b6	The cutter wheels of the hydrofraise close up
+1318c31	A hydrofraise trench cutter in front of the BME CH building – it was used for the Gellért tér and Fővám tér stations
+dc09bbb	Hydrofraise cutter on site
+d657282	The grab lifts the soil out of the slurry-filled trench
+3bc520e	Excavation with a grab from a slurry-filled trench
+f9b76e2	Grabs: the width of the open grab gives the length of the bite
+5bea3c0	Different grabs
+cb2c1b4	Rope-operated trenching rig
+1e8aeb8	Diaphragm wall construction in pictures
+4747940	In Hungary the hydrofraise has so far been deployed in the construction of metro line 4 in Budapest: a diaphragm wall was built <b>40 m deep at Szent Gellért tér</b> and <b>48.3 m deep at Fővám tér</b>, right next to the Danube.
+db0f20c	The diaphragm walls of metro line 4
+28cb9df	A reverse-circulation cutting machine: counter-rotating <b>cutter wheels</b> break up the soil, which is pumped out together with the bentonite slurry; outside they are separated, the slurry is cleaned and returned to the trench. It can be used to great depth, in any soil and even in <b>rock</b>, and gives a more accurate, neater surface – but it is very expensive.
+ad2d0df	Hydrofraise (trench cutter)
+bf5afaa	A rig with a rigid rod (<b>Kelly</b>) or suspended on ropes, with hydraulic or mechanical (rope) power transmission. The work is <b>cyclic</b>: lowering – bite – lifting – emptying – lowering again. A bite is typically <b>2.8–2.9 m</b> long: this is the open width of the grab, and also the shortest panel that can be excavated.
+f22b91f	Diaphragm wall grab (clamshell)
+c41d41a	Excavating the soil: grab or cutter
+51d2495	Formwork for the guide wall pair
+b7111d2	<b>Guide wall:</b> two reinforced concrete walls propped against each other
+abfe04f	guiding the slurry when it is pumped out and in.
+52269ea	reference base for setting out,
+f7e2631	guiding the excavating tool,
+2e2f332	preventing slurry leakage in loose, filled soil,
+8a388e9	supporting the loose upper soil,
+eb44a7c	protecting the edge of the trench, e.g. against the action of the excavating rig,
+3b1732e	The two reinforced concrete beams built on both sides of the trench near ground level are the basis of the whole job. Their width is <b>20–25 cm</b>, their height <b>1.0–1.5 m</b>; they can be straight walls or L-shaped with an outward-projecting toe. The two beams are usually propped against each other with struts, so they have to be designed as continuous beams. Their tasks:
+1c56b01	The guide wall – the “template” of the diaphragm wall
+afe3c42	Build a wall section 30 m long and 20 m deep: plan view at the top, longitudinal section below. Step through the phases – or click a panel!
+ecaa53f	Panel builder
+480deed	← swipe sideways for the steps →
+8f45999	The six steps of staged excavation
+5743d9c	Excavation can be <b>staged</b> – first every second (primary) panel is made, and only then the ones in between (secondary) – or <b>continuous</b>, building the panels one after another. Concreting, however, is always done in sections: the panels are bounded by <b>stop ends</b> (a plank or a tube). The six steps of staged excavation:
+e3af120	Construction step by step
+1958827	Figure
+c8c4161	The excavation of an underground car park with a diaphragm wall – move the mouse over (or tap) the parts!
+202ba6d	Anatomy of a diaphragm wall
+e82f330	riverbank walls, slope stabilisation.
+291873a	cut-off walls: preventing seepage under dams, enclosing contaminated sites afterwards,
+171ebc9	deep foundations (barrettes, load-bearing diaphragm walls),
+2f53b68	permanent side walls of underground car parks and underpasses,
+3c11c82	lateral support of excavations (retaining structure),
+b05d8f6	<b>100–120<small>m</small></b><span>the trench can be this deep too</span>
+47372a7	<b>10–30<small>m</small></b><span>usual trench depth</span>
+8189dc0	<b>2.8–6.5<small>(8) m</small></b><span>plan length of a panel made at one time</span>
+f9107a1	<b>40–120<small>cm</small></b><span>width of the trench (40–(50)–60–80–100–120 cm)</span>
+ca0d4db	It is most often encountered as <b>earth retention</b>: as the boundary of an excavation next to an existing building where watertightness is also needed, or where the diaphragm wall also becomes the <b>side wall</b> of the permanent structure (underground car park, underpass, tunnel). Less often, shorter <b>barrettes</b> are made, like piles, purely as foundation elements – but per unit the pile is usually cheaper.
+e15f338	It has been used in Hungary <b>since the 1960s</b>. A diaphragm wall consists of a series of panels: each panel is excavated under the protection of bentonite slurry, then a reinforcement cage is lowered into it and it is filled by underwater concreting. It can be built to great depth, in practically any length and plan layout – in return it needs expensive, special equipment, so it is an <b>expensive technology</b>.
+1f07690	A wall in the ground
+371d7c2	<a href="#rf-fal"><span>4.8.1</span><b>A wall in the ground</b></a>⏎    <a href="#rf-lepesek"><span>4.8.2</span><b>Construction step by step</b></a>⏎    <a href="#rf-zagy"><span>4.8.3</span><b>Bentonite slurry</b></a>⏎    <a href="#rf-allek"><span>4.8.4</span><b>Trench stability</b></a>⏎    <a href="#rf-beton"><span>4.8.5</span><b>Concreting, inspection</b></a>⏎    <a href="#rf-mikor"><span>4.8.6</span><b>When yes, when no?</b></a>
+c53116e	Sections of the chapter
+4a00ced	Imagine a trench 60 cm wide and 30 metres deep, full of a greenish-grey, mud-like fluid – and yet it does not collapse, although there is considerable earth and water pressure from the side. A diaphragm wall is a wall formed below ground level by <b>reinforcing and concreting such a vertical-sided trench</b>. The trick lies in the fluid: the bentonite slurry holds the trench open until the concrete is in place.
+ed4dddc	The cutter works accurately in any soil and rock, to great depth – but it is very expensive. In Hungary it was used for metro line 4 (Fővám tér: 48.3 m).
+98f5d9d	If the cheapest solution is needed
+6c092a1	If no slurry is needed
+ce1e90b	For a short, shallow wall in loose sand
+b2a2589	In rock, very hard clay, at great depth and with accuracy requirements
+df92b87	When is a hydrofraise (trench cutter) justified rather than a grab?
+bf4505d	Here the shear strength of the soil is low, and the water pressure or the risk of slurry loss is high. Hard clay and rock make excavation difficult (a hydrofraise is needed there), not stability.
+9c84b59	If the trench is short and shallow
+3627284	In hard clay
+60b4ff3	In dense gravel above the groundwater
+5fbb72f	In soft clay, peat, flowing sand, with a very high groundwater table
+57b5784	In which situation is trench stability most difficult to ensure?
+1b4c42e	The upper part of the concrete mixes with the displaced slurry. After breaking back, the reinforced concrete capping beam is placed on it.
+ed59e60	Only for aesthetic reasons
+06b75da	So that the guide wall fits
+e3eb7b7	Because that is where the bending moment is greatest
+5b8f41d	Because it is mixed with slurry and of poor quality
+65261d0	Why is the top 30–50 cm of a diaphragm wall broken back?
+312ca7e	As soon as possible, but no later than 4–5 hours afterwards – before that, base cleaning; then continuous, uninterrupted underwater concreting.
+fdfc899	Only after the slurry has fully settled
+a76d5dd	24 hours
+59cf376	4–5 hours
+f62600e	At the latest, how long after the end of trenching must concreting start?
+bbadfde	Bentonite is a colloidal clay consisting predominantly of montmorillonite; only activated Na bentonite is suitable for trenching, and the viscosity can be increased with CMC.
+6b22647	A mixture of quartz sand and water
+ab2097d	Any local clay
+aa3c997	Only activated “Na” bentonite
+b8b335e	What kind of bentonite can be used for trenching?
+450f7a0	Shorter panel → stronger arching → smaller earth pressure → more stable trench. That is why the panel length is at most 8–10 m, typically 2.8–5.6 m.
+acaed90	The slurry density increases
+7f5f8ad	No effect, only concreting takes longer
+5d16af9	Stability increases
+570705c	Arching weakens, the earth pressure increases, and stability decreases
+79a4f32	What happens if a longer panel is opened in the same soil?
+3e16c63	Next to a trench of finite length, the soil wedge leans on the soil at rest at the ends of the panel; the earth pressure tends to a limit with depth (Schneebeli formula).
+baeb67d	Because the diaphragm wall is flexible
+99e2d75	The buoyancy of the groundwater fully balances it
+2ab3ecf	The slurry chemically stabilises the soil
+831b35f	Arching develops towards the two ends of the panel (silo effect)
+3a629d9	Why is the earth pressure on the wall of the trench smaller than the Rankine value?
+a53fa96	The open width of the grab is approx. 2.8–2.9 m – this is also the shortest panel that can be excavated. Usual panels are 2.8–6.5 (8) m long.
+c4710bd	What is the typical length of a grab “bite”?
+485397e	The slurry is only slightly heavier than water (1.03–1.12 g/cm³), so a head advantage is needed: at least 1.0–1.5 m. This excess also balances the earth pressure.
+ba80107	It doesn’t matter if the slurry is dense enough
+264627c	At least 5 m
+2efda35	At least how far above the groundwater table should the slurry level in the trench be?
+0b293cf	Quiz – diaphragm walls
+2b355ea	 (silo)
+eaf939b	panel (with slurry)
+3427816	arching
+9526b0e	Limit L·γ′·K<sub>a</sub>/sin 2φ
+bb7a5c8	Reduction
+a919d6b	σ<sub>x</sub> at 30 m (with the silo effect)
+654b078	Sand below the groundwater table: φ = 32°, c = 0, γ′ = 10 kN/m³. The figure shows the effective earth pressure (without the water pressure), from 0 to 30 m depth.
+3498169	Panel length
+e5f2f70	${q.id} – go to its construction
+e6d1d6c	top 30–50 cm mixed with slurry
+6c04e57	LONGITUDINAL SECTION ALONG THE WALL AXIS
+d4327a6	Finished panels
+3993a8d	Slurry in the trench
+4320809	↺ From the start
+c3440ef	Next ▶
+8629308	◀ Previous
+bbcc4fb	The top 30–50 cm of the panels is weak concrete mixed with slurry: it is broken back, and the wall is tied together by a reinforced concrete capping beam. The guide walls can be demolished.
+0cccf76	The wall is finished: capping beam
+1837b6c	The stop ends are pulled out – the joint is sealed by the swelling waterstop embedded in the concrete – the cages are lifted in, and concreting follows. The wall is now continuous.
+e6daee7	Reinforcing and concreting the secondary panels
+c45cf0e	S1 and S2 are opened the same way, with three bites each: the secondary panels are as long as the primary ones. The stop ends guide the grab and protect the concrete of the finished primary panels.
+f4dc564	Biting out the secondary panels
+8061b7a	P2 and P3 are made the same way. Between the primary panels one panel length of soil stays in place – the secondary panels, of similar length, will be here.
+ba33386	The other primary panels: P2, P3
+de86759	Concreting proceeds continuously from the bottom up. The heavier concrete displaces the slurry, which is pumped back to the plant. The ends of the pipes stay immersed in the fresh concrete throughout.
+929ab3d	Concreting P1 with two tremie pipes
+ff36215	After base cleaning, stop ends are placed at both ends of the panel, then the two reinforcement cages are lifted in by crane.
+cbb9f36	Stop ends, reinforcement cages
+249ebf5	The roughly 1.4 m wide block of soil remaining between the two end bites is also removed: so this 7.0 m panel consists of three bites.
+81320a7	P1 – biting out the middle
+2890033	The other end of the panel comes next. A bite is typically 2.8–2.9 m long – the width of the open grab.
+de2051e	P1 – second bite
+ea1e27a	The grab starts at one end of the primary panel: lowering – bite – lifting – emptying. The space of the excavated soil is immediately filled with bentonite slurry, and the slurry level stays near the top of the guide wall throughout.
+129121e	P1 – first bite
+5a00bce	Reinforced concrete guide walls are built on both sides of the wall line (20–25 cm wide, 1.0–1.5 m high). They guide the grab and are also the basis of setting out.
+d6ecc97	The diaphragm wall is built relatively free of noise and vibration, and it is a stiff wall: so it can be built right next to a building standing on the site boundary.
+6198e87	The floor slabs of the garage levels prop the wall. In top-down construction they are built from the top down: excavation of the pit proceeds below the slabs.
+9e62be6	Floor slabs
+f7a2408	A continuous wall of reinforced concrete panels, 40–120 cm thick. Stiff and watertight – here it is also the permanent side wall of the underground car park, and it carries down the load of the building above.
+d2b67e0	The top 30–50 cm of the wall is mixed with slurry and is broken back; the panels are tied together by a reinforced concrete capping beam, to which the superstructure connects.
+e636eed	The slurry level in the trench must always be at least 1.0–1.5 m above the groundwater table. As the slurry is only slightly heavier than water, this level difference “wins” the pressure contest.
+eadd222	Head advantage
+6297a54	The groundwater presses on the wall of the trench from outside; below the groundwater table the water pressure increases linearly with depth: σ<sub>v</sub> = (z − h)·γ<sub>v</sub>.
+9f612d1	Groundwater table
+a4c6ae5	Cyclic work: lowering – bite – lifting – emptying – lowering again. A bite is typically 2.8–2.9 m long: this is the width of the open grab.
+f09892b	The space of the excavated soil is immediately filled with slurry (ρ = 1.03–1.12 g/cm³). It presses on the wall of the trench from inside and keeps out the groundwater – until the concrete is in place.
+99883ce	Two reinforced concrete beams, 20–25 cm wide and 1.0–1.5 m high, on both sides of the trench: they guide the grab, support the loose upper soil, prevent slurry leakage, and they are also the basis of setting out.
+5797237	Slurry, water and earth pressure; silo effect, slurry level, panel length
+6ec0b38	Between two finished primary panels the secondary panel, of similar length, is excavated in the same way, bite by bite.
+f1510f9	Diaphragm wall figure error:
+c725cb0	No such diaphragm wall figure:
+392072b	reinforcing bars
+35cabb0	concrete cover
+8fe0e54	clear spacing
+f412d5b	Reinforcement detail: clear spacing between the bars and concrete cover
+a3fff36	T-shaped
+84f0edc	panel
+e026798	Sections of structural elements that can be built as diaphragm walls: rectangular, T-shaped and cross-shaped
+c1ff4e5	section of the diaphragm wall
+b68c954	guide wall
+18f4163	wall thickness
+9fc4f0e	panel – plan and longitudinal section
+44a3a80	reinforcement
+462a18b	(tremie pipe)
+6ab0409	concreting pipe
+c9ec0a4	concreting hopper
+9ab65b1	trench depth
+0c304ed	cut-off level
+11e2327	casting level
+1f1f105	Concreting a panel: working level, casting and cut-off levels, concrete level, reinforcement, concreting hopper and pipes
+12ce15b	Rankine
+c202031	with arching
+8831ee2	slurry pressure
+5781a4f	groundwater table
+3c2c257	Slurry pressure and water and earth pressure on the wall of the trench with depth
+b9cd182	water
+3c19547	cleaned and fresh slurry
+749c2f9	The slurry path in hydrofraise trenching: cutter wheel, suction pump, desander, tank, pumps, mixer, bentonite silo
+ff61728	the cuttings enter the suction inlet
+fc9d52d	suction pipe
+4f1fdc1	Hydrofraise: two counter-rotating cutter wheels, with the suction inlet in the middle
+f6f67b6	≈ 2.8–2.9 m – one bite
+0cde665	Diaphragm wall grab: the open grab in the slurry-filled trench
+6bb4b35	Section of a straight guide wall
+c182d0d	Section of an L-shaped guide wall
+9577157	Step ${n}: ${STEPS[n - 1][0]}
+d4e8a2e	The reinforcement cage is lifted in (1–3 pieces depending on the length), then concreting from the bottom through two tremie pipes.
+637bc8d	The two ends of the primary panel are bitten out; the space of the excavated soil is immediately filled with slurry.
+eddf58f	A pair of reinforced concrete beams is built on both sides of the trench: it marks out and guides the trench.
+0776dad	working space – dry
+b50056b	FINISHED STATE
+e833f5c	DURING CONSTRUCTION
+71cd6ec	slurry-filled trench
+3f0a9a5	An excavation of nearly 10 000 m², about 16 m deep, for a four-level underground car park on the bank of the Danube: an 80 cm thick diaphragm wall supported by two rows of anchors which, keyed into the impermeable clay, also keeps out the groundwater.
+30a0db2	The technology – guide walls, bentonite slurry, trench excavation, reinforcement cage, tremie concreting – is the same in both cases, so the two chapters have the same content; only the role of the structure differs.
+683682c	The same wall as a deep foundation: as a load-bearing diaphragm wall or a shorter barrette, it carries the vertical load of the building down to the bearing stratum, much like a pile.
+b78ee22	Foundation structure
+c07b7a5	Deep foundations · Chapter 7 ↗
+6cb8a15	Here the diaphragm wall is an <b>excavation support</b>: it holds up the side of the excavation and keeps out the groundwater – propped by struts, anchors or floor slabs (see <a href="#megtamasztas">support structures</a>); often it also becomes the permanent side wall of the underground car park.
+ce6d6d4	Embedded retaining structure
+e2add85	In this chapter
+4b9e166	Deep foundations
+3d4e46a	Animated video · ${v.app}
+2eef43c	<span class="f"><span class="nw">σ<sub>x</sub> = <span class="rf-frac"><span>L·γ</span><span>sin 2φ</span></span>·K<sub>a</sub>·(1 − e<sup>−z·sin 2φ / L</sup>)</span> <wbr><span class="nw">− <span class="rf-frac"><span>c</span><span>tan φ</span></span>·(1 − K<sub>a</sub>)</span></span>⏎    <span class="fl">L: trench length · γ: unit weight of the soil · φ, c: shear strength parameters · K<sub>a</sub> = tan²(45° − φ/2). At small depth it gives back the Rankine value K<sub>a</sub>·γ·z − 2c·√K<sub>a</sub>, at great depth the earth pressure (for c = 0) tends to L·γ·K<sub>a</sub>/sin 2φ.</span>

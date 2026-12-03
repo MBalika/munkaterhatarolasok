@@ -9,6 +9,7 @@ import './ch_ducolas.js';
 import './pallo.js';
 import './tabla.js';
 import './ch_falak.js';
+import './ch_resfal.js';
 import './ch_szegezes.js';
 import './ch_megtamasztas.js';
 import './ch_kulonleges.js';

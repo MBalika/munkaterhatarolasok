@@ -19,7 +19,7 @@ const CUR = { W: 9999 };
 const hash = (k) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
 /* ================================================================== közös definíciók (egyszer) */
-function defs() {
+export function defs() {
   if (document.getElementById('pr-defs')) return;
   const s = el('svg', { id: 'pr-defs', width: 0, height: 0, style: 'position:absolute;width:0;height:0;overflow:hidden', 'aria-hidden': 'true', focusable: 'false' });
   const d = el('defs', {}, s);
@@ -2599,7 +2599,7 @@ PROC.resfal = {
       el('text', { x: 60, y: 238, 'text-anchor': 'middle', class: 'pr-tx pr-big', text: 'P' }, g);
       tag(g, 124, 286, EN ? 'fresh concrete' : 'friss beton', { to: [98, 286] });
     } },
-    { w: 240, t: 'Közbenső tábla', d: 'Két kész primer tábla között kiharapják a közbenső (szekunder) táblát.', draw(g, M) {
+    { w: 240, t: 'Közbenső tábla', d: 'Két kész primer tábla között ugyanígy, harapásonként emelik ki a hasonló hosszúságú közbenső (szekunder) táblát.', draw(g, M) {
       rfBase(g, M, 1);
       rfPanel(g, M, 'P1', 'conc', { lab: 'P' }); rfPanel(g, M, 'P2', 'conc', { lab: 'P' }); rfPanel(g, M, 'S1', 'slurry', { lab: 'S' });
       const gr = grab(g, 116, 290, 15, 0.3);
