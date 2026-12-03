@@ -323,7 +323,7 @@ register('szegtipus', (root) => {
 /* ================================================================ 3. Hol alkalmazható? – kártyajáték */
 const SOILS = [
   { n: 'Kötött talaj', s: 'merev–kemény agyag, iszap', ok: true, e: 'Rövid ideig függőleges falban is megáll – ideális a szegezéshez.' },
-  { n: 'Szemcsés talaj', s: 'nedves homok, látszólagos kohézióval', ok: true, e: 'Alkalmazható, ha a fogás néhány napig megáll (a talajnak 1–2,5 m-ig meg kell állnia).' },
+  { n: 'Szemcsés talaj', s: 'nedves homok, látszólagos kohézióval', ok: true, e: 'Alkalmazható, ha a fogás néhány napig megáll (a talajnak legalább a fogás magasságában, 0,9–1,8 m-ig függőleges falban meg kell állnia).' },
   { n: 'Mállott kőzet, lejtőtörmelék', s: '', ok: true, e: 'Alkalmazható.' },
   { n: 'Heterogén, rétegzett talaj', s: '', ok: true, e: 'Alkalmazható – a szegezés jól igazítható a változó talajhoz.' },
   { n: 'Kemény, köves agyag, puha kőzet', s: '', ok: true, e: 'Alkalmazható – de itt fúrt-injektált szegek kellenek.' },

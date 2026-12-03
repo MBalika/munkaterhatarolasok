@@ -33,7 +33,7 @@ eab0e04	Construction lift by lift
 875c416	Building a nailed wall
 dfe031a	Excavation → nails → drainage → mesh → shotcrete, repeated lift by lift
 d04b55d	You have to wait for it to harden
-d9c2252	The next lift may only be excavated once the shotcrete is at least 72 hours old or has reached a strength of about 10,5 MPa. While the lift is open, the exposed soil face has to stand on its own – that is why the soil must be stable for a short time in a vertical face 1–2,5 m high.
+7d8bb4c	The next lift may only be excavated once the shotcrete is at least 72 hours old or has reached a strength of about 10,5 MPa. While the lift is open – until the nails and the shotcrete are in place – the exposed soil face has to stand on its own: that is why the soil must be stable for a short time, without support, in a vertical face at least as high as the lift (0,9–1,8 m).
 152cb58	Nails, mesh, shotcrete, water
 e94b8ca	We distinguish four types of nail: <strong>driven, drilled and grouted, jetted and (possibly) screwed</strong> nails. They are most often made of 20–28 mm reinforcing bar, but can also be made of steel tube or steel bars. Most often – where possible – the reinforcing bar nails are driven in with “guns”.
 4d7f6f3	Nail types and nail head
@@ -61,7 +61,7 @@ d96930c	simple, small machines – even in tight spaces
 922c3fe	easy to vary and modify (if needed)
 8a0ad07	flexible structure, adapts well to different soils
 a444040	reserve of resistance, vibration-free construction
-3c8df35	the soil has to stand in a vertical face of 1–2,5 m
+220b02e	the soil has to stand without support in a vertical face at least as high as the lift (0,9–1,8 m)
 7349bee	cannot be used with high, flowing groundwater (only with continuous dewatering)
 11c0a4d	drainage is hard to solve
 0035c33	in towns the dense nail field – often reaching under public land and streets – can run into utilities
