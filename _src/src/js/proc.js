@@ -1652,9 +1652,14 @@ function tbox(g, x0, x1, top, bot) {
   return [x0 + 4, top - 10, x1 - 4];
 }
 /** Szádfal vezetőkerete homlokzatban: két vízszintes gerenda oszlopokon */
+/** Vezetőkeret elölnézetben: a talajba vert acéloszlopokon két szint vezetőgerenda – a pallók ELŐTT rajzolandó (a pallók a gerendák mögött, a keretben állnak) */
 function guideF(g, x0, x1, y, o = {}) {
-  [x0 + 10, x1 - 10].forEach((x) => { R(g, x - 3, y - 4, 6, o.gy - y + 4, F('steel3')); });
-  [y, y + 13].forEach((yy) => R(g, x0, yy - 3.5, x1 - x0, 7, 'fill:url(#pr-cylh)' + `;stroke:${v('steel3')};stroke-width:.8`));
+  const gy = o.gy, posts = o.posts ?? [x0 + 10, x1 - 10];
+  posts.forEach((x) => { hbeamF(g, x, gy, gy + (o.emb ?? 24), { w: 7, hidden: true }); hbeamF(g, x, y - 10, gy, { w: 7 }); });
+  [y, y + 15].forEach((yy) => {
+    R(g, x0, yy - 5, x1 - x0, 10, F('steel3') + `;stroke:${v('dark')};stroke-width:.9`);
+    Ln(g, x0, yy - 2.8, x1, yy - 2.8, SK('steel2', 0.9)); Ln(g, x0, yy + 2.8, x1, yy + 2.8, SK('steel2', 0.9));
+  });
 }
 /** CSM marófej: két pár ellentétesen forgó marókerék keretben, felette kellyrúd; (cx, bot): a kerekek alja */
 function csm(g, cx, bot, o = {}) {
@@ -1866,7 +1871,7 @@ PROC.jet = {
       tag(g, 60, 330, EN ? 'secondary' : 'szekunder', { anchor: 'middle', to: [60, 300] });
       tag(g, 190, 330, EN ? 'primary' : 'primer', { anchor: 'middle', to: [190, 300] });
     } },
-    { w: 252, t: 'Kiemelés, megtámasztás', d: 'Szilárdulás után kiemelnek; a falat mellgerendával és horgonyokkal támasztják meg.', draw(g, M) {
+    { w: 252, nogw: true, t: 'Kiemelés, megtámasztás', d: 'Szilárdulás után kiemelnek; a falat mellgerendával és horgonyokkal támasztják meg.', draw(g, M) {
       const lev = 244;
       level(g, 0, 252, lev, { top: M.GY, shade: false });
       [...JS, 216].forEach((x) => jcol(g, x, M.GY, 300, { beam: true }));
@@ -1919,7 +1924,7 @@ PROC.zagyfal = {
       crane(g, M, 166, gr.top - 4, { reach: 64, tipY: 14 });
       tag(g, 70, 330, 'szilárduló zagy', { anchor: 'middle', to: [70, 300] });
     } },
-    { w: 250, t: 'Kiemelés', d: 'A kiemelés 2–4 hét múlva kezdődhet. A szilárd zagy boltozatként adja át a talajnyomást az acélgerendáknak; a szabad felületet fólia védi. Ideiglenes fal: később elbontható.', draw(g, M) {
+    { w: 250, nogw: true, t: 'Kiemelés', d: 'A kiemelés 2–4 hét múlva kezdődhet. A szilárd zagy boltozatként adja át a talajnyomást az acélgerendáknak; a szabad felületet fólia védi. Ideiglenes fal: később elbontható.', draw(g, M) {
       const lev = 238;
       zPanel(g, M, ZP1, 'hard'); zPanel(g, M, ZP2, 'hard'); zPanel(g, M, [214, 260], 'hard');
       level(g, 0, 250, lev, { top: M.GY, shade: false });
@@ -1983,7 +1988,7 @@ PROC.dsm = {
       csm(g, x, bot, { top: r.headBot, w: 60, spin: true });
       big(g, 46, 316, 'P'); big(g, 150, 316, 'P'); big(g, 98, 330, 'S');
     } },
-    { w: 252, t: 'Kiemelés', d: 'Szilárdulás után kiemelnek, a falat mellgerendával és horgonyokkal vagy dúcokkal támasztják meg.', draw(g, M) {
+    { w: 252, nogw: true, t: 'Kiemelés', d: 'Szilárdulás után kiemelnek, a falat mellgerendával és horgonyokkal vagy dúcokkal támasztják meg.', draw(g, M) {
       const lev = 240;
       [CP1, CP2, [176, 252]].forEach((p) => cPanel(g, M, p));
       [CS1, [170, 234]].forEach((p) => cPanel(g, M, p));
@@ -1999,25 +2004,25 @@ PROC.dsm = {
 /* ---------------- Acél szádfal – homlokzat */
 const SZ = (i) => 6 + i * 26;
 PROC.szad = {
-  H: 360, GY: 150, gw: 206, layers: [{ k: 'fill', y: 150, lab: 'feltöltés' }, { k: 'sand', y: 172, lab: EN ? 'sand' : 'homok' }, { k: 'gravel', y: 262, lab: EN ? 'gravel' : 'kavics' }],
+  H: 360, GY: 150, gw: 206, layers: [{ k: 'fill', y: 150 }, { k: 'sand', y: 172 }, { k: 'gravel', y: 262 }],
   steps: [
     { w: 250, t: 'Vezetőkeret, beállítás', d: 'A pallókat – többnyire gyárilag párosítva – vezetőkeretbe állítják, hogy a fal egyenes és függőleges legyen.', draw(g, M) {
-      guideF(g, 0, 250, 116, { gy: M.GY });
       [0, 1, 2, 3].forEach((i) => sheetF(g, SZ(i), [70, 62, 66, 58][i], [M.GY + 72, M.GY + 80, M.GY + 76, M.GY + 84][i]));
       sheetF(g, SZ(4), 34, 140);
+      guideF(g, 0, 178, 112, { gy: M.GY, posts: [8, 88, 168] });
       P(g, `M${SZ(4) + 13} 34 L${SZ(4) + 13} 22`, SK('rope', 1.1));
       crane(g, M, SZ(4) + 13, 22, { reach: 84, tipY: 6 });
       worker(g, SZ(5) + 30, { GY: M.GY, pose: 'guide' });
-      tag(g, 44, 136, 'vezetőkeret', { anchor: 'middle', to: [64, 118] });
+      tag(g, 186, 206, 'vezetőkeret', { anchor: 'middle', to: [172, 132] });
     } },
     { w: 250, t: 'Lehajtás vibrálással', d: 'A vibrátor ellentétesen forgó excentertömegei „elfolyósítják” a szemcsés talajt a palló mentén. A táblákat lépcsősen, egyesével vagy 2–4 elemet összefogva hajtják le.', draw(g, M) {
-      guideF(g, 0, 250, 116, { gy: M.GY });
       [0, 1, 2, 3, 4, 5].forEach((i) => sheetF(g, SZ(i), [140, 140, 140, 96, 70, 58][i], [300, 300, 300, 256, 230, 218][i]));
+      guideF(g, 0, 182, 112, { gy: M.GY, posts: [8, 92, 172] });
       excavator(g, M, SZ(4) + 13, 70, { tool: 'vibro', reach: 72, lift: 34 });
       arrowV(g, SZ(4) - 10, 150, 196, { w: 2.4, s: 7 });
       tag(g, 46, 330, 'szádpalló-pár', { anchor: 'middle', to: [SZ(1) + 13, 300] });
     } },
-    { w: 252, t: 'Kiemelés, megtámasztás', d: 'A vízzáró fal védelmében kiemelnek; a mellgerendára támaszkodó acél csőtámaszok (vagy horgonyok) a fal tetejét és közepét fogják meg.', draw(g, M) {
+    { w: 252, nogw: true, t: 'Kiemelés, megtámasztás', d: 'A vízzáró fal védelmében kiemelnek; a mellgerendára támaszkodó acél csőtámaszok (vagy horgonyok) a fal tetejét és közepét fogják meg.', draw(g, M) {
       const lev = 256;
       for (let i = 0; i < 10; i++) sheetF(g, SZ(i), M.GY - 10, 306);
       level(g, 0, 252, lev, { top: M.GY, shade: false });
@@ -2027,15 +2032,20 @@ PROC.szad = {
       sump(g, 228, lev, 230, lev - 1);
       tag(g, 128, 168, 'csőtámasz', { anchor: 'middle', to: [128, 186] });
     } },
-    { w: 252, t: 'Visszatöltés, kihúzás', d: 'A végleges szerkezet elkészülte után visszatöltenek, és a pallókat vibrátorral kihúzzák – újra felhasználhatók.', draw(g, M) {
-      for (let i = 0; i < 10; i++) if (i !== 4 && i !== 5) sheetF(g, SZ(i), M.GY - 10, 306);
-      backfill(g, 0, 252, M.GY + 18, 256);
-      R(g, SZ(4), 256, 52, 50, F('gravel')); R(g, SZ(4), 256, 52, 50, 'fill:url(#pr-p-gravel)');
-      sheetF(g, SZ(4), 60, 216);
-      const top = vibroH(g, SZ(4) + 13, 60);
-      crane(g, M, SZ(4) + 13, top, { reach: 76, tipY: 8 });
-      arrowV(g, SZ(4) - 8, 150, 108, { w: 2.4, s: 7 });
-      tag(g, 48, 220, 'visszatöltés', { anchor: 'middle' });
+    { w: 252, nogw: true, t: 'Visszatöltés, kihúzás', d: 'A végleges szerkezet elkészülte után a szádfal és a pincefal közé rétegenként visszatöltenek, majd a pallókat vibrátorral kihúzzák – újra felhasználhatók.', draw(g, M) {
+      // metszet a falra merőlegesen: balra a kész pincei szerkezet, középen a visszatöltés, jobbra a megtámasztott talaj
+      const SX = 170, lev = 258;
+      pit(g, M, 0, SX, lev);
+      slab(g, 0, 100, lev - 14, 14);
+      concrete(g, 86, M.GY - 9, 12, lev - 14 - M.GY + 9, false); P(g, `M86 ${lev - 14} V${M.GY - 9} H98 V${lev - 14}`, SK('conc2', 0.8));
+      slab(g, 0, 98, M.GY - 9, 9);
+      backfill(g, 98, SX - 1, M.GY, lev);
+      sheetS(g, SX, 66, 226);
+      const top = vibroH(g, SX + 1, 66);
+      crane(g, M, SX + 1, top, { reach: 70, tipY: 8 });
+      arrowV(g, SX - 12, 140, 96, { w: 2.4, s: 7 });
+      tag(g, 134, 300, 'visszatöltés', { anchor: 'middle', to: [134, 236] });
+      tag(g, 44, 200, 'pincefal', { anchor: 'middle', to: [86, 200] });
     } },
   ],
 };
@@ -2602,7 +2612,7 @@ function drawStep(M, i, ox) {
       if (l.lab) tag(g, 6, l.ly ?? Math.min(t0 + 18, (t0 + t1) / 2), l.lab, { fs: 9.5 });
     });
   }
-  if (M.gw) {
+  if (M.gw && !st.nogw) {   // st.nogw: a lépésben a jobb szél kiemelt vagy visszatöltött – ott talajvízjel nem lehet
     const gx = W - 18, gy = M.gw;
     P(g, `M${gx - 6} ${gy - 9} h12 l-6 8z`, F('halo') + `;stroke:${v('water')};stroke-width:1.6`);
     Ln(g, gx - 4, gy + 3, gx + 4, gy + 3, SK('water', 1.2));

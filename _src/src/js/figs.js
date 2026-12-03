@@ -520,7 +520,7 @@ one('szadSzelveny', GW, GH, (s) => {
   row(60, EN ? 'Combined wall: tubular piles + intermediate piles' : 'Kombinált fal: csőcölöp + köztes pallók', (y) => { for (const x of [50, 210, 370]) { C(g, x, y, 18, 'fill:url(#pr-cyl)' + `;stroke:${v('steel3')};stroke-width:1.2`); C(g, x, y, 14, F('labbg')); } zwave(70, y, 3, 40, 9); zwave(230, y, 3, 40, 9); });
   row(132, EN ? 'Built-up: H-beams + Z piles' : 'Összetett szelvény: H-tartó + Z-pallók', (y) => { for (const x of [40, 200, 360]) { R(g, x - 3, y - 18, 6, 36, F('steel2') + `;stroke:${v('steel3')};stroke-width:.8`); R(g, x - 14, y - 18, 28, 4, F('steel3')); R(g, x - 14, y + 14, 28, 4, F('steel3')); } zwave(56, y, 3, 43, 10); zwave(216, y, 3, 43, 10); });
   row(204, EN ? 'AZ piles (Z-shaped)' : 'AZ pallók (Z-szelvény)', (y) => zwave(20, y, 8, 46, 13));
-  row(276, EN ? 'PU piles (U-shaped)' : 'PU pallók (U-szelvény)', (y) => { let d = `M20 ${y}`; for (let i = 0; i < 4; i++) { const a = 20 + i * 92, sg = i % 2 ? -1 : 1; d += ` L${a + 18} ${y + sg * 14} L${a + 74} ${y + sg * 14} L${a + 92} ${y}`; } P(g, d, st); });
+  row(276, EN ? 'Larssen piles (U-shaped)' : 'Larssen-pallók (U-szelvény)', (y) => { let d = `M20 ${y}`; for (let i = 0; i < 4; i++) { const a = 20 + i * 92, sg = i % 2 ? -1 : 1; d += ` L${a + 18} ${y + sg * 14} L${a + 74} ${y + sg * 14} L${a + 92} ${y}`; } P(g, d, st); });
 });
 
 /* résfal (markolásos, zagy alatti technológia) lépései – hosszmetszet */

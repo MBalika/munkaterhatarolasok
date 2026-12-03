@@ -392,3 +392,8 @@ fb303ea	A wall on the soldier pile principle with steel members, but quasi-water
 0d08309	Making a jet column
 be961a0	Foundation strengthening
 fc007ca	After hardening the excavation proceeds; the wall is supported by a waling and anchors.
+cee6647	After the final structure is complete, the gap between the sheet pile wall and the basement wall is backfilled in layers, then the sheet piles are extracted with a vibrator – they can be reused.
+942f5a4	Section types: combined wall, built-up section, AZ and Larssen piles
+571b2db	Mass: a pile 6 m long and 30 cm wide, <b>illustrative calculation</b> – PVC: 9 kg/m²; steel: Larssen 603, 108 kg/m²; timber: 10 cm thick pine, ~600 kg/m³; reinforced concrete: 25 cm thick, ~2500 kg/m³.
+4c9f5b1	In Hungary mainly Larssen U-piles are used. The full W value may only be used if the interlocks transfer shear (at least every second interlock crimped). The design here is only an elastic bending check: W<sub>req</sub> = M / f<sub>y</sub> – in reality the factors of EN 1993-5 (e.g. the reduction for interlock shear in U piles), local buckling and deformation also count. Illustrative.
+b598f27	Larssen piles (U-shaped)

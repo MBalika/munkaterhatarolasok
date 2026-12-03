@@ -791,20 +791,20 @@ register('dsmSeq', (root) => {
 });
 
 /* ================================================================== 8. Szádpalló-szelvények */
+// hazánkban elsősorban Larssen U-pallók (gyártói katalógusadatok: b, h, hátlemez-vastagság t, falsúly, W a fal 1 m-ére)
 const PROF = [
-  { v: 'AU14', t: 'AU 14', ty: 'U', b: 750, h: 408, tf: 10.0, m: 104, W: 1405 },
-  { v: 'AU18', t: 'AU 18', ty: 'U', b: 750, h: 441, tf: 10.5, m: 118, W: 1780 },
-  { v: 'AU25', t: 'AU 25', ty: 'U', b: 750, h: 450, tf: 14.5, m: 147, W: 2500 },
-  { v: 'PU18', t: 'PU 18', ty: 'U', b: 600, h: 430, tf: 11.2, m: 128, W: 1800 },
-  { v: 'AZ13', t: 'AZ 13-770', ty: 'Z', b: 770, h: 344, tf: 9.0, m: 99, W: 1300 },
-  { v: 'AZ18', t: 'AZ 18-800', ty: 'Z', b: 800, h: 449, tf: 8.5, m: 101, W: 1840 },
-  { v: 'AZ26', t: 'AZ 26-700', ty: 'Z', b: 700, h: 460, tf: 12.2, m: 147, W: 2600 },
-  { v: 'AZ46', t: 'AZ 46', ty: 'Z', b: 580, h: 481, tf: 18.0, m: 229, W: 4595 },
-  { v: 'AS500', t: 'AS 500 (egyenes)', ty: 'S', b: 500, h: 0, tf: 12.0, m: null, W: null },
+  { v: 'L601', t: 'Larssen 601', ty: 'U', b: 600, h: 310, tf: 7.5, m: 78, W: 745 },
+  { v: 'L602', t: 'Larssen 602', ty: 'U', b: 600, h: 310, tf: 8.2, m: 89, W: 830 },
+  { v: 'L603', t: 'Larssen 603', ty: 'U', b: 600, h: 310, tf: 9.7, m: 108, W: 1200 },
+  { v: 'L604n', t: 'Larssen 604n', ty: 'U', b: 600, h: 380, tf: 10.0, m: 123, W: 1600 },
+  { v: 'L605', t: 'Larssen 605', ty: 'U', b: 600, h: 420, tf: 12.5, m: 139, W: 2020 },
+  { v: 'L606n', t: 'Larssen 606n', ty: 'U', b: 600, h: 435, tf: 14.4, m: 157, W: 2500 },
+  { v: 'L607n', t: 'Larssen 607n', ty: 'U', b: 600, h: 452, tf: 19.0, m: 190, W: 3200 },
+  { v: 'L703', t: 'Larssen 703', ty: 'U', b: 700, h: 400, tf: 9.5, m: 96, W: 1210 },
 ];
 register('szadProfile', (root) => {
-  const { ctrls, viz, out } = shell(root, { foot: 'A szelvény nevében lévő szám ≈ W / 100 (cm³/m). A méretezés itt csak rugalmas hajlítási ellenőrzés: W<sub>szüks</sub> = M / f<sub>y</sub> – a valóságban az EN 1993-5 szerinti (pl. U-pallóknál a zárbeli nyírás miatti csökkentő) tényezők, a horpadás és az alakváltozás is számít. Szemléltető.' });
-  const s = seg(ctrls, { label: 'Szelvény', options: PROF.map((p) => ({ v: p.v, t: p.t })), value: 'AU14' });
+  const { ctrls, viz, out } = shell(root, { foot: 'Hazánkban elsősorban Larssen U-pallókat használnak. A W érték csak akkor vehető teljes egészében figyelembe, ha a zárak nyírásra dolgoznak (legalább minden második zár összesajtolva). A méretezés itt csak rugalmas hajlítási ellenőrzés: W<sub>szüks</sub> = M / f<sub>y</sub> – a valóságban az EN 1993-5 szerinti (pl. U-pallóknál a zárbeli nyírás miatti csökkentő) tényezők, a horpadás és az alakváltozás is számít. Szemléltető.' });
+  const s = seg(ctrls, { label: 'Szelvény', options: PROF.map((p) => ({ v: p.v, t: p.t.replace('Larssen ', 'L ') })), value: 'L603' });
   const M = slider(ctrls, { label: 'Hajlítónyomaték a falban', sym: 'M', min: 50, max: 1600, step: 10, value: 420, unit: 'kNm/m', d: 0 });
   const fy = seg(ctrls, { label: 'Acélminőség', options: [{ v: 240, t: 'S240GP' }, { v: 355, t: 'S355GP' }, { v: 430, t: 'S430GP' }], value: 355 });
   const fig = figure(viz, 640, 190);
@@ -839,7 +839,7 @@ register('szadProfile', (root) => {
     T(fig, 8, 32, '● gyárilag összesajtolt zár (dupla palló) · ○ a helyszínen fűzött zár', 't-sm halo');
     // diagram
     const list = PROF.filter((x) => x.W);
-    const maxW = 4800, xs = (w) => 150 + (w / maxW) * 420;
+    const maxW = 3400, xs = (w) => 150 + (w / maxW) * 420;
     const lightest = list.filter((x) => x.W * 1 >= Wreq).sort((a, b) => a.m - b.m)[0];
     T(chart, 8, 16, 'Keresztmetszeti modulus W (cm³/m) – és a fal tömege (kg/m²)', 't-sm');
     list.forEach((x, i) => {
@@ -987,10 +987,10 @@ const MAT = {
   fa: { t: 'Fa szádfal', kg: 110, col: 'f-timber', txt: ['Ma már nem használatos – 2–6 m mélységig, csak végleges állapotban.', 'Visszahúzása körülményes, a fa roncsolódik.', 'Először vezércölöpöket vertek, közéjük hajtották a horony-eresztékes pallókat.', 'Csak állandóan víz alatt tartós – a változó vízszintű zónában rothad.'] },
   vb: { t: 'Vasbeton szádfal', kg: 1100, col: 'f-conc', txt: ['Tartós felhasználásra, élővizek mellett, partfalként: kikötők, partvédelem.', 'Hátránya a nagy súly – szállításra is méretezni kell (4–8 m) –, rosszul zár, és nehezen verhető be.', 'Gyakran előfeszített – ez a súlyt is csökkenti.', 'Diesel verővel hajtják le, vízöblítéssel segítve; a hézagokat utólag kiinjektálják.'] },
   pvc: { t: 'Műanyag (PVC) szádfal', kg: 16, col: 'f-grout', txt: ['Hazánkban még nem terjedt el – végleges partfalak, kikötők, csatornapartok.', '30 cm széles „nyomott” hullámlemez (pl. Geoflex), csak kb. 9 kg/m².', 'Vibrátoros, vízsugaras lehajtás; nagyon puha talajban kotrógéppel benyomják.', 'Zár: belső és külső szelvény; fejlezárás műanyag, acél vagy fa elemmel.'] },
-  acel: { t: 'Acél szádfal', kg: 187, col: 'f-steel', txt: ['A leggyakoribb, különösen ideiglenes munkagödör-határoláshoz.', 'Könnyen verhető, visszahúzható, vízzáró képessége a legjobb.', 'Egyenes, félhullám (U, Z) vagy teljes hullám szelvények; hazánkban Larssen és Hoesch.', 'Tartós felhasználásnál korrózióvédelem: vastagabb keresztmetszet és tűzihorganyzás.'] },
+  acel: { t: 'Acél szádfal', kg: 194, col: 'f-steel', txt: ['A leggyakoribb, különösen ideiglenes munkagödör-határoláshoz.', 'Könnyen verhető, visszahúzható, vízzáró képessége a legjobb.', 'Egyenes, félhullám (U, Z) vagy teljes hullám szelvények; hazánkban Larssen és Hoesch.', 'Tartós felhasználásnál korrózióvédelem: vastagabb keresztmetszet és tűzihorganyzás.'] },
 };
 register('szadAnyag', (root) => {
-  const { ctrls, viz } = shell(root, { out: false, foot: 'Tömeg: egy 6 m hosszú, 30 cm széles palló, <b>szemléltető számítás</b> – PVC: 9 kg/m²; acél: AU 14, 104 kg/m²; fa: 10 cm vastag fenyő, ~600 kg/m³; vasbeton: 25 cm vastag, ~2500 kg/m³.' });
+  const { ctrls, viz } = shell(root, { out: false, foot: 'Tömeg: egy 6 m hosszú, 30 cm széles palló, <b>szemléltető számítás</b> – PVC: 9 kg/m²; acél: Larssen 603, 108 kg/m²; fa: 10 cm vastag fenyő, ~600 kg/m³; vasbeton: 25 cm vastag, ~2500 kg/m³.' });
   const s = seg(ctrls, { label: 'Anyag', options: Object.entries(MAT).map(([v, o]) => ({ v, t: o.t.replace(' szádfal', '') })), value: 'pvc', vert: true });
   const card = h('div', { class: 'card flat' }); ctrls.append(card);
   const fig = figure(viz, 640, 300);
