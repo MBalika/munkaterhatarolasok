@@ -735,11 +735,11 @@ register('dsmSeq', (root) => {
       if (m === 'trench') {
         const x0 = X(0.2);
         if (st >= 2) panel((x0 + x) / 2, x - x0, yG, yB, st >= 5 ? 'f-shot' : 'f-slurry');
-        if (st >= 3) for (let xx = 0.9; xx < cur - 0.4; xx += 1.2) K.hbeamF(sg, X(xx), yG - 8, yB - 3 * kz, { w: 6, hidden: true });
+        if (st >= 3) for (let xx = 0.9; xx < cur - 0.4; xx += 1.2) K.hbeamF(sg, X(xx), yG - 8, yB - 1.5, { w: 6, hidden: true });
       } else {
         if (st === 1) panel(x, w, yG, ty, 'f-slurry', 0.7);
         if (mixed && st === 2) { panel(x, w, yG, ty, 'f-slurry', 0.6); panel(x, w, ty, yB, 'f-shot'); }
-        if (st >= 3) { panel(x, w, yG, yB, 'f-shot'); [-0.6, 0.6].forEach((o) => K.hbeamF(sg, x + o * k, yG - 8, yB - 3 * kz, { w: 6, hidden: true })); }
+        if (st >= 3) { panel(x, w, yG, yB, 'f-shot'); [-0.6, 0.6].forEach((o) => K.hbeamF(sg, x + o * k, yG - 8, yB - 1.5, { w: 6, hidden: true })); }
       }
       // gép + szerszám
       if (st <= 2 || (m === 'trench' && st <= 3)) {
@@ -769,7 +769,7 @@ register('dsmSeq', (root) => {
       const xw = 300, yB = yG + depth * kz, fl = yG + 7 * kz;
       K.pitP(sg, M, [[xw + 15, yG], [xw + 15, fl], [W + 4, fl], [W + 4, yG]]);
       panel(xw, 30, yG, yB, 'f-shot');
-      K.hbeamS(sg, xw, yG - 8, yB - 3 * kz, { w: 8 });
+      K.hbeamS(sg, xw, yG - 8, yB - 1.5, { w: 8 });
       const wa = K.waleS(sg, xw + 15, yG + 2 * kz, 1, { w: 8, h: 14 });
       K.pipeH(sg, wa, W + 4, yG + 2 * kz, { r: 4.5 });
       K.man(sg, { x: 470, GY: fl, S: kz * 1.7, face: -1 });

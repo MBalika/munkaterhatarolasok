@@ -1821,7 +1821,7 @@ PROC.ferde = {
 const JP = [34, 86, 138, 190], JS = [60, 112, 164], JH = 15;
 function jcol(g, x, top = 130, bot = 300, o = {}) {
   column(g, x, top, bot, JH, 'jet');
-  if (o.beam) hbeamF(g, x, top - 8, bot - 10, { w: 7, hidden: !o.show });
+  if (o.beam) hbeamF(g, x, top - 8, bot - 2, { w: 7, hidden: !o.show });
 }
 PROC.jet = {
   H: 360, GY: 130, gw: 214, layers: [{ k: 'fill', y: 130, lab: 'feltöltés' }, { k: 'sand', y: 152, lab: EN ? 'sand' : 'homok' }, { k: 'gravel', y: 250, lab: EN ? 'gravel' : 'kavics' }],
@@ -1848,7 +1848,7 @@ PROC.jet = {
     { w: 236, t: 'Acéltag', d: 'A még folyós oszlopba – a fúrószárral átjárt tengelyébe – acél I/H-szelvényt engednek.', draw(g, M) {
       jcol(g, 34, M.GY, 300, { beam: true });
       jcol(g, 86, M.GY, 300);
-      hbeamF(g, 86, 194, 290, { w: 7, hidden: true });
+      hbeamF(g, 86, 194, 298, { w: 7, hidden: true });
       hbeamF(g, 86, 60, 194, { w: 7 });
       P(g, `M82 60 L86 46 L90 60`, SK('rope', 1.1));
       crane(g, M, 86, 46, { reach: 82, tipY: 12 });
@@ -1866,7 +1866,7 @@ PROC.jet = {
       tag(g, 60, 330, EN ? 'secondary' : 'szekunder', { anchor: 'middle', to: [60, 300] });
       tag(g, 190, 330, EN ? 'primary' : 'primer', { anchor: 'middle', to: [190, 300] });
     } },
-    { w: 252, t: 'Kiemelés, megtámasztás', d: 'Szilárdulás után kiemelnek; a falat mellgerendával és horgonyokkal támasztják meg. Pallózás nem kell, az acélt szilárd talajbeton veszi körül.', draw(g, M) {
+    { w: 252, t: 'Kiemelés, megtámasztás', d: 'Szilárdulás után kiemelnek; a falat mellgerendával és horgonyokkal támasztják meg.', draw(g, M) {
       const lev = 244;
       level(g, 0, 252, lev, { top: M.GY, shade: false });
       [...JS, 216].forEach((x) => jcol(g, x, M.GY, 300, { beam: true }));
@@ -1901,7 +1901,7 @@ PROC.zagyfal = {
     { w: 250, t: 'Acélszelvények', d: 'A folyékony zagyba sűrűn, 1–2 m-enként acél I/H-gerendákat állítanak, és a résvezetőn rögzítik: ezek adják a nyomatéki teherbírást.', draw(g, M) {
       zGuide(g, M, 140);
       zPanel(g, M, ZP1, 'slurry');
-      [40, 70].forEach((x) => hbeamF(g, x, M.GY - 8, 292, { w: 8 }));
+      [40, 70].forEach((x) => hbeamF(g, x, M.GY - 8, 298, { w: 8 }));
       hbeamF(g, 100, 98, 260, { w: 8 });
       R(g, ZP1[0] + 1, M.GY + 12, ZP1[1] - ZP1[0] - 2, 300 - M.GY - 13, 'fill:url(#pr-slurryg)', { opacity: 0.5 });
       hbeamF(g, 100, 98, M.GY + 12, { w: 8 });
@@ -1913,7 +1913,7 @@ PROC.zagyfal = {
     { w: 250, t: 'Szilárdulás', d: 'Beton nem kerül a résbe: a cementtartalmú zagy magától megszilárdul (egyfázisú eljárás). Közben a szomszédos panel készül.', draw(g, M) {
       zGuide(g, M, 236);
       zPanel(g, M, ZP1, 'hard');
-      ZB.forEach((x) => hbeamF(g, x, M.GY - 8, 292, { w: 8, hidden: true }));
+      ZB.forEach((x) => hbeamF(g, x, M.GY - 8, 298, { w: 8, hidden: true }));
       zPanel(g, M, ZP2, 'slurry');
       const gr = grab(g, 166, 270, 18, 0.2);
       crane(g, M, 166, gr.top - 4, { reach: 64, tipY: 14 });
@@ -1923,7 +1923,7 @@ PROC.zagyfal = {
       const lev = 238;
       zPanel(g, M, ZP1, 'hard'); zPanel(g, M, ZP2, 'hard'); zPanel(g, M, [214, 260], 'hard');
       level(g, 0, 250, lev, { top: M.GY, shade: false });
-      [...ZB, 130, 160, 190, 220].forEach((x) => hbeamF(g, x, M.GY - 8, 292, { w: 8, hidden: true }));
+      [...ZB, 130, 160, 190, 220].forEach((x) => hbeamF(g, x, M.GY - 8, 298, { w: 8, hidden: true }));
       R(g, 0, M.GY + 2, 250, lev - M.GY - 2, F('halo', 0.16));
       waleF(g, 0, 250, 176, { h: 11 });
       [40, 100, 160, 220].forEach((x) => pipeEndF(g, x, 176));
@@ -1967,8 +1967,8 @@ PROC.dsm = {
     } },
     { w: 236, t: 'Acélgerenda', d: 'A friss keverékbe acél I/H-szelvényeket állítanak; a következő primer panel már készülhet.', draw(g, M) {
       cPanel(g, M, CP1);
-      hbeamF(g, 34, M.GY - 8, 290, { w: 8, hidden: true });
-      hbeamF(g, 58, 166, 290, { w: 8, hidden: true });
+      hbeamF(g, 34, M.GY - 8, 298, { w: 8, hidden: true });
+      hbeamF(g, 58, 166, 298, { w: 8, hidden: true });
       hbeamF(g, 58, 40, 166, { w: 8 });
       P(g, `M54 40 L58 26 L62 40`, SK('rope', 1.1));
       crane(g, M, 58, 26, { reach: 96, tipY: 8 });
@@ -1977,7 +1977,7 @@ PROC.dsm = {
     { w: 252, t: EN ? 'Secondary panel' : 'Szekunder panel', d: 'Előbb a primer, aztán a közéjük belemaró szekunder panelek készülnek – így a fal folytonos és vízzáró.', draw(g, M) {
       const x = 98, bot = 262;
       cPanel(g, M, CP1); cPanel(g, M, CP2);
-      [34, 58, 138, 162].forEach((xx) => hbeamF(g, xx, M.GY - 8, 290, { w: 8, hidden: true }));
+      [34, 58, 138, 162].forEach((xx) => hbeamF(g, xx, M.GY - 8, 298, { w: 8, hidden: true }));
       cPanel(g, M, CS1, { bot: bot - 24, op: 0.55 });
       const r = rig(g, M, x, { top: 12, headY: 54 });
       csm(g, x, bot, { top: r.headBot, w: 60, spin: true });
@@ -1988,7 +1988,7 @@ PROC.dsm = {
       [CP1, CP2, [176, 252]].forEach((p) => cPanel(g, M, p));
       [CS1, [170, 234]].forEach((p) => cPanel(g, M, p));
       level(g, 0, 252, lev, { top: M.GY, shade: false });
-      [34, 58, 98, 138, 162, 202, 226].forEach((xx) => hbeamF(g, xx, M.GY - 8, 290, { w: 8, hidden: true }));
+      [34, 58, 98, 138, 162, 202, 226].forEach((xx) => hbeamF(g, xx, M.GY - 8, 298, { w: 8, hidden: true }));
       waleF(g, 0, 252, 184, { h: 11 });
       [34, 98, 162, 226].forEach((x) => aheadF(g, x, 184));
       excavator(g, at(M, lev), 118, lev + 2, { tool: 'dig', reach: 48, lift: 22, soil: 'silt' });
