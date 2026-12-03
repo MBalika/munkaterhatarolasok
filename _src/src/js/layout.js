@@ -117,11 +117,23 @@ export const LAYOUT = (() => {
   /* ---- 3) lyukas sorkizárás → balra zárás ---- */
   function ragOne(el) { RAG3.check(el); }
   const rag = () => document.querySelectorAll(RAGSEL).forEach((e) => { if (vis(e)) ragOne(e); });
+  /* ---- 4) tényszámok egy sorban: a tényoszlop (.factbar) értékei nem törhetnek; ha egy nem fér ki, a sor összes értéke egyformán kisebb lesz ---- */
+  function fitBar(g) {
+    if (!vis(g)) return; const bs = [...g.querySelectorAll('.fact > b')]; if (!bs.length) return;
+    bs.forEach((b) => { b.style.fontSize = ''; b.style.whiteSpace = ''; });
+    let k = 1; bs.forEach((b) => { const av = b.clientWidth, w = b.scrollWidth; if (av > 0 && w > av + 0.5) k = Math.min(k, av / w); });
+    if (k >= 1) return;
+    const base = parseFloat(getComputedStyle(bs[0]).fontSize) || 28, fs = Math.max(15, Math.floor(base * k * 0.98 * 10) / 10);
+    bs.forEach((b) => { b.style.fontSize = fs + 'px'; if (b.scrollWidth > b.clientWidth + 0.5) b.style.whiteSpace = 'normal'; });
+  }
+  const fitFacts = () => document.querySelectorAll('.factbar').forEach(fitBar);
+  const fro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver((es) => es.forEach((e) => requestAnimationFrame(() => fitBar(e.target)))) : null;
+  function watchFacts() { if (!fro) return; document.querySelectorAll('.factbar').forEach((g) => { if (g.dataset.fitwatch) return; g.dataset.fitwatch = '1'; fro.observe(g); }); }
   /* ---- futtatás ---- */
   let busy = false;
   async function runAll() {
     if (busy) return; busy = true;
-    try { fill(); const ps = pairs(); for (const [g, ks] of ps) { balanceOne(g, ks); await new Promise((r) => setTimeout(r, 0)); } fill(); rag(); } catch (e) { console.error('Elrendezés', e); }
+    try { fill(); const ps = pairs(); for (const [g, ks] of ps) { balanceOne(g, ks); await new Promise((r) => setTimeout(r, 0)); } fill(); fitFacts(); rag(); } catch (e) { console.error('Elrendezés', e); }
     busy = false;
   }
   // tartalom-változás (lusta widget, kép, elválasztás) után újra
@@ -133,7 +145,8 @@ export const LAYOUT = (() => {
   }) : null;
   function watch() { if (!ro) return; pairs().forEach(([g, ks]) => { if (g.dataset.balwatch) return; g.dataset.balwatch = '1'; ks.forEach((k) => ro.observe(k)); }); }
   function start() {
-    const go = () => { runAll().then(watch); };
+    const go = () => { runAll().then(() => { watch(); watchFacts(); }); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitFacts(); watchFacts(); });
     if (document.readyState === 'complete') setTimeout(go, 300); else addEventListener('load', () => setTimeout(go, 300));
     let iv = setInterval(() => { if (window.__fmtHyphReady) { clearInterval(iv); requestAnimationFrame(go); } }, 150); setTimeout(() => clearInterval(iv), 9000);
     setTimeout(go, 2500);

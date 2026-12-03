@@ -328,7 +328,7 @@ h4.h4 { font-family: var(--f-display); font-size: 22px; font-weight: 700; margin
 @media (max-width: 600px) { .proscons { grid-template-columns: minmax(0, 1fr); } }
 .factbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; margin: 18px 0; }
 .fact { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 10px; background: var(--surface); }
-.fact b { display: block; font-family: var(--f-display); font-size: 28px; font-weight: 800; line-height: 1; color: var(--ink); }
+.fact b { display: block; font-family: var(--f-display); font-size: 28px; font-weight: 800; line-height: 1; color: var(--ink); white-space: nowrap; }   /* érték és mértékegység egy sorban; ha nem fér ki, a layout.js (fitFacts) kisebbíti a sor összes értékét */
 .fact b small { font-size: 0.55em; font-weight: 700; color: var(--muted); margin-left: 3px; }
 .fact span { font-size: 13px; color: var(--muted); line-height: 1.35; display: block; margin-top: 5px; }
 
@@ -535,6 +535,13 @@ svg .grid { stroke: var(--line); stroke-width: 1; fill: none; }
 .ytgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
 .ytm .m span { display: block; font-size: 12.5px; line-height: 1.35; color: #c2c7cc; margin-top: 4px; text-align: left; }
 .two-col .ytm { width: 100%; margin: 18px 0; }
+.ytm-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; align-items: stretch; }   /* két videó egymás mellett: a hézagos falak részlete és az önálló technológiai videó */
+.ytm-pair .ytm, .two-col .ytm-pair .ytm { width: 100%; margin: 0; }
+.ytm-pair .ytm .m b { font-size: 17px; }
+@media (max-width: 520px) { .ytm-pair { grid-template-columns: minmax(0, 1fr); } }
+figure.photo { margin: 18px 0 0; cursor: zoom-in; }   /* egyetlen fotó a szövegoszlop mellett (nem külön galériasorban) */
+figure.photo img { display: block; width: 100%; height: auto; border-radius: 11px; border: 1px solid var(--line); background: var(--surface3); }
+figure.photo figcaption { font-size: 12.5px; color: var(--muted); line-height: 1.35; margin-top: 6px; }
 .modal-nav a { color: #f0a33a; font-weight: 600; font-size: 14px; text-decoration: none; align-self: center; }
 .modal-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tech .tv.yt { color: var(--bad); background: var(--surface); padding: 2px 5px; border-radius: 5px; top: 8px; right: 7px; }

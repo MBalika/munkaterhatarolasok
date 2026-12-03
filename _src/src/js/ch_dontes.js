@@ -51,7 +51,7 @@ const OPTS = [
   } },
   { t: 'Jet-grouting fal', href: '#jetfal', kind: 'fal', f: (p) => {
     const r = [];
-    r.push([5, 'Berlini elvű fal acéltagokkal, de kvázi vízzáró, és nem kell pallózás, furatkitöltés.']);
+    r.push([5, 'Berlini elvű fal acéltagokkal, de kvázi vízzáró.']);
     if (p.gw === 'slight') r.push([20, 'Talajvíz feletti vagy kissé talajvíz alatti kiemeléshez való.']);
     if (p.gw === 'high') r.push([-10, 'Nagy víznyomásnál a vízzárás a sok oszlop-csatlakozás miatt kényes.']);
     if (p.H <= 8) r.push([10, 'Jellemző terület: 1–2 szintes mélygarázs, utólagos hozzáépítés.']); else r.push([-15, 'Mélyebb gödörnél ritkán gazdaságos.']);
