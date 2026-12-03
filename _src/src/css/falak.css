@@ -64,3 +64,15 @@
 .xref .xa { grid-row: span 2; min-width: 34px; height: 34px; padding: 0 5px; border-radius: 8px; display: grid; place-items: center; font: 800 12px/1 var(--f-mono, ui-monospace, monospace); color: #fff; background: var(--xc); }
 .xref b { font-size: 13.5px; line-height: 1.25; }
 .xref small { color: var(--muted, var(--mute)); font-size: 12.5px; line-height: 1.35; text-align: left; hyphens: manual; }
+
+/* szádfal-keresztmetszetek áttekintése (4.6 végén): kártyánként alaprajzi metszet, név, rövid leírás, jellemző profilok, alkalmazás */
+.sp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 8px 0 18px; }
+.sp-card { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 12px; box-shadow: none; }
+.sp-card .sp-fig { margin: 0 0 2px; }
+.sp-card .sp-fig svg { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+.sp-card .sp-t { font: 700 16px/1.25 var(--f-display); letter-spacing: 0.01em; }
+.sp-card .sp-t i { font-style: normal; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--grp); color: #fff; font: 700 12px/1 var(--f-mono); margin-right: 5px; vertical-align: 2px; }
+.sp-card p { margin: 0; font-size: 13.5px; line-height: 1.45; }
+.sp-card p.sp-k { font-size: 12.5px; color: var(--muted); }
+.sp-card p.sp-k b { color: var(--ink); }
+.sp-note { font-size: 13px; color: var(--muted); text-align: center; margin: -6px 0 18px; }

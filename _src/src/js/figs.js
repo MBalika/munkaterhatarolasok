@@ -523,6 +523,119 @@ one('szadSzelveny', GW, GH, (s) => {
   row(276, EN ? 'Larssen piles (U-shaped)' : 'Larssen-pallók (U-szelvény)', (y) => { let d = `M20 ${y}`; for (let i = 0; i < 4; i++) { const a = 20 + i * 92, sg = i % 2 ? -1 : 1; d += ` L${a + 18} ${y + sg * 14} L${a + 74} ${y + sg * 14} L${a + 92} ${y}`; } P(g, d, st); });
 });
 
+/* ------------------------------------------------------------------ szádfal-keresztmetszetek (áttekintő kártyák, 240 × 104, alaprajzi metszet) */
+const SPW = 240, SPH = 104, SPY = 52;
+const spSteel = () => SK('steel3', 3.6, 'stroke-linejoin:round;stroke-linecap:round') + ';fill:none';
+const spSteelHi = () => SK('steel1', 1.2, 'stroke-linejoin:round') + ';fill:none';
+const spAxis = (g) => Ln(g, 6, SPY, SPW - 6, SPY, SK('labline', 0.8, 'stroke-dasharray:4 3'));
+const spDot = (g, x, y) => C(g, x, y, 1.6, F('rebar'));
+// 1. U (Larssen): a zárak a fal tengelyében
+one('sp_u', SPW, SPH, (s) => {
+  const { g } = paper(s, SPW, SPH); spAxis(g);
+  const bw = 72, h = 18, x0 = 12, L = []; let d = `M${x0} ${SPY}`;
+  for (let i = 0; i < 3; i++) { const a = x0 + i * bw, sg = i % 2 ? -1 : 1; d += ` L${a + 14} ${SPY + sg * h} L${a + bw - 14} ${SPY + sg * h} L${a + bw} ${SPY}`; L.push(a + bw); }
+  P(g, d, spSteel()); P(g, d, spSteelHi()); L.slice(0, 2).forEach((x) => lockAt(g, x, SPY));
+});
+// 2. Z: a zárak a szélső szálban
+one('sp_z', SPW, SPH, (s) => {
+  const { g } = paper(s, SPW, SPH); spAxis(g);
+  const bw = 72, h = 18, f = 16, x0 = 12, L = []; let d = `M${x0} ${SPY - h}`;
+  for (let i = 0; i < 3; i++) { const a = x0 + i * bw, sg = i % 2 ? -1 : 1; d += ` L${a + f} ${SPY - sg * h} L${a + bw - f} ${SPY + sg * h} L${a + bw} ${SPY + sg * h}`; L.push([a + bw, SPY + sg * h]); }
+  P(g, d, spSteel()); P(g, d, spSteelHi()); L.slice(0, 2).forEach(([x, y]) => lockAt(g, x, y));
+});
+// 3. sík palló: körcellák és összekötő ívek
+one('sp_as', SPW, SPH, (s) => {
+  const { g } = paper(s, SPW, SPH);
+  const r = 40, c1 = 62, c2 = 178, a = (35 * Math.PI) / 180, dx = r * Math.cos(a), dy = r * Math.sin(a);
+  P(g, `M${c1 + dx} ${SPY - dy} Q120 ${SPY - 34} ${c2 - dx} ${SPY - dy} L${c2 - dx} ${SPY + dy} Q120 ${SPY + 34} ${c1 + dx} ${SPY + dy}Z`, 'fill:url(#pr-s-sand)');
+  for (const cx of [c1, c2]) C(g, cx, SPY, r, 'fill:url(#pr-s-sand)');
+  const arc = `M${c1 + dx} ${SPY - dy} Q120 ${SPY - 34} ${c2 - dx} ${SPY - dy} M${c1 + dx} ${SPY + dy} Q120 ${SPY + 34} ${c2 - dx} ${SPY + dy}`;
+  for (const cx of [c1, c2]) { C(g, cx, SPY, r, SK('steel3', 3, '') + ';fill:none'); for (let k = 0; k < 12; k++) { const t = (k / 12) * Math.PI * 2; C(g, cx + r * Math.cos(t), SPY + r * Math.sin(t), 1.9, F('steel1') + `;stroke:${v('steel3')};stroke-width:.8`); } }
+  P(g, arc, SK('steel3', 3, '') + ';fill:none');
+});
+// 4. kombinált fal: H-tartók és közbenső Z-pallópárok
+one('sp_combi', SPW, SPH, (s) => {
+  const { g } = paper(s, SPW, SPH); spAxis(g);
+  const xs = [26, 120, 214], hh = 22, fw = 30;
+  for (let j = 0; j < 2; j++) {
+    const a = xs[j] + fw / 2, b = xs[j + 1] - fw / 2, w = (b - a) / 2, h = 10;
+    let d = `M${a} ${SPY - hh + 2}`;
+    d += ` L${a + 8} ${SPY - hh + 2} L${a + w - 6} ${SPY + h} L${a + w + 6} ${SPY + h} L${b - 8} ${SPY - hh + 2} L${b} ${SPY - hh + 2}`;
+    P(g, d, SK('steel3', 3, 'stroke-linejoin:round') + ';fill:none'); lockAt(g, a + w, SPY + h);
+  }
+  for (const x of xs) { R(g, x - fw / 2, SPY - hh, fw, 5, F('steel3')); R(g, x - fw / 2, SPY + hh - 5, fw, 5, F('steel3')); R(g, x - 2, SPY - hh, 4, 2 * hh, F('steel2') + `;stroke:${v('steel3')};stroke-width:.8`); }
+});
+// 5. könnyű, hidegen alakított (omega) profil, átfedéssel
+one('sp_cold', SPW, SPH, (s) => {
+  const { g } = paper(s, SPW, SPH); spAxis(g);
+  const bw = 66, h = 14, x0 = 14;
+  for (let i = 0; i < 3; i++) {
+    const a = x0 + i * bw, d = `M${a - 4} ${SPY + h} L${a + 14} ${SPY + h} L${a + 22} ${SPY - h} L${a + 46} ${SPY - h} L${a + 54} ${SPY + h} L${a + bw + 4} ${SPY + h}`;
+    P(g, d, SK('steel3', 2, 'stroke-linejoin:round') + ';fill:none'); P(g, d, SK('steel1', 0.7, 'stroke-linejoin:round') + ';fill:none');
+  }
+});
+// 6. sík, négyszög keresztmetszetű vasbeton palló, horony-eresztékkel
+one('sp_rcflat', SPW, SPH, (s) => {
+  const { g } = paper(s, SPW, SPH);
+  const w = 70, t = 22, x0 = 15;
+  for (let i = 0; i < 3; i++) {
+    const a = x0 + i * w, y = SPY - t / 2;
+    P(g, `M${a} ${y} H${a + w - 2} V${y + 7} H${a + w + 4} V${y + t - 7} H${a + w - 2} V${y + t} H${a} V${y + t - 7} H${a + 6} V${y + 7} H${a}Z`, 'fill:url(#pr-s-conc)' + `;stroke:${v('conc2')};stroke-width:1`);
+    for (let x = a + 12; x < a + w - 6; x += 12) { spDot(g, x, y + 4.5); spDot(g, x, y + t - 4.5); }
+  }
+});
+// 7. hullámos keresztmetszetű vasbeton palló
+one('sp_rcwave', SPW, SPH, (s) => {
+  const { g } = paper(s, SPW, SPH);
+  const t = 14, A = 14, L = 76, x0 = 6, x1 = 234, yy = (x) => SPY + A * Math.sin(((x - x0) / L) * Math.PI * 2) - t / 2;
+  let top = '', bot = '';
+  for (let x = x0; x <= x1; x += 3) top += `${x === x0 ? 'M' : ' L'}${x} ${yy(x).toFixed(1)}`;
+  for (let x = x1; x >= x0; x -= 3) bot += ` L${x} ${(yy(x) + t).toFixed(1)}`;
+  P(g, top + bot + 'Z', 'fill:url(#pr-s-conc)' + `;stroke:${v('conc2')};stroke-width:1`);
+  for (let x = x0 + L; x < x1; x += L) Ln(g, x, yy(x) - 1, x, yy(x) + t + 1, SK('conc2', 1.2));
+  for (let x = x0 + 8; x < x1; x += 10) { spDot(g, x, yy(x) + 3.5); spDot(g, x, yy(x) + t - 3.5); }
+});
+// 8. bordázott, T jellegű vasbeton palló
+one('sp_rcrib', SPW, SPH, (s) => {
+  const { g } = paper(s, SPW, SPH);
+  const w = 70, tf = 12, x0 = 15, y = SPY - 16;
+  for (let i = 0; i < 3; i++) {
+    const a = x0 + i * w, c = a + w / 2;
+    P(g, `M${a + 1} ${y} H${a + w - 1} V${y + tf} H${c + 8} V${y + 36} H${c - 8} V${y + tf} H${a + 1}Z`, 'fill:url(#pr-s-conc)' + `;stroke:${v('conc2')};stroke-width:1`);
+    for (let x = a + 8; x < a + w - 4; x += 10) spDot(g, x, y + 4);
+    spDot(g, c - 3.5, y + 31); spDot(g, c + 3.5, y + 31);
+  }
+});
+// 9. műanyag (PVC) palló: vékony, bordázott U-hullám
+one('sp_pvc', SPW, SPH, (s) => {
+  const { g } = paper(s, SPW, SPH); spAxis(g);
+  const bw = 54, h = 14, x0 = 12; let d = `M${x0} ${SPY}`;
+  for (let i = 0; i < 4; i++) { const a = x0 + i * bw, sg = i % 2 ? -1 : 1; d += ` L${a + 10} ${SPY + sg * h} L${a + bw - 10} ${SPY + sg * h} L${a + bw} ${SPY}`; }
+  P(g, d, SK('water', 4.2, 'stroke-linejoin:round') + ';fill:none'); P(g, d, SK('cloud', 1.3, 'stroke-linejoin:round') + ';fill:none');
+  for (let i = 0; i < 4; i++) { const a = x0 + i * bw, sg = i % 2 ? -1 : 1; for (const xx of [a + 20, a + bw / 2, a + bw - 20]) Ln(g, xx, SPY + sg * h, xx, SPY + sg * (h - 5), SK('water', 1.8)); }
+});
+// 10. vasbeton kitöltésű műanyag fal: bennmaradó zsaluzat
+one('sp_pvcrc', SPW, SPH, (s) => {
+  const { g } = paper(s, SPW, SPH);
+  const w = 70, t = 26, x0 = 15, y = SPY - t / 2;
+  for (let i = 0; i < 3; i++) {
+    const a = x0 + i * w;
+    R(g, a + 2, y, w - 4, t, 'fill:url(#pr-s-conc)', { rx: 3 });
+    R(g, a + 2, y, w - 4, t, SK('water', 2.6) + ';fill:none', { rx: 3 });
+    for (let x = a + 12; x < a + w - 8; x += 12) { spDot(g, x, y + 6); spDot(g, x, y + t - 6); }
+    if (i < 2) { C(g, a + w, y + 6, 3.4, F('cloud') + `;stroke:${v('water')};stroke-width:1.6`); C(g, a + w, y + t - 6, 3.4, F('cloud') + `;stroke:${v('water')};stroke-width:1.6`); }
+  }
+});
+// 11. fa szádpalló: négyszög keresztmetszetű pallók, horony-eresztékkel
+one('sp_wood', SPW, SPH, (s) => {
+  const { g } = paper(s, SPW, SPH);
+  const w = 54, t = 18, x0 = 12, y = SPY - t / 2;
+  for (let i = 0; i < 4; i++) {
+    const a = x0 + i * w;
+    P(g, `M${a} ${y} H${a + w - 1} V${y + 6} H${a + w + 5} V${y + t - 6} H${a + w - 1} V${y + t} H${a} V${y + t - 6} H${a + 6} V${y + 6} H${a}Z`, WOOD + ';' + WEDGE);
+  }
+});
+
 /* résfal (markolásos, zagy alatti technológia) lépései – hosszmetszet */
 one('resfalLepes', GW, GH, (s) => {
   const GY = 70, bot = 266, S = sec(s, GW, GH, GY, [['fill', GY], ['clay', GY + 12], ['sand', GY + 120]]), { g } = S;
