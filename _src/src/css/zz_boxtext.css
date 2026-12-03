@@ -44,3 +44,14 @@ main .card .rag, main .callout .rag, main .q-exp.rag, main .verdict.rag, main .v
 .tf-btns { justify-content: center; }
 .mt-card-btns { justify-content: center; align-self: stretch; }
 .card .ic { margin-inline: auto; }
+
+/* 2026-12-03: a megtámasztás-kártyák, a képsorok (lépéssorok) feliratai és a léptetők szövege is középen – a cím és a szöveg egyaránt */
+.mt-sup a { align-items: center; text-align: center; }
+.mt-sup a > span { text-wrap: balance; }
+.mt-sup img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; border: 1px solid var(--line); display: block; }
+.pr-col figcaption span { text-align: center; text-wrap: balance; }
+main .steptext { text-align: center; text-align-last: center; }
+main .steptext.rag { text-align: center !important; }
+.stepbtns { justify-content: center; }
+.w[data-w="mt3d"] .steptext b.dc-sh, .w[data-w="mt3d"] .steptext > b:first-child { display: block; font-family: var(--f-display); font-size: 19px; font-weight: 700; }
+.w[data-w="mt3d"] .steptext b { font-weight: 700; }

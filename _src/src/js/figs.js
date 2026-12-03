@@ -163,6 +163,77 @@ one('szelesMerev', 720, 520, (s) => {
   S.top.querySelectorAll('.pr-tag circle').forEach((c) => c.setAttribute('style', 'fill:#fff;stroke:rgba(12,14,16,.9);stroke-width:1.3'));
 });
 
+/* ================================================================ 05. fejezet – megtámasztó szerkezetek: a 3D-s jelenetből (…/mt2/videos/w_megtam,
+   video/megtam.html) renderelt képsorok és feliratozott ábrák (img/megtam); a horgonypontok a kép 720 × 405-ös koordinátáiban */
+strip('mtHorgony', [
+  pimg('megtam/h1', EN ? 'Dig to below the row' : 'Kiemelés a sor alá', EN ? 'Excavation may go only about 0.5 m below the level of the anchor row – no deeper until the anchor is working.' : 'A kiemelés csak kb. 0,5 m-rel mehet a horgonysor szintje alá – mélyebbre addig nem, amíg a horgony nem dolgozik.'),
+  pimg('megtam/h2', EN ? 'Drilling with casing' : 'Fúrás béléscsővel', EN ? 'The anchor rig drills behind the wall at an inclination of 15–30°, protected by casing – even under the neighbouring plot.' : 'A horgonyfúró 15–30°-os lejtéssel, béléscső védelmében fúr a fal mögé – akár a szomszéd telek alá is.'),
+  pimg('megtam/h3', EN ? 'Strands, grouting' : 'Pászmák, injektálás', EN ? 'The strands are pushed into the hole, the fixed length is grouted with cement grout and the casing is withdrawn; if necessary, post-grouting follows.' : 'A feszítőpászmákat a furatba tolják, a befogott szakaszt cementhabarccsal injektálják, a béléscsövet kihúzzák; szükség esetén utóinjektálnak.'),
+  pimg('megtam/h4', EN ? 'Waler, stressing, lock-off' : 'Heveder, feszítés, lekötés', EN ? 'The grout hardens in 8–12 days. The anchor head on the waler is test-loaded with a hollow jack, then locked off at 80–90% of the design force.' : 'A habarcs 8–12 nap alatt szilárdul. A hevederre ülő horgonyfejet üreges sajtóval próbaterhelik, majd a tervezett erő 80–90%-ára lekötik.'),
+  pimg('megtam/h5', EN ? 'Next row' : 'Következő sor', EN ? 'Below the locked-off anchor row excavation continues to below the next row – the cycle is repeated row by row down to the bottom.' : 'A lekötött horgonysor alatt folytatódik a kiemelés a következő sor alá – a ciklus soronként ismétlődik a gödörfenékig.'),
+]);
+strip('mtPassziv', [
+  pimg('megtam/p1', EN ? 'Wall and anchor wall' : 'Fal és horgonyfal', EN ? 'The main wall is driven, and outside the active wedge forming behind it the anchor wall (a driven I-section, a short sheet pile wall or a row of piles).' : 'Leverik a fő falat, és a mögötte kialakuló aktív éken kívül a horgonyfalat (levert I-tartót, rövid szádfalat vagy cölöpsort).'),
+  pimg('megtam/p2', EN ? 'Trenches, tie rods' : 'Árok, horgonyrudak', EN ? 'The rods are laid in narrow trenches 0.8–1.0 m below the surface and connected to the walers of the two walls.' : 'A felszín alatt 0,8–1,0 m-re, keskeny árkokban fektetik le a rudakat, és a két fal hevederéhez kötik.'),
+  pimg('megtam/p3', EN ? 'Slack out, backfill' : 'Lazaság ki, visszatöltés', EN ? 'No prestress: the turnbuckle only takes out the slack, then the trenches are backfilled and compacted in layers.' : 'Nem feszítik elő: a feszítőzárral csak a lazaságot veszik ki, majd az árkokat rétegenként tömörítve visszatöltik.'),
+  pimg('megtam/p4', EN ? 'Excavation' : 'Kiemelés', EN ? 'During excavation the wall moves a few centimetres, the rod is tensioned, and passive earth resistance develops in front of the anchor wall.' : 'Kiemeléskor a fal néhány centimétert elmozdul, a rúd megfeszül, és a horgonyfal előtt kialakul a passzív talajellenállás.'),
+]);
+strip('mtCso', [
+  pimg('megtam/c1', EN ? 'First lift' : 'Első fogás', EN ? 'Once the diaphragm wall and the capping beam are complete, the pit is dug to just below the first strut level.' : 'A résfal és a fejgerenda elkészülte után az első dúcszint alá emelnek ki.'),
+  pimg('megtam/c2', EN ? 'First strut row' : 'Első dúcsor', EN ? 'The tube struts are craned in between the capping beams and preloaded at their jacked end – so the wall moves less.' : 'A csőtámaszokat daruval emelik be a fejgerendák közé, és a sajtós végükön előfeszítik – így a fal kevésbé mozdul el.'),
+  pimg('megtam/c3', EN ? 'Waler, second row' : 'Mellgerenda, 2. dúcsor', EN ? 'After the next lift a steel waler goes onto brackets on the walls and carries the next strut row; corner braces in the corners.' : 'Újabb kiemelés után a falakra konzolokon acél mellgerenda kerül, erre támaszkodik a következő dúcsor; a sarkokban sarokmerevítők.'),
+  pimg('megtam/c4', EN ? 'Deepening' : 'Továbbmélyítés', EN ? 'Excavation continues below the struts with small machines; in a deep pit further strut levels follow.' : 'A dúcok alatt, kis gépekkel folytatódik a kiemelés; mély gödörnél újabb dúcsorok következnek.'),
+  pimg('megtam/c5', EN ? 'Base slab, removal' : 'Alaplemez, bontás', EN ? 'A strut is removed only when the permanent structure (base slab, floor slab) already takes over the load – from the bottom up.' : 'A támaszt csak akkor bontják, ha a végleges szerkezet (alaplemez, födém) már átveszi a terhet – alulról felfelé.'),
+]);
+strip('mtTopdown', [
+  pimg('megtam/t1', EN ? 'Walls, piles, columns' : 'Falak, cölöpök, oszlopok', EN ? 'From the surface the diaphragm walls are built, then the bored piles of the intermediate supports; the steel columns are plunged into the fresh concrete.' : 'A felszínről elkészülnek a résfalak, majd a közbenső támaszok fúrt cölöpjei; a friss betonba beállítják az acéloszlopokat.'),
+  pimg('megtam/t2', EN ? 'Top slab on the ground' : 'Felső födém talajzsalun', EN ? 'After a shallow dig the top slab is cast on the ground, with a muck-out opening. It props the walls as a diaphragm.' : 'Kis kiemelés után a felső födém a talajra betonozva készül, talajkiadó nyílással. Tárcsaként támasztja a falakat.'),
+  pimg('megtam/t3', EN ? 'Excavating under the slab' : 'Kiemelés a födém alatt', EN ? 'Under the slab, in a confined space, small machines excavate; the soil is lifted out through the opening with a grab.' : 'A födém alatt, szűk térben, kis gépekkel emelnek ki; a talajt a nyíláson át, markolóval szállítják ki.'),
+  pimg('megtam/t4', EN ? 'Intermediate slab, further down' : 'Közbenső födém, tovább lefelé', EN ? 'The intermediate slab is cast – another prop for the walls – and excavation continues below it.' : 'Elkészül a közbenső födém – újabb támasz a falaknak –, alatta folytatódik a kiemelés.'),
+  pimg('megtam/t5', EN ? 'Base slab – the building rises' : 'Alaplemez – felül már épül', EN ? 'Finally the base slab is cast. For a building the superstructure can rise at the same time.' : 'Végül az alaplemez készül el. Épületnél közben a felszerkezet felfelé is épülhet.'),
+]);
+const fig3d = (name, img, tags) => one(name, 720, 405, (s) => {
+  const W = 720, H = 405, S = open3d(s, W, H, 0);
+  svg('image', { href: `img/megtam/${img}.jpg?v=__VID_V__`, x: 0, y: 0, width: W, height: H, preserveAspectRatio: 'xMidYMid slice' }, S.g);
+  for (const [x, y, hu, en, to] of tags) S.tag(x, y, EN ? en : hu, { to, fs: 11.5, ...(x > W / 2 ? { anchor: 'end' } : {}) });
+  S.top.querySelectorAll('.pr-tag line').forEach((l) => { const c = l.cloneNode(); c.setAttribute('style', 'stroke:rgba(12,14,16,.8);stroke-width:3.6;stroke-linecap:round'); l.parentNode.insertBefore(c, l); l.setAttribute('style', 'stroke:#fff;stroke-width:1.6;stroke-linecap:round'); });
+  S.top.querySelectorAll('.pr-tag circle').forEach((c) => c.setAttribute('style', 'fill:#fff;stroke:rgba(12,14,16,.9);stroke-width:1.3'));
+});
+fig3d('mtHorgony3d', 'fig_h', [
+  [10, 112, 'szabad szakasz: pászmák védőcsőben', 'free length: strands in a sheath', [288, 196]],
+  [10, 286, 'befogott szakasz: injektált habarcstest', 'fixed length: grouted body', [175, 303]],
+  [10, 392, 'összemetsző cölöpfal (a metszetben vasalt cölöp)', 'secant pile wall (a reinforced pile in section)', [383, 350]],
+  [712, 28, 'fejgerenda', 'capping beam', [388, 88]],
+  [712, 66, 'horgonyfejek a hevederen (2 × U)', 'anchor heads on the waler (2 × U)', [441, 146]],
+  [712, 392, 'kiemelés: mindig csak a következő sor alá', 'excavation: only to below the next row', [570, 312]],
+]);
+fig3d('mtPassziv3d', 'fig_p', [
+  [10, 60, 'heveder a horgonyfal mögött', 'waler behind the anchor wall', [192, 149]],
+  [10, 104, 'horgonyrúd 0,8–1,0 m mélyen', 'tie rod 0.8–1.0 m deep', [209, 176]],
+  [10, 300, 'feszítőzár', 'turnbuckle', [283, 186]],
+  [10, 392, 'horgonyfal (rövid szádfal)', 'anchor wall (short sheet piles)', [144, 214]],
+  [712, 60, 'heveder (2 × U) a rúdfejekkel', 'waler (2 × U) with the rod ends', [485, 159]],
+  [712, 392, 'fő szádfal', 'main sheet pile wall', [416, 382]],
+]);
+fig3d('mtCso3d', 'fig_c', [
+  [10, 60, 'fejgerenda', 'capping beam', [81, 124]],
+  [10, 270, 'acél csőtámasz Ø 610', 'steel tube strut Ø 610', [240, 136]],
+  [10, 392, 'résfal', 'diaphragm wall', [120, 330]],
+  [712, 24, 'sarokmerevítő', 'corner brace', [360, 34]],
+  [712, 132, 'sajtós vég: előfeszítés', 'jacked end: preload', [513, 172]],
+  [712, 300, 'mellgerenda (HEB 600) konzolokon', 'waler (HEB 600) on brackets', [513, 232]],
+  [712, 392, 'harmadik dúcszint', 'third strut level', [343, 335]],
+]);
+fig3d('mtTopdown3d', 'fig_t', [
+  [10, 40, 'közben már épül a felszerkezet', 'the superstructure already rises', [160, 60]],
+  [10, 250, 'közbenső födém', 'intermediate slab', [213, 226]],
+  [10, 330, 'acéloszlop fúrt cölöpben', 'steel column in a bored pile', [258, 278]],
+  [10, 392, 'résfal', 'diaphragm wall', [174, 383]],
+  [712, 40, 'talajkiadó nyílás', 'muck-out opening', [387, 133]],
+  [712, 196, 'felső födém: tárcsaként támaszt', 'top slab: props as a diaphragm', [446, 148]],
+  [712, 392, 'kiemelés a födém alatt', 'excavation below the slab', [440, 300]],
+]);
+
 /* 3.3 ferde dúcok: a 3D-s widget jelenetéből renderelt képek (img/szeles, a widget video/szeles.html-je, mode=ferde) */
 strip('szelesFerde', [
   pimg('szeles/f1', EN ? 'Soil berm' : 'Talajpadka', EN ? 'The sheet pile wall stands; the middle of the pit is excavated, a soil berm is left along the wall. Above the berm the waler goes onto the sheet piles.' : 'Áll a szádfal; a gödör közepét kiemelik, a fal mellett talajpadka marad. A padka fölött a szádfalra kerül a heveder.'),

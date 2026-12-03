@@ -1,6 +1,7 @@
 // 06 – Megtámasztó szerkezetek: fal-labor, horgony (részek, tervező, próbaterhelés), csőtámasz, top-down, passzív hátrahorgonyzás
 import { register, shell, slider, seg, toggle, stat, verdict, svg, figure, clear, fmt, clamp, rad, loop, h, EN } from './core.js';
 import { defineQuiz } from './ui.js';
+import { stepper } from './ch_ducolas.js';
 import { K, stage, autoRedraw, building } from './scene.js';
 
 const txt = (p, x, y, t, cls = 't-lab', anchor = 'start', extra = {}) => svg('text', { x, y, class: cls, 'text-anchor': anchor, text: t, ...extra }, p);
@@ -711,6 +712,52 @@ register('passziv', (root) => {
   bGo.onclick = () => { anim = true; t0 = performance.now(); ex = 0; };
   draw(); autoRedraw(fig, draw);
   loop(fig, () => { if (!anim) return; ex = clamp((performance.now() - t0) / 3500, 0, 1); if (ex >= 1) anim = false; draw(); });
+});
+
+/* ================================================================ 3D-s, léptethető építési sorrend (video/megtam.html – a w_megtam jelenet;
+   a léptető üzenetben vezérli: { type: 'pz', t }) – data-mode: horgony | passziv | cso | topdown */
+const MT3D = {
+  horgony: { n: 5, name: 'Talajhorgony – 3D', intro: 'Lépj végig a horgonyzott fal építésén! Elöl a talaj metszetét látod: a horgony a metszősíkban fut, így a talajban lévő része is látszik.', foot: 'Szemléltető 3D-modell valós arányokkal: Ø 80 cm-es összemetsző cölöpfal, 8,6 m mély gödör, két horgonysor 20°-os hajlással, 7,5 m szabad és 6,5 m befogott szakasszal, 1,95 m-enként; heveder: 2 × U 300.', texts: [
+    'Áll az <b>összemetsző cölöpfal</b> a fejgerendával. A kiemelés csak kb. <b>0,5 m-rel</b> mehet a horgonysor szintje alá – mélyebbre addig nem, amíg a horgony nem dolgozik.',
+    'A lánctalpas <b>horgonyfúró</b> a lövegtalpát a furat tengelyébe állítja, és <b>béléscső</b> védelmében, 15–30°-os hajlással fúr a fal mögé.',
+    'A furatba tolják a <b>pászmákat</b>: a szabad szakaszon védőcsőben futnak, a befogott szakaszon távtartók tartják őket. Alulról felfelé <b>injektálnak</b>, közben a béléscsövet kihúzzák; az utóinjektálás kiszélesíti a habarcstestet.',
+    'A falra konzolokon <b>heveder</b> (2 × U) kerül, rá a horgonyfejek. 8–12 nap szilárdulás után az <b>üreges sajtó</b> lépcsőkben megfeszíti a pászmákat, majd a tervezett erő <b>80–90%-án</b> az ékek lekötik a horgonyt.',
+    'A lekötött sor alatt folytatódik a kiemelés a <b>következő sor</b> alá, és a ciklus megismétlődik. A befogott szakasz mindig az <b>aktív csúszólapon túl</b> van – ezért olyan hosszú a horgony.',
+  ] },
+  passziv: { n: 4, name: 'Passzív hátrahorgonyzás – 3D', intro: 'Lépj végig a passzív hátrahorgonyzás építésén! A metszet az egyik horgonyrúd síkjában megy át.', foot: 'Szemléltető 3D-modell valós arányokkal: 4,6 m mély gödör, acél szádfal, a horgonyfal 10 m-rel mögötte, horgonyrudak 0,9 m mélyen, 2,5 m-enként, feszítőzárral; heveder: 2 × U 260.', texts: [
+    'Kotróra szerelt vibrátorral leverik a <b>fő szádfalat</b>, majd mögötte – az aktív éken kívül – a rövidebb <b>horgonyfalat</b>.',
+    'A két fal között keskeny <b>árkokat</b> ásnak, és 0,8–1,0 m mélyen lefektetik a <b>horgonyrudakat</b>. A rudak a fő fal munkatér felőli és a horgonyfal túloldali <b>hevederére</b> támaszkodnak.',
+    'A rudakat <b>nem feszítik elő</b>: a feszítőzárral csak a lazaságot veszik ki. Ezután az árkokat rétegenként, tömörítve <b>visszatöltik</b>.',
+    'A fő fal előtt kiemelik a gödröt. A fal <b>néhány centimétert</b> elmozdul, a rudak megfeszülnek, és a horgonyfal előtt kialakul a <b>passzív talajellenállás</b>. A fő fal aktív éke és a horgonyfal passzív éke nem fedheti egymást.',
+  ] },
+  cso: { n: 5, name: 'Acél csőtámasz – 3D', intro: 'Lépj végig a csőtámaszos munkagödör építésén! Elöl a résfalak és a talaj metszete látszik.', foot: 'Szemléltető 3D-modell valós arányokkal: 16 m széles, 12,4 m mély résfalas gödör, három dúcszint Ø 610-es acélcsövekből 4,5 m-enként; a felső sor a fejgerendára, az alsók HEB 600 mellgerendára támaszkodnak.', texts: [
+    'Elkészült a <b>résfal</b> és a <b>fejgerenda</b>. Az első fogásban csak az első dúcszint alá emelnek ki.',
+    'A <b>csőtámaszokat</b> daruval emelik be a két fejgerenda közé. A <b>sajtós végükön</b> előfeszítik őket, így a fal mozgása már a következő kiemelés előtt lecsökken.',
+    'Újabb kiemelés után a falakra konzolokon acél <b>mellgerenda</b> kerül, erre támaszkodik a második dúcsor. A végfalnál a sarkokat ferde <b>sarokmerevítők</b> fogják össze.',
+    'A dúcok alatt, kis gépekkel folytatódik a kiemelés, majd beépül a <b>harmadik dúcszint</b> – a dúcok a gödörben dolgozó gépeknek akadályt jelentenek.',
+    'A végső mélységen elkészül az <b>alaplemez</b>. A dúcokat csak akkor bontják – <b>alulról felfelé</b> –, ha a végleges szerkezet (alaplemez, födémek) már átveszi a terhüket.',
+  ] },
+  topdown: { n: 5, name: 'Támaszfödém – 3D', intro: 'Lépj végig a milánói (top-down) módszer fázisain! A metszet az első oszlopsoron megy át.', foot: 'Szemléltető 3D-modell valós arányokkal: 17 m széles műtárgy résfalakkal, acéloszlopok Ø 100 cm-es fúrt cölöpökön 6 m-enként, 60 cm-es felső födém talajkiadó nyílással, két pinceszint.', texts: [
+    'A felszínről elkészülnek a <b>résfalak</b>, majd a közbenső támaszok <b>fúrt cölöpjei</b>. A friss betonba daruval állítják be az <b>acéloszlopokat</b> – takarásban, ezért a pontosságuk elmarad a hagyományos szerkezetépítésétől.',
+    'Kis kiemelés után a <b>felső födém</b> a talajra (szerelőbetonra) betonozva készül, <b>talajkiadó nyílással</b>. A födém tárcsaként megtámasztja a falakat, a felszín hamar visszaadható.',
+    'A födém alatt, szűk és mesterségesen megvilágított térben, <b>kis gépekkel</b> emelnek ki. A talajt a nyíláson át markoló hozza fel, a födémen álló teherautó viszi el.',
+    'Az új szinten – megint talajzsalun – elkészül a <b>közbenső födém</b>, a falak következő támasza. Alatta folytatódik a kiemelés; fent közben már állhatnak a felszerkezet pillérei.',
+    'A végső mélységen elkészül az <b>alaplemez</b>. Épületnél a <b>felszerkezet</b> ezalatt felfelé is épül – ezért rövidül le az építési idő.',
+  ] },
+};
+register('mt3d', (root) => {
+  const mode = root.dataset.mode, D = MT3D[mode]; if (!D) return;
+  const { viz } = shell(root, { layout: 'wide', out: false, foot: D.foot });
+  const box = h('div', { class: 'pz3d', style: 'position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#c9c2b4' });
+  const load = h('div', { class: 'pz3d-load', style: 'position:absolute;inset:0;display:grid;place-items:center;font:600 14px/1.3 Inter,system-ui,sans-serif;color:#3b3833;text-align:center;padding:0 16px' }, '3D-jelenet betöltése…');
+  box.append(load); viz.append(box);
+  const stepBox = h('div', {}); viz.append(stepBox);
+  let sNow = 0, fr = null, ready = false;
+  const send = () => { if (ready && fr && fr.contentWindow) fr.contentWindow.postMessage({ type: 'pz', t: Math.min(D.n, sNow) }, '*'); };
+  addEventListener('message', (e) => { if (fr && e.source === fr.contentWindow && e.data && e.data.type === 'pz-ready') { ready = true; load.remove(); send(); } });
+  const mount = () => { if (fr) return; fr = h('iframe', { src: `video/megtam.html?w&mode=${mode}&lang=${EN ? 'en' : 'hu'}&v=__VID_V__&t=0`, title: D.name, loading: 'eager', style: 'position:absolute;inset:0;width:100%;height:100%;border:0;display:block' }); box.append(fr); };
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); mount(); } }, { rootMargin: '500px 0px' }); io.observe(box); } else mount();
+  stepper(stepBox, { n: D.n, texts: D.texts, intro: D.intro, draw: (s) => { sNow = s; send(); }, speed: 0.22, maxDt: 0.2 });
 });
 
 /* ================================================================ kvíz */
