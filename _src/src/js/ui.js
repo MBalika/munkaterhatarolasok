@@ -156,7 +156,7 @@ function initGallery() {
 }
 
 /* ---------------------------------------------------------------- BME YouTube-kártyák („Nézd meg élőben is!”) */
-const ytImg = (id, f) => `img/yt/${id}/${f}`;
+const ytImg = (id, f) => `img/yt/${id}/${f}?v=${VID_V}`;
 const ytCh = (y) => y.ch || 'BME Építőmérnöki Kar';   // csatorna (az angol oldalon az angol változatoknál Geotech Project)
 const ytNote = (y) => (y.note ? ` · ${y.note}` : '');
 const ytWatch = (id, t = 0) => `https://www.youtube.com/watch?v=${id}` + (YT[id]?.list ? `&list=${YT[id].list}` : '') + (t ? `&t=${t}s` : '');
