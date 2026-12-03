@@ -141,7 +141,7 @@ export const LAYOUT = (() => {
     const gs = new Set(); es.forEach((e) => { const g = e.target.parentElement; if (g && g.dataset.balwatch && !g.classList.contains('bal-float')) gs.add(g); });
     gs.forEach((g) => { const ks = kidsOf(g); if (ks.length !== 2) return; const sig = ks.map((k) => Math.round(k.getBoundingClientRect().height)).join('/') + '@' + Math.round(g.getBoundingClientRect().width); const prev = last.get(g); if (prev === sig) return;
       if (prev) { const [a, b] = [prev.split('@')[0].split('/').map(Number), sig.split('@')[0].split('/').map(Number)]; if (prev.split('@')[1] === sig.split('@')[1] && Math.abs(a[0] - b[0]) < 24 && Math.abs(a[1] - b[1]) < 24) return; }
-      requestAnimationFrame(() => { balanceOne(g, ks); fill(); fitFacts(); ks.forEach((k) => k.querySelectorAll(RAGSEL).forEach(ragOne)); }); });   // az újrahangolás után a kártyasorok is újra teli sorokra
+      requestAnimationFrame(() => { balanceOne(g, ks); ks.forEach((k) => k.querySelectorAll(RAGSEL).forEach(ragOne)); }); });
   }) : null;
   function watch() { if (!ro) return; pairs().forEach(([g, ks]) => { if (g.dataset.balwatch) return; g.dataset.balwatch = '1'; ks.forEach((k) => ro.observe(k)); }); }
   function start() {
