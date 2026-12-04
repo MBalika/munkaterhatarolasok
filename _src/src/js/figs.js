@@ -315,7 +315,8 @@ strip('statikaVaz', [
   { t: EN ? 'Cantilever' : 'Konzolos fal', d: EN ? 'Free-standing wall fixed in the ground: deep embedment, large moment.' : 'Szabadon álló, a talajban befogott fal: nagy befogási mélység és nyomaték.', ...pimgD(`megtam/st1${EN ? '_en' : ''}`) },
   { t: EN ? 'One level, free' : 'Egy támasz, támaszkodó', d: EN ? 'Supported at one level, freely supported at the toe: short embedment.' : 'Egy szinten megtámasztott, a talpán szabadon támaszkodó fal: rövid befogás.', ...pimgD(`megtam/st2${EN ? '_en' : ''}`) },
   { t: EN ? 'One level, fixed' : 'Egy támasz, befogott', d: EN ? 'Supported at one level and fixed at the toe: longer embedment, smaller span moment.' : 'Egy szinten megtámasztott és befogott fal: hosszabb befogás, kisebb mezőnyomaték.', ...pimgD(`megtam/st3${EN ? '_en' : ''}`) },
-  { t: EN ? 'Several levels' : 'Több támasz', d: EN ? 'Supported at several levels: continuous beam, short embedment.' : 'Több szinten megtámasztott fal: többtámaszú tartó, rövid befogás.', ...pimgD(`megtam/st4${EN ? '_en' : ''}`) },
+  { t: EN ? 'Several levels, free' : 'Több támasz, támaszkodó', d: EN ? 'Supported at several levels, freely supported at the toe: continuous beam, short embedment.' : 'Több szinten megtámasztott, a talpán szabadon támaszkodó fal: többtámaszú tartó, rövid befogás.', ...pimgD(`megtam/st4${EN ? '_en' : ''}`) },
+  { t: EN ? 'Several levels, fixed' : 'Több támasz, befogott', d: EN ? 'Supported at several levels and fixed at the toe: deeper excavation, the embedment works too, and a moment develops at the toe as well.' : 'Több szinten megtámasztott és befogott fal: mélyebb gödör, a befogás is dolgozik, alul is nyomaték ébred.', ...pimgD(`megtam/st5${EN ? '_en' : ''}`) },
 ]);
 
 /* a talajhorgony részei */

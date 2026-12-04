@@ -64,13 +64,13 @@ function integrate(Ltot, pfun, forces, N = 240) {
   return { z, V, M };
 }
 /** Tartó lehajlása rugalmas ágyazással (VEM, EI = 1): w > 0 = a gödör felé. supports: merev megtámasztások mélységei; spring: rugók a gödör alatti szakaszon. */
-function deflect(Ltot, H, load, supports, N = 60) {
+function deflect(Ltot, H, load, supports, N = 60, lamK = 0.22) {
   const ne = N, nn = ne + 1, nd = 2 * nn, le = Ltot / ne;
   const K = Array.from({ length: nd }, () => new Float64Array(nd));
   const F = new Float64Array(nd);
   const k = [[12, 6 * le, -12, 6 * le], [6 * le, 4 * le * le, -6 * le, 2 * le * le], [-12, -6 * le, 12, -6 * le], [6 * le, 2 * le * le, -6 * le, 4 * le * le]].map((r) => r.map((v) => v / (le * le * le)));
   for (let e = 0; e < ne; e++) { const id = [2 * e, 2 * e + 1, 2 * e + 2, 2 * e + 3]; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) K[id[i]][id[j]] += k[i][j]; }
-  const lam = 0.22 * H; const ks = 4 / Math.pow(lam, 4); // ágyazási modulus (relatív)
+  const lam = lamK * H; const ks = 4 / Math.pow(lam, 4); // ágyazási modulus (relatív)
   for (let i = 0; i < nn; i++) {
     const z = i * le;
     const wgt = (i === 0 || i === nn - 1) ? le / 2 : le;
@@ -125,6 +125,23 @@ function wallCalc(o) {
     res.p = net;
     const R2 = 0.5 * (Kpd - Ka) * gam * y * y - R; // a talppontbeli helyettesítő erő
     res.forces = [{ z: a, F: -T, kind: 'T' }, { z: H + x + y, F: R2, kind: 'C' }]; res.supports = [a];
+  } else if (type === 'tobb-befogott') {
+    // több szinten megtámasztott, befogott fal: a legalsó támasz alatt nagyobb szabad szakasz, a talp befogása is dolgozik
+    const nL = o.nL; const a1 = Math.min(1.5, 0.22 * H); const aN = Math.max(a1 + 0.6 * (nL - 1), H - Math.min(4, Math.max(2.2, 0.3 * H)));
+    const as = []; for (let i = 0; i < nL; i++) as.push(a1 + (i * (aN - a1)) / (nL - 1));
+    const p = 0.65 * Ka * gam * H; // Peck-féle látszólagos talajnyomás a gödörfenékig
+    const x = (Ka * H) / (Kpd - Ka), zH = H + x, aL = as[nL - 1];
+    const net = (z) => (z <= H ? p : Ka * gam * z - Kpd * gam * (z - H));
+    // Blum-féle egyenértékű tartó a legalsó támasz és a nulla nyomású pont között
+    let Fn = 0, Mn = 0; const n = 400;
+    for (let i = 0; i < n; i++) { const z = aL + ((i + 0.5) * (zH - aL)) / n; const q = (net(z) * (zH - aL)) / n; Fn += q; Mn += q * (z - aL); }
+    const R = Mn / (zH - aL), Teq = Fn - R;
+    const T = as.map((ai, i) => { const up = i === 0 ? ai : (ai - as[i - 1]) / 2; return { z: ai, T: i === nL - 1 ? p * up + Teq : p * (up + (as[i + 1] - ai) / 2) }; });
+    const y = Math.sqrt((6 * Math.max(R, 0)) / ((Kpd - Ka) * gam));
+    res.d0 = x + y; res.d = x + 1.2 * y; res.Lcalc = H + x + y; res.T = T; res.supports = as; res.peck = p; res.x = x;
+    res.p = net;
+    const R2 = 0.5 * (Kpd - Ka) * gam * y * y - R; // a talppontbeli helyettesítő erő
+    res.forces = [...T.map((t) => ({ z: t.z, F: -t.T, kind: 'T' })), { z: H + x + y, F: R2, kind: 'C' }];
   } else {
     const nL = o.nL; const a1 = Math.min(1.5, 0.22 * H); const aN = Math.max(a1 + 0.6 * (nL - 1), H - 1.2);
     const as = []; for (let i = 0; i < nL; i++) as.push(nL === 1 ? a1 : a1 + (i * (aN - a1)) / (nL - 1));
@@ -162,12 +179,13 @@ function wallCalc(o) {
   return res;
 }
 register('fallabor', (root) => {
-  const { ctrls, viz, out } = shell(root, { foot: '<b>Egyszerűsített, szemléltető számítás</b> – Rankine-féle talajnyomás (K<sub>a</sub>, K<sub>p</sub>), száraz homogén szemcsés talaj, felszíni teher és talajvíz nélkül; a passzív talajnyomást 1/η-val csökkentjük. Konzolos fal: Blum-módszer, d = 1,2·d₀. Egy szinten szabadon támaszkodó: nyomatéki egyensúly a horgonypontra. Egy szinten befogott: Blum-féle egyenértékű tartó, a talp alatti rész 1,2-szeresével. Több szint: Peck-féle 0,65·K<sub>a</sub>·γ·H látszólagos nyomás, a befogás a legalsó támaszra felírt egyensúlyból. Az alakváltozás csak jelleg (rugalmasan ágyazott tartó, torzítva). Részletesen: Földalatti műtárgyak tárgy.' });
+  const { ctrls, viz, out } = shell(root, { foot: '<b>Egyszerűsített, szemléltető számítás</b> – Rankine-féle talajnyomás (K<sub>a</sub>, K<sub>p</sub>), száraz homogén szemcsés talaj, felszíni teher és talajvíz nélkül; a passzív talajnyomást 1/η-val csökkentjük. Konzolos fal: Blum-módszer, d = 1,2·d₀. Egy szinten szabadon támaszkodó: nyomatéki egyensúly a horgonypontra. Egy szinten befogott: Blum-féle egyenértékű tartó, a talp alatti rész 1,2-szeresével. Több szint: Peck-féle 0,65·K<sub>a</sub>·γ·H látszólagos nyomás, a befogás a legalsó támaszra felírt egyensúlyból. Több szint, befogott: a legalsó támasz alatt Blum-féle egyenértékű tartó a nulla nyomású pontig, a talp alatti rész 1,2-szeresével. Az alakváltozás csak jelleg (rugalmasan ágyazott tartó, torzítva).' });
   const sType = seg(ctrls, { label: 'Statikai váz', vert: true, options: [
     { v: 'konzol', t: 'a) Szabadon álló, befogott (konzolos)' },
     { v: 'egy-szabad', t: 'b) Egy szinten megtámasztott, szabadon támaszkodó' },
     { v: 'egy-befogott', t: 'c) Egy szinten megtámasztott, befogott' },
-    { v: 'tobb', t: 'd) Több szinten megtámasztott' },
+    { v: 'tobb', t: 'd) Több szinten megtámasztott, szabadon támaszkodó' },
+    { v: 'tobb-befogott', t: 'e) Több szinten megtámasztott, befogott' },
   ], value: 'egy-szabad' });
   const sH = slider(ctrls, { label: 'Kiemelési mélység', sym: 'H', min: 2, max: 14, step: 0.5, value: 7, unit: 'm' });
   const sPhi = slider(ctrls, { label: 'Belső súrlódási szög', sym: 'φ', min: 22, max: 40, step: 1, value: 32, unit: '°' });
@@ -190,14 +208,17 @@ register('fallabor', (root) => {
   function draw() {
     const type = sType.v;
     sA.el.hidden = !(type === 'egy-szabad' || type === 'egy-befogott');
-    sN.el.hidden = type !== 'tobb';
+    sN.el.hidden = !(type === 'tobb' || type === 'tobb-befogott');
+    // konzolos falnál 7 m-nél mélyebb kiemelés irreális: a csúszka ott megáll
+    sH.input.max = type === 'konzol' ? 7 : 14;
+    if (type === 'konzol') sH.set(Math.min(sH.v, 7), false);
     sA.input.max = Math.max(0.6, sH.v - 1).toFixed(1);
     if (sA.v > sH.v - 1) sA.set(Math.max(0.5, sH.v - 1), false);
     const H = sH.v;
     const r = wallCalc({ type, phi: sPhi.v, gam: sG.v, H, eta: sE.v, a: sA.v, nL: sN.v });
     const Lt = r.Ltot, gam = sG.v, zc = (z) => -Math.min(z, 34), xs = -0.8, items = [];
-    const pa = (z) => (type === 'tobb' && z <= H ? r.peck : r.Ka * gam * z);
-    const ps = (0.36 * Math.max(Lt, 6)) / Math.max(r.Ka * gam * Lt, r.Kpd * gam * (r.Lcalc - H), type === 'tobb' ? r.peck : 0, 1); // a nyomásábrák léptéke (m / kPa)
+    const pa = (z) => (r.peck != null && z <= H ? r.peck : r.Ka * gam * z);
+    const ps = (0.36 * Math.max(Lt, 6)) / Math.max(r.Ka * gam * Lt, r.Kpd * gam * (r.Lcalc - H), r.peck || 0, 1); // a nyomásábrák léptéke (m / kPa)
     // aktív talajnyomás a megtámasztott oldalon (a fal felé mutat)
     const act = []; for (let i = 0; i <= 40; i++) { const z = (i / 40) * r.Lcalc; act.push([xs - pa(z) * ps, zc(z)]); }
     items.push({ k: 'poly', p: [[xs, 0], ...act, [xs, zc(r.Lcalc)]], f: 'rgba(222,74,58,.36)', s: '#ff7b6c', w: 3 });
@@ -206,12 +227,12 @@ register('fallabor', (root) => {
     const pas = []; for (let i = 0; i <= 30; i++) { const z = H + (i / 30) * (r.Lcalc - H); pas.push([r.Kpd * gam * (z - H) * ps, zc(z)]); }
     items.push({ k: 'poly', p: [[0, -H], ...pas, [0, zc(r.Lcalc)]], f: 'rgba(60,140,230,.4)', s: '#7dbcff', w: 3 });
     // támaszerők
-    r.T.forEach((t, i) => items.push({ k: 'arr', a: [3.8, -t.z], b: [1.15, -t.z], s: '#ffb020', w: 7, hd: 26 }, { k: 'txt', p: [4.0, -t.z], al: 'left', size: 26, t: type === 'tobb' ? `T_${i + 1} = ${fmt(t.T, 0)} kN/m` : `T = ${fmt(t.T, 0)} kN/m` }));
+    r.T.forEach((t, i) => items.push({ k: 'arr', a: [3.8, -t.z], b: [1.15, -t.z], s: '#ffb020', w: 7, hd: 26 }, { k: 'txt', p: [4.0, -t.z], al: 'left', size: 26, t: r.T.length > 1 ? `T_${i + 1} = ${fmt(t.T, 0)} kN/m` : `T = ${fmt(t.T, 0)} kN/m` }));
     // a Blum-féle helyettesítő erő és a 20 % többlet határa
     r.forces.filter((f) => f.kind === 'C').forEach((f) => items.push({ k: 'arr', a: [xs - 2.8, zc(f.z)], b: [xs - 0.05, zc(f.z)], s: '#ffffff', w: 6, hd: 24 }, { k: 'txt', p: [xs - 3.0, zc(f.z)], al: 'right', size: 25, t: 'C (Blum)' }));
     if (r.d > r.d0 + 0.01) items.push({ k: 'line', p: [[xs - 0.7, zc(r.Lcalc)], [0.7, zc(r.Lcalc)]], s: '#ffffff', w: 3, dash: [10, 8] });
     // alakváltozás (torzítva)
-    const wd = deflect(Lt, H, pa, r.supports), wmax = Math.max(...wd.map((p) => Math.abs(p[1])), 1e-9), ws = 1.5 / wmax;
+    const wd = deflect(Lt, H, pa, r.supports, 60, type === 'konzol' ? 0.075 : 0.22), wmax = Math.max(...wd.map((p) => Math.abs(p[1])), 1e-9), ws = 1.5 / wmax;
     items.push({ k: 'line', p: wd.map(([z, w]) => [0.14 + w * ws, zc(z)]), s: '#ff4a3a', w: 6, dash: [18, 13], halo: 1 });
     // méretek, feliratok
     items.push({ k: 'dim', a: [10.6, 0], b: [10.6, -H], t: `H = ${fmt(H, 1)} m`, size: 27 }, { k: 'dim', a: [10.6, -H], b: [10.6, zc(Lt)], t: `d = ${fmt(r.d, 1)} m`, size: 27 });
@@ -240,6 +261,7 @@ register('fallabor', (root) => {
       else { title = 'Konzolos fal'; msg = `A fal a passzív talajellenállás révén befogott; a talp körül fordul el (C pont). d = 1,2·d₀ = ${fmt(r.d, 1)} m.`; }
     } else if (type === 'egy-szabad') { title = 'Szabadon támaszkodó talp'; msg = 'Rövidebb fal, de nagyobb mezőnyomaték: a talp kissé elmozdulhat, a fal „két támaszú tartóként” dolgozik (horgony + passzív talajellenállás).'; }
     else if (type === 'egy-befogott') { title = 'Befogott talp'; msg = `Hosszabb fal, de kisebb mezőnyomaték: a talp befogása negatív nyomatékot ébreszt. A nulla nyomatékú pont kb. ${fmt(r.x, 2)} m-rel a gödör alja alatt van.`; }
+    else if (type === 'tobb-befogott') { title = 'Többtámaszú, befogott fal'; msg = `Mélyebb gödörnél a legalsó támasz alatt nagyobb szakasz marad szabadon: itt a befogás is dolgozik, a gödör alja alatt befogási nyomaték alakul ki. A nulla nyomatékú pont kb. ${fmt(r.x, 2)} m-rel a gödör alja alatt van – a fal hosszabb, a legalsó mező nyomatéka kisebb.`; }
     else { title = 'Határozatlan, többtámaszú tartó'; msg = 'Mély gödörnél több szinten kell megtámasztani: a támaszerők itt a Peck-féle látszólagos talajnyomásból, hatásterület alapján adódnak – a valódi eloszlás az építési fázisoktól is függ.'; }
     vd.set(st, title, msg);
   }

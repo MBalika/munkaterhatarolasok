@@ -85,3 +85,15 @@ ab4fb22	=
 be29044	a few cm →
 cc85f4e	head displacement: ${fmt(last[0], 1)} mm
 e03d16e	← neighbouring plot
+3011d2a	<strong>wall supported at several levels, fixed-earth</strong>.
+30e6f22	<strong>wall supported at several levels, free-earth</strong>,
+d4480ee	Structurally, excavation support walls fall into five main types:
+8d834f3	In a deeper excavation a longer part of the wall is left unsupported below the lowest support: here the embedment works too, and a fixing moment develops below the excavation level. The point of zero moment is about ${fmt(r.x, 2)} m below the excavation level – the wall is longer, and the moment in the lowest span is smaller.
+24b4b62	Wall with several supports, fixed toe
+bcc2ac0	e) Supported at several levels, fixed-earth
+3861255	d) Supported at several levels, free-earth
+62d27bc	<b>Simplified, illustrative calculation</b> – Rankine earth pressure (K<sub>a</sub>, K<sub>p</sub>), dry homogeneous granular soil, without surface load or groundwater; the passive earth pressure is reduced by 1/η. Cantilever wall: Blum’s method, d = 1,2·d₀. Supported at one level, free-earth: moment equilibrium about the anchor point. Supported at one level, fixed-earth: Blum’s equivalent beam, with 1,2 times the part below the toe. Several levels: Peck’s apparent pressure 0,65·K<sub>a</sub>·γ·H, the embedment from equilibrium written for the lowest support. Several levels, fixed-earth: below the lowest support Blum’s equivalent beam down to the point of zero pressure, with 1,2 times the part below the toe. The deformation is only qualitative (beam on elastic supports, exaggerated).
+fbe72b9	Supported at several levels and fixed at the toe: deeper excavation, the embedment works too, and a moment develops at the toe as well.
+74aa845	Several levels, fixed
+c3f558b	Supported at several levels, freely supported at the toe: continuous beam, short embedment.
+eaa34f8	Several levels, free

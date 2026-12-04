@@ -114,3 +114,5 @@ figure.mt-fig figcaption { font-size: 13px; color: var(--muted); margin-top: 6px
 @media (max-width: 640px) { .mt-scroll svg.mt-chart { min-width: 620px; } }
 [data-w="fallabor"] .legend > span { display: inline-block; }
 [data-w="fallabor"] .legend > span > i { display: inline-block; vertical-align: -0.12em; margin-right: 0.45em; }
+/* 5.1 statikai vázak: öt oszlop – a cím ne váljon el szótagnál, a vesszőnél törjön */
+.pr-strip[data-n="5"] .pr-col figcaption b { font-size: 15.5px; hyphens: none; -webkit-hyphens: none; }
