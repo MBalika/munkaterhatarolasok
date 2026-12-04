@@ -333,7 +333,7 @@ const TECH = [
   ['topdown', 3, 'Támaszfödém (top-down)', 'Milánói módszer: felülről lefelé', '#topdown', '14'],
   ['szeg', 5, 'Talajszegezés', 'Szegek + háló + lőttbeton, lépcsőnként', '#szegezes', '11'],
   ['fagy', 4, 'Fagyasztott fal', 'Ideiglenes jégfal a talajban', '#fagyasztas', '16'],
-  ['gat', 4, 'Gát élővízben', 'Munkatér a folyómederben', '#gat', '17'],
+  ['gat', 4, 'Gát élővízben', 'Munkatér a folyómederben', '#gat', ''],
   ['vizalatti', 4, 'Víz alatti alaplemez', 'Lehorgonyzás felúszás ellen', '#vizalatti', '18'],
 ];
 // Bélyegkép a technológia-kártyák tetejére: kis jelenet ugyanabból az elemtárból, mint a folyamatsorok (200 × 84, 1 m ≈ 5 px).

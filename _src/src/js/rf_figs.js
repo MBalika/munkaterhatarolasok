@@ -1,6 +1,7 @@
 // C07 – Résfalak: saját, statikus SVG-ábrák (a régi, beszkennelt rajzok helyett)
 // A HTML-ben: <div class="rf-fig…" data-rffig="név"></div> – betöltéskor azonnal kirajzolódnak (nem lusták, így nem ugrál az oldal).
 import { svg, h, pathD } from './core.js';
+import { K } from './scene.js';
 import { rfGrabFig, rfCutterFig, rfSlurryFig } from './rf_proc.js';
 
 /* ------------------------------------------------------------------ rajzsegédek */
@@ -97,18 +98,8 @@ function grab(p, cx, yb, w, open = 0.4) {
   P(g, `M${cx + w / 2 - 3} ${yb - jaw} L${cx + 2} ${yb - jaw} L${cx + 3 + o} ${yb} L${cx + w / 2 + o} ${yb - 3} Z`, 'f-steel2', { style: 'stroke:var(--ink);stroke-width:.8' });
   return { g, top: yb - hh - jaw };
 }
-/** kotró (a résvezető árkához) */
-function excavator(p, x0, y, bucket) {
-  const g = G(p);
-  R(g, x0, y - 9, 62, 9, 'f-steel2', { rx: 4 });
-  R(g, x0 + 6, y - 27, 44, 18, 'f-acc', { rx: 3 });
-  R(g, x0 + 32, y - 38, 16, 12, 'f-steel', { rx: 2 });
-  R(g, x0 + 35, y - 35.5, 10, 6, 'f-sky', { opacity: 0.9 });
-  const sh = [x0 + 10, y - 24], el = [x0 - 22, y - 52];
-  P(g, pathD([sh, el, bucket]), '', { style: 'fill:none;stroke:var(--warn);stroke-width:5;stroke-linecap:round;stroke-linejoin:round' });
-  P(g, `M${bucket[0] - 7} ${bucket[1] - 6} q 2 12 12 9 l 2 -10 z`, 'f-steel2', { style: 'stroke:var(--ink);stroke-width:.8' });
-  return g;
-}
+/** kotró (a résvezető árkához) – a közös kotrókép (proc.js) */
+function excavator(p, x0, y, bucket) { return K.excavator(p, { GY: y }, bucket[0], bucket[1], { tool: 'dig', reach: x0 + 8 - bucket[0] }); }
 
 /* ================================================================== 1. A szakaszos réselés hat lépése */
 const STEPS = [

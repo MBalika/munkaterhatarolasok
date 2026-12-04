@@ -55,3 +55,10 @@ main .steptext.rag { text-align: center !important; }
 .stepbtns { justify-content: center; }
 .w[data-w="mt3d"] .steptext b.dc-sh, .w[data-w="mt3d"] .steptext > b:first-child { display: block; font-family: var(--f-display); font-size: 19px; font-weight: 700; }
 .w[data-w="mt3d"] .steptext b { font-weight: 700; }
+
+/* 2026-12-04 – a felhasználó kérése: a többsoros szövegblokk mindig sorkizárt (mindkét széle egyenes, a jobb széle nem ugrál).
+   A dobozokban az utolsó sor középen áll; a felsorolás utolsó sora balra. Az őr a legalább háromsoros blokkot nem váltja balra/középre zártra. */
+main figcaption, main figcaption > span, main dd > span, main .fact > span, main .mt-use > span, main .dc-modes > .card, main .dc-next > a, main .dc-next a > span,
+main .xref a > span, main a.card-link > span, main a > small, main .dc-cond, main .dc-info, main .rf-figcard > p, main .steptext, main .w .small, main .formula .fl, main .fl,
+main .ctl-hint, main .mt-card-res, main .verdict, main .q-exp, main .tf-item .e, main a[href^="#"] > span, main a.card > span, main div > b + span { text-align: justify !important; text-align-last: center; hyphens: manual; }
+main li, main .card li, main .callout li, main .proscons li, main ul.list > li { text-align: justify; text-align-last: auto; hyphens: manual; }

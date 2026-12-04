@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { register, h, $, $$, fmt, clamp, lerp, slider, seg, toggle, select, stat, cssVar, onTheme, shell, EN } from './core.js';
+import { buildExcavator2, poseExcavator2 } from './exc3d.js';
 
 /* ------------------------------------------------------------------ alapadatok */
 const LP = 14;   // a gödör hossza a metszetsík mögött (a gödör közepén vágunk)
@@ -432,21 +433,8 @@ register('sim3d', (root) => {
     bPivot.children.forEach((c) => { c.userData.off = c.position.clone(); });
   }
   // kotró
-  const exc = new THREE.Group(); scene.add(exc);
-  const arm = new THREE.Group();
-  {
-    exc.add(new THREE.Mesh(boxG(-1.8, 1.8, 0, 0.7, -1.2, 1.2), MAT.excD));
-    exc.add(new THREE.Mesh(boxG(-1.4, 1.4, 0.7, 1.5, -1.1, 1.1), MAT.exc));
-    exc.add(new THREE.Mesh(boxG(-0.2, 1.2, 1.5, 2.6, -1.0, 0.2), MAT.exc));
-    arm.position.set(-1.2, 1.3, 0.3);
-    const boom = new THREE.Mesh(boxG(0, 3.4, -0.2, 0.2, -0.2, 0.2), MAT.exc); boom.rotation.z = 0.55; arm.add(boom);
-    const stick = new THREE.Group(); stick.position.set(2.9, 1.75, 0);
-    const st = new THREE.Mesh(boxG(0, 2.4, -0.15, 0.15, -0.15, 0.15), MAT.exc); st.rotation.z = -1.25; stick.add(st);
-    const bucket = new THREE.Mesh(boxG(0.6, 1.4, -2.6, -1.9, -0.5, 0.5), MAT.excD); stick.add(bucket);
-    arm.add(stick); arm.userData.stick = stick;
-    exc.add(arm);
-    exc.rotation.y = Math.PI; exc.scale.setScalar(0.85);
-  }
+  const exc = buildExcavator2({}); exc.scale.setScalar(1.2); exc.rotation.y = -Math.PI / 2; scene.add(exc);   // a videók részletes kotrója
+  poseExcavator2(exc, { f: 3.6, h: 0.1, phi: -100, load: 0.4 });
 
   let M = null;           // aktuális modell
   let deform = [];        // {mesh, local, map, shape}
@@ -912,7 +900,7 @@ register('sim3d', (root) => {
       phase.set(Math.round(P * 100), false);
       again = true;
       if (P >= 1) { playing = false; playBtn.textContent = '↺ Újra'; }
-      const sw = arm.userData.stick; arm.rotation.z = Math.sin(t / 420) * 0.25; sw.rotation.z = Math.sin(t / 300) * 0.35;
+      { const s1 = Math.sin(((t / 3200) % 1) * 6.283); poseExcavator2(exc, { f: 3.5 - 0.9 * Math.max(0, s1) + 0.3 * Math.min(0, s1), h: -0.15 + 1.3 * Math.max(0, -s1), phi: -100 - 35 * s1, load: s1 < 0 ? 0.6 : 0.2 }); }   // kotrási ciklus: kinyúlás, behúzás, emelés
       needsAnim = applyPhase(P, dt);
     } else if (needsAnim) {
       needsAnim = applyPhase(P, dt); again = again || needsAnim;

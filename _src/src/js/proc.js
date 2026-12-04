@@ -3,6 +3,7 @@
 // itt munkatéri elemekkel bővült; a lépések a BME Építőmérnöki Kar munkatérhatárolási videóinak ábrái alapján készültek.
 // Két nézet: keresztmetszet (gödör, horgony, dúc) és homlokzat a munkatér felől (falszerkezetek készítése).
 // Használat: <div class="pr-strip" data-proc="horgony"></div>
+import { EXS } from './exc_sprites.js';
 import { svg as el, h, EN } from './core.js';
 
 /* ================================================================== alapok */
@@ -410,8 +411,28 @@ function pump(g, M, x) {
   return [x + 41, GY - 41];
 }
 
-/** Kotrógép (kanál nélküli karvéggel); x: a karvég (horog) helye, a gép jobbra. */
+/** Kotrógép – a videók 3D-s kotrójának (kit/excavator.js) oldalnézeti képe, a kért pózban (img/exc/<kulcs>.webp, tools/exc_sprite.py készíti).
+ *  x, tipY: a kanálél (vagy a teher / a szerszám) helye; a gép jobbra áll, a lánctalp a GY szinten. Ha egy pózhoz még nincs kép, a régi rajz a tartalék. */
+const EXK = 70 / 2.9, EXG = { L1: 3.0, L2: 1.65, LB: 0.78, P0: [0.85, 1.29] };   // px / modellegység (a lánctalp 70 px); a modell karhosszai
 function excavator(g, M, x, tipY, o = {}) {
+  const GY = M.GY, tool = o.tool || 'hook', cx = x + (o.reach ?? 64) + 27, D2 = Math.PI / 180;
+  const drop = { vibro: 40, breaker: 30, rotary: 24, mount: 6 }[tool], nb = drop != null, phi = nb ? -90 : tool === 'dig' ? -100 : -150;
+  const tx = tool === 'hook' ? x + 4 : x, ty = nb ? tipY - drop + EXG.LB * EXK : tool === 'hook' ? tipY - 14 : tipY;
+  // elérhetőség: ha a modell valós karjaival nem éri el a pontot, arányosan nagyobb gép kell (s > 1)
+  let s = 1, f, h; for (; s < 2.4; s += 0.05) { f = (cx - tx) / (EXK * s); h = (GY - ty) / (EXK * s); const wf = f - EXG.LB * Math.cos(phi * D2) - EXG.P0[0], wh = h - EXG.LB * Math.sin(phi * D2) - EXG.P0[1], d = Math.hypot(wf, wh); if (d < (EXG.L1 + EXG.L2) * 0.97 && d > 1.5) break; }
+  const q = (v) => Math.round(v * 20), key = `${nb ? 'nb' : tool}_${q(f)}_${q(h)}`, m = EXS[key];
+  if (!m) { try { ((window.__excNeed = window.__excNeed || {})[key] = { key, f: q(f) / 20, h: q(h) / 20, phi, load: tool === 'dig' ? 0.5 : 0, nb }); } catch (e) {} return excavatorOld(g, M, x, tipY, o); }
+  const e = g_(g, { class: 'pr-exc' }), sc = (EXK * s) / m[5], im = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+  im.setAttribute('href', 'img/exc/' + key + '.webp'); im.setAttribute('x', (tx - m[2] * sc).toFixed(2)); im.setAttribute('y', (GY - m[4] * sc).toFixed(2)); im.setAttribute('width', (m[0] * sc).toFixed(2)); im.setAttribute('height', (m[1] * sc).toFixed(2)); im.setAttribute('preserveAspectRatio', 'none'); e.appendChild(im);
+  if (tool === 'hook') { P(e, `M${x + 3} ${tipY - 11} q0 4 -3 4`, SK('dark', 1.4)); Ln(e, x + 1.5, tipY - 8, x, tipY, SK('rope', 1.1)); }
+  else if (tool === 'breaker') { R(e, x - 6, tipY - 32, 12, 22, F('dark2') + `;stroke:${v('dark')};stroke-width:.8`, { rx: 2 }); R(e, x - 2, tipY - 10, 4, 10, F('steel2')); P(e, `M${x - 2} ${tipY} L${x} ${tipY + 4} L${x + 2} ${tipY}Z`, F('steel3')); }
+  else if (tool === 'mount') { R(e, x - 6, tipY - 8, 12, 8, F('dark2') + `;stroke:${v('dark')};stroke-width:.7`, { rx: 2 }); C(e, x, tipY - 4, 1.6, F('steel1')); }
+  else if (tool === 'vibro') { R(e, x - 12, tipY - 40, 24, 30, F('mach') + `;stroke:${v('mach3')};stroke-width:.9`, { rx: 3 }); R(e, x - 12, tipY - 32, 24, 5, F('dark')); C(e, x - 5, tipY - 20, 3.4, F('mach2')); C(e, x + 5, tipY - 20, 3.4, F('mach2')); R(e, x - 6, tipY - 10, 12, 12, F('dark2') + `;stroke:${v('dark')};stroke-width:.8`, { rx: 1.5 }); }
+  else if (tool === 'rotary') { R(e, x - 9, tipY - 26, 18, 20, F('dark2') + `;stroke:${v('dark')};stroke-width:.8`, { rx: 3 }); R(e, x - 5, tipY - 6, 10, 6, F('steel3')); }
+  return { tip: [x, tipY] };
+}
+/** A régi, rajzolt kotró – tartalék, ha egy pózhoz nincs kép. */
+function excavatorOld(g, M, x, tipY, o = {}) {
   const GY = M.GY, e = g_(g, { class: 'pr-exc' });
   const bx = x + (o.reach ?? 64), tx0 = bx - 8, tl = 70;
   R(e, tx0, GY - 13, tl, 13, F('dark'), { rx: 6.5 });

@@ -323,7 +323,6 @@ const SOILS = [
   { n: 'Laza és/vagy telített szemcsés talaj', s: '', ok: false, e: 'Nem alkalmazható: a kiemelt fogás azonnal leomlik, kifolyik.' },
   { n: 'Feltöltés', s: 'kőtörmelék, salak, pernye', ok: false, e: 'Nem alkalmazható: a törmelékes feltöltés nem áll meg, a fúrás is akadályozott.' },
   { n: 'Görgeteges talaj', s: 'nagy kövek, görgetegek', ok: false, e: 'Nem alkalmazható: a fúrás, verés akadályba ütközik.' },
-  { n: 'Magas, áramló talajvíz', s: '', ok: false, e: 'Csak folyamatos víztelenítés mellett – a vízáramlás kimossa a falat.' },
 ];
 register('szegtalaj', (root) => {
   const { viz, out } = shell(root, { layout: 'wide' });
