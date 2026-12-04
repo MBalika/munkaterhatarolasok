@@ -116,3 +116,6 @@ figure.mt-fig figcaption { font-size: 13px; color: var(--muted); margin-top: 6px
 [data-w="fallabor"] .legend > span > i { display: inline-block; vertical-align: -0.12em; margin-right: 0.45em; }
 /* 5.1 statikai vázak: öt oszlop – a cím ne váljon el szótagnál, a vesszőnél törjön */
 .pr-strip[data-n="5"] .pr-col figcaption b { font-size: 15.5px; hyphens: none; -webkit-hyphens: none; }
+/* fal-labor: a kijelzők az ábra alatt, a vezérlőoszlop mellett */
+.w-out.in-viz { margin: 14px 0 0; padding: 0; border: 0; background: transparent; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
+.w-out.in-viz .stat { padding: 9px 8px; }

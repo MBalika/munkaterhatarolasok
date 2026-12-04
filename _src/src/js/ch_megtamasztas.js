@@ -205,6 +205,7 @@ register('fallabor', (root) => {
   viz.append(leg);
   for (const [k, v] of [['--mt-act', 'rgba(222,74,58,.75)'], ['--mt-pas', 'rgba(60,140,230,.8)'], ['--mt-momc', '#f0b429']]) leg.style.setProperty(k, v);
   leg.append(h('span', { html: '<i style="background:transparent;border:1.5px dashed #2f9e62"></i>a fal teherbírása (M<sub>Rd</sub> / 1,35)' }));
+  viz.append(out); out.classList.add('in-viz'); // a kijelzők és az ítéletek közvetlenül az ábra alatt, a vezérlők melletti üres helyen
   const sKa = stat(out, { label: 'Aktív tényező K<sub>a</sub>', d: 3 });
   const sKp = stat(out, { label: 'Passzív tényező K<sub>p</sub>', d: 2 });
   const sD = stat(out, { label: 'Befogási mélység d', unit: 'm', d: 2 });
