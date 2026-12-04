@@ -659,7 +659,7 @@ register('passziv', (root) => {
     const inside = L < (H + d - ha) * ca; // a horgonyfal alja az aktív éken belül
     const state = inside ? 'bad' : L < Lmin ? 'warn' : 'ok';
     const e = ex * H, mv = ex * (state === 'ok' ? 0.2 : state === 'warn' ? 0.4 : 0.75), mvA = mv * (state === 'bad' ? 0.92 : state === 'warn' ? 0.45 : 0.12); // m – torzított elmozdulás
-    const xm = -0.19, items = [];
+    const xm = -0.38, items = [];   // a fal metszeti vonala: az ékek a fal talpától indulnak
     // ékek a metszeten: a fő fal aktív éke és a horgonyfal passzív éke
     items.push({ k: 'poly', p: [[xm, -(H + d)], [xm - xa, 0], [xm, 0]], f: 'rgba(222,74,58,.3)' }, { k: 'line', p: [[xm, -(H + d)], [xm - xa, 0]], s: '#ff5a4a', w: 5, dash: [22, 15], halo: 1 });
     items.push({ k: 'poly', p: [[xm - L, -ha], [xm - xpS, 0], [xm - L, 0]], f: 'rgba(60,140,230,.36)' }, { k: 'line', p: [[xm - L, -ha], [xm - xpS, 0]], s: '#4aa8ff', w: 5, dash: [22, 15], halo: 1 });
@@ -696,10 +696,10 @@ const MT3D = {
     'A lekötött sor alatt folytatódik a kiemelés a <b>következő sor</b> alá, és a ciklus megismétlődik. A befogott szakasz mindig az <b>aktív csúszólapon túl</b> van – ezért olyan hosszú a horgony.',
   ] },
   passziv: { n: 4, name: 'Passzív hátrahorgonyzás – 3D', intro: 'Lépj végig a passzív hátrahorgonyzás építésén! A metszet az egyik horgonyrúd síkjában megy át.', foot: 'Szemléltető 3D-modell valós arányokkal: 4,6 m mély gödör, acél szádfal, a horgonyfal 10 m-rel mögötte, horgonyrudak 0,9 m mélyen, 2,5 m-enként, feszítőzárral; heveder: 2 × U 260.', texts: [
-    'Kotróra szerelt vibrátorral leverik a <b>fő szádfalat</b>, majd mögötte – az aktív éken kívül – a rövidebb <b>horgonyfalat</b>.',
-    'A két fal között keskeny <b>árkokat</b> ásnak, és 0,8–1,0 m mélyen lefektetik a <b>horgonyrudakat</b>. A rudak a fő fal munkatér felőli és a horgonyfal túloldali <b>hevederére</b> támaszkodnak.',
+    'A <b>fő szádfal</b> pallóit vezetőoszlopos gép vibrátora veri le – a pallót segédkötél állítja fel. Mögötte, az aktív éken kívül, kotróra szerelt vibrátorral készül a rövidebb <b>horgonyfal</b>.',
+    'A fő fal előtt először csak a rudak szintje alá emelnek ki. A két fal között keskeny <b>árkokat</b> ásnak, és 0,8–1,0 m mélyen lefektetik a <b>horgonyrudakat</b>. A rudak a fő fal munkatér felőli és a horgonyfal túloldali <b>hevederére</b> támaszkodnak.',
     'A rudakat <b>nem feszítik elő</b>: a feszítőzárral csak a lazaságot veszik ki. Ezután az árkokat rétegenként, tömörítve <b>visszatöltik</b>.',
-    'A fő fal előtt kiemelik a gödröt. A fal <b>néhány centimétert</b> elmozdul, a rudak megfeszülnek, és a horgonyfal előtt kialakul a <b>passzív talajellenállás</b>. A fő fal aktív éke és a horgonyfal passzív éke nem fedheti egymást.',
+    'A fő fal előtt a végső szintig folytatják a kiemelést. A fal <b>néhány centimétert</b> elmozdul, a rudak megfeszülnek, és a horgonyfal előtt kialakul a <b>passzív talajellenállás</b>. A fő fal aktív éke és a horgonyfal passzív éke nem fedheti egymást.',
   ] },
   cso: { n: 5, name: 'Acél csőtámasz – 3D', intro: 'Lépj végig a csőtámaszos munkagödör építésén! Elöl a résfalak és a talaj metszete látszik.', foot: 'Szemléltető 3D-modell valós arányokkal: 16 m széles, 12,4 m mély résfalas gödör, három dúcszint Ø 610-es acélcsövekből 4,5 m-enként; a felső sor a fejgerendára, az alsók HEB 600 mellgerendára támaszkodnak.', texts: [
     'Elkészült a <b>résfal</b> és a <b>fejgerenda</b>. Az első fogásban csak az első dúcszint alá emelnek ki.',

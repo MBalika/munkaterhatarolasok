@@ -225,9 +225,9 @@ fig3d('mtPassziv3d', 'fig_p', [
   [10, 60, 'heveder a horgonyfal mögött', 'waler behind the anchor wall', [192, 149]],
   [10, 104, 'horgonyrúd 0,8–1,0 m mélyen', 'tie rod 0.8–1.0 m deep', [209, 176]],
   [10, 300, 'feszítőzár', 'turnbuckle', [283, 186]],
-  [10, 392, 'horgonyfal (rövid szádfal)', 'anchor wall (short sheet piles)', [144, 214]],
+  [10, 392, 'horgonyfal (rövid szádfal)', 'anchor wall (short sheet piles)', [140, 214]],
   [712, 60, 'heveder (2 × U) a rúdfejekkel', 'waler (2 × U) with the rod ends', [485, 159]],
-  [712, 392, 'fő szádfal', 'main sheet pile wall', [416, 382]],
+  [712, 392, 'fő szádfal', 'main sheet pile wall', [410, 381]],
 ]);
 fig3d('mtCso3d', 'fig_c', [
   [10, 60, 'fejgerenda', 'capping beam', [81, 124]],
