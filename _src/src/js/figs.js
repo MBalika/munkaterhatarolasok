@@ -201,7 +201,7 @@ const fig3d = (name, img, tags) => one(name, 720, 405, (s) => {
 });
 fig3d('mtHorgony3d', 'fig_h', [
   [10, 112, 'szabad szakasz: pászmák védőcsőben', 'free length: strands in a sheath', [288, 196]],
-  [10, 286, 'befogott szakasz: injektált habarcstest', 'fixed length: grouted body', [192, 299]],
+  [10, 346, 'befogott szakasz: injektált habarcstest', 'fixed length: grouted body', [192, 303]],
   [10, 392, 'összemetsző cölöpfal (a metszetben vasalt cölöp)', 'secant pile wall (a reinforced pile in section)', [383, 350]],
   [712, 28, 'fejgerenda', 'capping beam', [388, 88]],
   [712, 66, 'horgonyfejek a hevederen (2 × U)', 'anchor heads on the waler (2 × U)', [441, 146]],
