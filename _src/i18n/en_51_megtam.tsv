@@ -98,3 +98,15 @@ fbe72b9	Supported at several levels and fixed at the toe: deeper excavation, the
 c3f558b	Supported at several levels, freely supported at the toe: continuous beam, short embedment.
 eaa34f8	Several levels, free
 771df27	free-earth support
+35bbab8	Illustrative 3D model at true proportions: Ø 80 cm secant pile wall, 8.6 m deep pit, two anchor rows inclined at 20°, with 6.5 m free and 8.0 m fixed length, at 1.95 m spacing; waler: 2 × U 300.
+2021c6b	M<sub>Ed</sub> = 1,35 · ${fmt(Math.abs(r.Mmax), 0)} = ${fmt(MEd, 0)} kNm/m > M<sub>Rd</sub> = ${fmt(MRd, 0)} kNm/m (utilisation: ${fmt(ut * 100, 0)} %). A thicker wall, stronger reinforcement or more support levels are needed.
+0c554c3	The ${cm} cm diaphragm wall fails in bending
+cec8207	M<sub>Ed</sub> = 1,35 · ${fmt(Math.abs(r.Mmax), 0)} = ${fmt(MEd, 0)} kNm/m ≤ M<sub>Rd</sub> = ${fmt(MRd, 0)} kNm/m (utilisation: ${fmt(ut * 100, 0)} %).
+0e4646d	The ${cm} cm diaphragm wall is adequate in bending
+256246e	RC diaphragm wall · ${fmt(tw * 100, 0)} cm
+ae947e2	Moment resistance M<sub>Rd</sub>
+c846c0b	Design moment M<sub>Ed</sub>
+f090678	Concrete C30/37, steel B500B, tension reinforcement: Ø25 at 15 cm
+046407d	Thickness of the RC diaphragm wall
+86ecd3e	<b>Simplified, illustrative calculation</b> – Rankine earth pressure (K<sub>a</sub>, K<sub>p</sub>), dry homogeneous granular soil, without surface load or groundwater; the passive earth pressure is reduced by 1/η. Cantilever wall: Blum’s method, d = 1,2·d₀. Supported at one level, free-earth: moment equilibrium about the anchor point. Supported at one level, fixed-earth: Blum’s equivalent beam, with 1,2 times the part below the toe. Several levels: Peck’s apparent pressure 0,65·K<sub>a</sub>·γ·H, the embedment from equilibrium written for the lowest support. Several levels, fixed-earth: below the lowest support Blum’s equivalent beam down to the point of zero pressure, with 1,2 times the part below the toe. The deformation is only qualitative (beam on elastic supports, exaggerated). <b>Wall check:</b> a 1 m wide strip of a reinforced concrete diaphragm wall, concrete C30/37 (f<sub>cd</sub> = 20 N/mm²), reinforcing steel B500B (f<sub>yd</sub> = 435 N/mm²), tension reinforcement Ø25 at 15 cm (A<sub>s</sub> = 3272 mm²/m), effective depth d = h − 100 mm. M<sub>Ed</sub> = 1,35·M<sub>max</sub>; M<sub>Rd</sub> = A<sub>s</sub>·f<sub>yd</sub>·(d − x<sub>c</sub>/2), where x<sub>c</sub> = A<sub>s</sub>·f<sub>yd</sub> / (b·f<sub>cd</sub>). Pure bending only: shear, axial force, crack width, the construction stages and the effect of the wall stiffness are not checked.
+1141b01	<i style="background:transparent;border:1.5px dashed #2f9e62"></i>resistance of the wall (M<sub>Rd</sub> / 1,35)
