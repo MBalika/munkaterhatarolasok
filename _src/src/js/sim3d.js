@@ -148,7 +148,7 @@ function evaluate(S) {
   if (sup === 'horgony') {
     let worst = 'ok', longest = 0, under = false, hit = false, softFix = false;
     for (const d of levels) {
-      const x = (H - d) / (Math.tan(theta) + Math.tan(ALPHA));
+      const x = (toe - d) / (Math.tan(theta) + Math.tan(ALPHA));   // a szakadólap a fal talpától indul (45° + φ/2)
       const Lf = Math.max(4, x / Math.cos(ALPHA) + 1.5), Lb = 6, L = Lf + Lb;
       anchors.push({ d, Lf, Lb, L });
       longest = Math.max(longest, L);
@@ -741,8 +741,8 @@ register('sim3d', (root) => {
     // aktív csúszólap (konzolos, horgony, szegezés)
     if (M.sup === 'konzolos' || M.sup === 'horgony' || M.szeg) {
       const mat = DASH.slip;
-      const w = M.H / Math.tan(M.theta);
-      dline([[hb + tw, -M.H], [hb + tw + w, 0]], mat); dline([[-hb - tw, -M.H], [-hb - tw - w, 0]], mat);
+      const yb = M.szeg ? M.H : M.toe, w = yb / Math.tan(M.theta);   // befogott falnál a fal talpától, szegezett falnál (nincs befogás) a gödörfenéktől
+      dline([[hb + tw, -yb], [hb + tw + w, 0]], mat); dline([[-hb - tw, -yb], [-hb - tw - w, 0]], mat);
     }
   }
 
