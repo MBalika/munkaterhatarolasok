@@ -207,6 +207,20 @@ fig3d('mtHorgony3d', 'fig_h', [
   [712, 66, 'horgonyfejek a hevederen (2 × U)', 'anchor heads on the waler (2 × U)', [441, 146]],
   [712, 392, 'kiemelés: mindig csak a következő sor alá', 'excavation: only to below the next row', [570, 312]],
 ]);
+fig3d('mtKorr3d', 'fig_korr', [
+  [10, 24, 'habarcstest', 'grout body', [161, 85]],
+  [118, 24, 'csupasz pászmák távtartókkal', 'bare strands with spacers', [315, 118]],
+  [560, 24, 'pászmánként védőcső', 'sheath on each strand', [470, 122]],
+  [712, 24, 'furatkitöltő habarcs', 'borehole grout', [629, 98]],
+  [10, 150, 'IDEIGLENES', 'TEMPORARY', [78, 112]],
+  [10, 244, 'ÁLLANDÓ', 'PERMANENT', [92, 262]],
+  [10, 356, 'külső habarcs', 'outer grout', [149, 300]],
+  [10, 392, 'bordás védőcső', 'corrugated sheath', [226, 292]],
+  [150, 392, 'belső habarcs', 'inner grout', [289, 292]],
+  [290, 392, 'pászmák', 'strands', [351, 286]],
+  [560, 392, 'pászmánként védőcső', 'sheath on each strand', [423, 293]],
+  [712, 356, 'sima védőcső', 'smooth sheath', [503, 306]],
+]);
 fig3d('mtPassziv3d', 'fig_p', [
   [10, 60, 'heveder a horgonyfal mögött', 'waler behind the anchor wall', [192, 149]],
   [10, 104, 'horgonyrúd 0,8–1,0 m mélyen', 'tie rod 0.8–1.0 m deep', [209, 176]],
@@ -441,6 +455,7 @@ one('milano3d', 640, 400, (s) => {
 /* a horgonyok felhasználási területei – kis jelenetek */
 const UW = 260, UH = 170;
 // a kilenc alkalmazás kis képe a megtam 3D-jelenet ?mode=use módjából készült (img/megtam/use_<név>.jpg)
+for (const k of ['kabel', 'rud', 'onfuro', 'esernyo', 'expand', 'nyomott', 'tobb', 'vissza', 'frp', 'csavar', 'kozet', 'mikro']) one('tip_' + k, UW, UH, (s) => { s.textContent = ''; svg('image', { href: `img/megtam/tip_${k}.jpg?v=__VID_V__`, x: 0, y: 0, width: UW, height: UH, preserveAspectRatio: 'xMidYMid slice' }, s); });
 for (const k of ['tamfal', 'alagut', 'hidfo', 'felusz', 'torony', 'viz', 'szikla', 'kikoto', 'regi']) one('use_' + k, UW, UH, (s) => { s.textContent = ''; svg('image', { href: `img/megtam/use_${k}.jpg?v=__VID_V__`, x: 0, y: 0, width: UW, height: UH, preserveAspectRatio: 'xMidYMid slice' }, s); });
 
 /* ================================================================== 4. fejezet: falszerkezetek (galériaképek, 400 × 300) */

@@ -1,0 +1,58 @@
+cfa3dde	Top: the layers of a temporary strand anchor; bottom: those of a permanent one – the fixed length on the left, the free length on the right. In a temporary anchor the strands are sheathed only along the free length; a permanent anchor sits in a corrugated sheath along its full length, grouted inside as well.
+0bfb17d	The grouted length “locks” into the ground: the force is transferred by shaft friction between the fixed length and the soil. It works well in <strong>dense granular soil</strong> (<span class="nw">e ≤ 0,6</span>) and in <strong>hard clay</strong> (<span class="nw">I<sub>c</sub> &gt; 1,0</span>). In soft clay the expander body anchor is an option, and for small, temporary loads the mechanical anchor. Where stray currents occur, electrically isolated anchors are used.
+832c470	Where does a grouted fixed length work well?
+d831dc7	A steel bar grouted along its full length, without prestress: under base slabs, against uplift and overturning.
+f212a26	Tension micropile
+9192a92	In rock a straight borehole and a shorter fixed length are enough. In tunnels and on rock slopes short, fully bonded rock bolts are used as well.
+ef444ad	Rock anchor
+8ac3194	A steel shaft with helical plates, screwed into the ground: no grouting, can be loaded at once. For small loads.
+0617e64	Screw (helical) anchor
+9ebde1a	Glass- or carbon-fibre bar: does not corrode, and can be drilled or cut through later.
+f6d75ae	Non-metallic (FRP) anchor
+deb4681	The strands are weakened at the start of the fixed length and can be pulled out one by one when the work is finished. Important under a neighbouring plot.
+52dafd3	Removable anchor
+18defe9	Several units of different length in one borehole: the shaft friction is distributed more evenly and the capacity is higher.
+8d32ba6	Multiple-unit anchor
+ba24105	The tendon runs in a sheath along its full length and the force is transferred by a compression element at the far end: the grout body is in compression and does not crack.
+0bb2a35	Compression-type anchor
+b0df297	A steel body placed in the borehole is “inflated” with cement grout; it is held by passive earth resistance. Favourable in soft clay.
+bdbbcc3	Expander body anchor
+b59e064	Driven into the ground; when stressed, its wings open and mobilise passive earth resistance. For small loads, temporary use.
+ed3e369	Mechanical (“umbrella”) anchor
+4499a93	The hollow bar is drill rod and grout pipe in one, and the drill bit stays in the hole. In collapsing ground it needs no casing.
+db185aa	Self-drilling bar anchor
+4061329	Threaded steel bar, locked off with a bearing plate and a nut. For smaller loads; can be temporary or permanent.
+2ecf10d	Grouted bar anchor
+a05124a	A bundle of prestressing strands, locked off with wedges. The general solution for large loads – the most common type in Hungary.
+bc53522	Grouted strand anchor
+c829509	<b>By fabrication</b><span>Factory-made product</span><span>Assembled on site: for temporary anchors only</span>
+d1efaae	<b>By tendon</b><span>Steel prestressing strand: general use, large loads</span><span>Steel bar (threaded): smaller loads</span><span>Glass- or carbon-fibre bar (FRP): does not corrode</span>
+5e284ef	<b>By type of fixing</b><span>Grouted fixed length: shaft friction</span><span>Mechanical device (e.g. “umbrella”)</span><span>Expander body</span>
+dd56c1f	<b>By service life</b><span>Temporary: up to 2 years (e.g. excavation support)</span><span>Permanent: for the life of the structure (e.g. a bridge abutment)</span><span>Corrosion protection depends on the environment and the service life.</span>
+5c15ca4	Ground anchors are classified by service life, type of fixing, tendon and fabrication. For excavations a <strong>temporary strand anchor with a grouted fixed length</strong> is used almost always – this is the one the chapter presents in detail –, but the other types need to be known as well. A prestressing strand is also called a tendon cable, and a strand anchor a cable anchor.
+27015fc	Types of anchors
+59c0f28	smooth sheath
+0c87897	sheath on each strand
+665b8b0	strands
+ad15054	inner grout
+9e05914	corrugated sheath
+2c4c4b9	outer grout
+c076ef4	PERMANENT
+3ff17f8	borehole grout
+2b40bc8	bare strands with spacers
+72bfc8e	An anchor made for the life of the structure: it sits in a corrugated sheath along its full length, grouted inside as well; it can be checked and restressed.
+9dd05d4	permanent anchor
+c1b9328	A steel body placed in the borehole is “inflated” with cement grout; the anchor is held by passive earth resistance – favourable in soft clay.
+dea3386	expander body anchor
+f7ad673	A temporary strand anchor whose strands can be pulled out of the fixed length one by one when the work is finished.
+f306ef7	removable anchor
+40e67a5	A grouted anchor made with a threaded steel bar: for smaller loads; locked off at the head with a bearing plate and a nut.
+cfbca2d	bar anchor
+0e7e681	An anchor made of prestressing strands with a grouted fixed length: the general solution for large loads; the strands are locked off in the head with conical wedges.
+fadd5b8	strand anchor
+15f0299	The strand anchor is the general solution for large loads; the threaded bar suits smaller loads.
+8bb4edc	A strand anchor is generally made for a larger load than a bar anchor.
+a882ab1	An anchor with a grouted fixed length, by contrast, transfers the force by shaft friction – favourable in dense granular soil and hard clay.
+eee04a3	Mechanical (“umbrella”) and expander body anchors are held by passive earth resistance, not by shaft friction.
+29535ac	Only temporary anchors may be assembled on site; a permanent anchor is a factory-made product in a corrugated sheath along its full length.
+8612482	A permanent ground anchor can also be assembled on site.

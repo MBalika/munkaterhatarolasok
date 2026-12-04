@@ -119,3 +119,14 @@ figure.mt-fig figcaption { font-size: 13px; color: var(--muted); margin-top: 6px
 /* fal-labor: a kijelzők az ábra alatt, a vezérlőoszlop mellett */
 .w-out.in-viz { margin: 14px 0 0; padding: 0; border: 0; background: transparent; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
 .w-out.in-viz .stat { padding: 9px 8px; }
+/* 5.2 A horgonyok fajtái: osztályozás négy dobozban, típuskártyák képpel */
+.mt-oszt { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.mt-oszt > div { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px 12px 14px; text-align: center; display: flex; flex-direction: column; gap: 7px; }
+.mt-oszt b { font: 800 15.5px/1.2 var(--f-display); letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); }
+.mt-oszt span { font-size: 13.5px; line-height: 1.4; color: var(--ink2); text-align: center; hyphens: manual; }
+.mt-oszt span + span { border-top: 1px dashed var(--line); padding-top: 7px; }
+.mt-tip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mt-tip .mt-use b { display: block; padding: 9px 10px 0; font-size: 14px; font-weight: 700; line-height: 1.25; text-align: center; color: var(--ink); }
+.mt-tip .mt-use span { padding: 5px 10px 12px; font-size: 13px; font-weight: 400; line-height: 1.4; text-align: center; color: var(--ink2); hyphens: manual; }
+@media (max-width: 1000px) { .mt-oszt { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mt-tip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .mt-tip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mt-oszt { grid-template-columns: 1fr; } }
