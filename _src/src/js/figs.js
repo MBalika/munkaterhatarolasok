@@ -175,7 +175,7 @@ strip('mtHorgony', [
 strip('mtPassziv', [
   pimg('megtam/p1', EN ? 'Wall and anchor wall' : 'Fal és horgonyfal', EN ? 'The main wall is driven, and outside the active wedge forming behind it the anchor wall (a driven I-section, a short sheet pile wall or a row of piles).' : 'Leverik a fő falat, és a mögötte kialakuló aktív éken kívül a horgonyfalat (levert I-tartót, rövid szádfalat vagy cölöpsort).'),
   pimg('megtam/p2', EN ? 'Trenches, tie rods' : 'Árok, horgonyrudak', EN ? 'The rods are laid in narrow trenches 0.8–1.0 m below the surface and connected to the walers of the two walls.' : 'A felszín alatt 0,8–1,0 m-re, keskeny árkokban fektetik le a rudakat, és a két fal hevederéhez kötik.'),
-  pimg('megtam/p3', EN ? 'Slack out, backfill' : 'Lazaság ki, visszatöltés', EN ? 'No prestress: the turnbuckle only takes out the slack, then the trenches are backfilled and compacted in layers.' : 'Nem feszítik elő: a feszítőzárral csak a lazaságot veszik ki, majd az árkokat rétegenként tömörítve visszatöltik.'),
+  pimg('megtam/p3', EN ? 'Pulling taut, backfill' : 'Feszesre húzás, visszatöltés', EN ? 'No prestress: the turnbuckle only pulls the rods taut, then the trenches are backfilled and compacted in layers.' : 'Nem feszítik elő: a feszítőzárral csak feszesre húzzák a rudakat, majd az árkokat rétegenként tömörítve visszatöltik.'),
   pimg('megtam/p4', EN ? 'Excavation' : 'Kiemelés', EN ? 'During excavation the wall moves a few centimetres, the rod is tensioned, and passive earth resistance develops in front of the anchor wall.' : 'Kiemeléskor a fal néhány centimétert elmozdul, a rúd megfeszül, és a horgonyfal előtt kialakul a passzív talajellenállás.'),
 ]);
 strip('mtCso', [

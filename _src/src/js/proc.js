@@ -2167,7 +2167,7 @@ PROC.passziv = {
       tag(g, 44, 98, EN ? 'anchor wall' : 'horgonyfal', { anchor: 'middle', to: [PA, M.GY - 4] });
       tag(g, 210, 98, 'szádfal', { anchor: 'middle', to: [PW, M.GY - 6] });
     } },
-    { w: 260, t: 'Horgonyrúd', d: 'A felszín alatt 0,8–1,0 m-re keskeny árokban fektetik le a rudat, és a két fal hevederéhez kötik. Nem feszítik elő: csak a lazaságot veszik ki.', draw(g, M) {
+    { w: 260, t: 'Horgonyrúd', d: 'A felszín alatt 0,8–1,0 m-re keskeny árokban fektetik le a rudat, és a két fal hevederéhez kötik. Nem feszítik elő: csak feszesre húzzák.', draw(g, M) {
       pitP(g, M, [[PA + 3, M.GY], [PA + 3, PY + 9], [PW - 2, PY + 9], [PW - 2, M.GY]]);
       pWalls(g, M, { wedge: false });
       pRod(g, M);
