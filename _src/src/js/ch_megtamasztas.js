@@ -93,6 +93,12 @@ function deflect(Ltot, H, load, supports, N = 60, lamK = 0.22) {
   const out = []; for (let i = 0; i < nn; i++) out.push([i * le, x[2 * i]]);
   return out;
 }
+/** támaszszintek mélysége: n ≥ 3 esetén egyenletesen a1 és (H − gap) között; n = 2 esetén a háromszintes kiosztás felső két szintje */
+function supLevels(H, n, gap) {
+  const a1 = Math.min(1.5, 0.22 * H), base = Math.max(3, n), aN = Math.min(Math.max(a1 + 0.5 * (base - 1), H - gap), Math.max(a1 + 0.3 * (base - 1), H - 0.5));
+  const as = []; for (let i = 0; i < n; i++) as.push(a1 + (i * (aN - a1)) / (base - 1));
+  return as;
+}
 function wallCalc(o) {
   const { type, phi, gam, H, eta } = o;
   const Ka = Math.tan(rad(45 - phi / 2)) ** 2, Kp = Math.tan(rad(45 + phi / 2)) ** 2, Kpd = Kp / eta;
@@ -127,8 +133,7 @@ function wallCalc(o) {
     res.forces = [{ z: a, F: -T, kind: 'T' }, { z: H + x + y, F: R2, kind: 'C' }]; res.supports = [a];
   } else if (type === 'tobb-befogott') {
     // több szinten megtámasztott, befogott fal: a legalsó támasz alatt nagyobb szabad szakasz, a talp befogása is dolgozik
-    const nL = o.nL; const a1 = Math.min(1.5, 0.22 * H); const aN = Math.max(a1 + 0.6 * (nL - 1), H - Math.min(4, Math.max(2.2, 0.3 * H)));
-    const as = []; for (let i = 0; i < nL; i++) as.push(a1 + (i * (aN - a1)) / (nL - 1));
+    const nL = o.nL, as = supLevels(H, nL, Math.min(4.5, Math.max(3.0, 0.35 * H)));
     const p = 0.65 * Ka * gam * H; // Peck-féle látszólagos talajnyomás a gödörfenékig
     const x = (Ka * H) / (Kpd - Ka), zH = H + x, aL = as[nL - 1];
     const net = (z) => (z <= H ? p : Ka * gam * z - Kpd * gam * (z - H));
@@ -143,8 +148,7 @@ function wallCalc(o) {
     const R2 = 0.5 * (Kpd - Ka) * gam * y * y - R; // a talppontbeli helyettesítő erő
     res.forces = [...T.map((t) => ({ z: t.z, F: -t.T, kind: 'T' })), { z: H + x + y, F: R2, kind: 'C' }];
   } else {
-    const nL = o.nL; const a1 = Math.min(1.5, 0.22 * H); const aN = Math.max(a1 + 0.6 * (nL - 1), H - 1.2);
-    const as = []; for (let i = 0; i < nL; i++) as.push(nL === 1 ? a1 : a1 + (i * (aN - a1)) / (nL - 1));
+    const nL = o.nL, as = supLevels(H, nL, Math.min(3.0, Math.max(2.0, 0.25 * H)));
     const p = 0.65 * Ka * gam * H; // Peck-féle látszólagos talajnyomás homokra
     const T = as.map((ai, i) => {
       const up = i === 0 ? ai : (ai - as[i - 1]) / 2;
@@ -179,7 +183,7 @@ function wallCalc(o) {
   return res;
 }
 register('fallabor', (root) => {
-  const { ctrls, viz, out } = shell(root, { foot: '<b>Egyszerűsített, szemléltető számítás</b> – Rankine-féle talajnyomás (K<sub>a</sub>, K<sub>p</sub>), száraz homogén szemcsés talaj, felszíni teher és talajvíz nélkül; a passzív talajnyomást 1/η-val csökkentjük. Konzolos fal: Blum-módszer, d = 1,2·d₀. Egy szinten szabadon támaszkodó: nyomatéki egyensúly a horgonypontra. Egy szinten befogott: Blum-féle egyenértékű tartó, a talp alatti rész 1,2-szeresével. Több szint: Peck-féle 0,65·K<sub>a</sub>·γ·H látszólagos nyomás, a befogás a legalsó támaszra felírt egyensúlyból. Több szint, befogott: a legalsó támasz alatt Blum-féle egyenértékű tartó a nulla nyomású pontig, a talp alatti rész 1,2-szeresével. Az alakváltozás csak jelleg (rugalmasan ágyazott tartó, torzítva). <b>A fal ellenőrzése:</b> vasbeton résfal 1 m széles sávja, C30/37 beton (f<sub>cd</sub> = 20 N/mm²), B500B betonacél (f<sub>yd</sub> = 435 N/mm²), húzott vasalás Ø25/15 cm (A<sub>s</sub> = 3272 mm²/m), hasznos magasság d = h − 100 mm. M<sub>Ed</sub> = 1,35·M<sub>max</sub>; M<sub>Rd</sub> = A<sub>s</sub>·f<sub>yd</sub>·(d − x<sub>c</sub>/2), ahol x<sub>c</sub> = A<sub>s</sub>·f<sub>yd</sub> / (b·f<sub>cd</sub>). Csak tiszta hajlítás: a nyírást, a normálerőt, a repedéstágasságot, az építési fázisokat és a fal merevségének hatását nem vizsgáljuk.' });
+  const { ctrls, viz, out } = shell(root, { foot: '<b>Egyszerűsített, szemléltető számítás</b> – Rankine-féle talajnyomás (K<sub>a</sub>, K<sub>p</sub>), száraz homogén szemcsés talaj (γ = 19 kN/m³), felszíni teher és talajvíz nélkül; a passzív talajnyomást η = 1,35 · 1,4 = 1,89-cel osztjuk. Konzolos fal: Blum-módszer, d = 1,2·d₀. Egy szinten szabadon támaszkodó: nyomatéki egyensúly a horgonypontra. Egy szinten befogott: Blum-féle egyenértékű tartó, a talp alatti rész 1,2-szeresével. Több szint: Peck-féle 0,65·K<sub>a</sub>·γ·H látszólagos nyomás, a befogás a legalsó támaszra felírt egyensúlyból. Több szint, befogott: a legalsó támasz alatt Blum-féle egyenértékű tartó a nulla nyomású pontig, a talp alatti rész 1,2-szeresével. Az alakváltozás csak jelleg (rugalmasan ágyazott tartó, torzítva). <b>A fal ellenőrzése:</b> vasbeton résfal 1 m széles sávja, C30/37 beton (f<sub>cd</sub> = 20 N/mm²), B500B betonacél (f<sub>yd</sub> = 435 N/mm²), húzott vasalás Ø25/15 cm (A<sub>s</sub> = 3272 mm²/m), hasznos magasság d = h − 100 mm. M<sub>Ed</sub> = 1,35·M<sub>max</sub>; M<sub>Rd</sub> = A<sub>s</sub>·f<sub>yd</sub>·(d − x<sub>c</sub>/2), ahol x<sub>c</sub> = A<sub>s</sub>·f<sub>yd</sub> / (b·f<sub>cd</sub>). Csak tiszta hajlítás: a nyírást, a normálerőt, a repedéstágasságot, az építési fázisokat és a fal merevségének hatását nem vizsgáljuk.' });
   const sType = seg(ctrls, { label: 'Statikai váz', vert: true, options: [
     { v: 'konzol', t: 'a) Szabadon álló, befogott (konzolos)' },
     { v: 'egy-szabad', t: 'b) Egy szinten megtámasztott, szabadon támaszkodó' },
@@ -189,13 +193,13 @@ register('fallabor', (root) => {
   ], value: 'egy-szabad' });
   const sH = slider(ctrls, { label: 'Kiemelési mélység', sym: 'H', min: 2, max: 14, step: 0.5, value: 7, unit: 'm' });
   // a fal: vasbeton résfal – a vastagság a hajlítási ellenőrzéshez kell
-  const sW = seg(ctrls, { label: 'Vasbeton résfal vastagsága', options: [{ v: 0.6, t: '60 cm' }, { v: 0.8, t: '80 cm' }, { v: 1.0, t: '100 cm' }], value: 0.6 });
+  const sW = seg(ctrls, { label: 'Vasbeton résfal vastagsága', options: [{ v: 0.4, t: '40 cm' }, { v: 0.6, t: '60 cm' }, { v: 0.8, t: '80 cm' }], value: 0.6 });
   sW.el.append(h('span', { class: 'ctl-hint', html: 'C30/37 beton, B500B betonacél, húzott vasalás: Ø25/15 cm' }));
   const sPhi = slider(ctrls, { label: 'Belső súrlódási szög', sym: 'φ', min: 22, max: 40, step: 1, value: 32, unit: '°' });
-  const sG = slider(ctrls, { label: 'Térfogatsúly', sym: 'γ', min: 16, max: 21, step: 0.5, value: 19, unit: 'kN/m³' });
   const sA = slider(ctrls, { label: 'Horgony / dúc szintje', sym: 'a', min: 0.5, max: 4, step: 0.1, value: 1.5, unit: 'm' });
   const sN = slider(ctrls, { label: 'Támaszszintek száma', sym: 'n', min: 2, max: 4, step: 1, value: 3 });
-  const sE = slider(ctrls, { label: 'Biztonság a passzív oldalon', sym: 'η', min: 1, max: 2, step: 0.1, value: 1.5, hint: 'K<sub>p,d</sub> = K<sub>p</sub> / η' });
+  const GAM = 19, ETA = 1.89; // rögzített: a talaj térfogatsúlya és a passzív oldali biztonság (1,35 · 1,4)
+  ctrls.append(h('div', { class: 'ctl' }, h('span', { class: 'ctl-lab', html: 'Rögzített adatok' }), h('span', { class: 'ctl-hint', html: 'Térfogatsúly: γ = 19 kN/m³<br>Biztonság a passzív oldalon: η = 1,35 · 1,4 = 1,89 (Eurocode 7), K<sub>p,d</sub> = K<sub>p</sub> / η' })));
   const L3 = lab3d(viz, 'horgony', 'fal', 'Fal-labor: talajnyomás, befogás, nyomaték');
   const leg = h('div', { class: 'legend', html: '<span><i style="background:var(--mt-act)"></i>aktív talajnyomás</span><span><i style="background:var(--mt-pas)"></i>passzív talajellenállás (K<sub>p</sub>/η)</span><span><i style="background:var(--accent)"></i>megtámasztás</span><span><i style="background:transparent;border:1.5px dashed var(--bad)"></i>alakváltozás (torzítva)</span><span><i style="background:var(--mt-momc)"></i>nyomatéki ábra M(z)</span>' });
   viz.append(leg);
@@ -223,11 +227,11 @@ register('fallabor', (root) => {
     sA.input.max = Math.max(0.6, sH.v - 1).toFixed(1);
     if (sA.v > sH.v - 1) sA.set(Math.max(0.5, sH.v - 1), false);
     const H = sH.v;
-    const r = wallCalc({ type, phi: sPhi.v, gam: sG.v, H, eta: sE.v, a: sA.v, nL: sN.v });
+    const r = wallCalc({ type, phi: sPhi.v, gam: GAM, H, eta: ETA, a: sA.v, nL: sN.v });
     // a résfal hajlítási ellenőrzése (1 m széles sáv): C30/37, B500B, Ø25/15 cm húzott vasalás, d = h − 100 mm
     const tw = sW.v, As = (Math.PI * 12.5 * 12.5) / 0.15, fcd = 30 / 1.5, fyd = 500 / 1.15, dEff = tw * 1000 - 100, xc = (As * fyd) / (1000 * fcd);
     const MRd = (As * fyd * (dEff - xc / 2)) / 1e6, MEd = 1.35 * Math.abs(r.Mmax), ut = MEd / MRd, wOk = ut <= 1;
-    const Lt = r.Ltot, gam = sG.v, zc = (z) => -Math.min(z, 34), xs = -tw, items = [];
+    const Lt = r.Ltot, gam = GAM, zc = (z) => -Math.min(z, 34), xs = -tw, items = [];
     const pa = (z) => (r.peck != null && z <= H ? r.peck : r.Ka * gam * z);
     const ps = (0.36 * Math.max(Lt, 6)) / Math.max(r.Ka * gam * Lt, r.Kpd * gam * (r.Lcalc - H), r.peck || 0, 1); // a nyomásábrák léptéke (m / kPa)
     // aktív talajnyomás a megtámasztott oldalon (a fal felé mutat)
@@ -283,7 +287,7 @@ register('fallabor', (root) => {
     if (wOk) vw.set('ok', `A ${cm} cm-es résfal hajlításra megfelel`, `M<sub>Ed</sub> = 1,35 · ${fmt(Math.abs(r.Mmax), 0)} = ${fmt(MEd, 0)} kNm/m ≤ M<sub>Rd</sub> = ${fmt(MRd, 0)} kNm/m (kihasználtság: ${fmt(ut * 100, 0)} %).`);
     else vw.set('bad', `A ${cm} cm-es résfal hajlításra nem felel meg`, `M<sub>Ed</sub> = 1,35 · ${fmt(Math.abs(r.Mmax), 0)} = ${fmt(MEd, 0)} kNm/m > M<sub>Rd</sub> = ${fmt(MRd, 0)} kNm/m (kihasználtság: ${fmt(ut * 100, 0)} %). Vastagabb fal, erősebb vasalás vagy több megtámasztási szint kell.`);
   }
-  [sType, sH, sPhi, sG, sA, sN, sE, sW].forEach((s) => s.on(draw));
+  [sType, sH, sPhi, sA, sN, sW].forEach((s) => s.on(draw));
   draw();
 });
 
