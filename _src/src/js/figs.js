@@ -307,7 +307,7 @@ function vazScene(s, k) {
   S.dimV(W - 16, GY, dig, 'h', { side: -1 });
   S.dimV(W - 16, dig, bot, 't', { side: -1 });
   if (k === 0 || k === 2) S.tag(xw + 16, bot - 6, EN ? 'fixed' : 'befogás', { fs: 10, anchor: 'start' });
-  if (k === 1 || k === 3) S.tag(xw + 16, bot - 4, EN ? 'free support' : 'szabad támaszkodás', { fs: 10, anchor: 'start' });
+  if (k === 1 || k === 3) S.tag(xw + 16, bot - 4, EN ? 'free support' : 'szabadon támaszkodó', { fs: 10, anchor: 'start' });
   return S;
 }
 const pimgD = (name) => { const p = pimg(name, '', ''); return { W: p.W, H: p.H, draw: p.draw }; };   // 3D-ből renderelt csempe (a felirat a képen van, nyelvenként külön kép)
