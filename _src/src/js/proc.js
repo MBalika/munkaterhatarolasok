@@ -4,6 +4,7 @@
 // Két nézet: keresztmetszet (gödör, horgony, dúc) és homlokzat a munkatér felől (falszerkezetek készítése).
 // Használat: <div class="pr-strip" data-proc="horgony"></div>
 import { EXS } from './exc_sprites.js';
+import { rtSprite } from './exc_rt.js';
 import { svg as el, h, EN } from './core.js';
 
 /* ================================================================== alapok */
@@ -420,10 +421,11 @@ function excavator(g, M, x, tipY, o = {}) {
   const tx = tool === 'hook' ? x + 4 : x, ty = nb ? tipY - drop + EXG.LB * EXK : tool === 'hook' ? tipY - 14 : tipY;
   // elérhetőség: ha a modell valós karjaival nem éri el a pontot, arányosan nagyobb gép kell (s > 1)
   let s = 1, f, h; for (; s < 2.4; s += 0.05) { f = (cx - tx) / (EXK * s); h = (GY - ty) / (EXK * s); const wf = f - EXG.LB * Math.cos(phi * D2) - EXG.P0[0], wh = h - EXG.LB * Math.sin(phi * D2) - EXG.P0[1], d = Math.hypot(wf, wh); if (d < (EXG.L1 + EXG.L2) * 0.97 && d > 1.5) break; }
-  const q = (v) => Math.round(v * 20), key = `${nb ? 'nb' : tool}_${q(f)}_${q(h)}`, m = EXS[key];
-  if (!m) { try { ((window.__excNeed = window.__excNeed || {})[key] = { key, f: q(f) / 20, h: q(h) / 20, phi, load: tool === 'dig' ? 0.5 : 0, nb }); } catch (e) {} return excavatorOld(g, M, x, tipY, o); }
+  const q = (v) => Math.round(v * 20), key = `${nb ? 'nb' : tool}_${q(f)}_${q(h)}`, pose = { key, f: q(f) / 20, h: q(h) / 20, phi, load: tool === 'dig' ? 0.5 : 0, nb }, m = EXS[key] || rtSprite(key, pose);
+  if (!EXS[key]) { try { (window.__excNeed = window.__excNeed || {})[key] = pose; } catch (e) {} }
+  if (!m) return excavatorOld(g, M, x, tipY, o);
   const e = g_(g, { class: 'pr-exc' }), sc = (EXK * s) / m[5], im = document.createElementNS('http://www.w3.org/2000/svg', 'image');
-  im.setAttribute('href', 'img/exc/' + key + '.webp'); im.setAttribute('x', (tx - m[2] * sc).toFixed(2)); im.setAttribute('y', (GY - m[4] * sc).toFixed(2)); im.setAttribute('width', (m[0] * sc).toFixed(2)); im.setAttribute('height', (m[1] * sc).toFixed(2)); im.setAttribute('preserveAspectRatio', 'none'); e.appendChild(im);
+  im.setAttribute('href', m[6] || 'img/exc/' + key + '.webp'); im.setAttribute('x', (tx - m[2] * sc).toFixed(2)); im.setAttribute('y', (GY - m[4] * sc).toFixed(2)); im.setAttribute('width', (m[0] * sc).toFixed(2)); im.setAttribute('height', (m[1] * sc).toFixed(2)); im.setAttribute('preserveAspectRatio', 'none'); e.appendChild(im);
   if (tool === 'hook') { P(e, `M${x + 3} ${tipY - 11} q0 4 -3 4`, SK('dark', 1.4)); Ln(e, x + 1.5, tipY - 8, x, tipY, SK('rope', 1.1)); }
   else if (tool === 'breaker') { R(e, x - 6, tipY - 32, 12, 22, F('dark2') + `;stroke:${v('dark')};stroke-width:.8`, { rx: 2 }); R(e, x - 2, tipY - 10, 4, 10, F('steel2')); P(e, `M${x - 2} ${tipY} L${x} ${tipY + 4} L${x + 2} ${tipY}Z`, F('steel3')); }
   else if (tool === 'mount') { R(e, x - 6, tipY - 8, 12, 8, F('dark2') + `;stroke:${v('dark')};stroke-width:.7`, { rx: 2 }); C(e, x, tipY - 4, 1.6, F('steel1')); }
