@@ -703,7 +703,7 @@ const MT3D = {
   ] },
   cso: { n: 5, name: 'Acél csőtámasz – 3D', intro: 'Lépj végig a csőtámaszos munkagödör építésén! Elöl a résfalak és a talaj metszete látszik.', foot: 'Szemléltető 3D-modell valós arányokkal: 16 m széles, 12,4 m mély résfalas gödör, három dúcszint Ø 610-es acélcsövekből 4,5 m-enként; a felső sor a fejgerendára, az alsók HEB 600 mellgerendára támaszkodnak.', texts: [
     'Elkészült a <b>résfal</b> és a <b>fejgerenda</b>. Az első fogásban csak az első dúcszint alá emelnek ki.',
-    'A <b>csőtámaszokat</b> daruval emelik be a két fejgerenda közé. A <b>sajtós végükön</b> előfeszítik őket, így a fal mozgása már a következő kiemelés előtt lecsökken.',
+    'A <b>csőtámaszokat</b> daruval emelik be a két fejgerenda közé. A <b>sajtós végükön</b> előfeszítik őket, így a fal mozgása már a következő kiemelés előtt lecsökken. A dúc vége <b>fix</b> is lehet: ilyenkor a helyszínen pontosan lemérik, és méretre szabják.',
     'Újabb kiemelés után a falakra konzolokon acél <b>mellgerenda</b> kerül, erre támaszkodik a második dúcsor. A végfalnál a sarkokat ferde <b>sarokmerevítők</b> fogják össze.',
     'A dúcok alatt, kis gépekkel folytatódik a kiemelés, majd beépül a <b>harmadik dúcszint</b> – a dúcok a gödörben dolgozó gépeknek akadályt jelentenek.',
     'A végső mélységen elkészül az <b>alaplemez</b>. A dúcokat csak akkor bontják – <b>alulról felfelé</b> –, ha a végleges szerkezet (alaplemez, födémek) már átveszi a terhüket.',
