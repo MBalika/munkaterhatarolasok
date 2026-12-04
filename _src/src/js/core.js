@@ -325,6 +325,8 @@ export const GUARD = (() => {
     s = s.replace(/([\p{L}\u00AD]{3}[)”]?) → (?=[(„]?[\p{L}\u00AD]{3})/gu, '$1 →' + NB);
     s = s.replace(/ ([=≤≥≈→←×±<>⇒]) /g, NB + '$1' + NB);
     s = s.replace(/([\p{N}\p{L})\]′″]) ([+−]) (?=[\p{N}\p{L}(])/gu, '$1' + NB + '$2' + NB);
+    // sor eleji vagy zárójel utáni relációjel + érték: „(≤ 25–30 m)”, „≈ 2 × H” – a jel nem maradhat a sor végén, az érték nem kerülhet nélküle új sorba
+    s = s.replace(/(^|[\s(\u00A0„])([≤≥≈<>~±]) (?=[\p{N}\p{L}(])/gu, '$1$2' + NB);
     s = s.replace(/ \/ /g, NB + '/' + NB);
     // a · kettős szerepe
     s = s.replace(/ · (?=(\S+))/g, (m, nxt) => {
