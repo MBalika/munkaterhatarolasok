@@ -421,7 +421,13 @@ function excavator(g, M, x, tipY, o = {}) {
   R(e, tx0 + 18, GY - 17, 30, 4.5, F('dark'));
   const hy = GY - 17;
   P(e, `M${tx0 + 8} ${hy} V${hy - 18} H${tx0 + 70} Q${tx0 + 76} ${hy - 18} ${tx0 + 76} ${hy - 10} V${hy}Z`, F('exc') + `;stroke:${v('exc3')};stroke-width:.8`);
-  R(e, tx0 + 62, hy - 22, 15, 22, F('exc2'), { rx: 4 });
+  R(e, tx0 + 62, hy - 22, 15, 22, F('exc2') + `;stroke:${v('exc3')};stroke-width:.8`, { rx: 4 });
+  // részletek: motorház-szellőzők, szervizajtó, kapaszkodó, kipufogó, a lánctalp láncvezető és feszítőkereke
+  for (let i = 0; i < 5; i++) Ln(e, tx0 + 46 + i * 2.6, hy - 14, tx0 + 46 + i * 2.6, hy - 5, SK('exc3', 0.9, 'stroke-linecap:round;opacity:.8'));
+  R(e, tx0 + 30, hy - 15, 13, 12, SK('exc3', 0.7, 'opacity:.7'), { rx: 1.5 });
+  P(e, `M${tx0 + 31} ${hy - 18} v-4.5 H${tx0 + 58} v4.5`, SK('dark', 1.1, 'stroke-linecap:round;stroke-linejoin:round'));
+  R(e, tx0 + 50.5, hy - 26, 2.6, 8, F('dark2'), { rx: 1 });
+  for (const cx of [tx0 + 7, tx0 + tl - 7]) { C(e, cx, GY - 6.5, 4.6, F('dark')); C(e, cx, GY - 6.5, 2.6, F('steel3')); C(e, cx, GY - 6.5, 1, F('dark')); }
   P(e, `M${tx0 + 8} ${hy - 18} V${hy - 40} H${tx0 + 24} L${tx0 + 28} ${hy - 18}Z`, F('exc') + `;stroke:${v('exc3')};stroke-width:.8`);
   P(e, `M${tx0 + 10.5} ${hy - 21} V${hy - 37.5} H${tx0 + 22.4} L${tx0 + 25.4} ${hy - 21}Z`, 'fill:url(#pr-glass)' + `;stroke:${v('dark')};stroke-width:1`);
   C(e, tx0 + 16.4, hy - 30, 2.7, F('opr'));
@@ -452,11 +458,30 @@ function excavator(g, M, x, tipY, o = {}) {
     C(e, x, tipY - 4, 1.6, F('steel1'));
   } else if (o.tool === 'dig') {
     // nyitott kanál fogakkal, benne talaj (ásás)
-    const d = `M${sx2 + 4} ${sy2 - 2} L${x + 9} ${tipY - 9} L${x + 1} ${tipY + 1} L${x - 12} ${tipY - 5} Q${x - 9} ${sy2 - 1} ${sx2 + 4} ${sy2 - 2}Z`;
-    P(e, `M${x - 11} ${tipY - 6} Q${x - 4} ${sy2 - 7} ${x + 7} ${tipY - 11}Z`, F(o.soil ?? 'clay') + `;stroke:${v('layer')};stroke-width:.6`);
-    P(e, d, F('exc2') + `;stroke:${v('exc3')};stroke-width:.9`);
-    for (let i = 0; i < 3; i++) P(e, `M${x - 9 + i * 4.4} ${tipY - 3.6 + i * 1.6} l1.4 4.4 l2.4 -3.4z`, F('dark2'));
-    C(e, sx2, sy2, 2.4, F('dark'));
+    // oldalnézet: ívelt hátfal, sík fenék vágóéllel és fogakkal, oldalvágó él, merevítő borda, fülek; a száj a gép felé néz
+    const dl = Math.hypot(sx2 - kx, sy2 - ky) || 1, ux = (sx2 - kx) / dl, uy = (sy2 - ky) / dl, nx = uy, ny = -ux;   // a kar iránya és a külső (gépről elfelé néző) normálisa
+    const q = (a, b) => [sx2 + ux * a + nx * b, sy2 + uy * a + ny * b];
+    // kanálhenger a kar külső oldalán, a rudazat (lengőkar + vonórúd) a kanál hátsó fülére köt
+    const c0 = q(-dl * 0.78, 5.2), c1 = q(-dl * 0.36, 5.6), lk = q(-5.5, 8.2), earB = [sx2 - 6.2, sy2 + 1.4], earF = [sx2 + 3.6, sy2 + 2.2];
+    Ln(e, c0[0], c0[1], c1[0], c1[1], SK('dark', 3.2, 'stroke-linecap:round'));
+    Ln(e, c1[0], c1[1], lk[0], lk[1], SK('steel1', 1.5, 'stroke-linecap:round'));
+    C(e, c0[0], c0[1], 1.3, F('dark2'));
+    Ln(e, lk[0], lk[1], ...q(-7.5, 0.4), SK('dark2', 2, 'stroke-linecap:round'));
+    Ln(e, lk[0], lk[1], earB[0], earB[1], SK('dark2', 2, 'stroke-linecap:round'));
+    // a kanálban lévő talaj: a szájon kidomborodó halom
+    P(e, `M${earF[0] + 1} ${earF[1] + 1} Q${x + 15.5} ${(sy2 + tipY) / 2 - 3} ${x + 6.5} ${tipY - 1.6}Z`, F(o.soil ?? 'clay') + `;stroke:${v('layer')};stroke-width:.6`);
+    // kanáltest
+    const body = `M${earF[0]} ${earF[1]} L${x + 6.5} ${tipY - 1.4} L${x + 5.5} ${tipY + 1.2} L${x - 5.5} ${tipY + 1.2} Q${x - 16.5} ${tipY + 0.4} ${x - 16.5} ${tipY - 11} Q${x - 16.5} ${sy2 - 1.6} ${earB[0] - 1.6} ${earB[1] - 3.2} L${sx2 + 1.5} ${sy2 - 3.4}Z`;
+    P(e, body, F('exc') + `;stroke:${v('exc3')};stroke-width:1;stroke-linejoin:round`);
+    P(e, `M${earB[0] + 1.2} ${earB[1] + 2.2} Q${x - 12.6} ${sy2 + 3.4} ${x - 12.8} ${tipY - 10.5} Q${x - 12.8} ${tipY - 2.6} ${x - 5} ${tipY - 2.4}`, SK('exc3', 0.9, 'fill:none;stroke-linecap:round;opacity:.75'));
+    P(e, `M${earB[0] - 0.4} ${earB[1] - 2.2} Q${x - 15.4} ${sy2 - 0.4} ${x - 15.4} ${tipY - 11}`, SK('light', 0.9, 'fill:none;stroke-linecap:round;opacity:.5'));
+    Ln(e, earF[0], earF[1], x + 6.3, tipY - 1.2, SK('dark2', 2.2, 'stroke-linecap:round'));                         // oldalvágó él
+    Ln(e, x - 6, tipY + 1.2, x + 5.8, tipY + 1.2, SK('dark', 2.4, 'stroke-linecap:round'));                          // vágóél (kopólemez)
+    P(e, `M${x + 3.6} ${tipY - 1.6} L${x + 12.4} ${tipY + 2.4} L${x + 4.2} ${tipY + 2.6}Z`, F('steel3') + `;stroke:${v('dark')};stroke-width:.5;stroke-linejoin:round`);   // fog
+    P(e, `M${x + 2.2} ${tipY - 2.2} L${x + 6.6} ${tipY - 0.2} L${x + 6.4} ${tipY + 2.4} L${x + 2.2} ${tipY + 2.4}Z`, F('dark2'));                                          // fogtartó
+    // fülek, csapok
+    P(e, `M${sx2 - 8.4} ${sy2 - 1.6} L${sx2 + 5.6} ${sy2 - 1.2} L${sx2 + 5.2} ${sy2 + 4.4} L${sx2 - 8.2} ${sy2 + 3.6}Z`, F('exc2') + `;stroke:${v('exc3')};stroke-width:.8;stroke-linejoin:round`);
+    C(e, sx2, sy2, 2.5, F('dark')); C(e, sx2, sy2, 1, F('steel1')); C(e, earB[0], earB[1], 1.7, F('dark')); C(e, lk[0], lk[1], 1.5, F('dark'));
   } else if (o.tool === 'vibro') {
     // gépre szerelt (függesztett) vibrátor, alul befogó pofával
     Ln(e, sx2, sy2, x, tipY - 40, SK('exc2', 5, 'stroke-linecap:round'));
@@ -2333,7 +2358,7 @@ PROC.szeg = {
       excavator(g, at(M, 160), 150, 162, { tool: 'dig', reach: 44, lift: 26 });
       dimV(g, NW + 8, M.GY, 160, '1–2 m', { dx: 6, anchor: 'start' });
     } },
-    { w: 260, t: 'Szegek', d: 'A szegeket 10–20°-os lejtéssel befúrják (vagy beverik), és habarccsal kiinjektálják.', draw(g, M) {
+    { w: 260, t: 'Szegek', d: 'A szegek 10–20°-os lejtéssel kerülnek a talajba. A fúrt szeget a furatban habarccsal injektálják; a vert szegnél nincs injektálás.', draw(g, M) {
       pit(g, M, NW, 260, 160);
       boreA(g, nA(144), 0, 96, { r: 3 });
       anchorRig(g, at(M, 160), NW, 144, 15, { Lm: 92, head: 0.35 });

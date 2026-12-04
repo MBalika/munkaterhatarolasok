@@ -711,7 +711,7 @@ const MT3D = {
   topdown: { n: 5, name: 'Támaszfödém – 3D', intro: 'Lépj végig a milánói (top-down) módszer fázisain! A metszet az első oszlopsoron megy át.', foot: 'Szemléltető 3D-modell valós arányokkal: 17 m széles műtárgy résfalakkal, acéloszlopok Ø 100 cm-es fúrt cölöpökön 6 m-enként, 60 cm-es felső födém talajkiadó nyílással, két pinceszint.', texts: [
     'A felszínről elkészülnek a <b>résfalak</b>, majd a közbenső támaszok <b>fúrt cölöpjei</b>. A friss betonba daruval állítják be az <b>acéloszlopokat</b> – takarásban, ezért a pontosságuk elmarad a hagyományos szerkezetépítésétől.',
     'Kis kiemelés után a <b>felső födém</b> a talajra (szerelőbetonra) betonozva készül, <b>talajkiadó nyílással</b>. A födém tárcsaként megtámasztja a falakat, a felszín hamar visszaadható.',
-    'A födém alatt, szűk és mesterségesen megvilágított térben, <b>kis gépekkel</b> emelnek ki. A talajt a nyíláson át markoló hozza fel, a födémen álló teherautó viszi el.',
+    'A födém alatt, szűk és mesterségesen megvilágított, szellőztetett térben emelnek ki. Előbb a nyílás alatti sávot mélyíti a kötélen függő markoló, majd a daru <b>kis kotrót</b> ereszt le a nyíláson át, amely padkásan bontja tovább a talajt. A talajt a markoló hozza fel, a födémen álló teherautó viszi el.',
     'Az új szinten – megint talajzsalun – elkészül a <b>közbenső födém</b>, a falak következő támasza. Alatta folytatódik a kiemelés; fent közben már állhatnak a felszerkezet pillérei.',
     'A végső mélységen elkészül az <b>alaplemez</b>. Épületnél a <b>felszerkezet</b> ezalatt felfelé is épül – ezért rövidül le az építési idő.',
   ] },

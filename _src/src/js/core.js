@@ -146,6 +146,9 @@ export function select(parent, o) {
 }
 
 /** Kijelző csempe. stat(parent, {label, unit}) → .set(value, state?, text?) ; state: 'ok'|'warn'|'bad'|null */
+/** Csak változáskor ír a DOM-ba: animációs ciklusból hívva a szöveg nem íródik újra képkockánként (különben a formázás-őr újratördeli, és a szöveg vibrál). */
+export function setHTML(el, html) { if (el.__h === html) return false; el.__h = html; el.innerHTML = html; return true; }
+
 export function stat(parent, o) {
   const v = h('div', { class: 'stat-v' });
   const el = h('div', { class: 'stat' }, h('div', { class: 'stat-l', html: o.label }), v);
@@ -153,8 +156,8 @@ export function stat(parent, o) {
   return {
     el,
     set(val, state = null, text = null) {
-      v.innerHTML = (text ?? (typeof val === 'number' ? fmt(val, o.d ?? 1) : val)) + (o.unit ? `<small>${o.unit}</small>` : '');
-      if (state) el.dataset.s = state; else delete el.dataset.s;
+      setHTML(v, (text ?? (typeof val === 'number' ? fmt(val, o.d ?? 1) : val)) + (o.unit ? `<small>${o.unit}</small>` : ''));
+      if (state) { if (el.dataset.s !== state) el.dataset.s = state; } else if (el.dataset.s != null) delete el.dataset.s;
     },
   };
 }
@@ -163,7 +166,7 @@ export function stat(parent, o) {
 export function verdict(parent) {
   const el = h('div', { class: 'verdict' });
   if (parent) parent.appendChild(el);
-  return { el, set(state, title, html = '') { el.dataset.s = state || ''; el.innerHTML = `<b>${title}</b>${html}`; } };
+  return { el, set(state, title, html = '') { if (el.dataset.s !== (state || '')) el.dataset.s = state || ''; setHTML(el, `<b>${title}</b>${html}`); } };
 }
 
 /**
@@ -318,6 +321,8 @@ export const GUARD = (() => {
     // ezres tagolás
     s = s.replace(/(^|[^\d,.])(\d{1,3}) (\d{3})(?!\d)/g, '$1$2' + NNB + '$3');
     // operátorok
+    // szavak közötti nyíllánc (folyamat: „kiemelés → szegek → háló”): a nyíl a következő szóhoz tapad, előtte törhet a sor – különben az egész lánc egy törhetetlen egység, és a sorkizárás szétesik
+    s = s.replace(/([\p{L}\u00AD]{3}[)”]?) → (?=[(„]?[\p{L}\u00AD]{3})/gu, '$1 →' + NB);
     s = s.replace(/ ([=≤≥≈→←×±<>⇒]) /g, NB + '$1' + NB);
     s = s.replace(/([\p{N}\p{L})\]′″]) ([+−]) (?=[\p{N}\p{L}(])/gu, '$1' + NB + '$2' + NB);
     s = s.replace(/ \/ /g, NB + '/' + NB);

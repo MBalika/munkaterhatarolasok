@@ -76,7 +76,7 @@ const GLOSS = [
   ['bentonitos résiszap', 'Víz és benne diszpergált bentonit (ρ = 1,03–1,12 g/cm³): megakadályozza a talajvíz beáramlását, és ellensúlyozza a rés falára ható víz- és talajnyomást.', '#resfal', 't3'],
   ['hydrofraise (réshasító)', 'Marókerekes résfalgép: a felaprózott talajt a bentonitos zaggyal együtt szivattyúzza ki; a telepen a talajt leválasztják, a megtisztított zagy visszakerül a résbe.', '#resfal', 't3'],
   ['szakaszoló palló', 'A réstábla végére beemelt elem; a belefűzött vízzáró duzzadószalag zárja a táblák közti hézagot.', '#resfal', 't3'],
-  [EN ? 'soil nail' : 'talajszeg', 'A talajfalba ütött/fúrt-injektált, jellemzően 20–28 mm-es betonacél; a teljes hosszán dolgozik.', '#szegezes', 't5'],
+  [EN ? 'soil nail' : 'talajszeg', 'A talajfalba vert (injektálás nélküli) vagy fúrt és injektált, jellemzően 20–28 mm-es betonacél; a teljes hosszán dolgozik.', '#szegezes', 't5'],
   ['lőttbeton', 'Felületre lőtt beton (szegezésnél 8–15 (20) cm, betonacél hálóval).', '#szegezes', 't5'],
   [EN ? 'anchor head' : 'horgonyfej', 'A horgonyerőt a falra átadó szerkezet: alátét, lehorgonyzó elem (ék, anya).', '#horgony', 't4'],
   [EN ? 'strand anchor' : 'kábelhorgony (pászmás horgony)', 'Feszítőkábelekből (pászmákból) álló, injektált szakasszal befogott horgony: általános, nagy erőre; a fejben kúpos ékek rögzítik.', '#horgonyfajtak', 't4'],

@@ -1,5 +1,5 @@
 // 05 – Talajszegezés: widgetek és kvíz
-import { register, shell, slider, seg, toggle, stat, verdict, svg, figure, clear, fmt, clamp, rad, loop, h, EN } from './core.js';
+import { register, shell, slider, seg, toggle, stat, verdict, svg, figure, clear, fmt, clamp, rad, loop, h, EN, setHTML } from './core.js';
 import { defineQuiz } from './ui.js';
 import { K, MS, stage, autoRedraw, decor } from './scene.js';
 
@@ -16,7 +16,7 @@ const scrollBox = (p) => { const d = h('div', { class: 'mt-scroll' }); p.append(
 
 /* ================================================================ 1. Szegezett fal fogásról fogásra */
 register('szegfal', (root) => {
-  const { ctrls, viz, out } = shell(root, { foot: '<b>Szemléltető modell.</b> A csúszólap φ = 30°-os talajra, a faltőből 45° + φ/2 hajlással rajzolt Rankine-sík; a valódi méretezés (külső–belső állékonyság, szegkihúzódás, lőttbeton-áttörés) ennél összetettebb. A fal 1:10 hajlású.' });
+  const { ctrls, viz, out } = shell(root, { foot: '<b>Szemléltető modell.</b> A csúszólap φ = 30°-os talajra, a faltőből 45° + φ/2 hajlással rajzolt Rankine-sík. Az ábra fúrt, injektált szegeket mutat. A fal 1:10 hajlású.' });
   const sH = slider(ctrls, { label: 'Gödörmélység', sym: 'H', min: 3, max: 14, step: 0.5, value: 8, unit: 'm' });
   const sL = slider(ctrls, { label: 'Szeghossz / mélység', sym: 'L/H', min: 0.6, max: 1.2, step: 0.05, value: 0.8, d: 2, hint: 'L = 0,6–1,2 H, a talaj függvényében.' });
   const sS = slider(ctrls, { label: 'Szegraszter', sym: 's', min: 0.5, max: 1.5, step: 0.1, value: 1.0, unit: 'm', hint: 'Jellemzően 0,5–1,0 (1,5) m, négyzetes kiosztás.' });
@@ -47,6 +47,8 @@ register('szegfal', (root) => {
   const stOv = stat(out, { label: 'Felső sor túlnyúlása a csúszólapon', unit: 'm', d: 1 });
   const vd = verdict(out);
   vd.el.style.gridColumn = '1 / -1';
+  // figyelmeztetés: a csúszólapon való túlnyúlás önmagában nem méretezés
+  out.append(h('div', { class: 'callout figyelem mt-meret', style: 'grid-column:1 / -1;margin:0' }, h('b', { class: 't' }, 'A szegezett falat külön méretezni kell'), h('p', {}, 'A fal megfelelősége nem csak azon múlik, mennyivel nyúlnak túl a szegek a csúszólapon. Ellenőrizni kell a külső és a belső állékonyságot, a szegek kihúzódását és szakadását, valamint a lőttbeton kérget és a szegfejeket is.')));
 
   let step = 0, playing = false, timer = 0, sprayT = 0;
   const geo = () => {
@@ -54,9 +56,8 @@ register('szegfal', (root) => {
     const n = Math.ceil(H / hf - 1e-6);
     const rows = [];
     for (let z = Math.min(0.6, s * 0.6); z < H - 0.25; z += s) rows.push(+z.toFixed(3));
-    return { H, L, s, hf, dl, t, n, rows, total: n * 5 + 1 };
+    return { H, L, s, hf, dl, t, n, rows, total: n * 4 + 1 };
   };
-  const STEPS = ['Kiemelés', 'Szegek', 'Víztelenítés', 'Háló', 'Lőttbeton'];
 
   function draw() {
     let blockLabel = null;
@@ -67,9 +68,9 @@ register('szegfal', (root) => {
     const X = (z) => xT - (z / 10) * sc; // 1:10 hajlású homlok
     const Y = (z) => y0 + z * sc;
     const idx = Math.max(0, step - 1);
-    const kLift = step >= G.total ? G.n - 1 : Math.min(G.n - 1, Math.floor(idx / 5));
-    const sub = step >= G.total ? 5 : idx % 5; // 0 kiemelés, 1 szeg, 2 víztelenítés, 3 háló, 4 lőttbeton
-    const liftDone = (k) => (step === 0 ? 0 : step >= G.total ? 5 : k < kLift ? 5 : k === kLift ? sub + 1 : 0); // kész részlépések
+    const kLift = step >= G.total ? G.n - 1 : Math.min(G.n - 1, Math.floor(idx / 4));
+    const sub = step >= G.total ? 4 : idx % 4; // 0 kiemelés, 1 szeg, 2 háló, 3 lőttbeton
+    const liftDone = (k) => (step === 0 ? 0 : step >= G.total ? 4 : k < kLift ? 4 : k === kLift ? sub + 1 : 0); // kész részlépések
     const e = step === 0 ? 0 : step >= G.total ? G.H : Math.min(G.H, (kLift + 1) * G.hf); // kiemelési szint
     const St = stage(fig, { W, H: HH, GY: y0, layers: [{ k: 'fill', y: y0 }, { k: 'silt', y: y0 + 9 }, { k: 'clay', y: Math.round(Y(G.H * 0.56)) }] });
     const g = St.g, ov = St.ov, top = St.top;
@@ -111,28 +112,19 @@ register('szegfal', (root) => {
       if (i === 0) topOver = hit === null ? -1 : G.L - hit;
       if (hit !== null) svg('circle', { cx: x1 + Math.cos(G.dl) * hit * sc, cy: y1 + Math.sin(G.dl) * hit * sc, r: 3.2, class: 'f-bad' }, ov);
     });
-    // dréncsövek (kb. 2 m-es raszter): enyhén kifelé lejtő, perforált cső
-    for (let z = 1.2; z < G.H - 0.3; z += 2) {
-      const k = Math.floor(z / G.hf);
-      if (liftDone(k) < 3) continue;
-      const x1 = X(z), y1 = Y(z);
-      K.Ln(g, x1 - 7, y1 + 2.5, x1 + 44, y1 - 6, K.SK('dark2', 4.6, 'stroke-linecap:round'));
-      K.Ln(g, x1 - 7, y1 + 2.5, x1 + 44, y1 - 6, K.SK('water', 2.6, 'stroke-linecap:round;stroke-dasharray:5 2.4'));
-      K.P(g, `M${x1 - 10} ${y1 + 5} q-3.4 5 0 7.4 q3.4 -2.4 0 -7.4Z`, K.F('water'));
-    }
     // háló és lőttbeton fogásonként
     for (let k = 0; k < G.n; k++) {
       const z0 = k * G.hf, z1 = Math.min(G.H, (k + 1) * G.hf);
       const done = liftDone(k);
-      if (done >= 5) {
+      if (done >= 4) {
         const tp = Math.max(4.5, G.t * sc * 0.9), d = `M${X(z0)} ${Y(z0)} L${X(z1)} ${Y(z1)} L${X(z1) - tp} ${Y(z1)} L${X(z0) - tp} ${Y(z0)}Z`;
         K.P(g, d, K.F('conc1') + `;stroke:${K.v('concedge')};stroke-width:.9;stroke-linejoin:round`);
         K.P(g, d, 'fill:url(#pr-p-conc)');
       }
-      if (done >= 4) { K.Ln(g, X(z0) - 1.6, Y(z0) + 1, X(z1) - 1.6, Y(z1) - 1, K.SK('rebar', 1.5)); K.Ln(g, X(z0) - 1.6, Y(z0) + 1, X(z1) - 1.6, Y(z1) - 1, K.SK('rebar', 4, 'stroke-dasharray:1.2 4.2')); }
+      if (done >= 3) { K.Ln(g, X(z0) - 1.6, Y(z0) + 1, X(z1) - 1.6, Y(z1) - 1, K.SK('rebar', 1.5)); K.Ln(g, X(z0) - 1.6, Y(z0) + 1, X(z1) - 1.6, Y(z1) - 1, K.SK('rebar', 4, 'stroke-dasharray:1.2 4.2')); }
     }
     // szegfejek a kész felületen
-    G.rows.forEach((z) => { if (liftDone(Math.floor(z / G.hf)) >= 2) { const tp = liftDone(Math.floor(z / G.hf)) >= 5 ? Math.max(4.5, G.t * sc * 0.9) : 0; K.R(g, X(z) - tp - 3, Y(z) - 5, 3.4, 10, K.F('steel3')); K.R(g, X(z) - tp - 6, Y(z) - 2.2, 3.2, 4.4, K.F('dark2')); } });
+    G.rows.forEach((z) => { if (liftDone(Math.floor(z / G.hf)) >= 2) { const tp = liftDone(Math.floor(z / G.hf)) >= 4 ? Math.max(4.5, G.t * sc * 0.9) : 0; K.R(g, X(z) - tp - 3, Y(z) - 5, 3.4, 10, K.F('steel3')); K.R(g, X(z) - tp - 6, Y(z) - 2.2, 3.2, 4.4, K.F('dark2')); } });
     // aktuális munkafázis jelzése, gépek és emberek a gödörfenéken
     if (step < G.total && step > 0) {
       const z0 = kLift * G.hf, z1 = Math.min(G.H, (kLift + 1) * G.hf), gy = Y(z1), ms = (0.88 * sc) / MS;
@@ -143,7 +135,7 @@ register('szegfal', (root) => {
         const zr = G.rows.filter((z) => z >= z0 && z < z1), zz = zr.length ? zr[0] : (z0 + z1) / 2;
         const tx = X(zz) - 4, ty = Math.min(Y(zz), gy - 15 * ms);
         K.anchorRig(K.mir(K.scl(g, ms, tx, ty), tx), { GY: ty + (gy - ty) / ms }, tx, ty, sD.v, { head: 0.55, Lm: 96 });
-      } else if (sub === 4) {
+      } else if (sub === 3) {
         // lőttbetonozó: a fúvókát kézben tartja, a tömlő a gép felé fut
         const zm = (z0 + z1) / 2, px = X(z1) - 4.2 * sc;
         K.nozzle(K.scl(g, ms, px, gy), { GY: gy }, px, px + (X(zm) - 6 - px) / ms, gy + (Y(zm) - gy) / ms, { hose: 46 });
@@ -164,20 +156,19 @@ register('szegfal', (root) => {
     St.tag(W - 8, y0 + 20, 'megtámasztott talaj', { fs: 10, anchor: 'end' });
     // szöveg
     const lift = kLift + 1;
-    if (step === 0) stepTxt.innerHTML = '<b class="mt-st">Kiinduló állapot</b>Az első fogás kiemelésével kezdünk: a talajnak rövid ideig magától meg kell állnia függőleges falban.';
-    else if (step >= G.total) stepTxt.innerHTML = `<b class="mt-st">Kész a szegezett fal – ${G.n} fogás</b>A szegek „összevarrják” a talajt: a megerősített tömb súlytámfalként dolgozik. A szegeknek túl kell nyúlniuk a csúszólapon (piros pontok).`;
+    if (step === 0) setHTML(stepTxt, '<b class="mt-st">Kiinduló állapot</b>Az első fogás kiemelésével kezdünk: a talajnak rövid ideig magától meg kell állnia függőleges falban.');
+    else if (step >= G.total) setHTML(stepTxt, `<b class="mt-st">Kész a szegezett fal – ${G.n} fogás</b>A szegek „összevarrják” a talajt: a megerősített tömb súlytámfalként dolgozik. A szegeknek túl kell nyúlniuk a csúszólapon (piros pontok) – de ez önmagában nem elég: a falat külön méretezni kell.`);
     else {
       const T = [
         `<b class="mt-st">${lift}. fogás – kiemelés</b>Egy ${fmt(G.hf, 1)} m-es függőleges szakaszt emelnek ki (90–180 cm a talaj kohéziójától függően). Ennyi ideig a talajfalnak meg kell állnia.`,
-        `<b class="mt-st">${lift}. fogás – szegek</b>A raszterben (${fmt(G.s, 1)} × ${fmt(G.s, 1)} m) fúrják és injektálják – vagy verik, „puskával” lövik – a ${fmt(G.L, 1)} m-es szegeket, ${fmt(sD.v, 0)}°-kal lefelé.`,
-        `<b class="mt-st">${lift}. fogás – víztelenítés</b>Rétegvíz esetén a lőttbeton mögé felületszivárgó kerül, vagy 1–3 m-es raszterben dréncsövek vezetik át a vizet a falon – ne alakuljon ki víznyomás.`,
+        `<b class="mt-st">${lift}. fogás – szegek</b>A ${fmt(G.L, 1)} m-es szegek ${fmt(G.s, 1)} × ${fmt(G.s, 1)} m-es raszterben, ${fmt(sD.v, 0)}°-kal lefelé kerülnek a talajba. A fúrt szegnél a furatot a betonacél körül cementhabarccsal injektálják; a vert vagy „puskával” lőtt szegnél nincs fúrás és nincs injektálás.`,
         `<b class="mt-st">${lift}. fogás – háló</b>Ø6–8 mm-es, 150 × 150 mm-es betonacél hálót rögzítenek a szegekre (pl. laposacél darabbal hegesztik).`,
         `<b class="mt-st">${lift}. fogás – lőttbeton</b>${fmt(sT.v, 0)} cm lőttbeton kerül a felületre (jellemzően 8–15 (20) cm). Csak szilárdulás után (≥ 72 óra) jöhet a következő fogás.`,
       ];
-      stepTxt.innerHTML = T[sub];
+      setHTML(stepTxt, T[sub]);
     }
-    prog.firstChild.style.width = (step / G.total) * 100 + '%';
-    bPrev.disabled = step === 0; bNext.disabled = step >= G.total;
+    { const pw = (step / G.total) * 100 + '%'; if (prog.firstChild.style.width !== pw) prog.firstChild.style.width = pw; }
+    if (bPrev.disabled !== (step === 0)) bPrev.disabled = step === 0; if (bNext.disabled !== (step >= G.total)) bNext.disabled = step >= G.total;
     // kijelzők
     const perM = G.rows.length / G.s;
     stN.set(G.n, null, String(G.n));
@@ -190,7 +181,7 @@ register('szegfal', (root) => {
     if (G.s > 1.0) warns.push('1,0 m-nél ritkább (legfeljebb 1,5 m-es) raszter csak kedvező talajban.');
     if (topOver < 1) warns.push('A felső szegsor alig nyúlik túl a csúszólapon – hosszabb szeg kell (L/H ↑).');
     if (G.hf > 1.5) warns.push('Nagy fogásmagasság: csak jól álló, kötött talajban.');
-    vd.set(warns.length ? 'warn' : 'ok', warns.length ? 'Figyelem' : 'Rendben, a jellemző tartományokon belül', warns.length ? '<ul class="mt-ul">' + warns.map((w) => `<li>${w}</li>`).join('') + '</ul>' : `${G.n} fogás, ${G.rows.length} szegsor, ${fmt(perM, 1)} szeg / folyóméter.`);
+    vd.set(warns.length ? 'warn' : 'ok', warns.length ? 'Figyelem' : 'A jellemző tartományokon belül', warns.length ? '<ul class="mt-ul">' + warns.map((w) => `<li>${w}</li>`).join('') + '</ul>' : `${G.n} fogás, ${G.rows.length} szegsor, ${fmt(perM, 1)} szeg / folyóméter.`);
   }
   const go = (d) => { step += d; draw(); };
   bPrev.onclick = () => { stop(); go(-1); };
@@ -207,12 +198,12 @@ register('szegfal', (root) => {
   [sH, sL, sS, sF, sD, sT].forEach((s) => s.on(draw));
   step = 1e9; // kész fallal indul – a lejátszás elölről kezdi
   draw(); autoRedraw(fig, draw);
-  loop(fig, (t) => { sprayT = t; if (step > 0 && step < geo().total && (step - 1) % 5 === 4) draw(); });
+  loop(fig, (t) => { sprayT = t; if (step > 0 && step < geo().total && (step - 1) % 4 === 3) draw(); });
 });
 
 /* ================================================================ 2. Szegtípusok */
 const NAILS = {
-  vert: { t: 'Vert / lőtt szeg', d: 'Betonacélt, acélcsövet vagy acél szeget ütve, vibrálva – vagy sűrített levegős „puskával” – juttatnak a talajba: nincs fúrás, nincs kitermelt talaj. Ha lehet, leggyakrabban így készül. A ballisztikus szegvető egy kb. 6 m-es, 38–40 mm-es rudat ~350–400 km/h-val lő a rézsűbe.', tag: 'gyors · fúrás nélkül' },
+  vert: { t: 'Vert / lőtt szeg', d: 'Betonacélt, acélcsövet vagy acél szeget ütve, vibrálva – vagy sűrített levegős „puskával” – juttatnak a talajba: nincs fúrás, nincs kitermelt talaj, és nincs injektálás sem. Ha lehet, leggyakrabban így készül. A ballisztikus szegvető egy kb. 6 m-es, 38–40 mm-es rudat ~350–400 km/h-val lő a rézsűbe.', tag: 'gyors · fúrás nélkül' },
   furt: { t: 'Fúrt-injektált szeg', d: 'Előre fúrt (jellemzően Ø100–150 mm-es) furatba központosítókkal (távtartókkal) helyezik a Ø20–28 mm-es betonacélt, majd alulról felfelé cementhabarccsal töltik ki. Kemény, köves agyagban, puhább kőzetben ez a megoldás.', tag: 'a „standard”' },
   ures: { t: 'Önfúró üreges rúd', d: 'A fúrt-injektált szeg változata: menetes, üreges acélrúd elvesző fúrókoronával. Fúrás közben a rúdon át öblítenek, a végén ugyanazon át injektálnak – egy menetben, béléscső nélkül, omlékony talajban is.', tag: 'fúr + injektál egyszerre' },
   jet: { t: 'Jetelt szeg', d: 'A szeget nagy nyomású habarcssugárral juttatják be: a sugár a talajt fellazítja, és körülötte kialakítja a habarcstestet.', tag: 'nagy nyomású sugár' },
@@ -313,7 +304,7 @@ register('szegtipus', (root) => {
     }
     St.tag(fx - 13, 16, 'lőttbeton + háló', { fs: 10, anchor: 'middle' });
     St.tag(W - 8, HH - 12, 'megtámasztott talaj →', { fs: 10, anchor: 'end' });
-    info.innerHTML = `<b>${NAILS[k].t} <span class="chip" style="vertical-align:middle;margin-left:6px">${NAILS[k].tag}</span></b><p class="small" style="margin:6px 0 0">${NAILS[k].d}</p>`;
+    setHTML(info, `<b>${NAILS[k].t} <span class="chip" style="vertical-align:middle;margin-left:6px">${NAILS[k].tag}</span></b><p class="small" style="margin:6px 0 0">${NAILS[k].d}</p>`);
   }
   sType.on(draw); sHead.on(draw);
   draw(); autoRedraw(fig, draw);
@@ -396,7 +387,7 @@ register('szeghorgony', (root) => {
       Rc(g, fx - 24, y - 15, 6, 30, F('steel2') + `;stroke:${v('dark')};stroke-width:.8`);
       // a talaj a szeg mentén „tapad”: kis súrlódási nyilak a csúszólap két oldalán ellentétesen
       for (let i = 0; i < 9; i++) { const x = fx + 34 + i * 60, d = x < xs ? -1 : 1; for (const sg of [-1, 1]) arr(g, x - d * 9, y + sg * 16, x + d * 9, y + sg * 16, 'mt-ar-shear', 1.4, 5.5); }
-      St.txt(fx + 20, y - 26, 'teljes hosszán injektált, nem feszített', { fs: 10.5, b: true });
+      St.txt(fx + 20, y - 26, 'fúrt szeg: teljes hosszán injektált, nem feszített', { fs: 10.5, b: true });
     } else {
       const xb = xs + 60, Lf = xb - fx, Lb = xe - xb;
       K.wallS(g, fx - 9, -5, yb + 8, { t: 18 });
