@@ -5,7 +5,7 @@ export const VIDEOS = [
   { n: '02', t: 'Táblás dúcolat', d: '2:36', g: 'tech house', grp: 1, s: 'Előregyártott dúcolótáblák, süllyesztés ásással együtt, csúszósínes rendszer' },
   { n: '03', t: 'A széles munkagödör dúcolása ferde dúcokkal', d: '2:34', g: 'nu-disco', grp: 1, s: 'Kihajlás, több irányú merevítés, ferde dúcok az alaplemezhez, talajpadka' },
   { n: '11', t: 'Talajszegezés', d: '2:43', g: 'breakbeat', grp: 3, s: 'Lépcsős mélyítés, szegek, háló, lőttbeton, kihúzóvizsgálat' },
-  { n: '12', t: 'Talajhorgony', d: '2:53', g: 'deep house', grp: 3, s: 'Horgonyfej, szabad és befogott szakasz, injektálás, feszítés 80–90%-ra' },
+  { n: '12', t: 'Injektált pászmás talajhorgony', d: '2:53', g: 'deep house', grp: 3, s: 'Acéltest, fúrás, beépítés, injektálás, ellenőrző feszítés, lekötés 80–90%-on' },
   { n: '13', t: 'Acél csőtámaszok', d: '2:35', g: 'synthwave', grp: 3, s: 'Kihajlás, hőtágulás, mellgerenda, mély városi munkaterek' },
   { n: '14', t: 'Támaszfödém (top-down)', d: '2:48', g: 'trance', grp: 3, s: 'A milánói módszer öt fázisa, talajkiemelés a födém alatt' },
   { n: '15', t: 'Passzív hátrahorgonyzás', d: '2:33', g: 'UK garage', grp: 3, s: 'Horgonyfal a szakadólapon kívül, feszítés nélkül – néhány cm mozgás' },
