@@ -629,17 +629,14 @@ function dispTool(g, cx, top, tip, half) {
   P(d, `M${cx - 7} ${tip - 52} Q${cx} ${tip - 50} ${cx + 7} ${tip - 46}`, SK('steel3', 2.6, 'stroke-linecap:round'));
   return d;
 }
-/** Résfal-markoló (két pofás hidraulikus markoló) */
+/** Kötélmarkoló (csipegető markoló) – a videók 3D-s markolójának (kit/models.js buildClamshell) elölnézeti képe:
+ *  img/clam/clam_<nyitás·10>.webp, készíti a videó-forrás tools/clam_sprite.py-ja. half: a zárt markoló fél szélessége; bot: a fogak alja. */
+const CLS = { 0: [184, 318, 92], 1: [186, 317, 93], 2: [188, 315, 94], 3: [188, 312, 94], 4: [188, 308, 94], 5: [188, 304, 94], 6: [188, 299, 94], 8: [188, 286, 94], 10: [188, 271, 94] }, CLK = Object.keys(CLS).map(Number);
 function grab(g, cx, bot, half, open = 0.3) {
-  const hh = 50, y0 = bot - hh, b = g_(g, { class: 'pr-grab' });
-  R(b, cx - half * 0.62, y0, half * 1.24, 30, F('mach') + `;stroke:${v('mach3')};stroke-width:.8`, { rx: 2 });
-  R(b, cx - half * 0.62, y0, half * 1.24, 6, F('mach2'));
-  R(b, cx - 2, y0 + 8, 4, 18, F('steel1'));
-  const o = open * 10;
-  P(b, `M${cx - half * 0.62} ${y0 + 28} L${cx - half - o} ${bot - 6} Q${cx - half * 0.5 - o * 0.5} ${bot + 2} ${cx - 1} ${bot - 1} L${cx - 3} ${y0 + 30}Z`, F('mach2') + `;stroke:${v('mach3')};stroke-width:.8`);
-  P(b, `M${cx + half * 0.62} ${y0 + 28} L${cx + half + o} ${bot - 6} Q${cx + half * 0.5 + o * 0.5} ${bot + 2} ${cx + 1} ${bot - 1} L${cx + 3} ${y0 + 30}Z`, F('mach2') + `;stroke:${v('mach3')};stroke-width:.8`);
-  for (let i = 0; i < 3; i++) { P(b, `M${cx - half * 0.8 - o + i * 7} ${bot - 2 + i} l2 4 l2 -4z`, F('dark2')); P(b, `M${cx + half * 0.8 + o - i * 7 - 4} ${bot - 2 + i} l2 4 l2 -4z`, F('dark2')); }
-  return { top: y0 };
+  const q = Math.max(0, Math.min(10, open * 10)), k = CLK.reduce((a, c) => (Math.abs(c - q) < Math.abs(a - q) ? c : a)), m = CLS[k], sc = half / 0.84 / 110;
+  const b = g_(g, { class: 'pr-grab' }), im = el('image', { x: (cx - m[2] * sc).toFixed(2), y: (bot - m[1] * sc).toFixed(2), width: (m[0] * sc).toFixed(2), height: (m[1] * sc).toFixed(2), preserveAspectRatio: 'none' });
+  im.setAttribute('href', 'img/clam/clam_' + k + '.webp'); b.appendChild(im);
+  return { top: bot - m[1] * sc + 0.5 };
 }
 /** Siló lábakon (bentonit vagy cement) */
 function silo(g, M, x, o = {}) {
@@ -2542,7 +2539,10 @@ function uLake(g, M, o = {}) {
   R(g, UL + 3, UB, UR - UL - 5, 3, F('top'));
   Ln(g, UL + 3, UB, UR - 2, UB, SK('ground', 1.4));
 }
-function uAnchors(g, n, top = UB) { UX.slice(0, n).forEach((x) => { R(g, x - 3.2, top, 6.4, 330 - top, 'fill:url(#pr-groutg)', { rx: 2 }); Ln(g, x, top - 8, x, 328, SK('steel3', 1.8)); }); }
+function uAnchors(g, n) { UX.slice(0, n).forEach((x) => { R(g, x - 3.2, UB, 6.4, 330 - UB, 'fill:url(#pr-groutg)', { rx: 2 }); Ln(g, x, UB, x, 328, SK('steel3', 1.8)); }); }
+/* a horgonyrúd a gödörfenék fölé nyúlik (UH-ig), rajta fejlemez anyával a leendő víz alatti lemez (222–250) közepén; top: bekötés a végleges alaplemezbe */
+const UH = 214, UP = 236;
+function uHeads(g, n, o = {}) { UX.slice(0, n).forEach((x) => { Ln(g, x, UH, x, UB, SK('steel3', 1.8)); R(g, x - 5.5, UP, 11, 2.8, F('dark2'), { rx: 0.6 }); R(g, x - 2.4, UP - 2.8, 4.8, 2.8, F('steel2') + `;stroke:${v('dark')};stroke-width:.4`); if (o.top) { R(g, x - 4.5, UH + 2.6, 9, 2.2, F('dark2'), { rx: 0.5 }); R(g, x - 2, UH + 0.4, 4, 2.2, F('steel2') + `;stroke:${v('dark')};stroke-width:.4`); } }); }
 function uPontoon(g, x0, x1) { return barge(g, x0, x1, UWL); }
 PROC.vizalatti = {
   H: 350, GY: 120, gw: 134, layers: [{ k: 'gravel', y: 120, lab: 'homokos kavics' }, { k: 'clay2', y: 330, lab: 'vízzáró réteg', ly: 340 }],
@@ -2560,33 +2560,36 @@ PROC.vizalatti = {
       const dk = uPontoon(g, 136, 222);
       crane(g, at(M, dk), 90, gr.top - 4, { reach: 82, tipY: 10 });
     } },
-    { w: 250, t: 'Horgonyzás', d: 'Pontonról sűrű, 2,5–3,5 m-es rácsban húzott cölöpöket (GEWI-rudat, mikrocölöpöt) fúrnak és injektálnak a gödörfenék alá.', draw(g, M) {
-      uLake(g, M); uAnchors(g, 4); uWalls(g, M);
+    { w: 250, t: 'Horgonyzás', d: 'Pontonról sűrű rácsban (2,5–3,5 m) húzott cölöpöket (GEWI-rudat, mikrocölöpöt) fúrnak és injektálnak a gödörfenék alá. A rudak a fenék fölé nyúlnak, rajtuk fejlemez – a leendő lemez magasságában.', draw(g, M) {
+      uLake(g, M); uAnchors(g, 4); uHeads(g, 4); uWalls(g, M);
       const dk = uPontoon(g, 92, 224);
       const x = 198, r = smallRig(mir(g, x), at(M, dk), x, { top: dk - 96, headY: dk - 80 });
       jetTool(g, x, r.headBot, 316);
       tag(g, 108, 300, 'húzott cölöp', { anchor: 'middle', to: [90, 290] });
+      tag(g, 96, 200, 'fejlemez a rúdon', { anchor: 'middle', to: [90, 234] });
     } },
-    { w: 250, t: 'Víz alatti betonozás', d: 'A horgonyfejeket búvárok tisztítják meg; a lemezt kontraktorcsővel betonozzák, a cső vége végig a friss betonban marad.', draw(g, M) {
+    { w: 250, t: 'Víz alatti betonozás', d: 'A horgonyfejeket búvárok tisztítják meg; a lemezt kontraktorcsővel betonozzák, a cső vége végig a friss betonban marad. A beton körbeveszi a fejlemezeket: a megszilárdult lemez így be van kötve a horgonyokba.', draw(g, M) {
       uLake(g, M); uAnchors(g, 5);
-      concrete(g, UL + 3, 222, 126, 28); concrete(g, 151, 236, UR - 153, 14);
-      uWalls(g, M);
+      concrete(g, UL + 3, 222, 156, 28); concrete(g, 181, 238, UR - 183, 12);
+      uHeads(g, 5); uWalls(g, M);
       const dk = uPontoon(g, 122, 222);
-      tremie(g, 142, dk - 28, 238, { full: true });
-      tag(g, 72, 196, 'víz alatti beton', { anchor: 'middle', to: [72, 232] });
+      tremie(g, 180, dk - 28, 240, { full: true });
+      tag(g, 92, 198, 'bebetonozott fejlemez', { anchor: 'middle', to: [90, 235] });
     } },
-    { w: 250, t: 'Leszivattyúzás', d: 'A vizet fokozatosan kiszivattyúzzák. Alulról a víznyomás emeli a lemezt – a lemez súlya és a horgonyok húzóereje tartja lent.', draw(g, M) {
-      uLake(g, M, { water: false }); uAnchors(g, 5, 222);
+    { w: 250, t: 'Leszivattyúzás', d: 'A vizet fokozatosan kiszivattyúzzák. Alulról a víznyomás emeli a lemezt – a lemez súlya és a bebetonozott fejlemezeken át a horgonyok húzóereje tartja lent.', draw(g, M) {
+      uLake(g, M, { water: false }); uAnchors(g, 5);
       slab(g, UL + 3, UR - 2, 222, 28);
-      uWalls(g, M);
+      uHeads(g, 5); uWalls(g, M);
+      tag(g, 102, 196, 'a horgonyok tartják lent', { anchor: 'middle', to: [90, 234] });
       sump(g, 200, 222, UR + 10, M.GY);
       [76, 156].forEach((x) => arrowV(g, x, 286, 256, { w: 2.4, s: 7, c: 'acc2' }));
       tag(g, 136, 318, 'víznyomás', { anchor: 'middle' });
     } },
-    { w: 250, t: 'Végleges szerkezet', d: 'Szárazon rögzítik a horgonyvégeket, és a víz alatti lemezre megépül a végleges alaplemez és a szerkezet.', draw(g, M) {
-      uLake(g, M, { water: false }); uAnchors(g, 5, 222);
+    { w: 250, t: 'Végleges szerkezet', d: 'A kiálló rúdvégeket szárazon a végleges alaplemezbe is bekötik: a víz alatti lemezre megépül az alaplemez és a szerkezet.', draw(g, M) {
+      uLake(g, M, { water: false }); uAnchors(g, 5);
       slab(g, UL + 3, UR - 2, 222, 28);
       slab(g, UL + 3, UR - 2, 206, 16, { fresh: true });
+      uHeads(g, 5, { top: true });
       concrete(g, UL + 3, 140, 12, 66, false); concrete(g, UR - 14, 140, 12, 66, false);
       uWalls(g, M);
       worker(g, 136, { GY: 206, pose: 'stand' });

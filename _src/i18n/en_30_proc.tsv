@@ -28,13 +28,13 @@ c28f0d6	The five steps of building a soil nailed wall
 a75149a	The six construction steps of a sheet pile cofferdam for a bridge pier
 bfbc605	The five steps of ground freezing
 78d9ff4	Supports and nailing
-1510099	In the dry the anchor ends are fixed, and the final base slab and the structure are built on the underwater slab.
-11a9030	The water is pumped out gradually. From below the water pressure lifts the slab – it is held down by its own weight and the tensile force of the anchors.
+54187da	In the dry, the protruding bar ends are also tied into the final base slab: the base slab and the structure are built on the underwater slab.
+c220fe6	The water is pumped out gradually. From below the water pressure lifts the slab – it is held down by its own weight and, through the cast-in head plates, by the tensile force of the anchors.
 4b3d336	Pumping out
 7a0bf93	underwater concrete
-74858eb	Divers clean the anchor heads; the slab is concreted with tremie pipes, the end of the pipe staying in the fresh concrete all the time.
+e11930a	Divers clean the anchor heads; the slab is concreted with tremie pipes, the end of the pipe staying in the fresh concrete all the time. The concrete encases the head plates: the hardened slab is thus tied to the anchors.
 3f7b3d1	Underwater concreting
-f0647e1	From a pontoon, tension piles (GEWI bars, micropiles) are drilled and grouted below the excavation bottom in a dense grid of 2,5–3,5 m.
+6652164	From a pontoon, tension piles (GEWI bars, micropiles) are drilled and grouted below the excavation bottom in a dense grid of 2,5–3,5 m. The bars project above the bottom, with a head plate on each – at the level of the future slab.
 d78878a	Anchoring
 a5c34ac	The groundwater is not lowered: the soil is dredged from under water, and the excavation becomes an “artificial lake”.
 d724932	Wet excavation
@@ -215,3 +215,6 @@ c1497bf	lean concrete
 
 3308789	There are six groups of solutions for supporting an excavation. The chapters follow the same order:
 0c7fcc1	Each tile takes you to its own chapter. The badge at the top right: <b>▶ number</b> – animated video, <b>▶ BME</b> – real footage on the BME YouTube channel.
+0bddcc6	head plate on the bar
+f160bdc	the anchors hold it down
+35cca69!	cast-in head plate

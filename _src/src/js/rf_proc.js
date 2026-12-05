@@ -2,7 +2,7 @@
 // változatlanul átvett rajzolók, hogy a 4.8 Résfal fejezet a Mélyalapozások 7. fejezetével azonos legyen.
 // A mintázatokat és színátmeneteket a közös proc.js defs() adja (annak bővített változata).
 import { svg as el, EN } from './core.js';
-import { defs } from './proc.js';
+import { defs, KIT } from './proc.js';
 
 const v = (n) => `var(--pr-${n})`;
 const F = (n, op) => `fill:${v(n)}` + (op != null ? `;fill-opacity:${op}` : '');
@@ -210,17 +210,7 @@ function tremie(g, cx, top, bot, o = {}) {
   R(t, cx - 18, top - 2, 36, 3, F('steel3'), { rx: 1 });
   return t;
 }
-function grab(g, cx, bot, half, open = 0.3) {
-  const hh = 50, y0 = bot - hh, b = g_(g, { class: 'pr-grab' });
-  R(b, cx - half * 0.62, y0, half * 1.24, 30, F('mach') + `;stroke:${v('mach3')};stroke-width:.8`, { rx: 2 });
-  R(b, cx - half * 0.62, y0, half * 1.24, 6, F('mach2'));
-  R(b, cx - 2, y0 + 8, 4, 18, F('steel1'));
-  const o = open * 10;
-  P(b, `M${cx - half * 0.62} ${y0 + 28} L${cx - half - o} ${bot - 6} Q${cx - half * 0.5 - o * 0.5} ${bot + 2} ${cx - 1} ${bot - 1} L${cx - 3} ${y0 + 30}Z`, F('mach2') + `;stroke:${v('mach3')};stroke-width:.8`);
-  P(b, `M${cx + half * 0.62} ${y0 + 28} L${cx + half + o} ${bot - 6} Q${cx + half * 0.5 + o * 0.5} ${bot + 2} ${cx + 1} ${bot - 1} L${cx + 3} ${y0 + 30}Z`, F('mach2') + `;stroke:${v('mach3')};stroke-width:.8`);
-  for (let i = 0; i < 3; i++) { P(b, `M${cx - half * 0.8 - o + i * 7} ${bot - 2 + i} l2 4 l2 -4z`, F('dark2')); P(b, `M${cx + half * 0.8 + o - i * 7 - 4} ${bot - 2 + i} l2 4 l2 -4z`, F('dark2')); }
-  return { top: y0 };
-}
+function grab(g, cx, bot, half, open = 0.3) { return KIT.grab(g, cx, bot, half, open); }
 function silo(g, M, x, o = {}) {
   const GY = M.GY, w = o.w ?? 24, hh = o.h ?? 92, top = GY - hh, s = g_(g, { class: 'pr-silo' });
   [x - w / 2 + 2, x + w / 2 - 2].forEach((lx) => Ln(s, lx, GY, lx, GY - 30, SK('steel3', 2.4)));

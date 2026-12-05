@@ -89,15 +89,7 @@ function crane(p, x0, y, tip, s = 1) {
   return g;
 }
 /** réskanál – cx: közép, yb: alsó él, w: szélesség (a harapás hossza), open: 0…1 */
-function grab(p, cx, yb, w, open = 0.4) {
-  const g = G(p);
-  const hh = Math.max(14, w * 0.6), jaw = Math.max(10, w * 0.4);
-  R(g, cx - w / 2 + 3, yb - hh - jaw, w - 6, hh, 'f-warn', { style: 'stroke:var(--ink);stroke-width:1', rx: 2 });
-  const o = open * w * 0.22;
-  P(g, `M${cx - w / 2 + 3} ${yb - jaw} L${cx - 2} ${yb - jaw} L${cx - 3 - o} ${yb} L${cx - w / 2 - o} ${yb - 3} Z`, 'f-steel2', { style: 'stroke:var(--ink);stroke-width:.8' });
-  P(g, `M${cx + w / 2 - 3} ${yb - jaw} L${cx + 2} ${yb - jaw} L${cx + 3 + o} ${yb} L${cx + w / 2 + o} ${yb - 3} Z`, 'f-steel2', { style: 'stroke:var(--ink);stroke-width:.8' });
-  return { g, top: yb - hh - jaw };
-}
+function grab(p, cx, yb, w, open = 0.4) { return K.grab(p, cx, yb, w / 2, open); }
 /** kotró (a résvezető árkához) – a közös kotrókép (proc.js) */
 function excavator(p, x0, y, bucket) { return K.excavator(p, { GY: y }, bucket[0], bucket[1], { tool: 'dig', reach: x0 + 8 - bucket[0] }); }
 
