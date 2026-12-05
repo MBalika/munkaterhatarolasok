@@ -47,7 +47,7 @@ b8744a1	underwater concrete slab · Unterwasserbetonsohle
 88a5164	<b>1–1,5<small>m</small></b><span>typical thickness of the underwater slab</span>
 cf3dc2d	<b>2,5–3,5<small>m</small></b><span>grid spacing of the anchors (tension piles)</span>
 96c9c44	<b>6500<small>piles</small></b><span>GEWI piles in the excavations of Berlin’s Lehrter Bahnhof</span>
-999439f	<b>~9–11<small>m</small></b><span>of concrete would be needed without anchors for 12 m of dewatering (illustrative calculation)</span>
+402f0c6	<b>~9–11<small>m</small></b><span>of concrete would be needed without anchors if the top of the slab is 12 m below the groundwater level (calculation below)</span>
 5817481	Excavation enclosed by sheet piles and full of water, anchors drilled from the working platform
 d5546d5	Excavation enclosed by sheet piles and full of water: the anchors are drilled from the temporary working platform
 24d0cfe	Pumped-out excavation, with anchor bars protruding from the underwater concrete slab
@@ -134,3 +134,7 @@ f950674	earth formwork (trench sides)
 bf41443	foundation pit (dug out)
 d71c2c0	earth formwork (pit sides)
 e48097d	The anchor bars project above the excavation bottom, each carrying a head plate at the level of the future slab. The underwater concrete encases these, so the hardened slab is <b>tied to the anchors</b>: they hold it down against uplift when the water is pumped out. The bar ends projecting from the slab are later tied into the final base slab as well.
+00c0b1a	How much concrete would be needed without anchors? – an illustrative calculation
+d467486	The water pressure acts on the <b>underside</b> of the slab, so a thicker slab reaches deeper and receives a higher pressure: u = γ<sub>w</sub> · (H + t), where H is the depth from the groundwater level to the top of the slab and t is the slab thickness. In equilibrium the weight of the slab equals this: γ<sub>c</sub> · t = γ<sub>w</sub> · (H + t), i.e. t = γ<sub>w</sub> · H / (γ<sub>c</sub> − γ<sub>w</sub>).
+0700f4b	For H = 12 m and γ<sub>c</sub> = 24 kN/m³, t = 10 · 12 / (24 − 10) ≈ 8,6 m; with the 0,9 factor of the uplift verification t = 10 · 12 / (0,9 · 24 − 10) ≈ 10,3 m (with γ<sub>c</sub> = 23 kN/m³ ≈ 11,2 m).
+27eed1f	So it is not enough to divide the pressure of the 12 m water column by the unit weight of concrete (120 / 24 = 5 m): every metre of concrete adds 10 kPa of water pressure along with its weight, so only the surplus of 24 − 10 = 14 kPa per metre does the work. You can try the values in the “Will the slab float up?” figure below.

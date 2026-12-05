@@ -42,7 +42,7 @@ f1fc63f	The water overtops – the excavation floods!
 f1c6fd4	The flood wave (${fmt(dh.v, 1)} m) is higher than the freeboard (${fmt(fb.v, 1)} m). In an emergency the excavation is flooded deliberately, in a controlled way, so that the water pressure is balanced.
 e91abd3	 <b>Warning:</b> the flood wave is already close to the crest.
 4236b94	sheet pile wall
-d371e5a	<b>Simplified, illustrative check</b> (on the model of the EC7 UPL verification): G<sub>dst</sub> ≤ 0,9·G<sub>stb</sub> + R<sub>d</sub>, γ<sub>w</sub> = 10 kN/m³. The partial factors have to be taken from the Hungarian National Annex; the shaft friction of the sheet piles and the piles is neglected here.
+38f14c8	<b>Simplified, illustrative check</b> (on the model of the EC7 UPL verification): G<sub>dst</sub> ≤ 0,9·G<sub>stb</sub> + R<sub>d</sub>, γ<sub>w</sub> = 10 kN/m³. The partial factors have to be taken from the Hungarian National Annex; the shaft friction of the sheet piles and the piles is neglected here. The figure is to scale (1 division = 5 m); the drawn length of the anchors is proportional to their resistance, for illustration.
 5d02ed3	Dewatered depth above the slab
 7880d53	from the groundwater level to the top of the slab
 e015f11	Thickness of the underwater slab
@@ -68,7 +68,7 @@ ef6a8a3	It floats up!
 9833c52	Without anchors a slab at least ≈ ${fmt(t0, 1)} m thick would be needed – with anchors 1–1,5 m is enough.
 d5edabf	weight ${fmt(g, 0)} kPa
 2c4adfa	water pressure ${fmt(u, 0)} kPa
-4ceaa5c	anchors on a ${fmt(a.v, 1)} × ${fmt(a.v, 1)} m grid
+9349ed4	anchors on a ${fmt(a.v, 1)} × ${fmt(a.v, 1)} m grid, R_d = ${fmt(R.v, 0)} kN
 9f2bbfd	FLOATS UP
 e39f665	dry working space
 03accb3	Quiz – special solutions

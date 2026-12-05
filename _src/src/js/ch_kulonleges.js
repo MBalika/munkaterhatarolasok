@@ -378,7 +378,7 @@ register('cofferdam', (root) => {
 /* ================================================================== FELÚSZÁS-KALKULÁTOR */
 register('uplift', (root) => {
   const { ctrls, viz, out } = shell(root, {
-    foot: '<b>Egyszerűsített, szemléltető ellenőrzés</b> (az EC7 UPL-ellenőrzés mintájára): G<sub>dst</sub> ≤ 0,9·G<sub>stb</sub> + R<sub>d</sub>, γ<sub>w</sub> = 10 kN/m³. A parciális tényezőket a magyar Nemzeti Melléklet szerint kell felvenni; a szádfal és a cölöpök palástsúrlódását itt elhanyagoltuk.',
+    foot: '<b>Egyszerűsített, szemléltető ellenőrzés</b> (az EC7 UPL-ellenőrzés mintájára): G<sub>dst</sub> ≤ 0,9·G<sub>stb</sub> + R<sub>d</sub>, γ<sub>w</sub> = 10 kN/m³. A parciális tényezőket a magyar Nemzeti Melléklet szerint kell felvenni; a szádfal és a cölöpök palástsúrlódását itt elhanyagoltuk. Az ábra léptékhelyes (1 osztás = 5 m); a horgonyok rajzolt hossza az ellenállásukkal arányos, szemléltetésül.',
   });
   const H = slider(ctrls, { label: 'Víztelenített mélység a lemez felett', sym: 'H', min: 2, max: 20, step: 0.5, value: 12, unit: 'm', hint: 'a talajvízszinttől a lemez tetejéig' });
   const t = slider(ctrls, { label: 'Víz alatti lemez vastagsága', sym: 't', min: 0.6, max: 12, step: 0.1, value: 1.5, unit: 'm' });
@@ -390,7 +390,7 @@ register('uplift', (root) => {
     h('button', { type: 'button', onclick: () => { anc.set(false, false); H.set(12, false); t.set(11.5, false); upd(); } }, 'Horgony nélkül, t = 11,5 m'),
     h('button', { type: 'button', onclick: () => { anc.set(true, false); H.set(12, false); t.set(1.5, false); a.set(2.7, false); R.set(800, false); upd(); } }, 'Berlini mintára (2,7 m-es rács)'));
   ctrls.append(h('div', { class: 'ctl' }, h('span', { class: 'ctl-lab' }, 'Előbeállítások'), pre));
-  const S = figure(viz, 760, 340);
+  const S = figure(viz, 760, 540);
   const vd = verdict(viz);
   const sU = stat(out, { label: 'Víznyomás a lemez alján', unit: 'kPa', d: 0 });
   const sG = stat(out, { label: 'A lemez súlya (×0,9)', unit: 'kPa', d: 0 });
@@ -415,47 +415,53 @@ register('uplift', (root) => {
     draw(u, g, ra, mu);
   }
   let last = null;
+  /* Arányos rajz: 1 m = SC képpont függőlegesen és vízszintesen is – a mélység, a lemezvastagság, a horgonyhossz és a rács a csúszkákkal együtt, léptékhelyesen változik. */
+  const FH = 540, SC = 12.5, GWD = 1.5;
   function draw(u, g, ra, mu) {
     last = [u, g, ra, mu];
-    const GY = 46, xL = 110, xR = 650, gwY = 68;
+    const GY = 44, xL = 118, xR = 646, gwY = GY + GWD * SC;
     const lift = mu > 1 ? Math.min(14, (mu - 1) * 30 + 5) : 0;
-    const slabTop = 214 - lift, tpx = clamp(t.v * 9, 7, 104);
-    const St = stage(S, { W: 760, H: 340, GY, layers: [{ k: 'fill', y: GY }, { k: 'gravel', y: GY + 12 }, { k: 'sand', y: 250 }] });
+    const slabTop = gwY + H.v * SC - lift, tpx = t.v * SC, slabBot = slabTop + tpx;
+    const La = clamp(R.v / 95, 2, 15), ancBot = Math.min(FH - 8, slabBot + lift + La * SC);          // a horgony rajzolt hossza az ellenállással arányos (szemléltetés)
+    const St = stage(S, { W: 760, H: FH, GY, layers: [{ k: 'fill', y: GY }, { k: 'gravel', y: GY + 1.2 * SC }, { k: 'sand', y: GY + 17 * SC }] });
     const q = St.g, ov = St.ov, { F, SK, R: Rc, P: Pp, Ln, v } = K;
     // talajvíz a gödrön kívül és a lemez alatt
-    Rc(q, -2, gwY, 764, 340 - gwY, F('water', 0.2));
+    Rc(q, -2, gwY, 764, FH - gwY, F('water', 0.2));
     for (const [x1, x2] of [[0, xL - 6], [xR + 6, 760]]) Ln(q, x1, gwY, x2, gwY, SK('water', 1.6, 'stroke-dasharray:7 5'));
-    St.gwMark(22, gwY); St.txt(34, gwY - 4, 'talajvíz', { c: 'water', b: true, fs: 10.5 });
+    St.gwMark(46, gwY); St.txt(58, gwY - 4, 'talajvíz', { c: 'water', b: true, fs: 10.5 });
+    // mélységlépték a bal szélen (5 m-enként)
+    for (let m = 5; GY + m * SC < FH - 6; m += 5) { const y = GY + m * SC; Ln(q, 0, y, 9, y, SK('muted', 1)); St.txt(12, y + 3.5, `−${m} m`, { fs: 9.5, c: 'muted' }); }
     // száraz munkagödör a szádfalak között
     K.pit(q, St.M, xL + 3, xR - 3, slabTop + 2);
-    // húzott cölöpök / horgonyok a lemez alatt
-    if (anc.v) {
-      const nA = Math.max(2, Math.round(30 / a.v));
-      for (let i = 0; i < nA; i++) {
-        const x = xL + 30 + (i * (xR - xL - 60)) / (nA - 1);
-        Rc(q, x - 4.5, 282, 9, 52, F('grout2') + `;stroke:${v('concedge')};stroke-width:.8`, { rx: 4.5 }); Rc(q, x - 4.5, 282, 9, 52, 'fill:url(#pr-p-conc)', { rx: 4.5 });
-        Ln(q, x, slabTop + tpx - 6, x, 330, SK(mu > 1 ? 'push' : 'steel3', 2.4));
-      }
+    // húzott cölöpök / horgonyok a lemez alatt: a rács szerinti (léptékhelyes) távolságban, a rajzolt hossz az ellenállással nő
+    const xs = []; if (anc.v) { const sp = a.v * SC, n = Math.max(2, Math.floor((xR - xL - 30) / sp) + 1), x0 = (xL + xR) / 2 - ((n - 1) * sp) / 2; for (let i = 0; i < n; i++) xs.push(x0 + i * sp); }
+    for (const x of xs) {
+      const gb = Math.min(ancBot - 4, slabBot + lift + Math.max(1.2, La * 0.3) * SC);            // az injektált szakasz teteje
+      Rc(q, x - 3.4, gb, 6.8, ancBot - gb, F('grout2') + `;stroke:${v('concedge')};stroke-width:.7`, { rx: 3.4 }); Rc(q, x - 3.4, gb, 6.8, ancBot - gb, 'fill:url(#pr-p-conc)', { rx: 3.4 });
+      Ln(q, x, slabTop + Math.min(tpx * 0.5, 7), x, ancBot - 2, SK(mu > 1 ? 'push' : 'steel3', 1.8));
     }
     // víz alatti betonlemez
     K.concrete(q, xL + 4, slabTop, xR - xL - 8, tpx, false);
-    Pp(q, `M${xL + 4} ${slabTop} H${xR - 4} V${slabTop + tpx} H${xL + 4}Z`, SK('concedge', 1) + ';fill:none');
+    Pp(q, `M${xL + 4} ${slabTop} H${xR - 4} V${slabBot} H${xL + 4}Z`, SK('concedge', 1) + ';fill:none');
     if (mu > 1) { Rc(q, xL + 4, slabTop, xR - xL - 8, tpx, F('push', 0.3)); for (const x of [240, 380, 520]) Pp(q, `M${x} ${slabTop} l6 ${tpx * 0.4} l-8 ${tpx * 0.3} l5 ${tpx * 0.3}`, SK('push', 2) + ';fill:none'); }
-    if (anc.v) { const nA = Math.max(2, Math.round(30 / a.v)); for (let i = 0; i < nA; i++) { const x = xL + 30 + (i * (xR - xL - 60)) / (nA - 1); Rc(q, x - 7, slabTop + tpx - 9, 14, 4, F('steel3')); Rc(q, x - 3, slabTop + tpx - 13, 6, 4, F('dark2')); } }
-    K.sheetS(q, xL - 1, GY - 10, 326); K.sheetS(q, xR - 1, GY - 10, 326);
-    // a száraz munkatérben: kotró és munkás a lemezen (ha nem úszott fel)
-    if (mu <= 1) { K.excavator(q, { GY: slabTop, H: 340, layers: [] }, xR - 190, slabTop - 14, { tool: 'dig', reach: 50 }); K.man(q, { x: xL + 190, GY: slabTop, S: 16, face: 1 }); }
-    // nyilak: víznyomás fel, súly le
-    const uLen = clamp(u / 4, 10, 70), gLen = clamp(g / 4, 6, 70);
-    for (let i = 0; i < 7; i++) { const x = xL + 60 + i * 72; carrow(ov, x, slabTop + tpx + uLen + 6, x, slabTop + tpx + 4, 'var(--water)', 2.4); }
-    carrow(ov, 140, slabTop - gLen - 4, 140, slabTop - 2, 'var(--ink)', 2.6);
-    St.txt(150, slabTop - gLen / 2 - 2, `súly ${fmt(g, 0)} kPa`, { b: true, mono: true });
-    St.txt(xR - 12, Math.min(332, slabTop + tpx + uLen + 4), `víznyomás ${fmt(u, 0)} kPa`, { anchor: 'end', b: true, mono: true, c: 'water' });
-    if (anc.v) St.tag(380, 326, `horgonyok ${fmt(a.v, 1)} × ${fmt(a.v, 1)} m-es rácsban`, { fs: 10, anchor: 'middle' });
-    dim(ov, 60, gwY, 60, slabTop, `H = ${fmt(H.v, 1)} m`, { dx: 0, dy: -8 });
-    dim(ov, xR + 40, slabTop, xR + 40, slabTop + tpx, `t = ${fmt(t.v, 1)} m`, { dx: 8, anchor: 'start' });
+    // a horgonyrúd a lemezben, fejlemezzel a lemez közepén (így a lemez vastagításakor is látszik)
+    for (const x of xs) { const hy = slabTop + Math.min(tpx * 0.5, 7); Ln(q, x, hy, x, slabBot, SK(mu > 1 ? 'push' : 'steel3', 1.8)); Rc(q, x - 5, hy - 1.2, 10, 2.6, F('dark2'), { rx: 0.6 }); Rc(q, x - 2.2, hy - 3.6, 4.4, 2.6, F('steel3')); }
+    const toe = Math.min(FH - 4, slabBot + lift + 4 * SC);
+    K.sheetS(q, xL - 1, GY - 10, toe); K.sheetS(q, xR - 1, GY - 10, toe);
+    // a száraz munkatérben: munkás a lemezen (ha nem úszott fel) – léptéknek
+    if (mu <= 1) { K.man(q, { x: xL + 150, GY: slabTop, S: 1.75 * SC, face: 1 }); K.man(q, { x: xR - 170, GY: slabTop, S: 1.75 * SC, face: -1 }); }
+    // nyilak: víznyomás fel (a lemez alján), súly le
+    const uLen = clamp(u / 5, 10, 64), gLen = clamp(g / 5, 6, 64);
+    const ax = xs.length > 1 ? xs.slice(0, -1).map((x, i) => (x + xs[i + 1]) / 2).filter((x, i, A) => i % Math.max(1, Math.round(A.length / 8)) === 0) : [0, 1, 2, 3, 4, 5, 6].map((i) => xL + 60 + i * 72);
+    for (const x of ax) carrow(ov, x, slabBot + uLen + 6, x, slabBot + 4, 'var(--water)', 2.4);
+    carrow(ov, 150, slabTop - gLen - 4, 150, slabTop - 2, 'var(--ink)', 2.6);
+    St.txt(160, slabTop - gLen / 2 - 2, `súly ${fmt(g, 0)} kPa`, { b: true, mono: true });
+    St.tag(xR - 16, Math.min(FH - 30, slabBot + uLen + 16), `víznyomás ${fmt(u, 0)} kPa`, { fs: 10.5, anchor: 'end' });
+    if (anc.v) St.tag((xL + xR) / 2, Math.min(FH - 12, ancBot + 12), `horgonyok ${fmt(a.v, 1)} × ${fmt(a.v, 1)} m-es rácsban, R_d = ${fmt(R.v, 0)} kN`, { fs: 10, anchor: 'middle' });
+    dim(ov, 82, gwY, 82, slabTop, `H = ${fmt(H.v, 1)} m`, { dx: 0, dy: -8 });
+    dim(ov, xR + 34, slabTop, xR + 34, slabBot, `t = ${fmt(t.v, 1)} m`, { dx: 8, anchor: 'start' });
     if (mu > 1) txt(St.top, 380, slabTop - 14, 'FELÚSZIK', 't-big t-bad', { 'text-anchor': 'middle' });
-    else txt(St.top, 380, 112, 'száraz munkatér', 't-big', { 'text-anchor': 'middle', style: 'fill:var(--muted)' });
+    else if (slabTop - gwY > 46) txt(St.top, 380, (gwY + slabTop) / 2 + 6, 'száraz munkatér', 't-big', { 'text-anchor': 'middle', style: 'fill:var(--muted)' });
   }
   [H, t, gc, a, R].forEach((c) => c.on(upd));
   anc.on(upd);
