@@ -637,15 +637,22 @@ register('sim3d', (root) => {
         list.sort((a, b) => a.d - b.d);
         anchFree = new THREE.InstancedMesh(unitCyl, MAT.strand, list.length);
         anchFix = new THREE.InstancedMesh(unitCyl, MAT.grout, list.length);
-        const heads = new THREE.InstancedMesh(new THREE.BoxGeometry(0.45, 0.45, 0.45), MAT.head, list.length);
+        // horgonyfej a heveder gödör felőli lapján: ferde alátétlemez (ék), ékes fej és a kiálló pászmacsonk – a horgony tengelyében,
+        // a falakon körben (U alakban), 2,5 m-enként; a pászma a hevederen és a falon át fut a talajba
+        const unitBox = new THREE.BoxGeometry(1, 1, 1), yAx = new THREE.Vector3(0, 1, 0);
+        const plates = new THREE.InstancedMesh(unitBox, MAT.column, list.length), heads = new THREE.InstancedMesh(unitCyl, MAT.head, list.length), stubs = new THREE.InstancedMesh(unitCyl, MAT.strand, list.length);
+        const back = (0.42 + 0.02) / Math.cos(ALPHA);
         list.forEach((a, i) => {
-          anchFree.setMatrixAt(i, orientMatrix(a.p0, a.p1, 0.08));
+          const u = new THREE.Vector3().subVectors(a.p1, a.p0).normalize(), pf = a.p0.clone().addScaledVector(u, -back);      // a tengely döféspontja a heveder elülső lapján
+          anchFree.setMatrixAt(i, orientMatrix(pf, a.p1, 0.08));
           anchFix.setMatrixAt(i, orientMatrix(a.p1, a.p2, 0.24));
-          heads.setMatrixAt(i, new THREE.Matrix4().makeTranslation(a.p0.x, a.p0.y, a.p0.z));
+          plates.setMatrixAt(i, new THREE.Matrix4().compose(pf.clone().addScaledVector(u, -0.07), new THREE.Quaternion().setFromUnitVectors(yAx, u), new THREE.Vector3(0.62, 0.14, 0.62)));
+          heads.setMatrixAt(i, orientMatrix(pf.clone().addScaledVector(u, -0.14), pf.clone().addScaledVector(u, -0.44), 0.19));
+          stubs.setMatrixAt(i, orientMatrix(pf.clone().addScaledVector(u, -0.44), pf.clone().addScaledVector(u, -0.72), 0.07));
           anchorDepths.push(a.d);
         });
-        anchFree.userData.heads = heads;
-        G.sup.add(anchFree, anchFix, heads);
+        anchFree.userData.heads = [plates, heads, stubs];
+        G.sup.add(anchFree, anchFix, plates, heads, stubs);
       }
     }
     if (sup === 'topdown') {
@@ -757,7 +764,7 @@ register('sim3d', (root) => {
       else if (L.slab) L.g.visible = L.d === 0 ? topSlab : e >= L.d + 0.4;
       else L.g.visible = e >= L.d + 0.5;
     }
-    if (anchFree) { const n = anchorDepths.filter((d) => e >= d + 0.5).length; anchFree.count = n; anchFix.count = n; anchFree.userData.heads.count = n; }
+    if (anchFree) { const n = anchorDepths.filter((d) => e >= d + 0.5).length; anchFree.count = n; anchFix.count = n; for (const hm of anchFree.userData.heads) hm.count = n; }
     if (nailMesh) nailMesh.count = nailDepths.filter((d) => e >= d + 0.4).length;
     // falmozgás a kiemeléssel nő
     const k = Math.pow(ex, 1.5) * M.dmax, fd = deflShape(M);
