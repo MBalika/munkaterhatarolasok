@@ -118,7 +118,21 @@ export const LAYOUT = (() => {
   }
   /* ---- 3) lyukas sorkizárás → balra zárás ---- */
   function ragOne(el) { RAG3.check(el); }
-  const rag = () => document.querySelectorAll(RAGSEL).forEach((e) => { if (vis(e)) ragOne(e); });
+  /* ---- 3b) keskeny doboz rövid leírása: ha egy sorkizárt dobozszövegben átlagosan 34 karakternél kevesebb fér egy sorba,
+     a sorkizárás széthúzná a szavakat – ilyenkor középre zárt, kiegyensúlyozott sorokkal jelenik meg (.tjc) ---- */
+  const NARSEL = 'main div > b + span, main a.card > span, main a[href^="#"] > span, main .ctl-hint, main .mt-card-res, main .q-exp, main .tf-item .e, main .verdict';
+  const nmemo = new WeakMap();
+  function narrowOne(el) {
+    const w = el.clientWidth, t = el.textContent, m = nmemo.get(el); if (m && m.w === w && m.t === t) { el.classList.toggle('tjc', m.on); return; }
+    el.classList.remove('tjc'); let on = false;
+    if (getComputedStyle(el).textAlign === 'justify') {
+      const r = document.createRange(); r.selectNodeContents(el); const tops = []; for (const q of r.getClientRects()) { if (!q.width || !q.height) continue; if (!tops.some((x) => Math.abs(x - q.top) < q.height * 0.6)) tops.push(q.top); }
+      const n = tops.length, len = t.replace(/[\u00ad\u2060\s]+/g, ' ').trim().length; on = n >= 2 && len / n < 34;
+    }
+    el.classList.toggle('tjc', on); nmemo.set(el, { w, t, on });
+  }
+  const narrow = () => document.querySelectorAll(NARSEL).forEach((e) => { if (vis(e)) narrowOne(e); });
+  const rag = () => { narrow(); document.querySelectorAll(RAGSEL).forEach((e) => { if (vis(e)) ragOne(e); }); };
   /* ---- 4) tényszámok egy sorban: a tényoszlop (.factbar) értékei nem törhetnek; ha egy nem fér ki, a sor összes értéke egyformán kisebb lesz ---- */
   function fitBar(g) {
     if (!vis(g)) return; const bs = [...g.querySelectorAll('.fact > b')]; if (!bs.length) return;

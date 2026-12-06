@@ -62,3 +62,5 @@ main figcaption, main figcaption > span, main dd > span, main .fact > span, main
 main .xref a > span, main a.card-link > span, main a > small, main .dc-cond, main .dc-info, main .rf-figcard > p, main .steptext, main .w .small, main .formula .fl, main .fl,
 main .ctl-hint, main .mt-card-res, main .verdict, main .q-exp, main .tf-item .e, main a[href^="#"] > span, main a.card > span, main div > b + span { text-align: justify !important; text-align-last: center; hyphens: manual; }
 main li, main .card li, main .callout li, main .proscons li, main ul.list > li { text-align: justify; text-align-last: auto; hyphens: manual; }
+/* keskeny doboz rövid leírása (layout.js 3b): középre zárt, kiegyensúlyozott sorok a széthúzott sorkizárás helyett */
+html body main .tjc.tjc { text-align: center !important; text-align-last: center !important; text-wrap: balance; }

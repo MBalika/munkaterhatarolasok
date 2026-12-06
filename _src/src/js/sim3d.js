@@ -12,6 +12,7 @@ const ZB = 30;   // talajtömb a metszet mögött
 const YB = 26;   // talajtömb alja (m)
 const D2R = Math.PI / 180;
 const ALPHA = 20 * D2R; // horgony hajlása
+const EXG = 20;   // a talaj- és épületmozgások megjelenítési nagyítása (a becsült értékek ×20)
 
 const PROFILES = {
   A: { name: 'A · Budai kemény agyag', layers: [{ to: 1.5, k: 'fill', n: 'feltöltés' }, { to: YB, k: 'hardclay', n: 'kemény agyag (kiscelli)' }], imper: 1.5, gw: 16, phi: 24, soft: false, gran: false },
@@ -177,18 +178,28 @@ function evaluate(S) {
     add('info', 'Zárófödém, szűk munkatér', 'A felszín hamar visszaadható; a talajkiemelés a födém alatt, a talajkiadó nyíláson át, szűk térben folyik – szellőzés, világítás kell.', '#topdown');
   }
 
-  // --- szomszéd épület mozgása (szemléltető)
-  const kStiff = { konzolos: 1.0, horgony: 0.4, cso: 0.3, topdown: 0.18, szeg: 0.6 }[sup];
+  // --- szomszéd épület mozgása (szemléltető, tapasztalati becslés): a fal kihajlása a megtámasztás merevségétől és a talajtól függ,
+  // a közeli szomszéd terhe tovább nyomja a falat; mögötte süllyedési teknő alakul ki, kb. 2H távolságig (puha talajban 0,75H-ig teljes
+  // mértékű). Az épület a talpa alatti süllyedéskülönbség szerint süllyed és a gödör felé dől.
+  const supK = { konzolos: 1.0, horgony: 0.45, cso: 0.35, topdown: 0.22, szeg: 0.6 }[sup];
+  const soilF = P.soft ? 1.8 : P.gran ? 1.0 : 0.75;
   const soilFail = (szeg && P.soft) || (S.wall === 'hezagos' && P.soft);
-  const sb = stat === 'bad' || soilFail ? 1.0 : stat === 'warn' ? 0.35 : 0;
-  const prox = Math.exp(-dist / Math.max(4, H));
-  let risk = (kStiff * H / 12 + sb) * prox + (dewOut ? 0.55 * Math.exp(-dist / (2 * H)) : 0) + (flood ? 0.35 * prox : 0) + (seep ? 0.25 * prox : 0);
-  if (S.wall === 'szad') risk += 0.08 * Math.exp(-dist / 10);
-  const rs = risk < 0.18 ? 'ok' : risk < 0.45 ? 'warn' : 'bad';
-  add(rs, 'Szomszéd épület mozgása', `${rs === 'ok' ? 'Várhatóan kicsi.' : rs === 'warn' ? 'Közepes – mozgásfigyelés (monitoring) javasolt.' : 'Nagy – süllyedés, dőlés, repedések várhatók!'} A merevebb megtámasztás (csőtámasz, födém, feszített horgony) és a nagyobb távolság csökkenti.${dewOut ? ' A talajvízszint-süllyesztés tovább növeli.' : ''}`, '#statika');
+  const statF = stat === 'bad' || soilFail ? 3 : stat === 'warn' ? 1.6 : 1;
+  const fSur = Math.exp(-dist / (0.7 * H));                       // a szomszéd terhe a fal mögötti aktív ékben
+  const dh0 = 0.005 * H * supK * soilF * statF;                   // m – a fal legnagyobb vízszintes elmozdulása a szomszéd nélkül
+  const dhN = dh0 * 0.5 * fSur;                                   // m – többlet a szomszéd terhéből
+  const zone = 2 * H;                                             // a süllyedési teknő hossza
+  const trough = (x) => { const f = P.soft ? (x < 0.75 * H ? 1 : clamp(1 - (x - 0.75 * H) / (zone - 0.75 * H), 0, 1)) : clamp(1 - x / zone, 0, 1); return f * f * (3 - 2 * f); };
+  const wetF = flood ? 1.6 : seep ? 1.3 : 1;
+  const sv = ((dh0 + dhN) * (P.soft ? 1.0 : 0.7) + (dewOut ? (P.soft ? 0.004 : 0.0015) * H : 0)) * wetF;   // m – süllyedés a fal mellett
+  const BWn = 14, s1 = sv * trough(dist), s2 = sv * trough(dist + BWn), beta = (s1 - s2) / BWn;
+  const rs = s1 < 0.010 && beta < 1 / 1000 ? 'ok' : s1 < 0.030 && beta < 1 / 500 ? 'warn' : 'bad';
+  const risk = rs === 'ok' ? 0.1 : rs === 'warn' ? 0.3 : 0.6;
+  const inZone = dist < zone;
+  add(rs, 'Szomszéd épület mozgása', `${rs === 'ok' ? 'Várhatóan kicsi.' : rs === 'warn' ? 'Közepes – mozgásfigyelés (monitoring) javasolt.' : 'Nagy – süllyedés, dőlés, repedések várhatók!'} Becslés: a közeli sarok süllyedése ≈ ${fmt(s1 * 1000, 0)} mm, a szögtorzulás ≈ ${beta > 1e-5 ? '1/' + fmt(1 / beta, 0) : '0'}. ${inZone ? `Az épület a fal mögötti süllyedési teknőben (≈ 2H = ${fmt(zone, 0)} m) áll, és terhe a falat is nyomja.` : `Az épület a süllyedési teknőn (≈ 2H = ${fmt(zone, 0)} m) kívül áll.`} A merevebb megtámasztás (csőtámasz, födém, feszített horgony) és a nagyobb távolság csökkenti.${dewOut ? ' A talajvízszint-süllyesztés tovább növeli.' : ''}`, '#statika');
 
   const dmax = szeg ? (stat === 'ok' ? 0.12 : 0.45) : stat === 'bad' ? 1.25 : stat === 'warn' ? 0.42 : sup === 'topdown' ? 0.03 : 0.07;
-  return { S, P, W, H, B, gw, dist, sup, szeg, levels, anchors, theta, gwAbove, toe, reach, flood, seep, dewOut, stat: soilFail ? 'bad' : stat, risk, rs, dmax: soilFail ? 0.9 : dmax, items, tw: W.tw };
+  return { S, P, W, H, B, gw, dist, sup, szeg, levels, anchors, theta, gwAbove, toe, reach, flood, seep, dewOut, stat: soilFail ? 'bad' : stat, risk, rs, dmax: soilFail ? 0.9 : dmax, items, tw: W.tw, nb: { s1, s2, beta, sv, zone, dhN, fSur } };
 }
 
 /* ------------------------------------------------------------------ textúrák, anyagok */
@@ -437,7 +448,8 @@ register('sim3d', (root) => {
   poseExcavator2(exc, { f: 3.6, h: 0.1, phi: -100, load: 0.4 });
 
   let M = null;           // aktuális modell
-  let deform = [];        // {mesh, local, map, shape}
+  let deform = [];        // {mesh, local, map, shape, side}
+  let soilDef = [];       // a szomszéd felőli talajtömb deformálható rétegei: {mesh, base}
   let nailMesh = null, anchFree = null, anchFix = null, anchorDepths = [], nailDepths = [];
   let levelGroups = [];   // {d, g}
   let underState = '';
@@ -454,12 +466,19 @@ register('sim3d', (root) => {
     const regions = [
       [-Xb, -hb - tw, -ZB, 0], [hb + tw, Xb, -ZB, 0], [-hb - tw, hb + tw, -ZB, -LP - tw],
     ];
-    let y0 = 0;
+    let y0 = 0; soilDef = [];
     for (const L of P0.layers) {
       const y1 = -L.to, m = SOILMAT[L.k];
-      for (const [xa, xb, za, zb] of regions) {
-        const g = worldUV(boxG(xa, xb, y1, -y0, za, zb), 2.5);
+      for (const [ri, [xa, xb, za, zb]] of regions.entries()) {
         const mats = [m.side, m.side, y0 === 0 ? MAT.top : m.side, m.side, m.face, m.side];
+        if (ri === 1 && y0 < 2 * M.H + 4) {   // a szomszéd felőli tömb sűrű hálóval: süllyedési teknő, a fal felé mozduló talaj
+          const g = new THREE.BoxGeometry(xb - xa, -y0 - y1, zb - za, Math.max(8, Math.round((xb - xa) / 0.9)), clamp(Math.round((L.to - y0) / 0.8), 2, 24), 12);
+          g.translate((xa + xb) / 2, (y1 - y0) / 2, (za + zb) / 2); worldUV(g, 2.5);
+          const mesh = new THREE.Mesh(g, mats); mesh.frustumCulled = false; G.soil.add(mesh);
+          soilDef.push({ mesh, base: new Float32Array(g.attributes.position.array) });
+          continue;
+        }
+        const g = worldUV(boxG(xa, xb, y1, -y0, za, zb), 2.5);
         G.soil.add(new THREE.Mesh(g, mats));
       }
       y0 = L.to;
@@ -576,7 +595,7 @@ register('sim3d', (root) => {
     g.computeVertexNormals(); g.computeBoundingSphere();
     const mesh = new THREE.Mesh(g, MAT[matKey]); mesh.frustumCulled = false;
     group.add(mesh);
-    deform.push({ mesh, local, map, shape: sideShape(side, M.B) });
+    deform.push({ mesh, local, map, shape: sideShape(side, M.B), side });
   }
   function buildWalls() {
     disposeGroup(G.wall); deform = deform.filter((d) => d.waler);
@@ -733,6 +752,8 @@ register('sim3d', (root) => {
       if (itop < bot) poly([[-hb - tw, -itop], [hb + tw, -itop], [hb + tw, -bot], [-hb - tw, -bot]]);
       const lg = label('▽ talajvíz', { size: 0.8, bg: 'rgba(47,134,201,0.92)', center: [0, 0] }); lg.position.set(-Math.min(Xb - 1.2, hb + tw + 15), -M.gw + 0.15, 0.5); G.face.add(lg);
     }
+    // a szomszéd felőli süllyedési teknő vége (≈ 2H a faltól)
+    { const xz = hb + tw + M.nb.zone; if (xz < Xb - 1) { dline([[xz, 0.15], [xz, 2.2]], DASH.slip); const l2 = label('≈ 2H', { size: 0.75, bg: 'rgba(208,83,62,0.92)', center: [0.5, 0] }); l2.position.set(xz, 2.35, 0.5); G.face.add(l2); } }
     // aktív csúszólap (konzolos, horgony, szegezés)
     if (M.sup === 'konzolos' || M.sup === 'horgony' || M.szeg) {
       const mat = DASH.slip;
@@ -767,20 +788,36 @@ register('sim3d', (root) => {
     if (anchFree) { const n = anchorDepths.filter((d) => e >= d + 0.5).length; anchFree.count = n; anchFix.count = n; for (const hm of anchFree.userData.heads) hm.count = n; }
     if (nailMesh) nailMesh.count = nailDepths.filter((d) => e >= d + 0.4).length;
     // falmozgás a kiemeléssel nő
-    const k = Math.pow(ex, 1.5) * M.dmax, fd = deflShape(M);
+    const kx = Math.pow(ex, 1.5), k = kx * M.dmax, kR = kx * (M.dmax + EXG * M.nb.dhN), fd = deflShape(M);   // a szomszéd felőli (R) fal többletkihajlása a szomszéd terhéből
     for (const D of deform) {
-      const p3 = D.mesh.geometry.attributes.position, L = D.local, arr = p3.array;
+      const p3 = D.mesh.geometry.attributes.position, L = D.local, arr = p3.array, kk = D.side === 'R' ? kR : k;
       for (let i = 0; i < p3.count; i++) {
         const X = L[i * 3], Y = L[i * 3 + 1], Z = L[i * 3 + 2];
         const dz = D.waler !== undefined ? fd(D.waler) : fd(-Y);
-        D.map(X, Y, Z - k * dz * D.shape(X), arr, i * 3);
+        D.map(X, Y, Z - kk * dz * D.shape(X), arr, i * 3);
       }
       p3.needsUpdate = true;
     }
-    // szomszéd épület dőlése (szemléltető, erősen túlzott)
-    const tilt = clamp(M.risk * 2.2, 0, 4.5) * D2R * Math.pow(ex, 1.3);
-    bPivot.rotation.z = tilt;
-    bPivot.position.y = -3.5 - clamp(M.risk * 0.35, 0, 0.6) * ex;
+    // a szomszéd felőli talajtömb: a fal mellett a fallal együtt mozdul a gödör felé, a felszínen süllyedési teknő (≈ 2H), mélyebben lecseng
+    const xw = M.B / 2 + M.tw, shR = sideShape('R', M.B), sv = EXG * M.nb.sv * kx, zoneT = M.nb.zone;
+    const trough = (x) => (M.P.soft ? (x < 0.75 * M.H ? 1 : clamp(1 - (x - 0.75 * M.H) / (zoneT - 0.75 * M.H), 0, 1)) : clamp(1 - x / zoneT, 0, 1));
+    const tro = (x) => { const f = trough(x); return f * f * (3 - 2 * f); };
+    const gz = (z) => (z >= -LP ? shR(-z) : shR(LP) * Math.exp((z + LP) / 4));
+    for (const D of soilDef) {
+      const p3 = D.mesh.geometry.attributes.position, b = D.base, arr = p3.array;
+      for (let i = 0; i < p3.count; i++) {
+        const x = b[i * 3], y = b[i * 3 + 1], z = b[i * 3 + 2], xr = Math.max(0, x - xw), dep = -y, g = gz(z);
+        const ux = kR * fd(dep) * g * Math.exp(-xr / (0.8 * M.H));
+        const vy = sv * tro(xr) * g * clamp(1 - dep / (1.5 * M.H + 2), 0, 1);
+        arr[i * 3] = x - ux; arr[i * 3 + 1] = y - vy; arr[i * 3 + 2] = z;
+      }
+      p3.needsUpdate = true;
+    }
+    // szomszéd épület: a talpa alatti süllyedés szerint süllyed, a gödör felé dől és kissé elmozdul (szemléltető, túlzott)
+    const bdist = Math.max(M.dist, M.tw + 0.3), sA = sv * tro(bdist), sB = sv * tro(bdist + BW);
+    bPivot.rotation.z = Math.atan2(sA - sB, BW);
+    bPivot.position.y = -3.5 - sA;
+    bPivot.position.x = M.B / 2 + bdist - 0.5 * sA;
     // víz
     let target = null;
     if (M.flood && e > M.gw) target = M.gw;
@@ -850,7 +887,7 @@ register('sim3d', (root) => {
     else if (M.szeg) oLen.set(`${fmt((M.P.gran ? 1 : 0.8) * M.H, 1)}`, null, `${fmt((M.P.gran ? 1 : 0.8) * M.H, 1)}<small>m szeg</small>`);
     else oLen.set('–');
     oWater.set(M.flood ? 'elárasztva' : M.seep ? 'alulról szivárog' : M.gwAbove ? (M.dewOut ? 'leszívva' : 'száraz (zárt)') : 'nincs', M.flood ? 'bad' : M.seep ? 'bad' : M.dewOut ? 'warn' : 'ok');
-    oNb.set(M.rs === 'ok' ? 'kicsi' : M.rs === 'warn' ? 'közepes' : 'nagy', M.rs);
+    oNb.set(`${fmt(M.nb.s1 * 1000, 0)} mm`, M.rs, `≈ ${fmt(M.nb.s1 * 1000, 0)}<small>mm süllyedés</small>`);
     alertEl.innerHTML = '';
     const bad = M.items.filter((i) => i.s === 'bad').slice(0, 2);
     for (const b of bad) alertEl.append(h('span', { class: 'a-bad' }, b.t));

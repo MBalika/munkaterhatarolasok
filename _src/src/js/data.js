@@ -1,5 +1,5 @@
 // Saját animációs videók (video/NN.html + video/NN.mp3) – a Munkatérhatárolás v2 sorozat.
-// A 04–08. és a 10. videó helyett a BME YouTube-videói szerepelnek (lásd YT); a 09. (fa, vasbeton és műanyag szádfal) és a 17. (gátak élővízben) videót a szerző kérésére töröltük (2026-12-03).
+// A 04–08. és a 10. videó helyett a BME YouTube-videói szerepelnek (lásd YT); a 09. (fa, vasbeton és műanyag szádfal), a 17. (gátak élővízben) és a 19. (záróvideó: mélygarázs munkagödre) videót a szerző kérésére töröltük (2026-12-03).
 export const VIDEOS = [
   { n: '01', t: 'Munkaárok dúcolása', d: '2:53', g: 'funk', grp: 1, s: 'm₀, állított · utánhajtott · vízszintes · előrevert pallózás, EC7 dúcnyomás, csőfektetés' },
   { n: '02', t: 'Táblás dúcolat', d: '2:36', g: 'tech house', grp: 1, s: 'Előregyártott dúcolótáblák, süllyesztés ásással együtt, csúszósínes rendszer' },
@@ -11,7 +11,6 @@ export const VIDEOS = [
   { n: '15', t: 'Passzív hátrahorgonyzás', d: '2:33', g: 'UK garage', grp: 3, s: 'Horgonyfal a szakadólapon kívül, feszítés nélkül – néhány cm mozgás' },
   { n: '16', t: 'Fagyasztott fal', d: '2:42', g: 'future bass', grp: 4, s: 'Sólé vagy folyékony nitrogén, fagyasztócsövek, összefagyó hengerek' },
   { n: '18', t: 'Víz alatti alaplemez lehorgonyzással', d: '2:39', g: 'melodic house', grp: 4, s: 'Szádfalas körbezárás, horgonyok, víz alatti betonozás, felúszás ellen' },
-  { n: '19', t: 'Záró: mélygarázs munkagödre', d: '2:30', g: 'afro house', grp: 0, s: 'Kvíz: melyik megoldást választanád? Döntési szempontok, ismétlés' },
 ];
 // A Mélyalapozások app animációs videói, amelyek itt is szerepelnek (a 4.8 Résfal azonos a Mélyalapozások 7. fejezetével);
 // a lejátszó a Mélyalapozások oldaláról tölti be őket, a videótárban nem szerepelnek.
@@ -22,7 +21,6 @@ export const VGROUPS = [
   { grp: 1, t: 'Dúcolások', ids: ['01', '02', '03'] },
   { grp: 3, t: 'Megtámasztás és szegezés', ids: ['12', '15', '13', '14', '11'] },
   { grp: 4, t: 'Különleges megoldások', ids: ['16', '18'] },
-  { grp: 0, t: 'Összefoglalás', ids: ['19'] },
 ];
 
 // BME Építőmérnöki Kar – YouTube-videók (img/yt/<id>/: t.jpg indexkép, p1–p4.jpg képkockák, qr.png)

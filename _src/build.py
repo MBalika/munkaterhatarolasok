@@ -44,11 +44,11 @@ POST = []   # (részlet, csere) a kész angol HTML-ben – ahol a fordítókész
 META = {
   'hu': ('Munkatérhatárolások',
          'Interaktív tananyag a munkatérhatárolásokról: dúcolás, berlini dúcolat, szádfal, cölöpfal, jet-grouting- és zagyfal, '
-         'talajszegezés, talajhorgony, csőtámasz, top-down, fagyasztott fal – animációs videókkal, a BME valós felvételeivel, kalkulátorokkal, 3D gödörtervezővel, kvízekkel.',
+         'talajszegezés, talajhorgony, csőtámasz, top-down, fagyasztott fal – animációs videókkal, a BME Építőmérnöki Kar technológiai bemutató videóival, kalkulátorokkal, 3D gödörtervezővel, kvízekkel.',
          'interaktív tananyag', 'hu'),
   'en-GB': ('Excavation support',
             'Interactive learning module on excavation support: trench shoring, soldier pile walls, sheet pile walls, pile walls, jet grout and slurry walls, '
-            'soil nailing, ground anchors, steel struts, top-down construction, frozen walls – with animated videos, real BME footage, calculators, a 3D excavation designer and quizzes.',
+            'soil nailing, ground anchors, steel struts, top-down construction, frozen walls – with animated videos, the technology demonstration videos of the BME Faculty of Civil Engineering, calculators, a 3D excavation designer and quizzes.',
             'interactive learning module', 'en-gb'),
 }
 

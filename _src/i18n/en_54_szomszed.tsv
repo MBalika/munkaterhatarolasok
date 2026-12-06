@@ -1,0 +1,6 @@
+169fa4c	≈ ${fmt(M.nb.s1 * 1000, 0)}<small>mm settlement</small>
+c1f89b5	 Stiffer support (tubular struts, slabs, prestressed anchors) and a greater distance reduce it.
+393ca63	The building stands outside the settlement trough (≈ 2H = ${fmt(zone, 0)} m).
+042be3d	The building stands in the settlement trough behind the wall (≈ 2H = ${fmt(zone, 0)} m), and its load also pushes on the wall.
+5c925bb	 mm, angular distortion ≈ 
+78d0bf2	 Estimate: settlement of the near corner ≈ 
